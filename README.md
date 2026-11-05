@@ -30,6 +30,8 @@ python tools/lint.py    # 静态检查
 |---|---|
 | `docs/blueprint.md` | 蓝图：六层结构、依赖、里程碑、待定项 —— **接手先看这个** |
 | `docs/spec-missions.md` | 任务树规格：五条 slot（内政/外交/军事/经济/理学主线） |
+| `docs/spec-missions-opening.md` | 开局四条任务线：两都争议、治河、继承、土木之变（双线） |
+| `docs/spec-classics.md` | 经学规格：四书五经与注解、本朝作注 |
 | `docs/spec-reforms.md` | 政府改革规格：四条理学改革与互斥 |
 | `docs/handover.md` | 交接文档：现在能玩到哪、代码结构、命名约定、下一步 |
 | `docs/install.md` | 怎么装、怎么测、已知限制 |
