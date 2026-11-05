@@ -9,7 +9,8 @@
 |---|---|---|
 | 儒教定义 | `common/religions/00_religion.txt:1553-1566` | 13 行，核心 `uses_harmony = yes`、`heretic = { TAOIST }`、`icon = 9` |
 | 宗教显示名 | `localisation/text_l_english.yml:488` | `confucianism:0 "Confucian"`。改名只动这一行 |
-| 和谐常量 | `common/defines.lua:2618-2621` | `STARTING_HARMONY` / `YEARLY_HARMONY_INCREASE` / `HARMONY_LOSS_PER_DEV_CONVERTED` / `YEARLY_HARMONY_INCREASE_WHEN_HARMONIZING`。**和谐的档位与效果在引擎里，脚本改不了** |
+| 和谐常量 | `common/defines.lua:2618-2621` | `STARTING_HARMONY` / `YEARLY_HARMONY_INCREASE` / `HARMONY_LOSS_PER_DEV_CONVERTED` / `YEARLY_HARMONY_INCREASE_WHEN_HARMONIZING` |
+| **和谐档位效果** | `common/static_modifiers/00_static_modifiers.txt:1797-1813` | `high_harmony` / `low_harmony` 两个 static modifier，**整份可覆盖**。（此处曾误写为「引擎硬编码」，已更正） |
 | 大明初始 | `history/countries/MNG*.txt:1-7` | `government = monarchy` + `add_government_reform = celestial_empire` + `religion = confucianism` + `add_harmonized_religion = mahayana` |
 
 **改宗教的两条硬规则**（EU4 wiki `Religion_modding`）：
