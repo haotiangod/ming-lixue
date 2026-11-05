@@ -1,0 +1,111 @@
+# 国是切换决议
+# 规则：一次只能在相邻档之间移动；冷却 10 年；两端有额外门槛。
+# 两端门槛现在是临时测试条件（B 轴数值），将来由任务旗标替代 —— 见 lixue_mission_* 分支。
+
+country_decisions = {
+
+	lixue_move_hard = {
+		potential = {
+			religion = confucianism
+		}
+		allow = {
+			# 冷却十年
+			NOT = { had_country_flag = { flag = lixue_cd days = 3650 } }
+			# 已到最低档则不能再推
+			NOT = { has_country_flag = lixue_a_m2 }
+			# 进入 A-2 的额外门槛（临时：用夏变夷 B <= 20；将来换成任务旗标 lixue_mission_po_xie）
+			OR = {
+				NOT = { has_country_flag = lixue_a_m1 }
+				OR = {
+					has_country_flag = lixue_mission_po_xie
+					NOT = { check_variable = { which = lixue_yongxia value = 21 } }
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_country_flag = lixue_a_p2 }
+				lixue_set_guoshi_p1 = yes
+			}
+			else_if = {
+				limit = { has_country_flag = lixue_a_p1 }
+				lixue_set_guoshi_0 = yes
+			}
+			else_if = {
+				limit = { has_country_flag = lixue_a_m1 }
+				lixue_set_guoshi_m2 = yes
+			}
+			else = {
+				# 无标记（开局）或当前 A0
+				lixue_set_guoshi_m1 = yes
+			}
+			set_country_flag = lixue_cd
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	lixue_move_soft = {
+		potential = {
+			religion = confucianism
+		}
+		allow = {
+			NOT = { had_country_flag = { flag = lixue_cd days = 3650 } }
+			NOT = { has_country_flag = lixue_a_p2 }
+			# 进入 A+2 的额外门槛（临时：B >= 60；将来换成任务旗标 lixue_mission_yixia）
+			OR = {
+				NOT = { has_country_flag = lixue_a_p1 }
+				OR = {
+					has_country_flag = lixue_mission_yixia
+					check_variable = { which = lixue_yongxia value = 60 }
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_country_flag = lixue_a_p1 }
+				lixue_set_guoshi_p2 = yes
+			}
+			else_if = {
+				limit = { has_country_flag = lixue_a_m1 }
+				lixue_set_guoshi_0 = yes
+			}
+			else_if = {
+				limit = { has_country_flag = lixue_a_m2 }
+				lixue_set_guoshi_m1 = yes
+			}
+			else = {
+				lixue_set_guoshi_p1 = yes
+			}
+			set_country_flag = lixue_cd
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# === DEBUG：控制台 event lixue.2 之后出现，正式版删除 ===
+	lixue_debug_bump_b = {
+		potential = {
+			has_country_flag = lixue_debug_mode
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = { check_variable = { which = lixue_yongxia value = 0 } }
+				}
+				set_variable = { which = lixue_yongxia value = 0 }
+			}
+			change_variable = { which = lixue_yongxia value = 10 }
+			clamp_variable = { which = lixue_yongxia min = 0 max = 100 }
+			lixue_update_b_tier = yes
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

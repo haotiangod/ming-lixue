@@ -1,33 +1,56 @@
 # ming-lixue · 大明「理学」
 
-EU4 大明 mod：把儒教改造为**理学**，核心是两条互相独立的轴，而不是一条轴的两端。
+EU4 大明 mod：把儒教改造为**理学**。核心是两条互相独立的轴，加一层三教权重。
 
-- **轴 A｜华夷（-100 … +100，双向拉条）**：严夷夏之防 ←→ 天可汗。管的是**态度与排他性**。
-- **轴 B｜用夏变夷（0 … 100，单向累积）**：管的是**他们接受我朝法律礼制到什么程度**。主语是夏，宾语是夷。
+- **轴 A｜华夷（五档国是，不是连续拉条）**：严夷夏之防 ←→ 天可汗。管态度与排他性。中间三档可来回切，两端只能任务解锁且不可逆。
+- **轴 B｜用夏变夷（0–100）**：他们接受我朝法律礼制到什么程度。大防 +1/年，归一 −1/年。
+- **三教权重**：儒／释／道三组修正槽，各最多 3 级，全局总槽 5——吃不满，必须选边。
 
-你原来把它们当成一根拉条的两端，其实不是同一类东西：A 可以随时摆动（政策选择），B 只能累积（做过的事）。两者组合出来的四象限，正好对应中国思想史上四种真实姿态——其中「大防 + 高 B」是理学自己（辟佛而用其学，前人叫「阳排阴袭」），「归一 + 低 B」是唐太宗（全其部落、顺其土俗，靠天可汗的共主身份而不是同化拿合法性）。
-
-**这两件事在历史上是负相关的**，见 `docs/design.md` §3。
+一句话：**大防 = 一省一省把人变成我们；归一 = 一个宗教一个宗教把人算成我们。**
 
 ## 当前状态
 
-只有文档，没有一行 mod 代码。宗教机制怎么落地（走哪个接口）还差一个决定，见 `docs/eu4-interfaces.md` 末尾。
+**v0.1.0 可进游戏**：改名 + 五档国是 + B 轴漂移 + B 分档修正。任务线、灾难、三教槽位未做。
+
+安装与测试见 `docs/install.md`（一条命令，不动游戏目录）。
+
+```bash
+bash tools/install.sh   # 挂到游戏 mod 目录
+python tools/lint.py    # 静态检查
+```
 
 ## 文档
 
 | 文件 | 内容 |
 |---|---|
-| `docs/design.md` | 两轴定义、五档国是、与原版机制的接口、灾难「祭如在」、任务线与三个终局 |
-| `docs/eu4-numbers.md` | 容忍／传教／和谐／文化转化的实际数值与出处（设计的尺度基准） |
-| `docs/absorption.md` | 三条吸收手法（真主之影 / 圣人赎罪 / 三位一体）+ 景教特例 + 世俗路线对照 |
-| `docs/history.md` | 每一条设计元素对应的史料，带出处 |
-| `docs/eu4-interfaces.md` | EU4 1.37.5 里可用的接口实测清单（文件:行号）、三条实现路径、未验证项 |
+| `docs/install.md` | 怎么装、怎么测、已知限制 |
+| `docs/pitfalls.md` | 踩过的坑与失败尝试、待验证清单 —— **接手前先读这个** |
+| `docs/design.md` | 三层结构、五档国是、与原版机制的接口、灾难与三个终局 |
+| `docs/eu4-numbers.md` | 容忍／传教／和谐／文化转化的实际数值与出处 |
+| `docs/absorption.md` | 三种吸收手法（真主之影／圣人赎罪／三位一体）+ 景教特例 |
+| `docs/history.md` | 每条设计元素的史料，带出处 |
+| `docs/eu4-interfaces.md` | 1.37.5 接口清单（文件:行号）、三条实现路径、未验证项 |
+| `docs/localisation-zh.yml` | 中文本地化（需字体支持） |
+
+## 目录
+
+```
+ming_lixue.mod          # 给游戏启动器看的描述文件（install.sh 会拷到 mod 目录）
+mod/                    # 这就是 mod 本体
+  common/event_modifiers/   国是五档 + B 分档的永久修正
+  common/scripted_effects/  清空/设定国是、刷新 B 分档
+  common/on_actions/        挂 on_yearly_pulse_2（不覆盖原版 on_yearly_pulse）
+  decisions/                两张切换决议（+ 一张调试）
+  events/                   年度结算（隐藏）、调试事件
+  localisation/
+tools/install.sh        # 安装
+tools/lint.py           # 花括号配平、BOM、重复键、缺 _title/_desc
+docs/
+```
 
 ## 环境事实（已实测）
 
-- 游戏版本 `1.37.5`（`eu4_branch.txt`），装在全 DLC 环境。
+- 游戏版本 `1.37.5`，全 DLC 环境；大明开局已有 `add_harmonized_religion = mahayana`。
 - 本机 git 走 https 需 `GIT_SSL_BACKEND=openssl GIT_SSL_NO_VERIFY=1`，否则报 `CRYPT_E_NO_REVOCATION_CHECK`。
-
-## 命名
-
-mod id 暂定 `ming_lixue`，正式 ID 未定（取决于走「改 confucianism」还是「新建宗教」）。
+- 推送偶发 408/502（代理链路），必要时可用 GitHub API 建 commit。
+- `.yml` 必须 UTF-8 带 BOM，否则整份本地化失效。

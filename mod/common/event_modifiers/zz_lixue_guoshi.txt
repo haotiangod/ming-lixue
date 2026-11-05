@@ -1,0 +1,69 @@
+# 国是（Axis A）五档永久修正
+# 参考基准：儒教本身已有 tolerance_heretic +2 / adm_tech_cost_modifier -0.1
+# 所以这里给的是「相对原版儒教的增量」，不要重复叠加
+
+### A+2 天可汗 ------------------------------------------------------------------
+# 目标：异端 +3 / 异教 +3（即 100% 宗教统一度门槛），禁传教
+lixue_guoshi_p2 = {
+	tolerance_heretic = 1			# 2 + 1 = 3
+	tolerance_heathen = 6			# -3 + 6 = 3
+	missionaries = -1				# 传教士归零，传教按钮消失
+	tolerance_own = -1				# 自家正统被稀释
+	harmonization_speed = 0.25
+	culture_conversion_cost = -0.25
+	diplomatic_reputation = 2
+}
+
+### A+1 有教无类 ----------------------------------------------------------------
+# 目标：异端 +2（不变）/ 异教 0（省份 25% 统一度）
+lixue_guoshi_p1 = {
+	tolerance_heathen = 3			# -3 + 3 = 0
+	harmonization_speed = 0.15
+	advisor_cost = -0.10
+}
+
+### A0 内外有别（默认）----------------------------------------------------------
+# 本档不加任何实质修正，只留一个极小的标记，让玩家在修正列表里看得到国是状态。
+# 注意：这一行是 UI 标记，不是平衡数值，删掉也不影响机制。
+lixue_guoshi_0 = {
+	stability_cost_modifier = -0.01
+}
+
+### A-1 华夷大防 ----------------------------------------------------------------
+# 目标：异端 -1 / 异教 -4
+lixue_guoshi_m1 = {
+	tolerance_heretic = -3			# 2 - 3 = -1
+	tolerance_heathen = -1			# -3 - 1 = -4
+	global_missionary_strength = 0.01
+	global_unrest = 0.5
+}
+
+### A-2 严夷夏之防 --------------------------------------------------------------
+# 目标：异端 -3 / 异教 -7，多一名传教士
+lixue_guoshi_m2 = {
+	tolerance_heretic = -5			# 2 - 5 = -3
+	tolerance_heathen = -4			# -3 - 4 = -7
+	missionaries = 1
+	global_missionary_strength = 0.03
+	global_unrest = 1.0
+	diplomatic_reputation = -2
+	culture_conversion_cost = -0.25
+}
+
+### B 轴分档（互斥，同时只挂一个）------------------------------------------------
+lixue_b1 = {
+	global_unrest = -0.5
+}
+
+lixue_b2 = {
+	global_unrest = -1
+}
+
+lixue_b3 = {
+	stability_cost_modifier = -0.10
+}
+
+lixue_b4 = {
+	stability_cost_modifier = -0.20
+	development_cost = -0.05
+}

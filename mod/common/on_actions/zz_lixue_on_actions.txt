@@ -1,0 +1,6 @@
+# 挂到原版预留的空槽 on_yearly_pulse_2，避免覆盖 00_on_actions.txt 的 on_yearly_pulse（那里有 flavor_mos.3）
+on_yearly_pulse_2 = {
+	events = {
+		lixue.1
+	}
+}

@@ -1,0 +1,65 @@
+# 每年一次的静默结算：用夏变夷（B 轴）漂移 + 分档修正刷新
+# 由 common/on_actions/zz_lixue_on_actions.txt 的 on_yearly_pulse_2 触发
+
+country_event = {
+	id = lixue.1
+	title = lixue.1.t
+	desc = lixue.1.d
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		religion = confucianism
+	}
+
+	immediate = {
+		# --- 初始化：变量不存在时置 0 ---
+		if = {
+			limit = {
+				NOT = { check_variable = { which = lixue_yongxia value = 0 } }
+			}
+			set_variable = { which = lixue_yongxia value = 0 }
+		}
+
+		# --- 漂移：大防 +1/年，归一 -1/年，中庸不动 ---
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = lixue_a_m1
+					has_country_flag = lixue_a_m2
+				}
+			}
+			change_variable = { which = lixue_yongxia value = 1 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = lixue_a_p1
+					has_country_flag = lixue_a_p2
+				}
+			}
+			change_variable = { which = lixue_yongxia value = -1 }
+		}
+
+		clamp_variable = { which = lixue_yongxia min = 0 max = 100 }
+
+		# --- 按新数值刷新分档 ---
+		lixue_update_b_tier = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 调试用：控制台输入 event lixue.2 后，决议列表里会出现「调试：用夏变夷 +10」
+# 正式发布前删掉本事件和对应决议即可（两处都标了 DEBUG）
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue.2
+	title = lixue.2.t
+	desc = lixue.2.d
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = lixue_debug_mode
+	}
+}

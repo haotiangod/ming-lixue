@@ -1,0 +1,31 @@
+# 中文本地化（备用）
+# 用法：把下面的内容整份覆盖到 mod/localisation/zz_lixue_l_english.yml（保留 UTF-8 BOM）
+# 前提：游戏能显示中文字形。EU4 自带字体不含中日韩字形，没装字体/汉化 mod 时会显示成方框。
+
+l_english:
+ confucianism:0 "理学"
+
+ lixue_guoshi_p2:0 "国是：天可汗"
+ lixue_guoshi_p1:0 "国是：有教无类"
+ lixue_guoshi_0:0 "国是：内外有别"
+ lixue_guoshi_m1:0 "国是：华夷大防"
+ lixue_guoshi_m2:0 "国是：严夷夏之防"
+
+ lixue_b1:0 "教化：编户"
+ lixue_b2:0 "教化：同律"
+ lixue_b3:0 "教化：同礼"
+ lixue_b4:0 "教化：同文"
+
+ lixue_move_hard_title:0 "改定国是：转向华夷大防"
+ lixue_move_hard_desc:0 "朝廷对化外之民过于宽纵，竟至于敢与天子、昊天并称。礼义者，御世之大防，边界须重新划清。\n\n国是向「华夷大防」推进一档。十年内不可再改。"
+
+ lixue_move_soft_title:0 "改定国是：转向夷夏归一"
+ lixue_move_soft_desc:0 "所以为夏者，礼与法也，非血统也。四夷若能知礼义、守我朝法度，即是我人。\n\n国是向「夷夏归一」推进一档。十年内不可再改。"
+
+ lixue.1.t:0 "岁计"
+ lixue.1.d:0 "有司岁终上计。"
+
+ lixue.2.t:0 "调试已开启"
+ lixue.2.d:0 "调试模式已开启。"
+ lixue_debug_bump_b_title:0 "调试：教化 +10"
+ lixue_debug_bump_b_desc:0 "仅供调试。教化值 +10 并刷新档位。"

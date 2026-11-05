@@ -1,0 +1,72 @@
+# 清理当前国是：移除五个永久修正 + 清空五个标记
+lixue_clear_guoshi = {
+	remove_country_modifier = lixue_guoshi_p2
+	remove_country_modifier = lixue_guoshi_p1
+	remove_country_modifier = lixue_guoshi_0
+	remove_country_modifier = lixue_guoshi_m1
+	remove_country_modifier = lixue_guoshi_m2
+
+	clr_country_flag = lixue_a_p2
+	clr_country_flag = lixue_a_p1
+	clr_country_flag = lixue_a_0
+	clr_country_flag = lixue_a_m1
+	clr_country_flag = lixue_a_m2
+}
+
+# 按 B 轴数值刷新分档修正（互斥）
+lixue_update_b_tier = {
+	remove_country_modifier = lixue_b1
+	remove_country_modifier = lixue_b2
+	remove_country_modifier = lixue_b3
+	remove_country_modifier = lixue_b4
+
+	if = {
+		limit = { check_variable = { which = lixue_yongxia value = 80 } }
+		add_country_modifier = { name = lixue_b4 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = lixue_yongxia value = 60 } }
+		add_country_modifier = { name = lixue_b3 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = lixue_yongxia value = 40 } }
+		add_country_modifier = { name = lixue_b2 duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = lixue_yongxia value = 20 } }
+		add_country_modifier = { name = lixue_b1 duration = -1 }
+	}
+}
+
+### 五个「设定国是」原子操作 ----------------------------------------------------
+# 每个都先清空再挂一档，保证任何时刻只有一个国是在生效
+
+lixue_set_guoshi_p2 = {
+	lixue_clear_guoshi = yes
+	set_country_flag = lixue_a_p2
+	add_country_modifier = { name = lixue_guoshi_p2 duration = -1 }
+}
+
+lixue_set_guoshi_p1 = {
+	lixue_clear_guoshi = yes
+	set_country_flag = lixue_a_p1
+	add_country_modifier = { name = lixue_guoshi_p1 duration = -1 }
+}
+
+lixue_set_guoshi_0 = {
+	lixue_clear_guoshi = yes
+	set_country_flag = lixue_a_0
+	add_country_modifier = { name = lixue_guoshi_0 duration = -1 }
+}
+
+lixue_set_guoshi_m1 = {
+	lixue_clear_guoshi = yes
+	set_country_flag = lixue_a_m1
+	add_country_modifier = { name = lixue_guoshi_m1 duration = -1 }
+}
+
+lixue_set_guoshi_m2 = {
+	lixue_clear_guoshi = yes
+	set_country_flag = lixue_a_m2
+	add_country_modifier = { name = lixue_guoshi_m2 duration = -1 }
+}
