@@ -7,6 +7,7 @@
 | 3 | 11-05 | 砍掉 `uses_harmony`，换成别的宗教机制 | **否**。文化转化的前置是「省份宗教=国教或已和谐」，砍了和谐后归一路线无法同化任何省份 | 是 → 保留 harmony 但降级 | `docs/pitfalls.md` #4 |
 | 4 | 11-05 | 用 `check_variable`（无 `has_variable`）做「变量是否已初始化」判断 | **暂用**。`check_variable` 只测 ≥，对未初始化变量的行为不明确；目前靠 `NOT = { check_variable = 0 }` 兜住（B 轴被 clamp 在 0–100，不会为负）。若以后 B 允许负值，必须换成 `has_variable` | 否（已知隐患） | `mod/events/zz_lixue_yearly.txt` |
 | 5 | 11-05 | 学说用 church aspects（新教信条）实现 | **未采用**。wiki 明确：自定义宗教用 church power 必须给 `countryreligionview.gui` 加专属窗口，否则点按钮即崩 | 是 → 学说改用决议+永久修正 | `docs/eu4-interfaces.md` §3 |
+| 6 | 11-05 | `install.sh` 直接用 `pwd` 拼 `.mod` 的 `path` | **踩了**。Git Bash 的 `pwd` 给 `/c/Users/...`，启动器是 Windows 程序只认 `C:/Users/...`。写成 MSYS 路径时 mod **不会报错，只是静默不出现**。已改 `cygpath -m` 转换 | 是 → 部署脚本重写 | `tools/install.sh` |
 
 ## 待验证（还没试，登记在这免得忘）
 

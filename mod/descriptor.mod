@@ -4,4 +4,5 @@ tags={
 	"Religion"
 	"Gameplay"
 }
+picture="thumbnail.png"
 supported_version="1.37.*"
