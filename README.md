@@ -1,6 +1,6 @@
 # ming-lixue · 大明「理学」
 
-EU4 大明 mod：把儒教改造为**理学**。两条轴 + 一层儒家学说（三教权重还没做）。
+EU4 大明 mod：把儒教改造为**理学**。宗教名与图标已换，两条轴 + 一层儒家学说（三教权重还没做）。
 
 - **轴 A｜华夷（五档国是，不是连续拉条）**：严夷夏之防 ←→ 天可汗。管态度与排他性。中间三档可来回切，两端只能任务解锁且不可逆。
 - **轴 B｜用夏变夷（0–100）**：他们接受我朝法律礼制到什么程度。大防 +1/年，归一 −1/年。
@@ -11,11 +11,11 @@ EU4 大明 mod：把儒教改造为**理学**。两条轴 + 一层儒家学说�
 
 ## 当前状态
 
-**v0.1.1 可进游戏**：改名 + 五档国是 + B 轴漂移 + B 分档修正 + 三派儒家学说。
+**v0.1.2**：宗教名改「理学」（中文，走 `localisation/replace/`）+ 宗教图标换成「理」字 + 五档国是 + B 轴漂移 + 三派学说 + 和谐惩罚可调。
 
-未做：任务线、灾难「祭如在」、三教槽位、极端档的任务解锁（现在临时拿 B ≤ 20 顶替旗标）。
+v0.1.1 在游戏里跑通过一次（决议列表正常显示、国是能切、B 轴在漂）。本轮新增的图标与中文名**尚未验证**。
 
-静态检查过了，**还没在游戏里实跑过**。
+未做：任务线、灾难「祭如在」、三教槽位、改革链。规格已写好：`docs/spec-missions.md`、`docs/spec-reforms.md`。
 
 安装与测试见 `docs/install.md`（一条命令，不动游戏目录）。
 
@@ -28,6 +28,9 @@ python tools/lint.py    # 静态检查
 
 | 文件 | 内容 |
 |---|---|
+| `docs/blueprint.md` | 蓝图：六层结构、依赖、里程碑、待定项 —— **接手先看这个** |
+| `docs/spec-missions.md` | 任务树规格：五条 slot（内政/外交/军事/经济/理学主线） |
+| `docs/spec-reforms.md` | 政府改革规格：四条理学改革与互斥 |
 | `docs/handover.md` | 交接文档：现在能玩到哪、代码结构、命名约定、下一步 |
 | `docs/install.md` | 怎么装、怎么测、已知限制 |
 | `docs/pitfalls.md` | 踩过的坑与失败尝试、待验证清单 —— **接手前先读这个** |
@@ -46,9 +49,12 @@ mod/                    # 这就是 mod 本体
   common/event_modifiers/   国是五档 + B 分档 + 三派学说的永久修正
   common/scripted_effects/  清空/设定国是、刷新 B 分档
   common/on_actions/        挂 on_yearly_pulse_2（不覆盖原版 on_yearly_pulse）
+  common/static_modifiers/  覆盖原版 low/high_harmony 的惩罚
   decisions/                国是切换（2 张，带冷却）、学说切换（3 张）、调试 1 张
   events/                   年度结算（隐藏）、调试事件
-  localisation/
+  gfx/interface/            宗教图标图集（只换 confucianism 那一帧，其余保留原版）
+  localisation/             普通层
+  localisation/replace/     覆盖层（优先级最高，用来盖汉化 mod 的宗教名）
 tools/install.sh        # 安装
 tools/lint.py           # 花括号配平、BOM、重复键、缺 _title/_desc
 docs/
@@ -61,3 +67,5 @@ experiments/            # 试过但没采用的东西，先看 log.md 再动手
 - 本机 git 走 https 需 `GIT_SSL_BACKEND=openssl GIT_SSL_NO_VERIFY=1`，否则报 `CRYPT_E_NO_REVOCATION_CHECK`。
 - 推送偶发 408/502（代理链路），必要时可用 GitHub API 建 commit。
 - `.yml` 必须 UTF-8 带 BOM，否则整份本地化失效。
+- 中文不是 UTF-8：汉化 mod 用自制位图字体，文本编码是「0x10 + Unicode 低字节 + 高字节」三字节。写中文必须按这个编码生成。
+- 普通 `localisation/` 盖不住汉化 mod 的键，必须放 `localisation/replace/`。
