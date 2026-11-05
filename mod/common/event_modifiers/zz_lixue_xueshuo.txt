@@ -1,0 +1,31 @@
+# 儒家学说（轴外第三层）
+# 三派互斥，同一时刻只有一派生效。切换见 decisions/zz_lixue_xueshuo_decisions.txt
+# 数值基准见 docs/eu4-numbers.md；每一派都「有收益 + 有代价」，不留纯赚的选项。
+
+### 格物穷理（程朱）-----------------------------------------------------------
+# 重学问、重道统。科技与理念快，代价是对异端更不容忍、社会更紧绷。
+lixue_xueshuo_gewu = {
+	technology_cost = -0.05
+	idea_cost = -0.05
+	development_cost = -0.05
+	tolerance_heretic = -1
+}
+
+### 心即理（陆王）-------------------------------------------------------------
+# 重教化、重心性。社会稳、正统高，代价是实务迟缓（科技贵、腐败微增）。
+lixue_xueshuo_xinji = {
+	global_unrest = -1
+	stability_cost_modifier = -0.10
+	legitimacy = 0.5
+	technology_cost = 0.05
+	yearly_corruption = 0.05
+}
+
+### 经世致用（事功学派）-------------------------------------------------------
+# 重实务、重财政。钱多、建设便宜，代价是士人不满（威望流失）。
+lixue_xueshuo_jingshi = {
+	global_tax_modifier = 0.05
+	trade_efficiency = 0.05
+	build_cost = -0.05
+	prestige = -0.5
+}

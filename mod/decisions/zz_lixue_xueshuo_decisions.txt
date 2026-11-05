@@ -1,0 +1,63 @@
+# 儒家学说：三派互斥，切换有代价与冷却
+# 规则：任何一派已在生效时，另两派决议不显示（potential 里排掉）；
+#       已有一派时再选另一派，扣 ADM 100 + 威望 25，冷却 10 年。
+
+country_decisions = {
+
+	lixue_xs_gewu = {
+		potential = {
+			religion = confucianism
+			NOT = { has_country_modifier = lixue_xueshuo_gewu }
+		}
+		allow = {
+			NOT = { had_country_flag = { flag = lixue_xs_cd days = 3650 } }
+			adm_power = 100
+			prestige = 25
+		}
+		effect = {
+			lixue_set_xueshuo_gewu = yes
+			add_adm_power = -100
+			add_prestige = -25
+			set_country_flag = lixue_xs_cd
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_xs_xinji = {
+		potential = {
+			religion = confucianism
+			NOT = { has_country_modifier = lixue_xueshuo_xinji }
+		}
+		allow = {
+			NOT = { had_country_flag = { flag = lixue_xs_cd days = 3650 } }
+			adm_power = 100
+			prestige = 25
+		}
+		effect = {
+			lixue_set_xueshuo_xinji = yes
+			add_adm_power = -100
+			add_prestige = -25
+			set_country_flag = lixue_xs_cd
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_xs_jingshi = {
+		potential = {
+			religion = confucianism
+			NOT = { has_country_modifier = lixue_xueshuo_jingshi }
+		}
+		allow = {
+			NOT = { had_country_flag = { flag = lixue_xs_cd days = 3650 } }
+			adm_power = 100
+			prestige = 25
+		}
+		effect = {
+			lixue_set_xueshuo_jingshi = yes
+			add_adm_power = -100
+			add_prestige = -25
+			set_country_flag = lixue_xs_cd
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
