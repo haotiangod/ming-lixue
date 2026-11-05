@@ -28,12 +28,15 @@ python tools/lint.py    # 静态检查
 
 | 文件 | 内容 |
 |---|---|
-| `docs/roadmap.md` | 路线图：现有家底、模块总表、优先级、练手建议 —— **想动手先看这个** |
+| `docs/PROJECT_RULES.md` | 项目规范：目录、命名、编码、脚本规矩、测试流程 —— **动手前必读** |
+| `docs/roadmap.md` | 路线图：现有家底、模块总表、优先级、练手建议 |
 | `docs/blueprint.md` | 蓝图：六层结构、重做标准、祭如在、世俗化、1444 约束 |
 | `docs/spec-missions.md` | 任务树规格：五条 slot（内政/外交/军事/经济/理学主线） |
 | `docs/spec-missions-opening.md` | 开局四条任务线：两都争议、治河、继承、土木之变（双线） |
 | `docs/spec-frontier.md` | 边疆三线：三宣六慰、交趾、帖木儿窗口 —— 三条汇入土木之变 |
 | `docs/spec-endings.md` | 四条终局：天可汗、天下大同、圣战帝国、昊天共主 |
+| `docs/spec-syncretism.md` | 中间与世俗的双轨机制、译经、册封、分离触发 |
+| `docs/spec-module-01-classics.md` | 模块 01（春秋三传）的范围与验证清单 |
 | `docs/spec-classics.md` | 经学规格：四书五经与注解、本朝作注 |
 | `docs/spec-reforms.md` | 政府改革规格：四条理学改革与互斥 |
 | `docs/handover.md` | 交接文档：现在能玩到哪、代码结构、命名约定、下一步 |
