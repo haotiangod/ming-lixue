@@ -25,6 +25,7 @@
 | **全球层缺口** | **清单完成，未设计** | `docs/spec-global.md`（泰西/白银/征服与交涉）；史料 `ref/sources/ming-silver-taixi.md` |
 | 许可证 | 完成（MPL-2.0） | `LICENSE` + `D-0006` |
 | 中文方案 | 方向已定，未实测 | `D-0007` |
+| **任务书实测（范围标定）** | **完成** | `ref/mods/notes/mission-trees.md`：原版六家 + 原版中国 + 三个中文大明 mod；由 `tools/mission_stats.py` 复算 |
 
 ## 3 卡在这里（等用户拍板）
 
