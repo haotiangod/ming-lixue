@@ -18,8 +18,11 @@ mod/                        # mod 本体，游戏直接读这里（path 指向�
   gfx/interface/            # 图标图集
   localisation/             # 普通层
     replace/                # 覆盖层，优先级最高，用来盖汉化 mod
-tools/                      # 可重复执行的脚本，全部要能重跑
+tools/                      # 可重复执行的脚本，全部要能重跑（含 mirror_ref.py）
 docs/                       # 规格与史料
+  decisions/                # 决策记录，一条一个文件（D-0001 起）
+ref/                        # 参考资料：原版索引与摘录、其他 mod 笔记、史料书目
+_local/                     # 本地镜像，不进 git（tools/mirror_ref.py 生成）
 experiments/                # 试过但没采用的路，先看 log.md
 ```
 
@@ -109,6 +112,11 @@ bash tools/install.sh     # 挂到游戏 mod 目录（只写 .mod，不动游戏
 
 | 文档 | 管什么 | 什么时候改 |
 |---|---|---|
+| `AUTHORITY.md` | 用户原话台账，唯一依据源 | 用户说出新的设计决定时 |
+| `PRINCIPLES.md` | 总纲：四性、时间窗、引擎限制 | 用户给新原则时 |
+| `decisions/` | 决策记录（一条一个文件） | 每定一件事写一条 |
+| `../ref/` | 参考资料索引与摘录 | 新增一条引用时 |
+| `../CONTRIBUTING.md` | 协作、交接、AI 规则 | 流程有变时 |
 | `INDEX.md` | 文档地图、现状快照、第一步 | 有模块变「已跑通」或第一步推进时改 |
 | `product.md` | 产品定义：野心、边界、判据、设计三原则 | 方向有变时改 |
 | `roadmap.md` | 待办、优先级、模块状态 | 每完成一个模块就改 |

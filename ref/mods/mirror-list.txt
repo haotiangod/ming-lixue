@@ -1,0 +1,23 @@
+# 需要镜像的参考 mod 文件（只镜像要读的，不整份复制）
+# 格式：<workshop id> | <相对 mod 根目录的路径，支持 * 通配>
+# 由 tools/mirror_ref.py 读取
+
+# 天朝日不落：儒教重定义 + aspects + harmony 改造
+# 注意：它把 confucianism 重新定义在 CE_religion.txt，不是覆盖 00_religion.txt
+1728520255 | common/religions/*.txt
+1728520255 | localisation/replace/*.yml
+
+# 大明·经纬万邦：任务替换 + custom_gui
+3832149216 | missions/*.txt
+3832149216 | common/custom_gui/*.txt
+3832149216 | interface/*.gui
+
+# 萬方景明：空文件关任务
+2334831204 | missions/Chinese_Missions.txt
+
+# 风云世纪两千年：大任务链写法
+2935149060 | missions/Chinese_Missions.txt
+2935149060 | missions/DOM_Chinese_Missions.txt
+
+# EU4 UTF8 支持补丁：是 DLL 补丁（patch/VERSION.dll + README），不是数据文件
+3814048400 | patch/*

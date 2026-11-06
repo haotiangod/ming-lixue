@@ -1,0 +1,24 @@
+# 需要镜像到 _local/ref/game/ 的原版文件
+# 一行一个，相对游戏根目录；支持 * 通配；# 开头为注释
+# 由 tools/mirror_ref.py 读取
+# 注意：missions/ 下共 228 个文件，不要用通配，只列要读的
+
+common/religions/00_religion.txt
+common/defines.lua
+common/static_modifiers/00_static_modifiers.txt
+common/on_actions/00_on_actions.txt
+common/government_reforms/*.txt
+common/government_mechanics/readme.txt
+common/government_mechanics/26_divine_authority.txt
+common/disasters/*.txt
+common/event_modifiers/*.txt
+common/custom_gui/*.txt
+
+missions/Chinese_Missions.txt
+missions/DOM_Chinese_Missions.txt
+
+history/countries/MNG - Ming.txt
+history/provinces/1013 - Cheongju.txt
+
+localisation/text_l_english.yml
+interface/countryreligionview.gui
