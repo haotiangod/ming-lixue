@@ -20,8 +20,13 @@ REPO_WIN="$(to_win "$REPO")"
 
 mkdir -p "$MOD_DIR"
 
-# 用仓库里的模板，把 path 改成当前仓库的 Windows 绝对路径（仓库搬家后重跑一次即可）
-sed "s|^path=.*|path=\"${REPO_WIN}/mod\"|" "$REPO/ming_lixue.mod" > "$DESC"
+# .mod 的内容 = mod/descriptor.mod + path 一行。
+# 直接从 descriptor.mod 生成，避免版本号在两处不同步（踩过一次）。
+# path 用当前仓库的 Windows 绝对路径，仓库搬家后重跑一次即可。
+{
+	cat "$REPO/mod/descriptor.mod"
+	printf 'path="%s/mod"\n' "$REPO_WIN"
+} > "$DESC"
 
 echo "已写入：$DESC"
 cat "$DESC"

@@ -37,9 +37,8 @@ bash tools/install.sh
 ## 代码结构
 
 ```
-ming_lixue.mod                     ← 仓库根，模板（装的时候拷到 mod 目录）
 mod/
-  descriptor.mod
+  descriptor.mod                   ← 唯一描述文件，.mod 由 install.sh 从它生成
   common/event_modifiers/
     zz_lixue_guoshi.txt            ← 五档国是修正
     zz_lixue_xueshuo.txt           ← 三派学说修正

@@ -5,9 +5,8 @@
 ## 1 目录结构
 
 ```
-ming_lixue.mod              # 启动器读的描述文件（install.sh 复制到游戏 mod 目录）
 mod/                        # mod 本体，游戏直接读这里（path 指向它）
-  descriptor.mod            # mod 内部描述，与外面那份保持一致
+  descriptor.mod            # 唯一的描述文件；install.sh 用它 + 一行 path 生成启动器读的 .mod
   common/
     event_modifiers/        # 永久修正，一档一个
     scripted_effects/       # 所有状态切换都走这里，不许在决议里直接加修正
@@ -72,6 +71,14 @@ def enc(text):
 4. 变量一律 `clamp_variable` 限制在范围内。
 5. 事件一律 `fire_only_once = yes`，除非明确是周期性事件。
 6. 新的年度结算挂到已有的 `on_yearly_pulse_2` 链上，不新开槽。
+7. **必须整份覆盖的原版文件，一律用生成脚本维护，不手改。** 目前两类：
+   - `missions/*`：同 slot 上不能有两套任务，只能整份替换
+   - `common/religions/*`：EU4 没有「只改一个宗教」的机制
+
+   脚本从游戏目录读原版、只替换我们要替换的部分、其余原样写出。原版更新后重跑一次即可。
+   每条覆盖都要登记进 `docs/overrides.md`，写清原版行数、生成脚本、改了什么。
+   **判断标准：`git diff` 原版与生成文件，差异应该只有我们想改的那几行。** 差异超出预期就说明脚本有 bug。
+
 
 ## 5 测试流程（每次改完走一遍）
 

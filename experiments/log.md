@@ -16,3 +16,21 @@
 | A | `custom_button` 挂进 `countryreligionview.gui` 是否可行（决定能否把国是条塞进宗教面板） | 高，网上无先例 |
 | B | 自定义 religion 的 `<religion>_specific_window` 是按 religion id 还是按机制匹配 | 中 |
 | C | `missionaries = -1` 在 country modifier 里是否真的隐藏传教按钮 | 低（原版 subject_type_upgrades 有先例） |
+
+## 第 7 条（11-06）清空原版中国任务树
+
+| 项 | 内容 |
+|---|---|
+| 做法 | 整份复制 `Chinese_Missions.txt` / `DOM_Chinese_Missions.txt`，只给 `ming_missions_*` 的 potential 加 `NOT = { tag = MNG }` |
+| 结果 | **待验证**。静态检查 0 错，diff 只有 15 行新增（DOM）/ 2 行（无 DLC）。尚未进游戏看任务面板 |
+| 踩坑 | 无。生成脚本 `tools/make_missions_blank.py` 一次通过 |
+| 顺带 | lint 原先把原版任务树引用的修正报成「未定义」，刷了 90 条假警告。已让 lint 读游戏目录的 `event_modifiers` 和 `static_modifiers` 作为白名单 |
+
+## 第 8 条（11-06）宗教文件整份覆盖
+
+| 项 | 内容 |
+|---|---|
+| 做法 | `tools/make_religion.py` 从原版读 2600 行，只替换 `confucianism` 块（1553–1566） |
+| 当前改动 | 只加一条 `tolerance_own = 1`，纯技术验证，数值是占位 |
+| 结果 | **待验证**。diff 只有 1 行新增 |
+| 为什么不能只改一个宗教 | EU4 的 `common/religions/` 是文件级替换，没有字段级合并 |

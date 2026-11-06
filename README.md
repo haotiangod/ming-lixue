@@ -12,9 +12,13 @@ EU4 大明 mod：把儒教改造为**理学**。宗教名与图标已换，两�
 
 ## 当前状态
 
+**v0.1.3**：清空原版中国任务树（17 个 series 对大明关闭）+ 宗教文件整份覆盖链路打通。
+
 **v0.1.2**：宗教名改「理学」（中文，走 `localisation/replace/`）+ 宗教图标换成「理」字 + 五档国是 + B 轴漂移 + 三派学说 + 和谐惩罚可调。
 
-v0.1.1 在游戏里跑通过一次（决议列表正常显示、国是能切、B 轴在漂）。本轮新增的图标与中文名**尚未验证**。
+v0.1.1 在游戏里跑通过一次（决议列表正常显示、国是能切、B 轴在漂）。图标与中文名 v0.1.2 已验证。
+
+**v0.1.3 尚未在游戏里验证**：任务面板是否真的空了、宗教面板国教修正是否多一条。
 
 未做：任务线、灾难「祭如在」、三教槽位、改革链、理学僵化与「理在何方」。规格已写好：`docs/spec-classics.md`、`docs/spec-missions.md`、`docs/spec-reforms.md`。
 
@@ -55,8 +59,7 @@ python tools/lint.py    # 静态检查
 ## 目录
 
 ```
-ming_lixue.mod          # 给游戏启动器看的描述文件（install.sh 会拷到 mod 目录）
-mod/                    # 这就是 mod 本体
+mod/                    # mod 本体。descriptor.mod 是唯一描述文件，install.sh 据此生成启动器用的 .mod
   common/event_modifiers/   国是五档 + B 分档 + 三派学说的永久修正
   common/scripted_effects/  清空/设定国是、刷新 B 分档
   common/on_actions/        挂 on_yearly_pulse_2（不覆盖原版 on_yearly_pulse）

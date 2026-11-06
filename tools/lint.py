@@ -85,10 +85,28 @@ def main():
                     errors.append(f"决议 {did} 缺本地化键 {did}{suffix}")
 
     # 引用的 event_modifier 是否定义
+    # 原版修正也算已定义：我们从原版整份复制的任务树和宗教文件会引用大量原版修正，
+    # 不认的话会刷出上百条假警告，把真问题埋掉。
+    # static_modifiers 也算——宗教文件里那些 *_scholar_modifier 就定义在那儿。
+    MOD_DIRS = ("event_modifiers", "static_modifiers")
     defined = set()
     for p in txt_files:
-        if os.sep + "event_modifiers" + os.sep in p:
+        if any(os.sep + d + os.sep in p for d in MOD_DIRS):
             defined |= set(re.findall(r"^([a-z0-9_]+)\s*=\s*\{", read(p).decode("utf-8"), re.M))
+
+    game = os.environ.get("EU4_DIR", r"C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV")
+    for d in MOD_DIRS:
+        src = os.path.join(game, "common", d)
+        if not os.path.isdir(src):
+            continue
+        for name in os.listdir(src):
+            if name.endswith(".txt"):
+                try:
+                    defined |= set(
+                        re.findall(r"^([a-z0-9_]+)\s*=\s*\{", read(os.path.join(src, name)).decode("utf-8", "replace"), re.M)
+                    )
+                except OSError:
+                    pass
     for p in txt_files:
         text = read(p).decode("utf-8")
         for ref in re.findall(r"(?:add_country_modifier|remove_country_modifier)\s*=?\s*\{?\s*name\s*=\s*([a-z0-9_]+)", text):

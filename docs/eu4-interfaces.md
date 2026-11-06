@@ -76,10 +76,10 @@
 
 ```
 Documents/Paradox Interactive/Europa Universalis IV/mod/
-├─ ming_lixue.mod          # 描述文件，path 指向下面这个目录
-└─ ming_lixue/
-   ├─ descriptor.mod
-   ├─ common/  events/  decisions/  missions/  localisation/  interface/  gfx/
+└─ ming_lixue.mod          # 唯一一个文件，path 指向仓库里的 mod/
+
+本仓库用的是「path 指向仓库」的方式：不把 mod 文件复制进 Documents，
+而是让启动器直接读仓库的 mod/ 目录。改代码即时生效，不用重新拷。
 ```
 
 `.mod` 必备字段：`version` / `tags` / `name` / `supported_version="1.37.*"` / `path`。参考本机已装 mod 的实际写法（`Documents\...\mod\ugc_3035058405.mod`）。
