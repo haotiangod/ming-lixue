@@ -48,6 +48,7 @@
 | `spec-missions-opening.md` | 两都争议、治河、继承争议、土木之变双线 | 大 |
 | `spec-frontier.md` | 三宣六慰、交趾、帖木儿窗口 | 大 |
 | `spec-endings.md` | 终局路线（数目未定，两种排他是 AI 的拆法）、经学选项 | 大 |
+| `spec-religion.md` | **宗教主线（第一优先）**：技术勘验、第 0 步验证、动工三步、七个待拍板问题 | 中 |
 | `spec-syncretism.md` | 中间与世俗双轨、译经、册封 | 中 |
 | `spec-reforms.md` | 四条改革 | 中 |
 | `spec-module-01-classics.md` | 春秋最小版（练手模块） | 小 |
