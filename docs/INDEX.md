@@ -67,6 +67,7 @@
 |---|---|
 | 知道用户到底说过什么（唯一依据） | `AUTHORITY.md` |
 | 知道这个 mod 是什么、凭什么判断合格 | `PRINCIPLES.md` |
+| 想知道东西都放在哪、骨架长什么样 | `STRUCTURE.md` |
 | 知道某个决定为什么这么定 | `decisions/` |
 | 知道怎么合作、怎么交接 | `../CONTRIBUTING.md` |
 | 查原版代码 / 别的 mod 怎么做的 / 史料 | `../ref/` |

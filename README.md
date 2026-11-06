@@ -55,6 +55,8 @@ python tools/lint.py    # 静态检查
 |---|---|
 | `docs/AUTHORITY.md` | **用户原话台账 —— 唯一依据源**。写任何结论前先来这里找出处 |
 | `docs/PRINCIPLES.md` | 总纲：内容细化的定位、四性、时间窗（1540/1560/1600）、引擎限制 |
+| `docs/STRUCTURE.md` | 结构全景：仓库、文档分层、代码、机制、时间排期 |
+| `LICENSE` | GPL-3.0 全文（原版副本与引用片段不在授权范围） |
 | `CONTRIBUTING.md` | 协作规范：决策记录、文档分层、commit、AI 协作、交接 |
 | `ref/` | 参考资料层：原版索引与摘录、其他 mod 笔记、史料书目（只引用不拷贝） |
 | `docs/decisions/` | 决策记录：一条决定一个文件，带状态与出处 |
@@ -109,3 +111,14 @@ experiments/            # 试过但没采用的东西，先看 log.md 再动手
 - `.yml` 必须 UTF-8 带 BOM，否则整份本地化失效。
 - 中文不是 UTF-8：汉化 mod 用自制位图字体，文本编码是「0x10 + Unicode 低字节 + 高字节」三字节。写中文必须按这个编码生成。
 - 普通 `localisation/` 盖不住汉化 mod 的键，必须放 `localisation/replace/`。
+
+## 许可证
+
+**GPL-3.0**（全文见 `LICENSE`）。`[用户 2026-11-07]`
+
+- 本项目代码（`mod/` 里我们写的脚本、`tools/`、`docs/`）在 GPL-3.0 下发布，可 fork、可改、再分发须同样开源。
+- **不在授权范围内**：`mod/missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt`、`common/religions/00_religion.txt` —— 这三份是原版文件的整份副本（由 `tools/` 脚本生成），版权属 Paradox Interactive。
+- **不在授权范围内**：`ref/` 下引用的原版片段与他人 mod 片段（版权属各自作者，仅作引用）。
+- 第三方补丁（EU4 Unicode Patch，作者 VulonLok）不随本仓库分发。
+
+详见 `docs/decisions/D-0006-license.md`。
