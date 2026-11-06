@@ -74,7 +74,7 @@ AI 每次会话能读的量有限，所以文档必须能**分级加载**：
 
 ## 5 许可证
 
-本仓库为 **GPL-3.0**（`LICENSE`）。提交代码即视为同意以 GPL-3.0 授权。
+本仓库为 **MPL-2.0**（`LICENSE`）。文件级 copyleft：别人改了我们的文件须开源那个文件，但不影响他自己 mod 的其他部分。提交代码即视为同意以 MPL-2.0 授权。
 
 **不在授权范围**：`mod/` 下的原版文件副本（`missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt`、`common/religions/00_religion.txt`）、`ref/` 下引用的他人内容、第三方补丁。详见 `docs/decisions/D-0006-license.md`。
 
@@ -99,6 +99,8 @@ AI 每次会话能读的量有限，所以文档必须能**分级加载**：
 | 有第二个人加入 | 一律 PR，`main` 保护 |
 
 ## 7 交接
+
+`docs/PROGRESS.md` 是**每轮都要更新**的那一页：在做什么、卡在哪、下一步。会话结束就改它，别等人问。
 
 `docs/handover.md` 是给「完全不了解这个项目的人」看的。每次大改后更新三处：
 

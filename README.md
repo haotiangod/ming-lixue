@@ -55,8 +55,10 @@ python tools/lint.py    # 静态检查
 |---|---|
 | `docs/AUTHORITY.md` | **用户原话台账 —— 唯一依据源**。写任何结论前先来这里找出处 |
 | `docs/PRINCIPLES.md` | 总纲：内容细化的定位、四性、时间窗（1540/1560/1600）、引擎限制 |
+| `docs/PROGRESS.md` | **当前进展**：在做什么、卡在哪、下一步 |
+| `docs/BACKLOG.md` | 后期内容清单 + 已查史料（巡抚、内阁、廷推、枚卜、掣签、威尼斯抽签） |
 | `docs/STRUCTURE.md` | 结构全景：仓库、文档分层、代码、机制、时间排期 |
-| `LICENSE` | GPL-3.0 全文（原版副本与引用片段不在授权范围） |
+| `LICENSE` | MPL-2.0 全文（原版副本与引用片段不在授权范围） |
 | `CONTRIBUTING.md` | 协作规范：决策记录、文档分层、commit、AI 协作、交接 |
 | `ref/` | 参考资料层：原版索引与摘录、其他 mod 笔记、史料书目（只引用不拷贝） |
 | `docs/decisions/` | 决策记录：一条决定一个文件，带状态与出处 |
@@ -114,9 +116,9 @@ experiments/            # 试过但没采用的东西，先看 log.md 再动手
 
 ## 许可证
 
-**GPL-3.0**（全文见 `LICENSE`）。`[用户 2026-11-07]`
+**MPL-2.0**（全文见 `LICENSE`）。`[用户 2026-11-07，先定 GPL-3.0，当日改为 MPL-2.0]`
 
-- 本项目代码（`mod/` 里我们写的脚本、`tools/`、`docs/`）在 GPL-3.0 下发布，可 fork、可改、再分发须同样开源。
+- 文件级 copyleft：别人改了我们哪个文件，就要开源那个文件；和自己 mod 的其他代码放一起不受影响。
 - **不在授权范围内**：`mod/missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt`、`common/religions/00_religion.txt` —— 这三份是原版文件的整份副本（由 `tools/` 脚本生成），版权属 Paradox Interactive。
 - **不在授权范围内**：`ref/` 下引用的原版片段与他人 mod 片段（版权属各自作者，仅作引用）。
 - 第三方补丁（EU4 Unicode Patch，作者 VulonLok）不随本仓库分发。

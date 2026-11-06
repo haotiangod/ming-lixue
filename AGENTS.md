@@ -61,9 +61,9 @@
 
 ## 8 许可证
 
-**GPL-3.0**（全文见 `LICENSE`）。`[用户 2026-11-07]`
+**MPL-2.0**（全文见 `LICENSE`）。`[用户 2026-11-07，先定 GPL-3.0，当日改为 MPL-2.0]`
 
-- 我们自己的代码、文档、脚本均在 GPL-3.0 下。
+- 我们自己的代码、文档、脚本均在 MPL-2.0 下，**文件级** copyleft：别人改了我们的文件必须开源那个文件，但和自己的 mod 放一起不互相传染。
 - **不包含**从其他 mod 引用的内容（只引用不复制，见 `ref/README.md` §4）。
-- **不包含**内嵌的第三方组件：`mod/missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt`、`common/religions/00_religion.txt` 是原版文件的整份副本（生成脚本维护），版权属 Paradox，不在本仓库的 GPL 授权范围内。
+- **不包含**原版文件副本：`mod/missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt`、`common/religions/00_religion.txt` 是原版文件的整份副本（生成脚本维护），版权属 Paradox。
 - 已装的第三方补丁（EU4 Unicode Patch，作者 VulonLok）不随本仓库分发。
