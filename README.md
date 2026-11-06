@@ -72,6 +72,8 @@ python tools/lint.py    # 静态检查
 | `docs/spec-missions-opening.md` | 开局四条任务线：两都争议、治河、继承、土木之变（双线） |
 | `docs/spec-frontier.md` | 边疆三线：三宣六慰、交趾、帖木儿窗口 —— 三条汇入土木之变 |
 | `docs/spec-endings.md` | 终局路线（**数目未定**）：用户原文「几个不同路线」，AI 曾误写成五种并自起名 |
+| `docs/PLAN.md` | **阶段计划 M1–M5**（用户定）。排期以它为准 |
+| `docs/spec-clan.md` | **宗室禄米**（M4）：洪武定制、嘉靖定额、底层宗室饿死、三条路线 |
 | `docs/spec-global.md` | **全球层缺口**：泰西、白银内流、军事征服 vs 外交交涉、统一全球后的宗教 |
 | `docs/spec-religion.md` | **宗教主线（第一优先）**：技术勘验、第 0 步验证、动工三步、待拍板问题 |
 | `docs/spec-syncretism.md` | 中间与世俗的双轨机制、译经、册封、分离触发 |
