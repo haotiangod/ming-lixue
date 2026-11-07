@@ -853,6 +853,23 @@ guiTypes = {
 				format = centre
 			}
 
+			# Piety action buttons restored: at <= -75 / >= +75 the engine lets the player trade
+			# 50 piety for one action. Their action type is hardcoded (manpower / corruption) and is
+			# zeroed in common/defines; the two effects we want are carried by events lixue.3 / lixue.4.
+			guiButtonType = {
+				name = "low_piety_action"
+				position = { x=36 y = 262 }
+				quadTextureSprite ="GFX_low_piety_action"
+				Orientation = "LEFT"
+			}
+
+			guiButtonType = {
+				name = "high_piety_action"
+				position = { x=234 y = 262 }
+				quadTextureSprite ="GFX_high_piety_action"
+				Orientation = "LEFT"
+			}
+
 			guiButtonType = {
 				name = "harmonizing_with_button"
 				position = { x = 275 y = 261 }

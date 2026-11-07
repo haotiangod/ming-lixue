@@ -1,4 +1,4 @@
-﻿l_english:
+﻿﻿﻿l_english:
  # [AI 2026-11-07] schools + huayi ideology (piety as axis) + fused list. Provisional wording.
  # NOTE: this file is UTF-8 (not the 0x10 bitmap encoding). Mixing them broke line parsing.
  lixue_school_bupian:0 "不偏不移"
@@ -48,3 +48,16 @@
  lixue_huayi_manyi:0 "华夷意识形态：蛮夷有礼"
  lixue_huayi_youbie:0 "华夷意识形态：华夷有别"
  lixue_huayi_dafang:0 "华夷意识形态：华夷大防"
+ lixue.3.t:0 "夷夏归一"
+ lixue.3.d:0 "向化已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
+ lixue.3.a:0 "融上座部佛教"
+ lixue.3.b:0 "融大乘佛教"
+ lixue.3.c:0 "融神道教"
+ lixue.3.dd:0 "融泛灵信仰"
+ lixue.3.e:0 "融印度教"
+ lixue.3.f:0 "融逊尼派"
+ lixue.3.g:0 "暂不"
+ lixue.4.t:0 "用夏变夷"
+ lixue.4.d:0 "向化已至极高，可推夏礼于接壤之地。"
+ lixue.4.a:0 "行之于接壤诸省（耗虔诚五十）"
+ lixue.4.b:0 "暂不"

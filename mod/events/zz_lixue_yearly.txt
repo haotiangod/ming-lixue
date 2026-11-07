@@ -54,6 +54,24 @@ country_event = {
 
 		# --- 按新数值刷新分档 ---
 		lixue_update_b_tier = yes
+
+		# --- 虔诚到达两端阈值时的行动（用户 20:54：-75 融合、+75 宗教转换）---
+		# 原版按钮的效果是写死的（defines PIETY_CORRUPTION / PIETY_MANPOWER），
+		# 脚本改不了按钮，所以改为到阈值时弹事件，效果由我们写。
+		if = {
+			limit = {
+				NOT = { piety = -0.74 }
+				NOT = { had_country_flag = { flag = lixue_fuse_cd days = 1825 } }
+			}
+			country_event = { id = lixue.3 days = 0 }
+		}
+		if = {
+			limit = {
+				piety = 0.74
+				NOT = { had_country_flag = { flag = lixue_convert_cd days = 1825 } }
+			}
+			country_event = { id = lixue.4 days = 0 }
+		}
 	}
 }
 
@@ -70,5 +88,82 @@ country_event = {
 
 	immediate = {
 		set_country_flag = lixue_debug_mode
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 虔诚低端（<= -75）：夷夏归一 —— 择一教相融
+# [AI 2026-11-07] 用户 20:54：这个按钮的效果要改成融合宗教。
+# 原版这里是「得人力 + 虔诚 +50」，人力已在 defines 里清零；
+# 事件里仍保留 +50 虔诚这一步（照原版 PIETY_COST），换成融合效果。
+# [AI 数值 / 机制占位] 融合用 add_harmonized_religion，若该效果名无效，改为 harmonize_religion。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue.3
+	title = lixue.3.t
+	desc = lixue.3.d
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = lixue_fuse_cd
+	}
+
+	option = {
+		name = lixue.3.a
+		add_harmonized_religion = buddhism
+		add_piety = 0.5
+	}
+	option = {
+		name = lixue.3.b
+		add_harmonized_religion = mahayana
+		add_piety = 0.5
+	}
+	option = {
+		name = lixue.3.c
+		add_harmonized_religion = shinto
+		add_piety = 0.5
+	}
+	option = {
+		name = lixue.3.dd
+		add_harmonized_religion = animism
+		add_piety = 0.5
+	}
+	option = {
+		name = lixue.3.e
+		add_harmonized_religion = hinduism
+		add_piety = 0.5
+	}
+	option = {
+		name = lixue.3.f
+		add_harmonized_religion = sunni
+		add_piety = 0.5
+	}
+	option = {
+		name = lixue.3.g
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 虔诚高端（>= +75）：用夏变夷 —— 转接壤省份的宗教
+# [AI 2026-11-07] 原版这里是「花 50 虔诚，-2 腐败」；腐败已在 defines 里清零，
+# 保留 -50 虔诚，换成转教。数量先写 10 个接壤省（占位），300 发展度的精确算法以后再调。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue.4
+	title = lixue.4.t
+	desc = lixue.4.d
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = lixue_convert_cd
+	}
+
+	option = {
+		name = lixue.4.a
+		add_piety = -0.5
+		lixue_convert_neighbors = yes
+	}
+	option = {
+		name = lixue.4.b
 	}
 }

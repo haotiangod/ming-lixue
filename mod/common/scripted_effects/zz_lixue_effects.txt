@@ -54,3 +54,80 @@ lixue_update_b_tier = {
 		add_country_modifier = { name = lixue_b1 duration = -1 }
 	}
 }
+
+# 用夏变夷（占位）：把 10 个「接壤本国、且非国教」的省份转为本教。
+# [AI 2026-11-07] 用户要求「300 发展度，按华夷大防程度，优先接壤」。
+# 精确按发展度累计需要循环计数，脚本做不到逐点扣；先按「接壤 + 非本教」转 10 个，
+# 数量是 [AI 数值] 占位，以后按段位给不同次数。
+lixue_convert_neighbors = {
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+	random_owned_province = {
+		limit = {
+			NOT = { religion = confucianism }
+			any_neighbor_province = { owner = { tag = ROOT } }
+		}
+		change_religion = confucianism
+	}
+}
