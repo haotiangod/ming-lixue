@@ -1,3 +1,5 @@
+namespace = lixue
+
 # 每年一次的静默结算：华夷意识形态（按虔诚值）刷新 + 行为值（B 轴）漂移
 # 由 common/on_actions/zz_lixue_on_actions.txt 的 on_yearly_pulse_2 触发
 
@@ -13,6 +15,12 @@ country_event = {
 	}
 
 	immediate = {
+		# --- 开局第一次：请玩家择本朝所尊之经（用户 21:13）---
+		if = {
+			limit = { NOT = { has_country_flag = lixue_jing_chosen } }
+			country_event = { id = lixue.5 days = 0 }
+		}
+
 		# --- 初始化 B 轴变量 ---
 		if = {
 			limit = {
@@ -27,7 +35,10 @@ country_event = {
 			set_variable = { which = lixue_rigidity value = 0 }
 		}
 		change_variable = { which = lixue_rigidity value = 1 }
-		clamp_variable = { which = lixue_rigidity min = 1 max = 100 }
+		if = {
+			limit = { check_variable = { which = lixue_rigidity value = 100 } }
+			set_variable = { which = lixue_rigidity value = 100 }
+		}
 
 		# --- 意识形态漂移：遵春秋者逐年向华夷大防（用户 20:18）---
 		# 虔诚 0.01 = 1 点，+0.02/年 = 每年 2 点
@@ -49,15 +60,19 @@ country_event = {
 			limit = { NOT = { piety = -0.24 } }
 			change_variable = { which = lixue_yongxia value = -1 }
 		}
-
-		clamp_variable = { which = lixue_yongxia min = 0 max = 100 }
+		if = {
+			limit = { check_variable = { which = lixue_yongxia value = 100 } }
+			set_variable = { which = lixue_yongxia value = 100 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yongxia value = 0 } } }
+			set_variable = { which = lixue_yongxia value = 0 }
+		}
 
 		# --- 按新数值刷新分档 ---
 		lixue_update_b_tier = yes
 
 		# --- 虔诚到达两端阈值时的行动（用户 20:54：-75 融合、+75 宗教转换）---
-		# 原版按钮的效果是写死的（defines PIETY_CORRUPTION / PIETY_MANPOWER），
-		# 脚本改不了按钮，所以改为到阈值时弹事件，效果由我们写。
 		if = {
 			limit = {
 				NOT = { piety = -0.74 }
@@ -96,7 +111,7 @@ country_event = {
 # [AI 2026-11-07] 用户 20:54：这个按钮的效果要改成融合宗教。
 # 原版这里是「得人力 + 虔诚 +50」，人力已在 defines 里清零；
 # 事件里仍保留 +50 虔诚这一步（照原版 PIETY_COST），换成融合效果。
-# [AI 数值 / 机制占位] 融合用 add_harmonized_religion，若该效果名无效，改为 harmonize_religion。
+# [AI 机制占位] 融合效果名待验证：add_harmonized_religion 报无效，这里改用 harmonize_religion。
 # ---------------------------------------------------------------------------
 country_event = {
 	id = lixue.3
@@ -110,32 +125,32 @@ country_event = {
 
 	option = {
 		name = lixue.3.a
-		add_harmonized_religion = buddhism
+		harmonize_religion = buddhism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.b
-		add_harmonized_religion = mahayana
+		harmonize_religion = mahayana
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.c
-		add_harmonized_religion = shinto
+		harmonize_religion = shinto
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.dd
-		add_harmonized_religion = animism
+		harmonize_religion = animism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.e
-		add_harmonized_religion = hinduism
+		harmonize_religion = hinduism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.f
-		add_harmonized_religion = sunni
+		harmonize_religion = sunni
 		add_piety = 0.5
 	}
 	option = {
@@ -165,5 +180,47 @@ country_event = {
 	}
 	option = {
 		name = lixue.4.b
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 开局：择本朝所尊之经（用户 21:13：开局应该调一个事件，要求选择本朝六经尊重）
+# 由 lixue.1 在未选时触发，选完置 flag lixue_jing_chosen。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue.5
+	title = lixue.5.t
+	desc = lixue.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.5.a
+		set_religious_school = lixue_school_bupian
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.5.b
+		set_religious_school = lixue_school_chunqiu
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.5.c
+		set_religious_school = lixue_school_yi
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.5.dd
+		set_religious_school = lixue_school_shu
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.5.e
+		set_religious_school = lixue_school_shi
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.5.f
+		set_religious_school = lixue_school_li
+		set_country_flag = lixue_jing_chosen
 	}
 }

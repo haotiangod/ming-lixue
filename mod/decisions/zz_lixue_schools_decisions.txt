@@ -1,72 +1,8 @@
 country_decisions = {
 
-	# ===== 五经遵从：六选一，随时可换（不做邀请学者，直接改本国学派）=====
-	# [AI 2026-11-07] 用户 19:39：伊斯兰机制，有虔诚、有学派，但没有邀请学者，本国学派可以更改。
-	# 用法：set_religious_school = <学派 id>。学派自带的修正会跟着换（见 religions/00_religion.txt）。
-
-	lixue_school_choose_bupian = {
-		potential = {
-			religion = confucianism
-			NOT = { religious_school = { group = lixue_group school = lixue_school_bupian } }
-		}
-		allow = { always = yes }
-		effect = { set_religious_school = lixue_school_bupian }
-		ai_will_do = { factor = 0 }
-	}
-
-	lixue_school_choose_chunqiu = {
-		potential = {
-			religion = confucianism
-			NOT = { religious_school = { group = lixue_group school = lixue_school_chunqiu } }
-		}
-		allow = { always = yes }
-		effect = { set_religious_school = lixue_school_chunqiu }
-		ai_will_do = { factor = 0 }
-	}
-
-	lixue_school_choose_yi = {
-		potential = {
-			religion = confucianism
-			NOT = { religious_school = { group = lixue_group school = lixue_school_yi } }
-		}
-		allow = { always = yes }
-		effect = { set_religious_school = lixue_school_yi }
-		ai_will_do = { factor = 0 }
-	}
-
-	lixue_school_choose_shu = {
-		potential = {
-			religion = confucianism
-			NOT = { religious_school = { group = lixue_group school = lixue_school_shu } }
-		}
-		allow = { always = yes }
-		effect = { set_religious_school = lixue_school_shu }
-		ai_will_do = { factor = 0 }
-	}
-
-	lixue_school_choose_shi = {
-		potential = {
-			religion = confucianism
-			NOT = { religious_school = { group = lixue_group school = lixue_school_shi } }
-		}
-		allow = { always = yes }
-		effect = { set_religious_school = lixue_school_shi }
-		ai_will_do = { factor = 0 }
-	}
-
-	lixue_school_choose_li = {
-		potential = {
-			religion = confucianism
-			NOT = { religious_school = { group = lixue_group school = lixue_school_li } }
-		}
-		allow = { always = yes }
-		effect = { set_religious_school = lixue_school_li }
-		ai_will_do = { factor = 0 }
-	}
-
-	# ===== 理学状态：显示 1%-100% 的僵化数值（不用天主教改革呼声，不四档）=====
-	# [AI 2026-11-07] 用户 20:18：改革呼声用数值 1%-100%，不允许四档，不允许和天主弄混。
-	# 数值存在国家变量 lixue_rigidity（0-100），年度事件 +1；界面用 [Root.lixue_rigidity.GetValue] 直接打印。
+	# ===== 理学状态：查看改革呼声（僵化值 1-100）=====
+	# [AI 2026-11-07] 用户 20:18：改革呼声用数值，不允许四档，不允许和天主弄混。
+	# 用户 21:13：决议只用于查看，不再用决议选经（选经由开局事件 lixue.5 完成）。
 	lixue_state = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
@@ -74,15 +10,13 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 华夷意识形态：查看当前经学、当前段、已融合的宗教 =====
-	# [AI 2026-11-07] 用户 20:41：虔诚值就是华夷拉条（-0.75 = 夷夏归一）。
-	# 用户 20:27：不用和谐数值；融合照原版；融合面板看不到就放决议里查。
-	# 四段：<= -0.75 夷夏归一 / -0.75..-0.25 蛮夷有礼 / -0.25..0.25 华夷有别 / >= 0.25 华夷大防
+	# ===== 华夷之势：查看当前经学、当前段、已相融的宗教 =====
+	# 虔诚值即华夷拉条：<= -0.75 夷夏归一 / -0.75..-0.25 蛮夷有礼 /
+	#                    -0.25..0.25 华夷有别 / >= 0.25 华夷大防
 	lixue_huayi = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
 		effect = {
-			# 当前经学（学派）
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_bupian } } custom_tooltip = lixue_current_school_bupian }
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_chunqiu } } custom_tooltip = lixue_current_school_chunqiu }
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_yi } } custom_tooltip = lixue_current_school_yi }
@@ -90,7 +24,6 @@ country_decisions = {
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shi } } custom_tooltip = lixue_current_school_shi }
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_li } } custom_tooltip = lixue_current_school_li }
 
-			# 当前段
 			if = {
 				limit = { NOT = { piety = -0.74 } }
 				custom_tooltip = lixue_huayi_state_yixia
@@ -107,7 +40,6 @@ country_decisions = {
 				custom_tooltip = lixue_huayi_state_dafang
 			}
 
-			# 已融合（相融）的宗教：逐个判断，命中就列一条
 			if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
 			if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
 			if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }

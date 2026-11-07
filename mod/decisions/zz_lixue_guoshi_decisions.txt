@@ -67,7 +67,10 @@ country_decisions = {
 				set_variable = { which = lixue_yongxia value = 0 }
 			}
 			change_variable = { which = lixue_yongxia value = 10 }
-			clamp_variable = { which = lixue_yongxia min = 0 max = 100 }
+			if = {
+				limit = { check_variable = { which = lixue_yongxia value = 100 } }
+				set_variable = { which = lixue_yongxia value = 100 }
+			}
 			lixue_update_b_tier = yes
 		}
 		ai_will_do = {

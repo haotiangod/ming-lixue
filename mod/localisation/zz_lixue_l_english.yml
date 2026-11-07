@@ -1,33 +1,7 @@
 ﻿l_english:
- # ===== 宗教改名 =====
- confucianism:0 "Lixue"
-
- # ===== 国是（轴 A）=====
- lixue_guoshi_p2:0 "State Doctrine: Son of Heaven"
- lixue_guoshi_p1:0 "State Doctrine: No Kind Left Unschooled"
- lixue_guoshi_0:0 "State Doctrine: Distinction Within and Without"
- lixue_guoshi_m1:0 "State Doctrine: The Great Hua-Yi Defense"
- lixue_guoshi_m2:0 "State Doctrine: Strict Defense of Yi and Xia"
-
- # ===== 同化分档（轴 B）=====
- lixue_b1:0 "Assimilation: Registered Subjects"
- lixue_b2:0 "Assimilation: Common Law"
- lixue_b3:0 "Assimilation: Common Rites"
- lixue_b4:0 "Assimilation: Common Script"
-
- # ===== 决议 =====
- lixue_move_hard_title:0 "Move Toward the Hua-Yi Defense"
- lixue_move_hard_desc:0 "The realm has grown too soft toward those outside the rites. To hold the line, the court must name the boundary again: who is inside the law, and who is not.\n\nThis moves the state doctrine one step toward the Hua-Yi Defense. Cannot be repeated for ten years."
-
- lixue_move_soft_title:0 "Move Toward Yi-Xia Unity"
- lixue_move_soft_desc:0 "Rites and law are what make a people, not blood. If the outer peoples can be taught and can keep the law, they are ours.\n\nThis moves the state doctrine one step toward the Unity of Yi and Xia. Cannot be repeated for ten years."
-
- # ===== 年度结算事件（隐藏）=====
- lixue.1.t:0 "Yearly Account of Assimilation"
- lixue.1.d:0 "The clerks have finished the yearly tally."
-
- # ===== DEBUG =====
- lixue.2.t:0 "Debug Enabled"
- lixue.2.d:0 "Debug mode on."
- lixue_debug_bump_b_title:0 "DEBUG: Assimilation +10"
- lixue_debug_bump_b_desc:0 "Debug only. Adds 10 to the assimilation ledger and refreshes the tier."
+ # [AI 2026-11-07] This file kept only the debug decision text.
+ # Religion rename lives in replace/zzzz_lixue_override_l_english.yml.
+ # Old state-doctrine / assimilation / yearly-event keys were removed: they are dead
+ # or duplicated in zz_lixue_schools_l_english.yml (lint reported duplicate keys).
+ lixue_debug_bump_b_title:0 "�Ջ�(uY�S7Y +10"
+ lixue_debug_bump_b_desc:0 "�N�Ջ(u0�b(uY�S7Ype<P +10 v^7R�eRch0"
