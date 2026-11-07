@@ -64,28 +64,13 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 理学状态：查看当前“改革呼声”（理学僵化）=====
-	# 决议文本不能带变量，只能分档显示（原版没有把数值塞进决议标题的写法）。
+	# ===== 理学状态：显示 1%-100% 的僵化数值（不用天主教改革呼声，不四档）=====
+	# [AI 2026-11-07] 用户 20:18：改革呼声用数值 1%-100%，不允许四档，不允许和天主弄混。
+	# 数值存在国家变量 lixue_rigidity（0-100），年度事件 +1；界面用 [Root.lixue_rigidity.GetValue] 直接打印。
 	lixue_state = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
-		effect = {
-			if = {
-				limit = { reform_desire = 0.75 }
-				custom_tooltip = lixue_state_band_4
-			}
-			else_if = {
-				limit = { reform_desire = 0.50 }
-				custom_tooltip = lixue_state_band_3
-			}
-			else_if = {
-				limit = { reform_desire = 0.25 }
-				custom_tooltip = lixue_state_band_2
-			}
-			else = {
-				custom_tooltip = lixue_state_band_1
-			}
-		}
+		effect = { custom_tooltip = lixue_state_value }
 		ai_will_do = { factor = 0 }
 	}
 

@@ -21,6 +21,14 @@ country_event = {
 			set_variable = { which = lixue_yongxia value = 0 }
 		}
 
+		# --- 理学僵化：0-100，每年 +1（速率占位 [AI 数值]，待调）---
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_rigidity value = 0 } } }
+			set_variable = { which = lixue_rigidity value = 0 }
+		}
+		change_variable = { which = lixue_rigidity value = 1 }
+		clamp_variable = { which = lixue_rigidity min = 1 max = 100 }
+
 		# --- 漂移：大防 +1/年，归一 -1/年，中庸不动 ---
 		if = {
 			limit = {
