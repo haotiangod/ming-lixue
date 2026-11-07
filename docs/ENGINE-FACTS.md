@@ -22,7 +22,8 @@
 | 新教出现事件不含改时代语句 | `events/Protestant.txt:145` | 只有 `enable_religion = protestant` + 转省份 + `add_reform_center`；时代由 `can_start` 自己起 |
 | 印度教 `personal_deity = yes`，**无** `uses_karma` | `common/religions/00_religion.txt:1614` | karma 在佛教诸派，如 `theravada` 的 `uses_karma` `:1488` |
 | `confucianism` / `xinxue` / `jingxue` 三个宗教块都没有 `personal_deity` | `mod/common/religions/00_religion.txt`（本仓库） | 所以 `personal_deities/zz_lixue_jing.txt` 目前不生效 |
-| 原版**没有**任何宗教同时写 `uses_harmony` 与 `uses_piety` | `common/religions/00_religion.txt`：`uses_harmony` 全文 1 处（`confucianism`），`uses_piety` 3 处（伊斯兰三派），无交集 | 我们三个教都同时写了两个，属原版空白的组合，UI 表现未验 |
+| 原版**没有**任何宗教同时写 `uses_harmony` 与 `uses_piety` | `common/religions/00_religion.txt`：`uses_harmony` 全文 1 处（`confucianism`），`uses_piety` 3 处（伊斯兰三派），无交集 | 我们三个教都同时写了两个 |
+| 同时写两者时，宗教面板显示的是 **piety 界面**（「宣告信仰」「向神秘主义倾斜」），harmony 的融合入口不出现 | 实证：用户 2026-11-08 03:27 游戏截图（理学、虔诚 95%、tooltip 为「宣告信仰」） | 观察到的是「piety 在、融合不在」。是否两者天然互斥，未做对照实验（去掉 `uses_piety` 后融合是否回来，未验） |
 
 ## 未核（不许当依据）
 

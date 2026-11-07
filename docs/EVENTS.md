@@ -30,7 +30,8 @@
 |---|---|---|---|---|
 | `lixue.5` | 本朝经学 | 开局未择经时由 `lixue.1` 触发 | 六经择一，`set_religious_school` | `event lixue.5` |
 | `lixue.6` | 重尊经学 | 决议「重定经学」触发 | 重新择经；决议 10 年冷却 | `event lixue.6` |
-| `lixue.3` | 夷夏归一 | 虔诚 ≤ −0.75，年度，5 年冷却 | 择一教融合（`add_harmonized_religion`） | `event lixue.3` |
+| `lixue.3` | 夷夏归一 | 虔诚 ≤ −0.75，年度，5 年冷却 | 选一个境内未合流的宗教开始合流：置目标 flag + 按意识形态档位写入所需年数（3/10/20/27/33） | `event lixue.3` |
+| `lixue.50`–`lixue.55` | 合流既成 | 倒计时归零，由 `lixue.1` → `lixue_tick_fuse` 触发 | 真正 `add_harmonized_religion`（佛/大乘/神道/泛灵/印度/逊尼），并清 flag | `event lixue.50` |
 | `lixue.4` | 用夏变夷 | 虔诚 ≥ 0.75，年度；也可由决议「用夏变夷」手动触发 | −50 虔诚，转 10 个接壤省份（`owned_by = root` 判定邻省属本国） | `event lixue.4` |
 | `lixue.41` | 华夷偏向 | 决议「华夷偏向」触发 | 按意识形态档位显示区间、融合年数、转教省数、修正；列出所尊之经与已合流之教 | `event lixue.41` |
 

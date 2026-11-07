@@ -136,6 +136,9 @@ country_event = {
 
 		# 格物之议不在这里掷骰：它是独立的 MTTH 事件（见 lixue.30），开局不乱弹（用户 03:14）。
 
+		# --- 融合倒计时：每年推进一次，归零触发「合流既成」 ---
+		lixue_tick_fuse = yes
+
 		# --- 格物学：格物积累到阈值才出现（用户 22:18：必须先向外探索到域值）---
 		# [AI 数值] 阈值 20，待调。
 		if = {
@@ -174,187 +177,85 @@ country_event = {
 	option = {
 		name = lixue.3.a
 		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = buddhism }
 			NOT = { has_harmonized_with = buddhism }
 		}
-		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
-		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
-		# 按意识形态五档算年数（用户 03:00 定五档；33 年对齐原版 3 percent per year）
-		# 一档 3 年 / 二档 10 年 / 三档 20 年 / 四档 27 年 / 五档 33 年 [AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			country_event = { id = lixue.50 days = 1095 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			country_event = { id = lixue.50 days = 3650 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			country_event = { id = lixue.50 days = 7300 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			country_event = { id = lixue.50 days = 9855 }
-		}
-		else = {
-			country_event = { id = lixue.50 days = 12045 }
-		}
+		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
+		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_buddhism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.b
 		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = mahayana }
 			NOT = { has_harmonized_with = mahayana }
 		}
-		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
-		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
-		# 按意识形态五档算年数（用户 03:00 定五档；33 年对齐原版 3 percent per year）
-		# 一档 3 年 / 二档 10 年 / 三档 20 年 / 四档 27 年 / 五档 33 年 [AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			country_event = { id = lixue.51 days = 1095 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			country_event = { id = lixue.51 days = 3650 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			country_event = { id = lixue.51 days = 7300 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			country_event = { id = lixue.51 days = 9855 }
-		}
-		else = {
-			country_event = { id = lixue.51 days = 12045 }
-		}
+		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
+		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_mahayana
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.c
 		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = shinto }
 			NOT = { has_harmonized_with = shinto }
 		}
-		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
-		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
-		# 按意识形态五档算年数（用户 03:00 定五档；33 年对齐原版 3 percent per year）
-		# 一档 3 年 / 二档 10 年 / 三档 20 年 / 四档 27 年 / 五档 33 年 [AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			country_event = { id = lixue.52 days = 1095 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			country_event = { id = lixue.52 days = 3650 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			country_event = { id = lixue.52 days = 7300 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			country_event = { id = lixue.52 days = 9855 }
-		}
-		else = {
-			country_event = { id = lixue.52 days = 12045 }
-		}
+		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
+		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_shinto
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.dd
 		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = animism }
 			NOT = { has_harmonized_with = animism }
 		}
-		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
-		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
-		# 按意识形态五档算年数（用户 03:00 定五档；33 年对齐原版 3 percent per year）
-		# 一档 3 年 / 二档 10 年 / 三档 20 年 / 四档 27 年 / 五档 33 年 [AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			country_event = { id = lixue.53 days = 1095 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			country_event = { id = lixue.53 days = 3650 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			country_event = { id = lixue.53 days = 7300 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			country_event = { id = lixue.53 days = 9855 }
-		}
-		else = {
-			country_event = { id = lixue.53 days = 12045 }
-		}
+		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
+		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_animism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.e
 		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = hinduism }
 			NOT = { has_harmonized_with = hinduism }
 		}
-		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
-		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
-		# 按意识形态五档算年数（用户 03:00 定五档；33 年对齐原版 3 percent per year）
-		# 一档 3 年 / 二档 10 年 / 三档 20 年 / 四档 27 年 / 五档 33 年 [AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			country_event = { id = lixue.54 days = 1095 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			country_event = { id = lixue.54 days = 3650 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			country_event = { id = lixue.54 days = 7300 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			country_event = { id = lixue.54 days = 9855 }
-		}
-		else = {
-			country_event = { id = lixue.54 days = 12045 }
-		}
+		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
+		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_hinduism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.f
 		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = sunni }
 			NOT = { has_harmonized_with = sunni }
 		}
-		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
-		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
-		# 按意识形态五档算年数（用户 03:00 定五档；33 年对齐原版 3 percent per year）
-		# 一档 3 年 / 二档 10 年 / 三档 20 年 / 四档 27 年 / 五档 33 年 [AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			country_event = { id = lixue.55 days = 1095 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			country_event = { id = lixue.55 days = 3650 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			country_event = { id = lixue.55 days = 7300 }
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			country_event = { id = lixue.55 days = 9855 }
-		}
-		else = {
-			country_event = { id = lixue.55 days = 12045 }
-		}
+		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
+		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_sunni
 		add_piety = 0.5
 	}
 	option = {
@@ -934,6 +835,12 @@ country_event = {
 	desc = lixue.50.d
 	is_triggered_only = yes
 
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_buddhism
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = buddhism
@@ -945,6 +852,12 @@ country_event = {
 	title = lixue.50.t
 	desc = lixue.50.d
 	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_mahayana
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
 
 	option = {
 		name = lixue.50.a
@@ -958,6 +871,12 @@ country_event = {
 	desc = lixue.50.d
 	is_triggered_only = yes
 
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_shinto
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = shinto
@@ -969,6 +888,12 @@ country_event = {
 	title = lixue.50.t
 	desc = lixue.50.d
 	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_animism
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
 
 	option = {
 		name = lixue.50.a
@@ -982,6 +907,12 @@ country_event = {
 	desc = lixue.50.d
 	is_triggered_only = yes
 
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_hinduism
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = hinduism
@@ -993,6 +924,12 @@ country_event = {
 	title = lixue.50.t
 	desc = lixue.50.d
 	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_sunni
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
 
 	option = {
 		name = lixue.50.a

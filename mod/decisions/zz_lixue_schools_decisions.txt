@@ -8,6 +8,13 @@ country_decisions = {
 		effect = {
 			custom_tooltip = lixue_state_value
 			custom_tooltip = lixue_state_yishi
+			# 用户 03:29：融合改成倒计时后，要能看见「正在合流哪一个、还剩几年」。
+			if = { limit = { has_country_flag = lixue_fuse_buddhism } custom_tooltip = lixue_state_fuse_buddhism }
+			if = { limit = { has_country_flag = lixue_fuse_mahayana } custom_tooltip = lixue_state_fuse_mahayana }
+			if = { limit = { has_country_flag = lixue_fuse_shinto } custom_tooltip = lixue_state_fuse_shinto }
+			if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
+			if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
+			if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
 		}
 		ai_will_do = { factor = 0 }
 	}

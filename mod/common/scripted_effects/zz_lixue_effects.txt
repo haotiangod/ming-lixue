@@ -131,3 +131,80 @@ lixue_convert_tier = {
 	}
 }
 
+# ===========================================================================
+# 融合倒计时（用户 03:29）
+#   点击合流选项 -> 置目标 flag + 写入所需年数 -> lixue.1 每年 -1 -> 归零触发成功事件
+#   不用 days 延迟事件：那样玩家看不到进度，也无法在中间打断。
+#   年数按意识形态五档（一档 3 / 二档 10 / 三档 20 / 四档 27 / 五档 33）[AI 数值]
+# ===========================================================================
+lixue_set_fuse_years = {
+	if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+		set_variable = { which = lixue_fuse_left value = 3 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+		set_variable = { which = lixue_fuse_left value = 10 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
+		set_variable = { which = lixue_fuse_left value = 20 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+		set_variable = { which = lixue_fuse_left value = 27 }
+	}
+	else = {
+		set_variable = { which = lixue_fuse_left value = 33 }
+	}
+}
+
+lixue_tick_fuse = {
+	if = {
+		limit = { has_country_flag = lixue_fusing }
+		change_variable = { which = lixue_fuse_left value = -1 }
+		# left >= 1 表示还没到；NOT 掉就是 <= 0，该成了。
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_buddhism
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.50 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_mahayana
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.51 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_shinto
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.52 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_animism
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.53 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_hinduism
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.54 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_sunni
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.55 days = 0 }
+		}
+	}
+}

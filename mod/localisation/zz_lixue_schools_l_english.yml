@@ -170,3 +170,11 @@
  # ---------- 5 tiers ----------
  lixue.41.d.tier4:0 ",ggNS7YKN2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T 27 t^0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10‡T¦^ 25%0Y²NðXg 10T†Ú‹ +0.5/g0"
  lixue_huayi_tier4:0 "NS7YaÆ‹bV`ÿNS7YKN2–"
+
+ # ---------- fuse countdown ----------
+ lixue_state_fuse_buddhism:0 "ck(WTAmÿiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
+ lixue_state_fuse_mahayana:0 "ck(WTAmÿ'YXNiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
+ lixue_state_fuse_shinto:0 "ck(WTAmÿ^ySYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
+ lixue_state_fuse_animism:0 "ck(WTAmÿÛlupº‹ÿØ— [Root.lixue_fuse_left.GetValue] t^"
+ lixue_state_fuse_hinduism:0 "ck(WTAmÿpS¦^YeÿØ— [Root.lixue_fuse_left.GetValue] t^"
+ lixue_state_fuse_sunni:0 "ck(WTAmÿ<S>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
