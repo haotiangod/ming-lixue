@@ -20,54 +20,50 @@
 
 **时间窗（硬约束）**：核心机制 1540 前必须可完成，精华 1560 前，细枝末节 1600 后可放 `[用户 11-07]`。见 `PRINCIPLES.md` §4。
 
-**现在在哪**：v0.1.3。改名、图标、五档国是、B 轴、三派学说**已进游戏**；任务树已对大明关空；宗教覆盖链路已通但只加了占位修正，**未验证**。
+**现在在哪**（2026-11-07 23:30）：宗教已推进到**三派**（理学 `confucianism` / 心学 `xinxue` / 经学 `jingxue`）+ 灾难「理在何方」+ 第二时代条件 + 实学 buff。**v0.1.3 之后没有一次实跑**，下面 §2 的「已实现」全部只过了 `lint`，不等于跑通。
 
-**下一步**：不是写代码，是先让用户确认 `blueprint.md` 与 `spec-*.md` 里哪些 AI 建议留下（`AGENTS.md` §6）。
+**下一步**：进游戏验 §2 的「未验证」清单；验完再谈内容。
 
-## 2 现状快照
+**旧说法作废**：README 里「三派学说已做／轴 C 未做／宗教只做了一半」是 v0.1.3 的旧话，三派学说代码已删，轴 C（理学形态）已用三宗教 + 灾难实现。
 
-### 已进游戏跑通（代码）
+## 2 现状快照（2026-11-07 23:30 清点）
 
-> 注意：下面**全部属于 Ⅳ 世界观底层里的宗教一块**。Ⅰ Ⅱ Ⅲ Ⅴ 一行代码都还没有。
+### 已写进代码，未实跑
 
-| 模块 | 文件 | 验证程度 |
+| 模块 | 文件 | 说明 |
 |---|---|---|
-| 宗教改名「理学」+ 图标 | `localisation/replace/`、`gfx/interface/*.dds` | **已见效果** |
-| 五档国是（甲轴） | `decisions/zz_lixue_guoshi_decisions.txt` + 5 个永久修正 | 决议可见可点 |
-| 用夏变夷账本（乙轴） | `scripted_effects` + `events/zz_lixue_yearly.txt` | 每年 ±1 在跑 |
-| 三派学说 | `decisions/zz_lixue_xueshuo_decisions.txt` + 3 个修正 | 决议可见 |
-| 中文编码方案 | 位图字体三字节编码 | 中文正常显示 |
-| 清空原版中国任务树 | `missions/DOM_Chinese_Missions.txt` 等 2 份 | **未验证** |
+| 宗教改名「理学」 | `localisation/replace/zzzz_lixue_override_l_english.yml` | v0.1.2 已见效果 |
+| 三宗教：理学 / 心学 / 经学 | `common/religions/00_religion.txt`（整份覆盖，`lixue_group` 内） | 心学 `xinxue`、经学 `jingxue` 各自有国家修正、`uses_harmony`、`uses_piety`、互转 |
+| 宗教图标「理」「心」「经」 | `gfx/interface/icon_religion*.dds` + `interface/countryview.gfx`、`ledger.gfx` | 图集 29 → 32 帧；两份 gfx 覆盖只为把 `noOfFrames` 改 32，**必须无 BOM**（见 `AI-ERRORS.md` E07） |
+| 华夷五档（甲轴） | `decisions/zz_lixue_schools_decisions.txt` 的 `lixue_huayi` + `event_modifiers/zz_lixue_guoshi.txt` | 决议可查，档位由虔诚值驱动 |
+| 用夏变夷账本（乙轴） | `common/scripted_effects/zz_lixue_effects.txt` + `events/zz_lixue_yearly.txt` | 每年 ±1（`[AI 数值]`） |
+| 经学七项（所尊之经） | `decisions/` 的 `lixue_change_jing` + `events/` 的 `lixue.5`/`lixue.6` | 十年冷却 |
+| 理学僵化 | `events/zz_lixue_yearly.txt`（`lixue.1`） | 开局 40，每年 +1，上限 120（按用户 22:01 规则算） |
+| 心学出现 | `lixue.2`（月度掷骰）→ `lixue.10` | 僵化 ≥100 每月 2%，≥120 必发；`enable_religion = xinxue` + 转省份 + `add_reform_center` |
+| 灾难「理在何方」 | `common/disasters/zz_lixue_disasters.txt` | 照原版 `religious_turmoil` 结构逐字改写，见文件头对照 |
+| 灾难四选一 | `events/` 的 `lixue.12` | 言之有理（转心学）／返于注疏（需经学已现，转经学）／异端学说（实学 ≥10）／理学正道（实学 ≥20） |
+| 经学出现 | `lixue.20`，MTTH 120 月 | 出现时转一个省份 + `enable_religion = jingxue` |
+| 实学（不是宗教） | `lixue.21` + `event_modifiers/zz_lixue_paths.txt` | 格物值 ≥20 挂 `lixue_shixue` 永久修正 |
+| 第二时代条件 | `common/ages/00_default.txt`（整份覆盖） | `age_of_reformation` 的 `can_start` 加 `is_religion_enabled = xinxue` / `has_global_flag = lixue_xinxue_appeared`；**无年份门槛** |
+| 决议四条 | `decisions/zz_lixue_schools_decisions.txt` | 查僵化／查华夷／重定经学／加强向外探索 |
+| 清空原版中国任务树 | `missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt` | 未验证 |
+| 中文显示 | 汉化 mod 三字节位图编码，`tools/eu4_loc.py` 生成 | 已见效果 |
 
-### 只有规格、没有代码
+### 死代码 / 待清（发现但没动）
 
-| 规格 | 覆盖 | 体量 |
+| 项 | 位置 | 状态 |
 |---|---|---|
-| `spec-classics.md` | 四书五经、分经制度、本朝作注、理学僵化、理在何方 | 大 |
-| `spec-missions.md` | 任务树槽位（用户给四条，第 5 条是 AI 加的） | 中 |
-| `spec-missions-opening.md` | 两都争议、治河、继承争议、土木之变双线 | 大 |
-| `spec-frontier.md` | 三宣六慰、交趾、帖木儿窗口 | 大 |
-| `spec-endings.md` | 终局路线（数目未定，两种排他是 AI 的拆法）、经学选项 | 大 |
-| `PLAN.md` | **阶段计划 M1–M5**（用户 02:52 定）。排期以它为准 | 小 |
-| `COVERAGE.md` | 议题覆盖度全景表：1444–1600 大议题逐条标现状与是否在窗口内 | 中 |
-| `spec-clan.md` | **宗室禄米**（M4）：洪武定制、嘉靖定额、底层宗室饿死、三条路线 | 中 |
-| `spec-global.md` | **全球层缺口**：泰西、白银内流、军事征服 vs 外交交涉、统一全球后的宗教 | 中 |
-| `spec-religion.md` | **宗教主线（第一优先）**：技术勘验、第 0 步验证、动工三步、七个待拍板问题 | 中 |
-| `STYLE-TEXT.md` | **文字规范**：文言→浅近文言→白话三档、明人视角、禁用词表、长度上限 | 短 |
-| `spec-syncretism.md` | 中间与世俗双轨、译经、册封 | 中 |
-| `spec-reforms.md` | 四条改革 | 中 |
-| `spec-module-01-classics.md` | 春秋最小版（练手模块） | 小 |
-| `TEST-01.md` | **测试清单 v0.1.3**：环境、静态检查结果、进游戏六项（T1–T6）、两条顺带实验 | 短 |
-| `EXPERIMENT-01.md` | **试验 01：aspects + piety 兼容性**——六选一五经、虔诚左右轴、锁死办法、四条验收、回退方案 | 短 |
+| 个人神祇 | `common/personal_deities/zz_lixue_jing.txt` | 儒教已无 `personal_deity = yes`，此文件不生效 |
+| `docs/design.md` | — | 自标「已过时，仅存档」 |
 
-### 完全没有
+### 文档与代码的偏差（以代码为准）
 
-- Ⅰ 王朝躯体：任务树（用户给四条，第 5 条是 AI 加的 `[AI]`）、改革链 `[AI]`
-- Ⅱ 开局四大争议：两都、治河、继承、土木双线
-- Ⅲ 边疆三线
-- Ⅴ 灾难「祭如在」与终局路线的代码
-- 三教槽位
-- 地图细化（是否做未定）
+| 文档 | 偏差 |
+|---|---|
+| `README.md`「儒家学说（已做）三派互斥」「轴 C 未做」 | 三派学说代码已删；轴 C 已由三宗教 + 灾难实现 |
+| `README.md`「目录」里的 `decisions/` 三条 | 现在是四条（加了「加强向外探索」） |
+| `PROGRESS.md`（02:33） | 停在「宗教还没动工」，实际已到灾难与三宗教 |
+| `docs/pitfalls.md` | 缺 E01–E10，见 `AI-ERRORS.md` |
 
 ## 3 该读哪份
 
@@ -89,6 +85,7 @@
 | 查原版数值/公式 | `eu4-numbers.md` |
 | 查能改哪些原版文件 | `eu4-interfaces.md` |
 | 避免重踩坑 | `pitfalls.md`、`experiments/log.md` |
+| 看 AI 犯过的错（案例+自查） | `AI-ERRORS.md` |
 | 交接给别人 | `handover.md` |
 | 装和测 | `install.md` |
 
