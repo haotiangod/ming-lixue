@@ -8,6 +8,7 @@
 | 我要改 | 读这个 | 备注 |
 |---|---|---|
 | 宗教定义 / 加字段 | `common/religions/00_religion.txt` | 儒教在 1553–1566。改现有宗教必须整份覆盖 |
+| 载入顺序 / 同名声明的胜负 / 编码规范 | `plang-notes.md`（不在游戏目录，是《P语言》教程的摘记） | **文件名同→整份替换；条目同→`/common` 多先抢占后**。见笔记 §2① |
 | 宗教显示名 | `localisation/*_l_english.yml` | `confucianism` 键 |
 | 和谐机制常量 | `common/defines.lua:2618-2621` | 起始值、年增、转化扣减 |
 | 和谐高低档效果 | `common/static_modifiers/00_static_modifiers.txt` | `high_harmony` / `low_harmony`，可整份覆盖 |

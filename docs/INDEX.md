@@ -57,6 +57,7 @@
 | `spec-syncretism.md` | 中间与世俗双轨、译经、册封 | 中 |
 | `spec-reforms.md` | 四条改革 | 中 |
 | `spec-module-01-classics.md` | 春秋最小版（练手模块） | 小 |
+| `TEST-01.md` | **测试清单 v0.1.3**：环境、静态检查结果、进游戏六项（T1–T6）、两条顺带实验 | 短 |
 
 ### 完全没有
 

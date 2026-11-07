@@ -48,16 +48,17 @@
 
 ## 4 下一步（宗教动工，详见 `spec-religion.md`）
 
-1. **第 0 步验证**（10 分钟，一直没做，先做这个）：
-   - 任务面板是否真的空了（15 个 series 应对大明全关）
-   - 宗教面板国教修正是否多一条 `+1 本国宗教容忍`
-   - 存档读档是否有 `00_religion.txt` 报错
+1. **跑 `docs/TEST-01.md`**（已备好，进一次游戏就能做完）：
+   - 环境已核：`.mod` 已部署、启动器只启用本 mod + 官方汉化 1.37（`dlc_load.json` 2 项）
+   - 静态已核：**17 个任务系列全关**、宗教块只多 `tolerance_own = 1` 一行、`confucianism` 本地化为「理学」
+   - 进游戏看六项：启动无冲突、任务面板全空、宗教面板三件事、决议六条、年度事件、存读档
    - 任一条不成立 → 先修链路，别加内容
 2. **拆参考 mod**：Ming China Flavour（1.37.5）怎么拆「Spiritual / Philosophical」；天朝日不落的 `aspects` 在 UI 上是否显示
 3. **最小试验 mod**：只加 1 个 `aspect` + 1 个变量，进游戏看界面出不出来；验完即删
 
 次要（随时可做）：
 - 跑一次 `python tools/mirror_ref.py`，确认新会话能复原上下文
+- 验 `ref/game/plang-notes.md` §2① 那条：任务书能否用小文件只覆盖 1 个 series（省掉 7480 行整份复制）
 - `spec-*.md` 里 AI 自造内容按出处再过一遍（`blueprint` 与 `spec-endings` 还剩几处）
 
 ## 5 已完成（可玩/可见）
