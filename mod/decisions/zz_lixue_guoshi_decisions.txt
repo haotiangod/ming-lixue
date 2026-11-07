@@ -1,33 +1,25 @@
 # 华夷意识形态（A 轴）：玩家推拉，逐年也会自己漂（漂移在 events/zz_lixue_yearly.txt）
-# [AI 2026-11-07] 用户 20:18 / 20:27：
-#  - 意识形态是理论值，四段：夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷大防
-#  - 行为层另有：用夏变夷、夷夏归一（融合），两层分开
-#  - 规则：一次 10 点，冷却 10 年；两端有额外门槛
-# 两端门槛现在是临时条件（任务旗标），将来由任务分支给。
+# [AI 2026-11-07] 用户 20:41：「-75 时候夷夏归一」——直接拿虔诚值当拉条，不再自建变量。
+# 四段：夷夏归一(<= -0.75) / 蛮夷有礼(-0.75..-0.25) / 华夷有别(-0.25..0.25) / 华夷大防(>= 0.25)
+# 规则：一次 15 点（0.15），冷却 10 年；两端有额外门槛（任务旗标）。
 
 country_decisions = {
 
-	# 朝华夷大防推（+10）
+	# 朝华夷大防推（虔诚 +0.15）
 	lixue_huayi_hard = {
 		potential = {
 			religion = confucianism
 		}
 		allow = {
 			NOT = { had_country_flag = { flag = lixue_cd days = 3650 } }
-			# 接近顶端（65 以上）需要任务旗标，否则最多推到 74
+			# 虔诚已过 0.5 时，再往上需要任务旗标
 			OR = {
-				NOT = { check_variable = { which = lixue_huayi value = 65 } }
+				NOT = { piety = 0.5 }
 				has_country_flag = lixue_mission_po_xie
 			}
 		}
 		effect = {
-			if = {
-				limit = { NOT = { has_country_flag = lixue_huayi_init } }
-				set_variable = { which = lixue_huayi value = 50 }
-				set_country_flag = lixue_huayi_init
-			}
-			change_variable = { which = lixue_huayi value = 10 }
-			clamp_variable = { which = lixue_huayi min = 0 max = 100 }
+			add_piety = 0.15
 			lixue_update_huayi = yes
 			set_country_flag = lixue_cd
 		}
@@ -36,27 +28,21 @@ country_decisions = {
 		}
 	}
 
-	# 朝夷夏归一拉（-10）
+	# 朝夷夏归一拉（虔诚 -0.15）
 	lixue_huayi_soft = {
 		potential = {
 			religion = confucianism
 		}
 		allow = {
 			NOT = { had_country_flag = { flag = lixue_cd days = 3650 } }
-			# 接近底端（35 以下）需要任务旗标，否则最多拉到 26
+			# 虔诚已低于 -0.5 时，再往下需要任务旗标
 			OR = {
-				NOT = { check_variable = { which = lixue_huayi value = 35 } }
+				NOT = { piety = -0.5 }
 				has_country_flag = lixue_mission_yixia
 			}
 		}
 		effect = {
-			if = {
-				limit = { NOT = { has_country_flag = lixue_huayi_init } }
-				set_variable = { which = lixue_huayi value = 50 }
-				set_country_flag = lixue_huayi_init
-			}
-			change_variable = { which = lixue_huayi value = -10 }
-			clamp_variable = { which = lixue_huayi min = 0 max = 100 }
+			add_piety = -0.15
 			lixue_update_huayi = yes
 			set_country_flag = lixue_cd
 		}

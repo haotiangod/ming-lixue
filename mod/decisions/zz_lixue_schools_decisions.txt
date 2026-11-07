@@ -74,29 +74,37 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 华夷意识形态：查看数值与当前段，并列出已融合的宗教 =====
-	# [AI 2026-11-07] 用户 20:27：不用和谐数值；融合看成相融（照原版）；
-	# 融合面板若看不到，就放到决议里查看。
-	# 数值 lixue_huayi 0-100，四段：0-24 夷夏归一 / 25-49 蛮夷有礼 / 50-74 华夷有别 / 75-100 华夷大防
+	# ===== 华夷意识形态：查看当前经学、当前段、已融合的宗教 =====
+	# [AI 2026-11-07] 用户 20:41：虔诚值就是华夷拉条（-0.75 = 夷夏归一）。
+	# 用户 20:27：不用和谐数值；融合照原版；融合面板看不到就放决议里查。
+	# 四段：<= -0.75 夷夏归一 / -0.75..-0.25 蛮夷有礼 / -0.25..0.25 华夷有别 / >= 0.25 华夷大防
 	lixue_huayi = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
 		effect = {
-			custom_tooltip = lixue_huayi_value
+			# 当前经学（学派）
+			if = { limit = { religious_school = { group = lixue_group school = lixue_school_bupian } } custom_tooltip = lixue_current_school_bupian }
+			if = { limit = { religious_school = { group = lixue_group school = lixue_school_chunqiu } } custom_tooltip = lixue_current_school_chunqiu }
+			if = { limit = { religious_school = { group = lixue_group school = lixue_school_yi } } custom_tooltip = lixue_current_school_yi }
+			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shu } } custom_tooltip = lixue_current_school_shu }
+			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shi } } custom_tooltip = lixue_current_school_shi }
+			if = { limit = { religious_school = { group = lixue_group school = lixue_school_li } } custom_tooltip = lixue_current_school_li }
+
+			# 当前段
 			if = {
-				limit = { check_variable = { which = lixue_huayi value = 75 } }
-				custom_tooltip = lixue_huayi_state_dafang
+				limit = { NOT = { piety = -0.74 } }
+				custom_tooltip = lixue_huayi_state_yixia
 			}
 			else_if = {
-				limit = { check_variable = { which = lixue_huayi value = 50 } }
-				custom_tooltip = lixue_huayi_state_youbie
-			}
-			else_if = {
-				limit = { check_variable = { which = lixue_huayi value = 25 } }
+				limit = { NOT = { piety = -0.24 } }
 				custom_tooltip = lixue_huayi_state_manyi
 			}
+			else_if = {
+				limit = { NOT = { piety = 0.25 } }
+				custom_tooltip = lixue_huayi_state_youbie
+			}
 			else = {
-				custom_tooltip = lixue_huayi_state_yixia
+				custom_tooltip = lixue_huayi_state_dafang
 			}
 
 			# 已融合（相融）的宗教：逐个判断，命中就列一条

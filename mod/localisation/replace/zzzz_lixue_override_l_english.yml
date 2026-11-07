@@ -1,3 +1,3 @@
 ﻿l_english:
  # override: confucianism -> lixue (rendered via Chinese bitmap font)
- confucianism:0 "tf["
+ confucianism:0 "理学"

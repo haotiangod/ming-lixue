@@ -774,6 +774,9 @@ guiTypes = {
 		# the engine binds to them; removing them would remove the feature.
 		# the two harmony-number bars (low/high icons, value text) are dropped.
 		# Piety bar is placed on the old harmony-number slot.
+# The two piety direction buttons (low/high_piety_action) are dropped: their
+# click effect is the vanilla legalism/mysticism switch (needs 75 points, costs
+# 2 stability) and cannot be changed by script, so it only misleads the player.
 		windowType = {
 			name = "confucianism_specific_window"
 			backGround =""
@@ -1145,19 +1148,7 @@ guiTypes = {
 			}
 			
 			
-			guiButtonType = {
-				name = "low_piety_action"
-				position = { x=71 y = -11}
-				quadTextureSprite ="GFX_low_piety_action"
-				Orientation = "LEFT"
-			}
 			
-			guiButtonType = {
-				name = "high_piety_action"
-				position = { x=200 y = -11}
-				quadTextureSprite ="GFX_high_piety_action"
-				Orientation = "LEFT"
-			}
 			
 
 

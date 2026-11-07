@@ -1,4 +1,4 @@
-# 每年一次的静默结算：华夷意识形态（A 轴）漂移 + 行为值（B 轴）漂移 + 段位修正刷新
+# 每年一次的静默结算：华夷意识形态（按虔诚值）刷新 + 行为值（B 轴）漂移
 # 由 common/on_actions/zz_lixue_on_actions.txt 的 on_yearly_pulse_2 触发
 
 country_event = {
@@ -13,15 +13,7 @@ country_event = {
 	}
 
 	immediate = {
-		# --- 初始化：变量不存在时置初值 ---
-		# A 轴（华夷意识形态 0-100）：开局 50 = 华夷有别
-		# [AI 数值] 阈值与初值待调
-		if = {
-			limit = { NOT = { has_country_flag = lixue_huayi_init } }
-			set_variable = { which = lixue_huayi value = 50 }
-			set_country_flag = lixue_huayi_init
-		}
-
+		# --- 初始化 B 轴变量 ---
 		if = {
 			limit = {
 				NOT = { check_variable = { which = lixue_yongxia value = 0 } }
@@ -37,23 +29,24 @@ country_event = {
 		change_variable = { which = lixue_rigidity value = 1 }
 		clamp_variable = { which = lixue_rigidity min = 1 max = 100 }
 
-		# --- A 轴漂移：遵春秋者逐年向华夷大防（用户 20:18：选遵从春秋会增强到华夷大防）---
+		# --- 意识形态漂移：遵春秋者逐年向华夷大防（用户 20:18）---
+		# 虔诚 0.01 = 1 点，+0.02/年 = 每年 2 点
 		if = {
 			limit = {
 				religious_school = { group = lixue_group school = lixue_school_chunqiu }
 			}
-			change_variable = { which = lixue_huayi value = 2 }
+			add_piety = 0.02
 		}
-		clamp_variable = { which = lixue_huayi min = 0 max = 100 }
+
 		lixue_update_huayi = yes
 
-		# --- B 轴漂移：大防侧 +1/年，宽容侧 -1/年，中间不动 ---
+		# --- B 轴漂移：大防侧 +1/年，宽容侧 -1/年，中间两条都成立互相抵消 ---
 		if = {
-			limit = { check_variable = { which = lixue_huayi value = 75 } }
+			limit = { piety = 0.24 }
 			change_variable = { which = lixue_yongxia value = 1 }
 		}
 		if = {
-			limit = { NOT = { check_variable = { which = lixue_huayi value = 50 } } }
+			limit = { NOT = { piety = -0.24 } }
 			change_variable = { which = lixue_yongxia value = -1 }
 		}
 

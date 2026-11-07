@@ -1,10 +1,12 @@
-# [AI 2026-11-07] A 轴改为数值驱动：lixue_huayi 0-100，四段（夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷大防）
-# 用户 20:27：四种华夷意识形态态度有不同奖励和惩罚。
-# 用数值而不是 flag，是因为用户 20:18 要求「顺着时间推演」——选遵从春秋会逐年推向华夷大防，
-# flag 只能整档跳，做不到逐年漂移。
-# 段位阈值 [AI 数值] 待调：0-24 / 25-49 / 50-74 / 75-100，开局 50（华夷有别）。
+# [AI 2026-11-07] 华夷意识形态不再自建变量，直接用虔诚值（piety，-1..1）当拉条。
+# 用户 20:41：「-75 时候夷夏归一」——原版虔诚阈值就是 ±0.75（defines PIETY_ABS_THRESHOLD）。
+# 四段阈值：
+#   piety <= -0.75            夷夏归一
+#   -0.75 < piety <= -0.25    蛮夷有礼
+#   -0.25 < piety <  0.25     华夷有别（开局 0）
+#   piety >=  0.25            华夷大防
+# [AI 数值] 待调。
 
-# 按 A 轴数值刷新段位修正（互斥，同时只挂一个）
 lixue_update_huayi = {
 	remove_country_modifier = lixue_huayi_yixia
 	remove_country_modifier = lixue_huayi_manyi
@@ -12,19 +14,19 @@ lixue_update_huayi = {
 	remove_country_modifier = lixue_huayi_dafang
 
 	if = {
-		limit = { check_variable = { which = lixue_huayi value = 75 } }
-		add_country_modifier = { name = lixue_huayi_dafang duration = -1 }
+		limit = { NOT = { piety = -0.74 } }
+		add_country_modifier = { name = lixue_huayi_yixia duration = -1 }
 	}
 	else_if = {
-		limit = { check_variable = { which = lixue_huayi value = 50 } }
-		add_country_modifier = { name = lixue_huayi_youbie duration = -1 }
-	}
-	else_if = {
-		limit = { check_variable = { which = lixue_huayi value = 25 } }
+		limit = { NOT = { piety = -0.24 } }
 		add_country_modifier = { name = lixue_huayi_manyi duration = -1 }
 	}
+	else_if = {
+		limit = { NOT = { piety = 0.25 } }
+		add_country_modifier = { name = lixue_huayi_youbie duration = -1 }
+	}
 	else = {
-		add_country_modifier = { name = lixue_huayi_yixia duration = -1 }
+		add_country_modifier = { name = lixue_huayi_dafang duration = -1 }
 	}
 }
 
