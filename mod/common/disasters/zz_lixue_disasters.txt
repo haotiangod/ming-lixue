@@ -1,42 +1,91 @@
-# [AI 2026-11-07] 理在何方 —— 理学国家的意识形态灾难。
+# [AI 2026-11-07] 理在何方 —— 照原版宗教动乱（common/disasters/religious_turmoil.txt）的结构改写。
 #
-# 设计依据（用户 22:18 与 22:26 两轮）：
-#   1 僵化 100 起每月随机概率触发「心学出现」，120 必定触发（见 events lixue.2）
-#   2 心学出现本身不是灾难；等到心学广泛传播之后，才爆这个灾难
-#   3 灾难里按实学值四选一（用户 22:26）：
-#       实学太低        -> 只有「言之有理」，变成心学
-#       经学已出现      -> 可选「返于注疏」，变成经学
-#       实学中等（>=10）-> 可选「异端学说」，仍为理学，心学被定为异端
-#       实学很高（>=20）-> 可选「理学正道」，仍为理学，吸收实学
-#   4 终局：本国境内没有其它学派的省份（其余国家不管）
-# 去掉时间门槛：不再用 is_year，改由心学是否出现 + 传播时间控制。
+# 原版字段与判据照抄，只把「基督教诸派」换成「理学三派」：
+#   potential   religion_group = lixue_group + 心学已出现 + 未发生过 + 非被迫改教
+#   can_start   无其它灾难 + 宗教统一度 < 0.75 + 无人文理念 + 有非国教的理学派省份
+#   can_stop    统一度回到 0.75 / 人文理念 / 已有其它灾难
+#   progress    统一度越低越快；稳定越差越快；有宗教理念更快
+#   can_end     无叛军控制省份 且（被迫改教 / 统一度 0.9 / 全境同派 / 人文理念）
+#               或 拖满 9125 天强制结束（原版 25 年兜底，抄自原版）
+#   on_start    lixue.12（四选一）
+#   on_monthly  lixue.11 士林之争（原版这里是 3/4/5/6 四个随机事件）
+#   on_end      lixue.19，置 had_lixue_li 防重犯
+#
+# 「终局＝本国境内没有其它学派」就是原版的 can_end：统一度 0.9 或全境同派。
+# 没有年份门槛，唯一的天数是原版自带的 9125 天防卡死兜底。
 
 lixue_li_zai_hefang = {
-	# 用户 22:26：做成三宗教之后，灾难要跨宗存在（选完路线转教也不算结束），
-	# 直到本国境内没有其它学派为止。
 	potential = {
-		OR = {
-			religion = confucianism
-			religion = xinxue
-			religion = jingxue
-		}
+		religion_group = lixue_group
+		is_free_or_tributary_trigger = yes
+		NOT = { has_country_flag = had_lixue_li }
 		has_country_flag = lixue_xinxue_active
+		is_force_converted = no
 	}
 
-	# [AI 数值] 心学出现满 3 年即视为「广泛传播」，待调。
 	can_start = {
-		had_country_flag = { flag = lixue_xinxue_active days = 1095 }
+		has_any_disaster = no
+		NOT = { religious_unity = 0.75 }
+		NOT = { full_idea_group = humanist_ideas }
+		any_owned_province = {
+			has_owner_religion = no
+			religion_group = lixue_group
+		}
 	}
 
-	# 每月推进；局势越乱越快。基础 1.0，约一年内爆发。
+	can_stop = {
+		OR = {
+			has_any_disaster = yes
+			religious_unity = 0.75
+			full_idea_group = humanist_ideas
+		}
+	}
+
 	progress = {
 		modifier = {
-			factor = 2.0
-			NOT = { stability = 1 }
+			factor = 1
+			NOT = { religious_unity = 0.75 }
+			religious_unity = 0.5
 		}
 		modifier = {
-			factor = 0.5
-			stability = 3
+			factor = 2
+			NOT = { religious_unity = 0.5 }
+		}
+		modifier = {
+			factor = 1
+			has_idea_group = religious_ideas
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = 0 }
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = -1 }
+		}
+		modifier = {
+			factor = 1
+			NOT = { stability = -2 }
+		}
+	}
+
+	can_end = {
+		OR = {
+			AND = {
+				NOT = { num_of_rebel_controlled_provinces = 1 }
+				OR = {
+					is_force_converted = yes
+					religious_unity = 0.9
+					NOT = {
+						any_owned_province = {
+							has_owner_religion = no
+							religion_group = lixue_group
+						}
+					}
+					full_idea_group = humanist_ideas
+				}
+			}
+			had_country_flag = { flag = lixue_disaster_active days = 9125 }
 		}
 	}
 
@@ -45,57 +94,16 @@ lixue_li_zai_hefang = {
 		global_unrest = 2
 	}
 
-	# 用户 22:26：终局是本地没有任何其它学派（其余国家有和我们没关系）。
-	# 按所选路线判断：本国境内不得再有另外两个学派的省份。
-	# 佛道等不算学派，不在此列。
-	can_end = {
-		OR = {
-			AND = {
-				has_country_flag = lixue_path_xinxue
-				NOT = {
-					any_owned_province = {
-						OR = {
-							religion = confucianism
-							religion = jingxue
-						}
-					}
-				}
-			}
-			AND = {
-				has_country_flag = lixue_path_jingxue
-				NOT = {
-					any_owned_province = {
-						OR = {
-							religion = confucianism
-							religion = xinxue
-						}
-					}
-				}
-			}
-			AND = {
-				OR = {
-					has_country_flag = lixue_path_yiduan
-					has_country_flag = lixue_path_lixue
-				}
-				NOT = {
-					any_owned_province = {
-						OR = {
-							religion = xinxue
-							religion = jingxue
-						}
-					}
-				}
-			}
-		}
-	}
-
 	on_start = lixue.12
+	on_end = lixue.19
 
 	on_monthly = {
 		events = {
-			lixue.11
+		}
+
+		random_events = {
+			1200 = 0
+			10 = lixue.11
 		}
 	}
-
-	on_end = lixue.19
 }

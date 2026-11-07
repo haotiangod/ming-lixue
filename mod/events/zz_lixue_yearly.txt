@@ -347,6 +347,9 @@ country_event = {
 		random_owned_province = {
 			limit = { religion = confucianism }
 			change_religion = xinxue
+			# 照新教 2001 的配套：宗教中心，否则心学不会自己扩散，
+			# 灾难 can_start 里的 religious_unity 也永远降不下来。
+			add_reform_center = xinxue
 		}
 		set_global_flag = lixue_xinxue_appeared
 	}
@@ -391,8 +394,16 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
+	# 照原版 religious_turmoil.2：清进行中 flag，置已发生 flag 防重犯。
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = lixue_disaster_active
+			set_country_flag = had_lixue_li
+		}
+	}
+
 	# 用户 22:26：终局是本地没有任何其它学派（其余国家有和我们没关系）。
-	# 结束条件写在灾难的 can_end 里，这里只做收尾提示。
+	# 结束条件照原版写在灾难的 can_end 里（统一度 0.9 或全境同派）。
 	option = {
 		name = lixue.19.a
 	}
@@ -538,6 +549,11 @@ country_event = {
 	desc = lixue.12.d
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
+
+	# 照原版 religious_turmoil.1：灾难开始时置 flag，can_end 的 9125 天兜底读它。
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_disaster_active }
+	}
 
 	# 用户 22:26：按实学值分支。
 	#   实学太低 -> 只有「言之有理」，变成心学
