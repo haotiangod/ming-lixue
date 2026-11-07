@@ -1,0 +1,54 @@
+# [AI 2026-11-07] 理在何方 —— 理学国家的意识形态灾难。
+#
+# 设计依据（用户 22:08 原话拆解）：
+#   1 理学把「向外探索」抽掉了，只剩向内，所以心学是逻辑终点；
+#   2 随机事件应该是「是否格物、适当探索」，这类才会延缓危机；
+#   3 灾难爆发即心学出现，10 年后出经学（类原版改革宗）；
+#   4 统治者／顾问有实业家一类特质时，多一个「格物致知」的选项；
+#   5 选格物这条路要留一个阀，最后演化成「内外都有」，跳过心学。
+#
+# 所以本灾难的触发条件只有一个：僵化 100；年份门槛放在 1500
+# （EU4 宗教改革时代起点，用户说「第二时代」），避免心学早于时代出现。
+
+lixue_li_zai_hefang = {
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_li_resolved }
+	}
+
+	can_start = {
+		check_variable = { which = lixue_rigidity value = 100 }
+		is_year = 1500
+	}
+
+	# 每月推进；局势越乱越快。基础 1.0，约一年内爆发。
+	progress = {
+		modifier = {
+			factor = 2.0
+			NOT = { stability = 1 }
+		}
+		modifier = {
+			factor = 0.5
+			stability = 3
+		}
+	}
+
+	modifier = {
+		stability_cost_modifier = 0.2
+		global_unrest = 2
+	}
+
+	can_end = {
+		has_country_flag = lixue_li_resolved
+	}
+
+	on_start = lixue.10
+
+	on_monthly = {
+		events = {
+			lixue.11
+		}
+	}
+
+	on_end = lixue.19
+}

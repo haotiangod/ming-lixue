@@ -29,6 +29,12 @@ country_event = {
 			set_variable = { which = lixue_yongxia value = 0 }
 		}
 
+		# --- 初始化「格物」计数（用户 22:08 说的阀）---
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_gewu_count value = 0 } } }
+			set_variable = { which = lixue_gewu_count value = 0 }
+		}
+
 		# --- 理学僵化：0-100 ---
 		# 开局值按历史算法（用户 21:53 给的规则）：
 		#   洪武二十七年 1394 颁《孟子节文》（删节孟子）
@@ -96,6 +102,34 @@ country_event = {
 				NOT = { had_country_flag = { flag = lixue_convert_cd days = 1825 } }
 			}
 			country_event = { id = lixue.4 days = 0 }
+		}
+
+		# --- 逐年：格物之议（用户 22:08：随机事件谈「是否格物、适当探索」，会延缓危机）---
+		# [AI 数值] 25% 概率，待调。
+		random_list = {
+			25 = { country_event = { id = lixue.30 days = 0 } }
+			75 = { }
+		}
+
+		# --- 心学出现满十年：经学登场（用户 22:08：类似原版改革宗）---
+		if = {
+			limit = {
+				has_country_flag = lixue_xinxue
+				NOT = { has_country_flag = lixue_jingxue_offered }
+				had_country_flag = { flag = lixue_xinxue days = 3650 }
+			}
+			country_event = { id = lixue.20 days = 0 }
+			set_country_flag = lixue_jingxue_offered
+		}
+
+		# --- 格物累计够了：内外都有，跳过心学（用户 22:08 说的「阀」）---
+		# [AI 数值] 门槛 5 次，待调。
+		if = {
+			limit = {
+				NOT = { has_country_flag = lixue_neiwai }
+				check_variable = { which = lixue_gewu_count value = 5 }
+			}
+			country_event = { id = lixue.21 days = 0 }
 		}
 	}
 
@@ -298,5 +332,154 @@ country_event = {
 			school = lixue_school_li
 		}
 		set_country_flag = lixue_jing_chosen
+	}
+}
+
+# ===========================================================================
+# 理在何方（灾难 lixue_li_zai_hefang 开始时触发）
+# 用户 22:08：理学抽掉向外探索，只剩向内，心学是逻辑终点。
+# 心学＝这条路走到头的名字；经学＝回到注疏；格物致知＝改走向外（需特质）。
+# ===========================================================================
+country_event = {
+	id = lixue.10
+	title = lixue.10.t
+	desc = lixue.10.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	# 心学：向内到极致
+	option = {
+		name = lixue.10.a
+		set_country_flag = lixue_xinxue
+		set_country_flag = lixue_li_resolved
+	}
+
+	# 经学：回到注疏
+	option = {
+		name = lixue.10.b
+		set_country_flag = lixue_jingxue
+		set_country_flag = lixue_li_resolved
+	}
+
+	# 格物致知：只有统治者或顾问有实业家一类特质才出现
+	option = {
+		name = lixue.10.c
+		trigger = {
+			OR = {
+				ruler_has_personality = entrepreneur_personality
+				advisor = natural_scientist
+				advisor = master_of_mint
+				advisor = trader
+				advisor = navigator
+			}
+		}
+		set_country_flag = lixue_gewu
+		set_country_flag = lixue_li_resolved
+	}
+}
+
+# ===========================================================================
+# 灾难期间的月度事件：士林之争
+# ===========================================================================
+country_event = {
+	id = lixue.11
+	title = lixue.11.t
+	desc = lixue.11.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	# 弹压：压制清议，僵化稍退，但伤稳定
+	option = {
+		name = lixue.11.a
+		add_stability = -1
+		change_variable = { which = lixue_rigidity value = -3 }
+	}
+
+	# 放任：让士林自己吵，僵化加深
+	option = {
+		name = lixue.11.b
+		change_variable = { which = lixue_rigidity value = 2 }
+	}
+}
+
+# ===========================================================================
+# 灾难结束
+# ===========================================================================
+country_event = {
+	id = lixue.19
+	title = lixue.19.t
+	desc = lixue.19.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.19.a
+	}
+}
+
+# ===========================================================================
+# 心学十年后：经学登场（用户 22:08：类似原版改革宗）
+# ===========================================================================
+country_event = {
+	id = lixue.20
+	title = lixue.20.t
+	desc = lixue.20.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	# 改宗经学
+	option = {
+		name = lixue.20.a
+		set_country_flag = lixue_jingxue
+		clr_country_flag = lixue_xinxue
+	}
+
+	# 仍主心学
+	option = {
+		name = lixue.20.b
+	}
+}
+
+# ===========================================================================
+# 格物累计够了：内外都有，跳过心学（用户 22:08 说的「阀」）
+# ===========================================================================
+country_event = {
+	id = lixue.21
+	title = lixue.21.t
+	desc = lixue.21.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.21.a
+		set_country_flag = lixue_neiwai
+		set_country_flag = lixue_li_resolved
+	}
+}
+
+# ===========================================================================
+# 格物之议（年度随机）
+# 用户 22:08：随机事件应该是谈论是否格物、适当探索，这类会延缓危机。
+# 格物＝向外，减僵化；守经义＝向内，加僵化。
+# ===========================================================================
+country_event = {
+	id = lixue.30
+	title = lixue.30.t
+	desc = lixue.30.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	# 命人实测（向外）
+	option = {
+		name = lixue.30.a
+		add_adm_power = -50
+		change_variable = { which = lixue_rigidity value = -3 }
+		change_variable = { which = lixue_gewu_count value = 1 }
+	}
+
+	# 仍以经义为先（向内）
+	option = {
+		name = lixue.30.b
+		change_variable = { which = lixue_rigidity value = 2 }
 	}
 }
