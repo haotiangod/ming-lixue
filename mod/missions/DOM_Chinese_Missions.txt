@@ -3981,7 +3981,9 @@ ming_missions_3_b = {
 					has_dlc = "Mandate of Heaven" 
 					religion = confucianism 
 				} 
-				harmony = 90 
+				# 和谐已从儒教移除（uses_harmony 删除），原条件 harmony = 90 永远不成立，暂置空。
+				# 待用户决定用什么替换（宗教统一度／稳定／新资源）。
+				always = yes
 			}
 			else_if = {
 				limit = { has_estate = estate_church } 
@@ -6309,7 +6311,8 @@ DOM_Qing_Missions_5 = {
 				AND = { 
 					is_emperor_of_china = yes 
 					religion = confucianism 
-					harmony = 80 
+					# 和谐已移除，原 harmony = 80 置空，待用户定替换条件。
+					always = yes
 				}
 			}
 			religious_unity = 0.95 

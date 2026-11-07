@@ -9,7 +9,6 @@ lixue_guoshi_p2 = {
 	tolerance_heathen = 6			# -3 + 6 = 3
 	missionaries = -1				# 传教士归零，传教按钮消失
 	tolerance_own = -1				# 自家正统被稀释
-	harmonization_speed = 0.25
 	culture_conversion_cost = -0.25
 	diplomatic_reputation = 2
 }
@@ -18,7 +17,6 @@ lixue_guoshi_p2 = {
 # 目标：异端 +2（不变）/ 异教 0（省份 25% 统一度）
 lixue_guoshi_p1 = {
 	tolerance_heathen = 3			# -3 + 3 = 0
-	harmonization_speed = 0.15
 	advisor_cost = -0.10
 }
 

@@ -1557,6 +1557,7 @@ eastern = {
 			tolerance_heretic = 2
 			adm_tech_cost_modifier = -0.1
 			tolerance_own = 1
+			papal_influence = 2		# 教廷点数来源，数值待定
 		}
 		country_as_secondary = {
 			adm_tech_cost_modifier = -0.1
@@ -1564,27 +1565,116 @@ eastern = {
 		}
 		heretic = { TAOIST }
 
-		# ===== [AI 2026-11-07 第六版] 和谐「界面」注释掉，字段保留以激活窗口 =====
-		# 第五版把 uses_harmony 整个注释掉，结果教廷块一起消失。
-		# 原因：confucianism_specific_window 这个窗口由 uses_harmony 激活；
-		#       窗口不激活，加在里面的教廷四件套也不会渲染。
-		# 现在：字段保留（窗口激活 + 保留三件引擎行为），
-		#       界面元素已在 mod/interface/countryreligionview.gui 里逐行注释，
-		#       所以面板上看不到任何和谐条、和谐数值、融合按钮。
-		# 若用户要连行为一起废掉，就得把教廷搬到 piety 的窗口，代价是伊斯兰面板也被改。
-		uses_harmony = yes
-		uses_piety = yes
-		uses_church_power = yes
+		# ===== 教廷（原版 papacy / 天主教廷机制）=====
+		# [AI 2026-11-07] 用户 18:19 指令：要天主教廷那一套，右下角教廷按钮，
+		# 六经（或不遵从）用教廷行动解决。写法照 帝国风云 chinese_religion 的 papacy 块。
+		# papal_tag = MNG：大明自己就是教廷所在，玩家本人可执行下列行动。
+		# 数值（cost / papal_influence / election_cost）全部待定，先保证能看见、能点。
+		papacy = {
+			papal_tag = MNG
+			election_cost = 5
+			seat_of_papacy = 1821		# 应天，1444 大明清都
 
-		aspects = {
-			lixue_jing_wusuopian
-			lixue_jing_yi
-			lixue_jing_shu
-			lixue_jing_shi
-			lixue_jing_li
-			lixue_jing_chunqiu
+			# --- 五经遵从：颁布其一，其余五项即从教廷消失 ---
+			lixue_jing_wusuopian = {
+				cost = 50
+				potential = {
+					religion = confucianism
+					NOT = { has_country_flag = lixue_jing_locked }
+				}
+				allow = { always = yes }
+				effect = {
+					add_country_modifier = {
+						name = lixue_jing_wusuopian_mod
+						duration = -1
+					}
+					set_country_flag = lixue_jing_locked
+				}
+				ai_will_do = { factor = 1 }
+			}
+			lixue_jing_yi = {
+				cost = 50
+				potential = {
+					religion = confucianism
+					NOT = { has_country_flag = lixue_jing_locked }
+				}
+				allow = { always = yes }
+				effect = {
+					add_country_modifier = {
+						name = lixue_jing_yi_mod
+						duration = -1
+					}
+					set_country_flag = lixue_jing_locked
+				}
+				ai_will_do = { factor = 1 }
+			}
+			lixue_jing_shu = {
+				cost = 50
+				potential = {
+					religion = confucianism
+					NOT = { has_country_flag = lixue_jing_locked }
+				}
+				allow = { always = yes }
+				effect = {
+					add_country_modifier = {
+						name = lixue_jing_shu_mod
+						duration = -1
+					}
+					set_country_flag = lixue_jing_locked
+				}
+				ai_will_do = { factor = 1 }
+			}
+			lixue_jing_shi = {
+				cost = 50
+				potential = {
+					religion = confucianism
+					NOT = { has_country_flag = lixue_jing_locked }
+				}
+				allow = { always = yes }
+				effect = {
+					add_country_modifier = {
+						name = lixue_jing_shi_mod
+						duration = -1
+					}
+					set_country_flag = lixue_jing_locked
+				}
+				ai_will_do = { factor = 1 }
+			}
+			lixue_jing_li = {
+				cost = 50
+				potential = {
+					religion = confucianism
+					NOT = { has_country_flag = lixue_jing_locked }
+				}
+				allow = { always = yes }
+				effect = {
+					add_country_modifier = {
+						name = lixue_jing_li_mod
+						duration = -1
+					}
+					set_country_flag = lixue_jing_locked
+				}
+				ai_will_do = { factor = 1 }
+			}
+			lixue_jing_chunqiu = {
+				cost = 50
+				potential = {
+					religion = confucianism
+					NOT = { has_country_flag = lixue_jing_locked }
+				}
+				allow = { always = yes }
+				effect = {
+					add_country_modifier = {
+						name = lixue_jing_chunqiu_mod
+						duration = -1
+					}
+					set_country_flag = lixue_jing_locked
+				}
+				ai_will_do = { factor = 1 }
+			}
 		}
-		aspects_name = LIXUE_ASPECTS
+
+		uses_piety = yes
 	}
 
 	shinto = {

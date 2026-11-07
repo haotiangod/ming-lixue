@@ -1,0 +1,9 @@
+Ôªøl_english:
+ # [AI 2026-11-07] curia window labels (papacy).
+ # Provisional names: title = user word, resource = literal translation.
+ PAPACY_THE_HOLY_SEE:0 "g˜^"
+ PAPAL_INFLUENCE:0 "Ye˜^q_ÕT"
+ YEARLY_PAPAL_INFLUENCE:0 "œkt^Ye˜^q_ÕT"
+ CURRENT_PAPAL_INFLUENCE:0 "Ye˜^q_ÕTˇ$VAL$"
+ MONTHLY_PAPAL_INFLUENCE:0 "œkt^ó_Ye˜^q_ÕT $VAL$0"
+ PAPAL_INFLUENCE_NOT_ENOUGH:0 "- Ye˜^q_ÕTN≥ç0"
