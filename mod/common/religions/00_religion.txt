@@ -1563,21 +1563,19 @@ eastern = {
 			stability_cost_modifier = -0.1
 		}
 		heretic = { TAOIST }
-		uses_harmony = yes
 
-		# ===== [AI 2026-11-07 第四版] 撤回嫁接，只留引擎必需 + 朝廷界面 =====
-		# 前三版全错：一直在原版儒教块上嫁接别人的机制（piety / personal_deity / church_power），
-		# 用户的否决是「要重做宗教」，不是「给原版打补丁」。已全部撤回。
-		#
-		# 现只留两样：
-		#   uses_harmony：引擎字段，删它会丢「和谐省份算统一、禁传教、可转文化」三件硬编码行为。
-		#     它的数值语义由我们自己的变量驱动（B 轴），不改引擎行为。
-		#   uses_church_power + aspects：不是为了复用天主教的教义，是因为
-		#     「右下角一个图标、点开选一项」这个界面在引擎里只有这一个 handler。
-		#     我们要的是那个界面形状（教廷式），内容全是自己的（六经）。
-		#
-		# 已撤：uses_piety（与和谐条同区域重叠，未解决前不开）、personal_deity（用户明令禁止）。
-		uses_harmony = yes
+		# ===== [AI 2026-11-07 第五版] 按用户指令：用虔诚，和谐注释掉，教廷单独做 =====
+		# 用户 17:52：「用虔诚直接把和谐度注释掉」「我让你做的是教廷，你搞教条干什么」
+		# 1) uses_harmony 注释掉。代价（必须知道）：
+		#    引擎会同时失效三件行为——和谐省份算统一、禁传教、可转文化。
+		#    宗教统一度会掉（不再把已和谐宗教算作统一），传教重新可用。
+		# 2) uses_piety 打开，作为「夷夏平等 ←→ 用夏变夷」的轴。
+		#    原版这两端叫「神秘主义 / 教条」，那是伊斯兰的词，我们不沿用；
+		#    本地化另行覆盖（CURRENT_PIETY 等键），不出现「教条」二字。
+		# 3) 教廷（church power + aspects）保留：这是用户要的「天主教式教廷」，
+		#    界面靠 mod/interface/countryreligionview.gui 里搬进儒教窗口的四件套。
+		# uses_harmony = yes
+		uses_piety = yes
 		uses_church_power = yes
 
 		aspects = {

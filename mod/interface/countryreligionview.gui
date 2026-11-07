@@ -1,4 +1,4 @@
-guiTypes = {
+﻿guiTypes = {
 
 	windowType = {
 		name = "fervor_power_entry"
@@ -778,178 +778,194 @@ guiTypes = {
 			horizontalBorder = ""
 			Orientation = "UPPER_LEFT"
 			
-			iconType =
-			{
-				name ="religion_overlay_confucianism_bg"
-				spriteType = "GFX_religion_overlay_big_bg"
-				position = { x= 26 y = 231 }
-			}
+			# iconType =
+			# {
+			# name ="religion_overlay_confucianism_bg"
+			# spriteType = "GFX_religion_overlay_big_bg"
+			# position = { x= 26 y = 231 }
+			# }
 
-			instantTextBoxType = {
-				name = "harmony_label"
-				position = { x = 40 y = 245 }
-				font = "vic_18"
-				borderSize = {x = 0 y = 0}
-				text = "CURRENT_HARMONY"
-				maxWidth = 230
-				maxHeight = 24
-				Orientation = "UPPER_LEFT"
-				format = centre
-			}
+			# instantTextBoxType = {
+			# name = "harmony_label"
+			# position = { x = 40 y = 245 }
+			# font = "vic_18"
+			# borderSize = {x = 0 y = 0}
+			# text = "CURRENT_HARMONY"
+			# maxWidth = 230
+			# maxHeight = 24
+			# Orientation = "UPPER_LEFT"
+			# format = centre
+			# }
 
-			iconType =
-			{
-				name ="current_harmony_progress_bg"
-				spriteType = "GFX_piety_bar_bg"
-				position = { x= 62 y = 276 }
-			}
+			# iconType =
+			# {
+			# name ="current_harmony_progress_bg"
+			# spriteType = "GFX_piety_bar_bg"
+			# position = { x= 62 y = 276 }
+			# }
 			
-			iconType =
-			{
-				name ="current_harmony_progress_frame"
-				spriteType = "GFX_ideaView_progress_frame_long"
-				position = { x= 55 y = 273 }
-			}
+			# iconType =
+			# {
+			# name ="current_harmony_progress_frame"
+			# spriteType = "GFX_ideaView_progress_frame_long"
+			# position = { x= 55 y = 273 }
+			# }
 			
-			iconType =
-			{
-				name ="low_harmony"
-				spriteType = "GFX_low_harmony"
-				position = { x= 38 y = 265 }
-			}
+			# iconType =
+			# {
+			# name ="low_harmony"
+			# spriteType = "GFX_low_harmony"
+			# position = { x= 38 y = 265 }
+			# }
 			
-			iconType =
-			{
-				name ="high_harmony"
-				spriteType = "GFX_high_harmony"
-				position = { x= 238 y = 265 }
-			}
+			# iconType =
+			# {
+			# name ="high_harmony"
+			# spriteType = "GFX_high_harmony"
+			# position = { x= 238 y = 265 }
+			# }
 			
-			iconType =
-			{
-				name ="current_harmony"
-				spriteType = "GFX_war_overview_indicator"
-				position = { x= 130 y = 273 }
-			}
+			# iconType =
+			# {
+			# name ="current_harmony"
+			# spriteType = "GFX_war_overview_indicator"
+			# position = { x= 130 y = 273 }
+			# }
 			
-			instantTextBoxType = {
-				name = "current_harmony_value"
-				position = { x= 150 y = 279 }
-				font = "vic_18"
-				borderSize = {x = 0 y = 0}
-				text = "0"
-				maxWidth = 32
-				maxHeight = 24
-				Orientation = "UPPER_LEFT"
-				format = centre
-			}
+			# instantTextBoxType = {
+			# name = "current_harmony_value"
+			# position = { x= 150 y = 279 }
+			# font = "vic_18"
+			# borderSize = {x = 0 y = 0}
+			# text = "0"
+			# maxWidth = 32
+			# maxHeight = 24
+			# Orientation = "UPPER_LEFT"
+			# format = centre
+			# }
 			
-			guiButtonType = {
-				name = "harmonizing_with_button"
-				position = { x = 275 y = 261 }
-				quadTextureSprite ="GFX_province_religion_button"
-				buttonFont = "vic_18"
-				Orientation = "LEFT"
-			}
+			# guiButtonType = {
+			# name = "harmonizing_with_button"
+			# position = { x = 275 y = 261 }
+			# quadTextureSprite ="GFX_province_religion_button"
+			# buttonFont = "vic_18"
+			# Orientation = "LEFT"
+			# }
 			
+			# iconType = {
+			# name ="harmonizing_with_icon"
+			# spriteType = "GFX_icon_religion_small"
+			# position = { x= 280 y = 265 }
+			# alwaystransparent = yes
+			# }
+			
+			# iconType = {
+			# name ="harmonization_progress"
+			# spriteType = "GFX_treasure_fleet_progressbar2"
+			# position = { x= 322 y = 291 }
+			# rotation = 1.5708
+			# }
+
+			# iconType = {
+			# name ="harmonization_progress_frame"
+			# spriteType = "GFX_treasure_fleet_progress_frame2"
+			# position = { x= 315 y = 263 }
+			# }
+			# ===== [AI 2026-11-07] 教廷（天主教式 church power / aspects）=====
+			# 抄的是 protestant_specific_window 的四件套：背景板 + 点数 + 已解锁列表 + 打开按钮。
+			# 原版这三样只存在于 protestant / anglican / jewish 三个窗口，引擎给儒教显示的是
+			# confucianism_specific_window，里面没有这些控件，所以字段开再多也看不见。
+			# 引擎按 name 取控件、不看它在哪个 window，故把这四件套搬进本窗口。
+			# 坐标：教廷块 y=300–344；上方 y=230–289 留给虔诚条；下方 402 起是省份列表。
 			iconType = {
-				name ="harmonizing_with_icon"
-				spriteType = "GFX_icon_religion_small"
-				position = { x= 280 y = 265 }
-				alwaystransparent = yes
-			}
-			
-			iconType = {
-				name ="harmonization_progress"
-				spriteType = "GFX_treasure_fleet_progressbar2"
-				position = { x= 322 y = 291 }
-				rotation = 1.5708
-			}
-
-			iconType = {
-				name ="harmonization_progress_frame"
-				spriteType = "GFX_treasure_fleet_progress_frame2"
-				position = { x= 315 y = 263 }
-			}
-
-			# ===== [AI 2026-11-07] 儒教朝廷按钮 =====
-			# 原版只有 protestant_specific_window 与 anglican_specific_window 里有 view_aspects，
-			# 引擎给儒教显示的是本窗口，所以字段开再多也不会出现图标。
-			# 引擎按 name 找控件、不看它在哪个 window，故把同名按钮加进本窗口。
-			# 坐标 352,268：在和谐条（y 273–291）右侧、harmonization 进度条（x 315–330）之外。
-			guiButtonType = {
-				name = "view_aspects"
-				position = { x = 352 y = 268 }
-				quadTextureSprite ="GFX_protestant_aspects_icon"
-				Orientation = "LEFT"
+				name = "protestant_aspects_frame_bg"
+				spriteType = "GFX_country_religion_view_protestant_bg"
+				position = { x = 20 y = 300 }
 			}
 
 			instantTextBoxType = {
 				name = "church_power_label"
-				position = { x = 352 y = 292 }
+				position = { x = 28 y = 307 }
 				font = "vic_18"
-				borderSize = {x = 0 y = 0}
-				maxWidth = 120
-				maxHeight = 24
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 150
+				maxHeight = 25
 				Orientation = "UPPER_LEFT"
-				format = centre
+				format = left
 			}
 
-			listboxType = 
-			{
-				name ="harmonized_listbox"
-				position = { x = 35 y = 300 }
-				backGround=""
-				size = { x=340 y = 300 }
+			OverlappingElementsBoxType = {
+				name = "unlocked_aspects"
+				position = { x = 68 y = 314 }
+				size = { x = 260 y = 80 }
 				Orientation = "UPPER_LEFT"
-				horizontal = 1
-				spacing = 0
-				scrollbartype = "standardlistbox_slider"
-				borderSize = {x = 0 y = 0}
+				format = left
+				spacing = 14
 			}
+
+			guiButtonType = {
+				name = "view_aspects"
+				position = { x = 26 y = 322 }
+				quadTextureSprite = "GFX_anglican_aspects_icon"
+				Orientation = "LEFT"
+			}
+
+
+			# listboxType =
+			# {
+			# name ="harmonized_listbox"
+			# position = { x = 35 y = 300 }
+			# backGround=""
+			# size = { x=340 y = 300 }
+			# Orientation = "UPPER_LEFT"
+			# horizontal = 1
+			# spacing = 0
+			# scrollbartype = "standardlistbox_slider"
+			# borderSize = {x = 0 y = 0}
+			# }
 			
-			windowType = {
-				name = "select_harmonize_religion_window"
-				backGround =""
-				position = { x=0 y=130 }
-				size = { x=280 y=150 }
-				moveable = 0
-				dontRender = ""
-				dontRender = ""
-				horizontalBorder = ""
-				Orientation = "UPPER_LEFT"
+			# windowType = {
+			# name = "select_harmonize_religion_window"
+			# backGround =""
+			# position = { x=0 y=130 }
+			# size = { x=280 y=150 }
+			# moveable = 0
+			# dontRender = ""
+			# dontRender = ""
+			# horizontalBorder = ""
+			# Orientation = "UPPER_LEFT"
 
-				iconType = {
-					name ="harmonize_religion_window_bg"
-					spriteType = "GFX_country_religion_harmony_bg_standard"
-					position = { x= 13 y = 376 }
-				}
+			# iconType = {
+			# name ="harmonize_religion_window_bg"
+			# spriteType = "GFX_country_religion_harmony_bg_standard"
+			# position = { x= 13 y = 376 }
+			# }
 				
-				listboxType = {
-					name = "religion_select_listbox"
-					backGround = ""
-					position = { x=7 y = 378 }
-					backGround=""
-					size = { x=516 y =154}
-					Orientation = "UPPER_LEFT"
-					horizontal = 0
-					spacing = 0
-					scrollbartype = "standardlistbox_slider"
-					borderSize = {x = 10 y = 10}
-				}
+			# listboxType = {
+			# name = "religion_select_listbox"
+			# backGround = ""
+			# position = { x=7 y = 378 }
+			# backGround=""
+			# size = { x=516 y =154}
+			# Orientation = "UPPER_LEFT"
+			# horizontal = 0
+			# spacing = 0
+			# scrollbartype = "standardlistbox_slider"
+			# borderSize = {x = 10 y = 10}
+			# }
 				
-				guiButtonType = {
-					name = "back_button"
-					position = {  x=240 y =535}
-					quadTextureSprite ="GFX_standard_button_71"	
-					tooltip = ""
-					tooltipText =""
-					delayedTooltipText = ""
-					buttonText = "BACK"
-					buttonFont = "vic_18"
-					clicksound = back_click
-				}			
-			}
+			# guiButtonType = {
+			# name = "back_button"
+			# position = {  x=240 y =535}
+			# quadTextureSprite ="GFX_standard_button_71"
+			# tooltip = ""
+			# tooltipText =""
+			# delayedTooltipText = ""
+			# buttonText = "BACK"
+			# buttonFont = "vic_18"
+			# clicksound = back_click
+			# }
+			# }
 		}
 
 ############## COPTIC HOLY SITES	###### 
