@@ -33,17 +33,17 @@ country_event = {
 		# 开局值按历史算法（用户 21:53 给的规则）：
 		#   洪武二十七年 1394 颁《孟子节文》（删节孟子）
 		#   永乐十三年 1415 颁《五经四书性理大全》（注解定于一尊）
-		#   1394-1415 每年 +1%  -> 21
-		#   1415-1444 每年 +2%  -> 58
-		#   1444 开局合计        -> 79
-		# 之后每年 +2%（用户给定），上限 100。
+		#   1394-1415 每年 +0.5% -> 10.5
+		#   1415-1444 每年 +1%   -> 29
+		#   1444 开局合计         -> 39.5，取 40
+		# 之后每年 +1%（用户 22:01 给定），上限 100 -> 约 1504 年满。
 		if = {
 			limit = { NOT = { has_country_flag = lixue_rigidity_init } }
-			set_variable = { which = lixue_rigidity value = 79 }
+			set_variable = { which = lixue_rigidity value = 40 }
 			set_country_flag = lixue_rigidity_init
 		}
 		else = {
-			change_variable = { which = lixue_rigidity value = 2 }
+			change_variable = { which = lixue_rigidity value = 1 }
 		}
 		if = {
 			limit = { check_variable = { which = lixue_rigidity value = 100 } }
