@@ -1550,35 +1550,6 @@ eastern = {
 		uses_karma = yes
 	}
 
-	confucianism = {
-		color = { 214 229 140 }
-		icon = 9
-		country = {
-			tolerance_heretic = 2
-			adm_tech_cost_modifier = -0.1
-			tolerance_own = 1
-			papal_influence = 2		# 教廷点数来源，数值待定
-		}
-		country_as_secondary = {
-			adm_tech_cost_modifier = -0.1
-			stability_cost_modifier = -0.1
-		}
-		heretic = { TAOIST }
-
-		# ===== 教廷（原版 papacy / 天主教廷机制）=====
-		# [AI 2026-11-07] 用户 18:41：五经遵从改由「金玺诏书」承载（教廷窗口里的“诏书”面板），
-		# 花费写 0，见 common/golden_bulls/00_golden_bulls.txt 与 common/defines/zz_lixue_defines.lua。
-		# 这里只留教廷本体（座位、tag），不再放教廷行动——否则同一个六选一会出现两套入口。
-		# papal_tag = MNG：大明即教廷所在，实测大明在“在职的枢机”表里几率为 100%。
-		papacy = {
-			papal_tag = MNG
-			election_cost = 5
-			seat_of_papacy = 1821		# 应天，1444 大明清都
-		}
-
-		uses_piety = yes
-	}
-
 	shinto = {
 		color = { 204 0 0 }
 		icon = 10
@@ -2611,4 +2582,70 @@ zoroastrian_group = {
 	
 	crusade_name = HOLY_WAR
 	
+}
+
+lixue_group = {
+
+	confucianism = {
+		color = { 214 229 140 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			adm_tech_cost_modifier = -0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			adm_tech_cost_modifier = -0.1
+			stability_cost_modifier = -0.1
+		}
+		heretic = { TAOIST }
+
+		uses_piety = yes
+	}
+
+	# ===== 学派：五经遵从（不偏不移 + 五经），照帝国风云 chinese_religions 的写法 =====
+	# [AI 2026-11-07] 用户 19:39：伊斯兰机制（虔诚 + 学者/学派），不要邀请学者，本国学派可改。
+	# 所以 potential_invite_scholar / can_invite_scholar 一律 always = no，改用决议 set_religious_school。
+	# 学派自带的修正是「跟随该派就生效」，换派即换 buff，不需要事件挂 mod。
+	# 图标借用原版穆斯林学派图（hanafi/hanbali/maliki/shafii/ismaili/jafari）。
+	# 数值全部沿用 event_modifiers/zz_lixue_jing.txt 那六组，[AI 数值] 待调。
+	religious_schools = {
+		lixue_school_bupian = {
+			potential_invite_scholar = { always = no }
+			can_invite_scholar = { always = no }
+			picture = "GFX_icon_muslim_school_hanafi"
+			legitimacy = 0.5
+			idea_cost = -0.02
+		}
+		lixue_school_chunqiu = {
+			potential_invite_scholar = { always = no }
+			can_invite_scholar = { always = no }
+			picture = "GFX_icon_muslim_school_shafii"
+			diplomatic_reputation = 1.0
+		}
+		lixue_school_yi = {
+			potential_invite_scholar = { always = no }
+			can_invite_scholar = { always = no }
+			picture = "GFX_icon_muslim_school_hanbali"
+			stability_cost_modifier = -0.05
+		}
+		lixue_school_shu = {
+			potential_invite_scholar = { always = no }
+			can_invite_scholar = { always = no }
+			picture = "GFX_icon_muslim_school_maliki"
+			governing_capacity = 50
+		}
+		lixue_school_shi = {
+			potential_invite_scholar = { always = no }
+			can_invite_scholar = { always = no }
+			picture = "GFX_icon_muslim_school_ismaili"
+			prestige = 0.5
+		}
+		lixue_school_li = {
+			potential_invite_scholar = { always = no }
+			can_invite_scholar = { always = no }
+			picture = "GFX_icon_muslim_school_jafari"
+			legitimacy = 1.0
+		}
+	}
 }

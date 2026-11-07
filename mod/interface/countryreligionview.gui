@@ -1,4 +1,4 @@
-﻿guiTypes = {
+guiTypes = {
 
 	windowType = {
 		name = "fervor_power_entry"
@@ -768,18 +768,93 @@
 		}
 	
 		############## CONFUCIANISM ##############
-		# [AI 2026-11-07] Window intentionally left empty: no bar widgets, no buttons,
-		# no lists, no church-power icons. The curia is the vanilla papacy window
-		# (interface/papacy.gui), opened from the bottom-right menubar button.
+		# [AI 2026-11-07] Religion panel window. No harmony widgets (harmony removed).
+		# Piety is drawn here with the same widgets/coordinates as the Muslim window,
+		# because the engine only defines them inside muslim_specific_window.
 		windowType = {
 			name = "confucianism_specific_window"
 			backGround =""
-			position = { x=0 y=0 }
+			position = { x=32 y=300 }
 			size = { x=280 y=50 }
 			moveable = 0
 			dontRender = ""
 			horizontalBorder = ""
 			Orientation = "UPPER_LEFT"
+
+			iconType =
+			{
+				name ="current_piety_progress_bg"
+				spriteType = "GFX_piety_bar_bg"
+				position = { x= 68 y = -30 }
+			}
+
+			iconType =
+			{
+				name ="current_piety_progress_frame"
+				spriteType = "GFX_piety_bar_frame"
+				position = { x= 52 y = -68 }
+			}
+
+			iconType =
+			{
+				name ="low_piety"
+				spriteType = "GFX_piety_icon_low"
+				position = { x= -8 y = -66 }
+				Orientation = "UPPER_LEFT"
+			}
+
+			iconType =
+			{
+				name ="high_piety"
+				spriteType = "GFX_piety_icon_high"
+				position = { x= 242 y = -66 }
+				Orientation = "UPPER_LEFT"
+			}
+
+			iconType =
+			{
+				name ="current_piety"
+				spriteType = "GFX_war_overview_indicator"
+				position = { x= 135 y = -5 }
+			}
+
+			instantTextBoxType = {
+				name = "current_piety_value"
+				position = { x= 152 y = -21 }
+				font = "vic_18"
+				borderSize = {x = 0 y = 0}
+				text = ""
+				maxWidth = 32
+				maxHeight = 24
+				Orientation = "UPPER_LEFT"
+				format = centre
+			}
+
+			instantTextBoxType = {
+				name = "current_piety_text"
+				position = { x = 78 y = -60 }
+				font = "vic_18"
+				borderSize = {x = 0 y = 0}
+				text = "CURRENT_PIETY"
+				maxWidth = 160
+				maxHeight = 24
+				Orientation = "UPPER_LEFT"
+				format = centre
+			}
+
+			guiButtonType = {
+				name = "low_piety_action"
+				position = { x=71 y = -11 }
+				quadTextureSprite ="GFX_low_piety_action"
+				Orientation = "LEFT"
+			}
+
+			guiButtonType = {
+				name = "high_piety_action"
+				position = { x=200 y = -11 }
+				quadTextureSprite ="GFX_high_piety_action"
+				Orientation = "LEFT"
+			}
 		}
 
 ############## COPTIC HOLY SITES	###### 
@@ -1007,7 +1082,6 @@
 				quadTextureSprite ="GFX_high_piety_action"
 				Orientation = "LEFT"
 			}
-
 			
 
 
@@ -1422,93 +1496,117 @@
 				Orientation = "UPPER_LEFT"
 			}
 			
-			# [AI 2026-11-07] Curia block removed from this panel: the curia has its own window
-			# (interface/papacy.gui, bottom-right button). Piety is drawn in its place,
-			# using the same widgets and coordinates as the Muslim window, so it lands identically.
-
-			iconType =
+			guiButtonType = 
 			{
-				name ="current_piety_progress_bg"
-				spriteType = "GFX_piety_bar_bg"
-				position = { x= 68 y = -30 }
+				name ="papacy_controller"
+				quadTextureSprite = "GFX_shield_small"
+				position = { x= 231 y = -56 }
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "Main_14_black"
+				Orientation = "LEFT"
+				clicksound = click
 			}
-
-			iconType =
+			
+			guiButtonType = 
 			{
-				name ="current_piety_progress_frame"
-				spriteType = "GFX_piety_bar_frame"
-				position = { x= 52 y = -68 }
-			}
-
-			iconType =
-			{
-				name ="low_piety"
-				spriteType = "GFX_piety_icon_low"
-				position = { x= -8 y = -66 }
-				Orientation = "UPPER_LEFT"
-			}
-
-			iconType =
-			{
-				name ="high_piety"
-				spriteType = "GFX_piety_icon_high"
-				position = { x= 242 y = -66 }
-				Orientation = "UPPER_LEFT"
-			}
-
-			iconType =
-			{
-				name ="current_piety"
-				spriteType = "GFX_war_overview_indicator"
-				position = { x= 135 y = -5 }
-			}
-
-			instantTextBoxType = {
-				name = "current_piety_value"
-				position = { x= 152 y = -21 }
-				font = "vic_18"
-				borderSize = {x = 0 y = 0}
-				text = ""
-				maxWidth = 32
-				maxHeight = 24
-				Orientation = "UPPER_LEFT"
-				format = centre
-			}
-
-			instantTextBoxType = {
-				name = "current_piety_text"
-				position = { x = 78 y = -60 }
-				font = "vic_18"
-				borderSize = {x = 0 y = 0}
-				text = "CURRENT_PIETY"
-				maxWidth = 160
-				maxHeight = 24
-				Orientation = "UPPER_LEFT"
-				format = centre
-			}
-
-			guiButtonType = {
-				name = "low_piety_action"
-				position = { x=71 y = -11 }
-				quadTextureSprite ="GFX_low_piety_action"
+				name ="papacy_icon"
+				quadTextureSprite = "GFX_menubar_floating_strip"
+				position = { x= -2227 y = -20 }
+				tooltip = ""
+				tooltipText =""
+				delayedTooltipText = ""
+				buttonFont = "Main_14_black"
 				Orientation = "LEFT"
 			}
-
-			guiButtonType = {
-				name = "high_piety_action"
-				position = { x=200 y = -11 }
-				quadTextureSprite ="GFX_high_piety_action"
-				Orientation = "LEFT"
+			
+			instantTextBoxType = {
+				name = "no_active_cardinals"
+				position = { x = 11 y = -50 }
+				font = "vic_22"
+				borderSize = {x = 0 y = 0}
+				text = "NO_ACTVIVE_CARDINALS"
+				maxWidth = 200
+				maxHeight = 32
+				Orientation = "UPPER_LEFT"
+				format = centre
+			}			
+			
+			OverlappingElementsBoxType = {
+					name = "active_cardinals"
+					position = { x= 15 y = -32 }
+					size = { x = 180 y = 32 }
+					Orientation = "UPPER_LEFT"
+					format = left
+					spacing = 1
+			}			
+	
+			iconType =
+			{
+				name = "papal_influence_icon"
+				spriteType = "GFX_papal_influence"
+				position = { x = 9 y = -14 }
+				Orientation = "UPPER_LEFT"
+				hint_tag = "hint_papalinfluence"
+			}
+			
+			instantTextBoxType = {
+				name = "papal_influence_value"
+				position = { x = 45 y = -5 }
+				font = "vic_18"
+				borderSize = {x = 0 y = 0}
+				text = "3,1"
+				maxWidth = 40
+				maxHeight = 45
+				Orientation = "UPPER_LEFT"
+				format = centre
 			}
 		
 			
 					
 			iconType =
+			{
+				name = "reform_resistance_icon"
+				spriteType = "GFX_icon_catholic_religious_resistance"
+				position = { x = 198 y = -23 }
+				scale = 0.75
+				Orientation = "UPPER_LEFT"
+			}
 			
+			instantTextBoxType = {
+				name = "reform_resistance_value"
+				position = { x = 245 y = -5 }
+				font = "vic_18"
+				borderSize = {x = 0 y = 0}
+				text = "3,1"
+				maxWidth = 55
+				maxHeight = 25
+				Orientation = "UPPER_LEFT"
+				format = centre
+			}
 			
 			
 			iconType =
+			{
+				name = "reform_desire_icon"
+				spriteType = "GFX_icon_catholic_reform_desire"
+				position = { x = 110 y = -12 }
+				Orientation = "UPPER_LEFT"
+				hint_tag = "hint_reformdesire"
+			}
 			
+			instantTextBoxType = {
+				name = "reform_desire_value"
+				position = { x = 135 y = -5 }
+				font = "vic_18"
+				borderSize = {x = 0 y = 0}
+				text = "3,1"
+				maxWidth = 55
+				maxHeight = 25
+				Orientation = "UPPER_LEFT"
+				format = centre
+			}			
 		}
 		
 		###Religion specific datafield

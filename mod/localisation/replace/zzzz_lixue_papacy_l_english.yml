@@ -1,18 +1,0 @@
-ï»¿l_english:
- # [AI 2026-11-07] curia window + golden bulls (edicts). Provisional names.
- PAPACY_THE_HOLY_SEE:0 "g÷^"
- PAPAL_INFLUENCE:0 "Ye÷^q_ÍT"
- YEARLY_PAPAL_INFLUENCE:0 "Ïkt^Ye÷^q_ÍT"
- CURRENT_PAPAL_INFLUENCE:0 "Ye÷^q_ÍTÿ$VAL$"
- MONTHLY_PAPAL_INFLUENCE:0 "Ïkt^—_Ye÷^q_ÍT $VAL$0"
- PAPAL_INFLUENCE_NOT_ENOUGH:0 "- Ye÷^q_ÍTN³0"
- PAPACY_GOLDEN_BULLS:0 "Ï‹fN"
- PAPAL_BULL_POSSIBLE:0 "S_ÊNïS˜KNÏ‹fNÿ"
- PAPAL_BULL_EXPLANATION:0 "Ï‹fN1ug÷^˜Lˆÿ)YNqQuÿS_ÊN‡v^)]sSbk0"
- PAPAL_BULL_NOT_CURIA_CONTROLLER:0 "êS	gYe÷^§c6R€ïS˜Ï‹fN0"
- lixue_bull_bupianbuyi:0 "NOPNûy"
- lixue_bull_chunqiu:0 "uÎN%fËy"
- lixue_bull_yi:0 "uÎNf"
- lixue_bull_shu:0 "uÎNfN"
- lixue_bull_shi:0 "uÎN×‹"
- lixue_bull_li:0 "uÎN<y"

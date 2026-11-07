@@ -1,0 +1,111 @@
+country_decisions = {
+
+	# ===== 五经遵从：六选一，随时可换（不做邀请学者，直接改本国学派）=====
+	# [AI 2026-11-07] 用户 19:39：伊斯兰机制，有虔诚、有学派，但没有邀请学者，本国学派可以更改。
+	# 用法：set_religious_school = <学派 id>。学派自带的修正会跟着换（见 religions/00_religion.txt）。
+
+	lixue_school_choose_bupian = {
+		potential = {
+			religion = confucianism
+			NOT = { religious_school = { group = lixue_group school = lixue_school_bupian } }
+		}
+		allow = { always = yes }
+		effect = { set_religious_school = lixue_school_bupian }
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_school_choose_chunqiu = {
+		potential = {
+			religion = confucianism
+			NOT = { religious_school = { group = lixue_group school = lixue_school_chunqiu } }
+		}
+		allow = { always = yes }
+		effect = { set_religious_school = lixue_school_chunqiu }
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_school_choose_yi = {
+		potential = {
+			religion = confucianism
+			NOT = { religious_school = { group = lixue_group school = lixue_school_yi } }
+		}
+		allow = { always = yes }
+		effect = { set_religious_school = lixue_school_yi }
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_school_choose_shu = {
+		potential = {
+			religion = confucianism
+			NOT = { religious_school = { group = lixue_group school = lixue_school_shu } }
+		}
+		allow = { always = yes }
+		effect = { set_religious_school = lixue_school_shu }
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_school_choose_shi = {
+		potential = {
+			religion = confucianism
+			NOT = { religious_school = { group = lixue_group school = lixue_school_shi } }
+		}
+		allow = { always = yes }
+		effect = { set_religious_school = lixue_school_shi }
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_school_choose_li = {
+		potential = {
+			religion = confucianism
+			NOT = { religious_school = { group = lixue_group school = lixue_school_li } }
+		}
+		allow = { always = yes }
+		effect = { set_religious_school = lixue_school_li }
+		ai_will_do = { factor = 0 }
+	}
+
+	# ===== 理学状态：查看当前“改革呼声”（理学僵化）=====
+	# 决议文本不能带变量，只能分档显示（原版没有把数值塞进决议标题的写法）。
+	lixue_state = {
+		potential = { religion = confucianism }
+		allow = { always = yes }
+		effect = {
+			if = {
+				limit = { reform_desire = 0.75 }
+				custom_tooltip = lixue_state_band_4
+			}
+			else_if = {
+				limit = { reform_desire = 0.50 }
+				custom_tooltip = lixue_state_band_3
+			}
+			else_if = {
+				limit = { reform_desire = 0.25 }
+				custom_tooltip = lixue_state_band_2
+			}
+			else = {
+				custom_tooltip = lixue_state_band_1
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# ===== 华夷偏向：查看虔诚值落在哪一档 =====
+	lixue_huayi = {
+		potential = { religion = confucianism }
+		allow = { always = yes }
+		effect = {
+			if = {
+				limit = { piety = 0.5 }
+				custom_tooltip = lixue_huayi_high
+			}
+			else_if = {
+				limit = { piety = -0.5 }
+				custom_tooltip = lixue_huayi_low
+			}
+			else = {
+				custom_tooltip = lixue_huayi_mid
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
