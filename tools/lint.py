@@ -63,7 +63,12 @@ def main():
         raw = read(p)
         if not raw.startswith(b"\xef\xbb\xbf"):
             errors.append(f"{os.path.relpath(p, ROOT)} 缺 UTF-8 BOM（EU4 会整份忽略）")
-        text = raw.decode("utf-8-sig")
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            # 中文走三字节位图编码（0x10 + lo + hi），值不是 UTF-8。
+            # 键名仍是 ASCII，用 latin-1 逐字节读足以做键匹配，不必报错。
+            text = raw.decode("latin-1")
         for line in text.splitlines():
             m = re.match(r"\s*([A-Za-z0-9_.]+):\d*\s", line)
             if m:

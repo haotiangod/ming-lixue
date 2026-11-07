@@ -1564,6 +1564,28 @@ eastern = {
 		}
 		heretic = { TAOIST }
 		uses_harmony = yes
+
+		# ===== [AI 2026-11-07 试验] 兼容机制 =====
+		# 用户 17:07：把天主教面板与伊斯兰虔诚都抄上去试兼容，先把 Buff 用伊斯兰的。
+		#
+		# uses_church_power: 提供 aspects（信条）的点数来源，上限 200（defines MAX_CHURCH_POWER）。
+		#   天朝日不落的 yangmingism 用「uses_harmony + uses_church_power」组合并跑在 1.37，可作先例。
+		# uses_piety: -100..100 的左右轴，neg = 神秘（此处拟作「夷夏平等」）、pos = 教条（此处拟作「用夏变夷」）。
+		#   原版只给 sunni/shiite/ibadi，给儒教加是本轮要验的事。
+		# uses_harmony 暂时保留：删它会同时丢掉「和谐省份算统一、禁传教、可转文化」三件引擎行为。
+		#   若两种条同时显示太乱，再单独决定留哪个。
+		uses_church_power = yes
+		uses_piety = yes
+
+		aspects = {
+			lixue_jing_wusuopian
+			lixue_jing_yi
+			lixue_jing_shu
+			lixue_jing_shi
+			lixue_jing_li
+			lixue_jing_chunqiu
+		}
+		aspects_name = LIXUE_ASPECTS
 	}
 
 	shinto = {

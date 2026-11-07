@@ -1,0 +1,37 @@
+# 五经遵从：六种注本的永久修正
+#
+# [AI 2026-11-07 试验版] 用户 17:07：「几个 buff 后面写」——以下是占位数值，
+# 方向按 docs/spec-classics.md 的经学设计推，具体数字全部待用户拍板。
+#
+# 方向依据（spec-classics §1）：
+#   无所偏私 = 不注一经，取中庸：正统、理念
+#   易 = 变易、卜筮：稳定
+#   书 = 政事之书：治理容量
+#   诗 = 赋诗专对：威望
+#   礼 = 礼制：正统
+#   春秋 = 华夷、褒贬：外交声誉
+
+lixue_jing_wusuopian_mod = {
+	legitimacy = 0.5
+	idea_cost = -0.02
+}
+
+lixue_jing_yi_mod = {
+	stability_cost_modifier = -0.05
+}
+
+lixue_jing_shu_mod = {
+	governing_capacity = 50
+}
+
+lixue_jing_shi_mod = {
+	prestige = 0.5
+}
+
+lixue_jing_li_mod = {
+	legitimacy = 1.0
+}
+
+lixue_jing_chunqiu_mod = {
+	diplomatic_reputation = 1.0
+}

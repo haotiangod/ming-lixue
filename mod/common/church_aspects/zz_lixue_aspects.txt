@@ -1,0 +1,132 @@
+# 五经遵从：六选一（用 church aspects 承载）
+#
+# [AI 2026-11-07 试验版] 用户 17:07 指令：做一个类似学者/兼容的机制，六选一
+# （无所偏私 + 五经），“先这样做看看能不能兼容”。命名与数值全部待用户拍板。
+#
+# 机制要点：
+#   - 承载：common/church_aspects（原版天主教/圣公会的信条系统）
+#   - 点数：宗教块加 uses_church_power = yes，church power 上限 200、按 CHURCH_POWER_RATE_SCALE 增长
+#   - 六选一：每个 aspect 的 potential 都要求「尚未锁定」；
+#             买下任意一个即 set_country_flag = lixue_jing_locked，其余五个立刻从列表消失。
+#             这样「选了就不能改」不靠删除决议，而靠 potential 自然失效。
+#   - 效果：add_country_modifier duration = -1（永久），修正定义见 event_modifiers/zz_lixue_jing.txt
+#
+# 未验证（进游戏第一眼要看）：
+#   1. 儒教加了 uses_church_power 后，宗教面板是否出现「信条」按钮
+#   2. 六个 aspect 是否都能看到、都能点
+#   3. 买一个之后其余五个是否消失
+#   4. 若面板不出现 → 退回 flag + 决议方案，本文件作废
+
+lixue_jing_wusuopian = {
+	sprite = "GFX_protestant_aspects_icon"
+	cost = 100
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_jing_locked }
+	}
+	trigger = { always = yes }
+	effect = {
+		custom_tooltip = lixue_jing_wusuopian_tt
+		add_country_modifier = {
+			name = lixue_jing_wusuopian_mod
+			duration = -1
+		}
+		set_country_flag = lixue_jing_locked
+	}
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_yi = {
+	sprite = "GFX_innovativeness_aspect"
+	cost = 100
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_jing_locked }
+	}
+	trigger = { always = yes }
+	effect = {
+		custom_tooltip = lixue_jing_yi_tt
+		add_country_modifier = {
+			name = lixue_jing_yi_mod
+			duration = -1
+		}
+		set_country_flag = lixue_jing_locked
+	}
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_shu = {
+	sprite = "GFX_diplomats_of_the_reformation_aspect"
+	cost = 100
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_jing_locked }
+	}
+	trigger = { always = yes }
+	effect = {
+		custom_tooltip = lixue_jing_shu_tt
+		add_country_modifier = {
+			name = lixue_jing_shu_mod
+			duration = -1
+		}
+		set_country_flag = lixue_jing_locked
+	}
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_shi = {
+	sprite = "GFX_expel_heretics_aspect"
+	cost = 100
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_jing_locked }
+	}
+	trigger = { always = yes }
+	effect = {
+		custom_tooltip = lixue_jing_shi_tt
+		add_country_modifier = {
+			name = lixue_jing_shi_mod
+			duration = -1
+		}
+		set_country_flag = lixue_jing_locked
+	}
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_li = {
+	sprite = "GFX_anglican_aspects_icon"
+	cost = 100
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_jing_locked }
+	}
+	trigger = { always = yes }
+	effect = {
+		custom_tooltip = lixue_jing_li_tt
+		add_country_modifier = {
+			name = lixue_jing_li_mod
+			duration = -1
+		}
+		set_country_flag = lixue_jing_locked
+	}
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_chunqiu = {
+	sprite = "GFX_hussite_aspects_icon"
+	cost = 100
+	potential = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_jing_locked }
+	}
+	trigger = { always = yes }
+	effect = {
+		custom_tooltip = lixue_jing_chunqiu_tt
+		add_country_modifier = {
+			name = lixue_jing_chunqiu_mod
+			duration = -1
+		}
+		set_country_flag = lixue_jing_locked
+	}
+	ai_will_do = { factor = 1 }
+}
