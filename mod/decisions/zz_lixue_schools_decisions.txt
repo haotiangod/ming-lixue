@@ -53,8 +53,14 @@ country_decisions = {
 	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却冷却。
 	lixue_change_jing = {
 		potential = { religion = confucianism }
+		# [AI 2026-11-08] had_country_flag 的语义是「这个 flag 已存在至少 N 天」。
+		# 上一版写成 NOT = { had_country_flag ... }，等于「未满 10 年才能点」，正好反了，
+		# 满 10 年后反而不能点。改成：没这个 flag（开局）或已满 3650 天才允许。
 		allow = {
-			NOT = { had_country_flag = { flag = lixue_jing_cd days = 3650 } }
+			OR = {
+				NOT = { has_country_flag = lixue_jing_cd }
+				had_country_flag = { flag = lixue_jing_cd days = 3650 }
+			}
 		}
 		effect = {
 			country_event = { id = lixue.6 days = 0 }

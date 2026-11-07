@@ -83,6 +83,8 @@ python tools/lint.py    # 静态检查
 | `docs/spec-global.md` | **全球层缺口**：泰西、白银内流、军事征服 vs 外交交涉、统一全球后的宗教 |
 | `docs/spec-religion.md` | **宗教主线（第一优先）**：技术勘验、第 0 步验证、动工三步、待拍板问题 |
 | `docs/STYLE-TEXT.md` | **文字规范**：三档语言、明人视角、禁用词、长度上限 |
+| `docs/EVENTS.md` | **事件 ID 表**：14 个 id、触发条件、做什么、控制台测试命令 |
+| `docs/AI-ERRORS.md` | **AI 错误台账**：E01–E10 案例 + 自查清单 |
 | `docs/TEST-01.md` | **测试清单**：v0.1.3 链路验证六项，含静态检查结果 |
 | `docs/EXPERIMENT-01.md` | **试验 01**：抄天主教信条面板＋伊斯兰虔诚，六选一五经 |
 | `docs/spec-syncretism.md` | 中间与世俗的双轨机制、译经、册封、分离触发 |

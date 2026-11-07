@@ -85,6 +85,7 @@
 | 查原版数值/公式 | `eu4-numbers.md` |
 | 查能改哪些原版文件 | `eu4-interfaces.md` |
 | 避免重踩坑 | `pitfalls.md`、`experiments/log.md` |
+| 查自己的事件 ID / 控制台测试命令 | `EVENTS.md` |
 | 看 AI 犯过的错（案例+自查） | `AI-ERRORS.md` |
 | 交接给别人 | `handover.md` |
 | 装和测 | `install.md` |

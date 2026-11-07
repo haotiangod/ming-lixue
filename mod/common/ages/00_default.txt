@@ -294,7 +294,9 @@ age_of_reformation = {
 	can_start = {
 		OR = {
 			is_religion_enabled = protestant
-			is_religion_enabled = xinxue
+			# 只认心学事件置的全局 flag。
+			# 不能用 is_religion_enabled = xinxue：自定义宗教在开局就是 enabled，
+			# 1444 就会开始 119 个月的倒计时（用户 02:35 截图）。
 			has_global_flag = lixue_xinxue_appeared
 		}
 	}
