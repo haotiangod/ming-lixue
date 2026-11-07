@@ -870,45 +870,6 @@
 			# name ="harmonization_progress_frame"
 			# spriteType = "GFX_treasure_fleet_progress_frame2"
 			# position = { x= 315 y = 263 }
-			# }
-			# ===== [AI 2026-11-07] 教廷（天主教式 church power / aspects）=====
-			# 抄的是 protestant_specific_window 的四件套：背景板 + 点数 + 已解锁列表 + 打开按钮。
-			# 原版这三样只存在于 protestant / anglican / jewish 三个窗口，引擎给儒教显示的是
-			# confucianism_specific_window，里面没有这些控件，所以字段开再多也看不见。
-			# 引擎按 name 取控件、不看它在哪个 window，故把这四件套搬进本窗口。
-			# 坐标：教廷块 y=300–344；上方 y=230–289 留给虔诚条；下方 402 起是省份列表。
-			iconType = {
-				name = "protestant_aspects_frame_bg"
-				spriteType = "GFX_country_religion_view_protestant_bg"
-				position = { x = 20 y = 300 }
-			}
-
-			instantTextBoxType = {
-				name = "church_power_label"
-				position = { x = 28 y = 307 }
-				font = "vic_18"
-				borderSize = { x = 0 y = 0 }
-				maxWidth = 150
-				maxHeight = 25
-				Orientation = "UPPER_LEFT"
-				format = left
-			}
-
-			OverlappingElementsBoxType = {
-				name = "unlocked_aspects"
-				position = { x = 68 y = 314 }
-				size = { x = 260 y = 80 }
-				Orientation = "UPPER_LEFT"
-				format = left
-				spacing = 14
-			}
-
-			guiButtonType = {
-				name = "view_aspects"
-				position = { x = 26 y = 322 }
-				quadTextureSprite = "GFX_anglican_aspects_icon"
-				Orientation = "LEFT"
-			}
 
 
 			# listboxType =
@@ -1193,6 +1154,45 @@
 				quadTextureSprite ="GFX_high_piety_action"
 				Orientation = "LEFT"
 			}
+
+			# ===== [AI 2026-11-07] 教廷（天主教式 church power / aspects）=====
+			# 放在 muslim_specific_window 内：这个窗口由 uses_piety 激活，已被实证能渲染
+			# （虔诚条就是它画出来的）。放在 confucianism_specific_window 里不显示。
+			# 本窗口 position 是 (32,300)，内部坐标用相对值：y=0 即屏幕 300。
+			# 代价：伊斯兰国家也会看到这一块（教堂 power 对他们是 0，点了无反应）。
+			iconType = {
+				name = "protestant_aspects_frame_bg"
+				spriteType = "GFX_country_religion_view_protestant_bg"
+				position = { x = 0 y = 0 }
+			}
+
+			instantTextBoxType = {
+				name = "church_power_label"
+				position = { x = 8 y = 7 }
+				font = "vic_18"
+				borderSize = { x = 0 y = 0 }
+				maxWidth = 150
+				maxHeight = 25
+				Orientation = "UPPER_LEFT"
+				format = left
+			}
+
+			OverlappingElementsBoxType = {
+				name = "unlocked_aspects"
+				position = { x = 48 y = 14 }
+				size = { x = 260 y = 80 }
+				Orientation = "UPPER_LEFT"
+				format = left
+				spacing = 14
+			}
+
+			guiButtonType = {
+				name = "view_aspects"
+				position = { x = 6 y = 22 }
+				quadTextureSprite = "GFX_anglican_aspects_icon"
+				Orientation = "LEFT"
+			}
+
 			
 
 

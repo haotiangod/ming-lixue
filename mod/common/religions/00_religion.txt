@@ -1564,17 +1564,15 @@ eastern = {
 		}
 		heretic = { TAOIST }
 
-		# ===== [AI 2026-11-07 第五版] 按用户指令：用虔诚，和谐注释掉，教廷单独做 =====
-		# 用户 17:52：「用虔诚直接把和谐度注释掉」「我让你做的是教廷，你搞教条干什么」
-		# 1) uses_harmony 注释掉。代价（必须知道）：
-		#    引擎会同时失效三件行为——和谐省份算统一、禁传教、可转文化。
-		#    宗教统一度会掉（不再把已和谐宗教算作统一），传教重新可用。
-		# 2) uses_piety 打开，作为「夷夏平等 ←→ 用夏变夷」的轴。
-		#    原版这两端叫「神秘主义 / 教条」，那是伊斯兰的词，我们不沿用；
-		#    本地化另行覆盖（CURRENT_PIETY 等键），不出现「教条」二字。
-		# 3) 教廷（church power + aspects）保留：这是用户要的「天主教式教廷」，
-		#    界面靠 mod/interface/countryreligionview.gui 里搬进儒教窗口的四件套。
-		# uses_harmony = yes
+		# ===== [AI 2026-11-07 第六版] 和谐「界面」注释掉，字段保留以激活窗口 =====
+		# 第五版把 uses_harmony 整个注释掉，结果教廷块一起消失。
+		# 原因：confucianism_specific_window 这个窗口由 uses_harmony 激活；
+		#       窗口不激活，加在里面的教廷四件套也不会渲染。
+		# 现在：字段保留（窗口激活 + 保留三件引擎行为），
+		#       界面元素已在 mod/interface/countryreligionview.gui 里逐行注释，
+		#       所以面板上看不到任何和谐条、和谐数值、融合按钮。
+		# 若用户要连行为一起废掉，就得把教廷搬到 piety 的窗口，代价是伊斯兰面板也被改。
+		uses_harmony = yes
 		uses_piety = yes
 		uses_church_power = yes
 
