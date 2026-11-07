@@ -1,0 +1,77 @@
+# 五经遵从：用「个人神祇」（personal_deity）承载
+#
+# [AI 2026-11-07 试验·第二版] 第一版用 Catholic 的 aspects（信条）面板，进游戏后信条按钮没出现，
+# 且与和谐/虔诚条抢位置。改用印度教的 personal_deity：
+#   - 宗教块写 personal_deity = yes，面板下方出现一排可选「神祇」图标
+#   - 印度教同时有 karma 条 + 神祇列表（原版就这样），说明它与主机制条不是同一块位置，能共存
+#   - 天朝日不落的儒教也写了 personal_deity = yes
+#
+# 每个条目给一组**永久**修正，直接写在定义里（不需要 event_modifier）。
+# 选一个之后旧的自动移除（removed_effect），再选另一个就换掉——这是印度教换神的语义。
+# 若将来要「选了不能改」，再另加 flag 挡。
+#
+# sprite = 印度教神祇图集的帧号（1-6），现在借用，图标仍是印度神像。
+#   要换成本 mod 的图标，需要自己做 DDS 并改 gfx，等语义定了再说。
+#
+# 名称与数值全部待用户拍板。本地化键见 localisation/zz_lixue_jing_l_english.yml。
+
+lixue_jing_wusuopian = {
+	sprite = 1
+	potential = { religion = confucianism }
+	trigger = { }
+	legitimacy = 0.5
+	idea_cost = -0.02
+	effect = { }
+	removed_effect = { }
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_yi = {
+	sprite = 2
+	potential = { religion = confucianism }
+	trigger = { }
+	stability_cost_modifier = -0.05
+	effect = { }
+	removed_effect = { }
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_shu = {
+	sprite = 3
+	potential = { religion = confucianism }
+	trigger = { }
+	governing_capacity = 50
+	effect = { }
+	removed_effect = { }
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_shi = {
+	sprite = 4
+	potential = { religion = confucianism }
+	trigger = { }
+	prestige = 0.5
+	effect = { }
+	removed_effect = { }
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_li = {
+	sprite = 5
+	potential = { religion = confucianism }
+	trigger = { }
+	legitimacy = 1.0
+	effect = { }
+	removed_effect = { }
+	ai_will_do = { factor = 1 }
+}
+
+lixue_jing_chunqiu = {
+	sprite = 6
+	potential = { religion = confucianism }
+	trigger = { }
+	diplomatic_reputation = 1.0
+	effect = { }
+	removed_effect = { }
+	ai_will_do = { factor = 1 }
+}
