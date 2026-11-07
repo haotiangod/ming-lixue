@@ -21,7 +21,6 @@ country_decisions = {
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shu } } custom_tooltip = lixue_current_school_shu }
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shi } } custom_tooltip = lixue_current_school_shi }
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_li } } custom_tooltip = lixue_current_school_li }
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_yue } } custom_tooltip = lixue_current_school_yue }
 			if = { limit = { religious_school = { group = lixue_group school = lixue_school_chunqiu } } custom_tooltip = lixue_current_school_chunqiu }
 
 			if = {

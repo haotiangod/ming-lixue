@@ -2633,13 +2633,6 @@ lixue_group = {
 			picture = "GFX_icon_muslim_school_jafari"
 			legitimacy = 1.0
 		}
-		lixue_school_yue = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_shafii"
-			stability_cost_modifier = -0.05
-		}
 	}
 
 	confucianism = {

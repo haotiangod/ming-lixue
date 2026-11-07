@@ -88,6 +88,9 @@ country_event = {
 			country_event = { id = lixue.4 days = 0 }
 		}
 	}
+
+	# hidden 事件也必须有至少一个 option，否则 error.log 报 "has no options"。
+	option = { }
 }
 
 # ---------------------------------------------------------------------------
@@ -179,37 +182,50 @@ country_event = {
 
 	option = {
 		name = lixue.5.a
-		set_religious_school = lixue_school_bupian
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_bupian
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.b
-		set_religious_school = lixue_school_chunqiu
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_chunqiu
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.c
-		set_religious_school = lixue_school_yi
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_yi
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.dd
-		set_religious_school = lixue_school_shu
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_shu
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.e
-		set_religious_school = lixue_school_shi
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_shi
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.f
-		set_religious_school = lixue_school_li
-		set_country_flag = lixue_jing_chosen
-	}
-	option = {
-		name = lixue.5.g
-		set_religious_school = lixue_school_yue
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_li
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 }
@@ -226,37 +242,50 @@ country_event = {
 
 	option = {
 		name = lixue.6.a
-		set_religious_school = lixue_school_bupian
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_bupian
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.b
-		set_religious_school = lixue_school_chunqiu
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_chunqiu
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.c
-		set_religious_school = lixue_school_yi
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_yi
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.dd
-		set_religious_school = lixue_school_shu
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_shu
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.e
-		set_religious_school = lixue_school_shi
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_shi
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.f
-		set_religious_school = lixue_school_li
-		set_country_flag = lixue_jing_chosen
-	}
-	option = {
-		name = lixue.6.g
-		set_religious_school = lixue_school_yue
+		set_religious_school = {
+			group = lixue_group
+			school = lixue_school_li
+		}
 		set_country_flag = lixue_jing_chosen
 	}
 }
