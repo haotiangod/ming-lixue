@@ -93,14 +93,21 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { piety = -0.74 }
-				NOT = { had_country_flag = { flag = lixue_fuse_cd days = 1825 } }
+				# had_country_flag = 已满 N 天；冷却期满才允许再来一次。
+				OR = {
+					NOT = { has_country_flag = lixue_fuse_cd }
+					had_country_flag = { flag = lixue_fuse_cd days = 1825 }
+				}
 			}
 			country_event = { id = lixue.3 days = 0 }
 		}
 		if = {
 			limit = {
 				piety = 0.74
-				NOT = { had_country_flag = { flag = lixue_convert_cd days = 1825 } }
+				OR = {
+					NOT = { has_country_flag = lixue_convert_cd }
+					had_country_flag = { flag = lixue_convert_cd days = 1825 }
+				}
 			}
 			country_event = { id = lixue.4 days = 0 }
 		}
@@ -148,31 +155,55 @@ country_event = {
 
 	option = {
 		name = lixue.3.a
+		trigger = {
+			any_owned_province = { religion = buddhism }
+			NOT = { has_harmonized_with = buddhism }
+		}
 		add_harmonized_religion = buddhism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.b
+		trigger = {
+			any_owned_province = { religion = mahayana }
+			NOT = { has_harmonized_with = mahayana }
+		}
 		add_harmonized_religion = mahayana
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.c
+		trigger = {
+			any_owned_province = { religion = shinto }
+			NOT = { has_harmonized_with = shinto }
+		}
 		add_harmonized_religion = shinto
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.dd
+		trigger = {
+			any_owned_province = { religion = animism }
+			NOT = { has_harmonized_with = animism }
+		}
 		add_harmonized_religion = animism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.e
+		trigger = {
+			any_owned_province = { religion = hinduism }
+			NOT = { has_harmonized_with = hinduism }
+		}
 		add_harmonized_religion = hinduism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.f
+		trigger = {
+			any_owned_province = { religion = sunni }
+			NOT = { has_harmonized_with = sunni }
+		}
 		add_harmonized_religion = sunni
 		add_piety = 0.5
 	}
@@ -629,5 +660,53 @@ country_event = {
 	# 不必
 	option = {
 		name = lixue.31.b
+	}
+}
+
+# ===========================================================================
+# 华夷偏向面板（用户 02:45：点决议要看得到当前值，不只是 tooltip）
+#   虔诚就是 -100..+100 的连续拉条（内部 -1..1，乘 100 显示），
+#   四档只是这条拉条的区间，效果按档位给。
+# ===========================================================================
+country_event = {
+	id = lixue.41
+	title = lixue.41.t
+	is_triggered_only = yes
+
+	desc = {
+		trigger = { NOT = { piety = -0.74 } }
+		desc = lixue.41.d.yixia
+	}
+	desc = {
+		trigger = { NOT = { piety = -0.24 } }
+		desc = lixue.41.d.manyi
+	}
+	desc = {
+		trigger = { NOT = { piety = 0.25 } }
+		desc = lixue.41.d.youbie
+	}
+	desc = {
+		trigger = { always = yes }
+		desc = lixue.41.d.dafang
+	}
+
+	option = {
+		name = lixue.41.a
+
+		# 所尊之经
+		if = { limit = { religious_school = { group = lixue_group school = lixue_school_bupian } } custom_tooltip = lixue_current_school_bupian }
+		if = { limit = { religious_school = { group = lixue_group school = lixue_school_yi } } custom_tooltip = lixue_current_school_yi }
+		if = { limit = { religious_school = { group = lixue_group school = lixue_school_shu } } custom_tooltip = lixue_current_school_shu }
+		if = { limit = { religious_school = { group = lixue_group school = lixue_school_shi } } custom_tooltip = lixue_current_school_shi }
+		if = { limit = { religious_school = { group = lixue_group school = lixue_school_li } } custom_tooltip = lixue_current_school_li }
+		if = { limit = { religious_school = { group = lixue_group school = lixue_school_chunqiu } } custom_tooltip = lixue_current_school_chunqiu }
+
+		# 已合流之教
+		if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
+		if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
+		if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }
+		if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
+		if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
+		if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
 	}
 }

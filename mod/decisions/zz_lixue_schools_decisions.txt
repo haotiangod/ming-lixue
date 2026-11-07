@@ -16,35 +16,8 @@ country_decisions = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
 		effect = {
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_bupian } } custom_tooltip = lixue_current_school_bupian }
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_yi } } custom_tooltip = lixue_current_school_yi }
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shu } } custom_tooltip = lixue_current_school_shu }
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_shi } } custom_tooltip = lixue_current_school_shi }
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_li } } custom_tooltip = lixue_current_school_li }
-			if = { limit = { religious_school = { group = lixue_group school = lixue_school_chunqiu } } custom_tooltip = lixue_current_school_chunqiu }
-
-			if = {
-				limit = { NOT = { piety = -0.74 } }
-				custom_tooltip = lixue_huayi_state_yixia
-			}
-			else_if = {
-				limit = { NOT = { piety = -0.24 } }
-				custom_tooltip = lixue_huayi_state_manyi
-			}
-			else_if = {
-				limit = { NOT = { piety = 0.25 } }
-				custom_tooltip = lixue_huayi_state_youbie
-			}
-			else = {
-				custom_tooltip = lixue_huayi_state_dafang
-			}
-
-			if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
-			if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
-			if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }
-			if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
-			if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
-			if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
+			# 用户 02:45：点开后要能看到当前数值与档位，不要只在 tooltip 里。
+			country_event = { id = lixue.41 days = 0 }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -83,6 +56,26 @@ country_decisions = {
 		effect = {
 			add_adm_power = -50
 			change_variable = { which = lixue_gewu_count value = 5 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# ===== 4. 用夏变夷（手动转教）=====
+	# 用户 02:45：转教要有能点的入口，不能只靠年度事件。
+	# 虔诚 >= +75（华夷大防）才出现；点了弹 lixue.4，选第一项转 10 个接壤省份。
+	lixue_convert_now = {
+		potential = {
+			religion = confucianism
+			piety = 0.74
+		}
+		allow = {
+			OR = {
+				NOT = { has_country_flag = lixue_convert_cd }
+				had_country_flag = { flag = lixue_convert_cd days = 1825 }
+			}
+		}
+		effect = {
+			country_event = { id = lixue.4 days = 0 }
 		}
 		ai_will_do = { factor = 0 }
 	}

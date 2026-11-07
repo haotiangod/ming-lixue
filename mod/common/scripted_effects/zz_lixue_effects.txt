@@ -63,70 +63,100 @@ lixue_convert_neighbors = {
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			any_neighbor_province = { owner = { tag = ROOT } }
+			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
+			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
+			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
