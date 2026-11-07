@@ -1,0 +1,20 @@
+# [AI 2026-11-07] 用户 20:27：原版的和谐度奖励和惩罚我们完全不用。
+#
+# 原版这两档是引擎硬编码的：和谐值高挂 high_harmony、低挂 low_harmony
+# （原版定义见 common/static_modifiers/00_static_modifiers.txt:1797 / 1807）。
+# 脚本里没有任何地方引用它们，所以只能用同名覆盖，整块置空，让高低和谐都不给任何修正。
+#
+# 这里只负责「不让和谐值发钱发罚」；拿掉这两档不影响 harmony 字段本身，
+# 也不影响 provinces 的融合进度，因为融合走的是 harmonization_progress，不是这两档。
+#
+# 同名覆盖的做法有先例：天朝日不落（工坊 1728520255）的 CE_static_modifiers.txt
+# 重定义了 mercantilism / tropical / arctic 等原版同名键。
+#
+# 待验证：和谐值降到 50 以下时，腐败/稳定是否还按原版变动。若仍变动，
+# 说明同 key 是「合并」而不是「替换」，那就得整份复制原版文件再改。
+
+high_harmony = {
+}
+
+low_harmony = {
+}

@@ -1,16 +1,31 @@
-# 清理当前国是：移除五个永久修正 + 清空五个标记
-lixue_clear_guoshi = {
-	remove_country_modifier = lixue_guoshi_p2
-	remove_country_modifier = lixue_guoshi_p1
-	remove_country_modifier = lixue_guoshi_0
-	remove_country_modifier = lixue_guoshi_m1
-	remove_country_modifier = lixue_guoshi_m2
+# [AI 2026-11-07] A 轴改为数值驱动：lixue_huayi 0-100，四段（夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷大防）
+# 用户 20:27：四种华夷意识形态态度有不同奖励和惩罚。
+# 用数值而不是 flag，是因为用户 20:18 要求「顺着时间推演」——选遵从春秋会逐年推向华夷大防，
+# flag 只能整档跳，做不到逐年漂移。
+# 段位阈值 [AI 数值] 待调：0-24 / 25-49 / 50-74 / 75-100，开局 50（华夷有别）。
 
-	clr_country_flag = lixue_a_p2
-	clr_country_flag = lixue_a_p1
-	clr_country_flag = lixue_a_0
-	clr_country_flag = lixue_a_m1
-	clr_country_flag = lixue_a_m2
+# 按 A 轴数值刷新段位修正（互斥，同时只挂一个）
+lixue_update_huayi = {
+	remove_country_modifier = lixue_huayi_yixia
+	remove_country_modifier = lixue_huayi_manyi
+	remove_country_modifier = lixue_huayi_youbie
+	remove_country_modifier = lixue_huayi_dafang
+
+	if = {
+		limit = { check_variable = { which = lixue_huayi value = 75 } }
+		add_country_modifier = { name = lixue_huayi_dafang duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = lixue_huayi value = 50 } }
+		add_country_modifier = { name = lixue_huayi_youbie duration = -1 }
+	}
+	else_if = {
+		limit = { check_variable = { which = lixue_huayi value = 25 } }
+		add_country_modifier = { name = lixue_huayi_manyi duration = -1 }
+	}
+	else = {
+		add_country_modifier = { name = lixue_huayi_yixia duration = -1 }
+	}
 }
 
 # 按 B 轴数值刷新分档修正（互斥）
@@ -36,37 +51,4 @@ lixue_update_b_tier = {
 		limit = { check_variable = { which = lixue_yongxia value = 20 } }
 		add_country_modifier = { name = lixue_b1 duration = -1 }
 	}
-}
-
-### 五个「设定国是」原子操作 ----------------------------------------------------
-# 每个都先清空再挂一档，保证任何时刻只有一个国是在生效
-
-lixue_set_guoshi_p2 = {
-	lixue_clear_guoshi = yes
-	set_country_flag = lixue_a_p2
-	add_country_modifier = { name = lixue_guoshi_p2 duration = -1 }
-}
-
-lixue_set_guoshi_p1 = {
-	lixue_clear_guoshi = yes
-	set_country_flag = lixue_a_p1
-	add_country_modifier = { name = lixue_guoshi_p1 duration = -1 }
-}
-
-lixue_set_guoshi_0 = {
-	lixue_clear_guoshi = yes
-	set_country_flag = lixue_a_0
-	add_country_modifier = { name = lixue_guoshi_0 duration = -1 }
-}
-
-lixue_set_guoshi_m1 = {
-	lixue_clear_guoshi = yes
-	set_country_flag = lixue_a_m1
-	add_country_modifier = { name = lixue_guoshi_m1 duration = -1 }
-}
-
-lixue_set_guoshi_m2 = {
-	lixue_clear_guoshi = yes
-	set_country_flag = lixue_a_m2
-	add_country_modifier = { name = lixue_guoshi_m2 duration = -1 }
 }

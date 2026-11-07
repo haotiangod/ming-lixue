@@ -2600,6 +2600,10 @@ lixue_group = {
 		}
 		heretic = { TAOIST }
 
+		# [AI 2026-11-07] 用户 20:27：加回 harmony，只为「融合」这一件事；
+		# 和谐数值本身不显示、不给原版那两档奖惩（见 static_modifiers 覆盖文件）。
+		# 融合流程照原版：选对象 -> 逐年推进 -> 完成即视为相融。
+		uses_harmony = yes
 		uses_piety = yes
 	}
 

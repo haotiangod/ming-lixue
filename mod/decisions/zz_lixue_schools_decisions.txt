@@ -74,22 +74,38 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 华夷偏向：查看虔诚值落在哪一档 =====
+	# ===== 华夷意识形态：查看数值与当前段，并列出已融合的宗教 =====
+	# [AI 2026-11-07] 用户 20:27：不用和谐数值；融合看成相融（照原版）；
+	# 融合面板若看不到，就放到决议里查看。
+	# 数值 lixue_huayi 0-100，四段：0-24 夷夏归一 / 25-49 蛮夷有礼 / 50-74 华夷有别 / 75-100 华夷大防
 	lixue_huayi = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
 		effect = {
+			custom_tooltip = lixue_huayi_value
 			if = {
-				limit = { piety = 0.5 }
-				custom_tooltip = lixue_huayi_high
+				limit = { check_variable = { which = lixue_huayi value = 75 } }
+				custom_tooltip = lixue_huayi_state_dafang
 			}
 			else_if = {
-				limit = { piety = -0.5 }
-				custom_tooltip = lixue_huayi_low
+				limit = { check_variable = { which = lixue_huayi value = 50 } }
+				custom_tooltip = lixue_huayi_state_youbie
+			}
+			else_if = {
+				limit = { check_variable = { which = lixue_huayi value = 25 } }
+				custom_tooltip = lixue_huayi_state_manyi
 			}
 			else = {
-				custom_tooltip = lixue_huayi_mid
+				custom_tooltip = lixue_huayi_state_yixia
 			}
+
+			# 已融合（相融）的宗教：逐个判断，命中就列一条
+			if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
+			if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
+			if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }
+			if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
+			if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
+			if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
 		}
 		ai_will_do = { factor = 0 }
 	}

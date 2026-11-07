@@ -1,44 +1,34 @@
-# 国是切换决议
-# 规则：一次只能在相邻档之间移动；冷却 10 年；两端有额外门槛。
-# 两端门槛现在是临时测试条件（B 轴数值），将来由任务旗标替代 —— 见 lixue_mission_* 分支。
+# 华夷意识形态（A 轴）：玩家推拉，逐年也会自己漂（漂移在 events/zz_lixue_yearly.txt）
+# [AI 2026-11-07] 用户 20:18 / 20:27：
+#  - 意识形态是理论值，四段：夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷大防
+#  - 行为层另有：用夏变夷、夷夏归一（融合），两层分开
+#  - 规则：一次 10 点，冷却 10 年；两端有额外门槛
+# 两端门槛现在是临时条件（任务旗标），将来由任务分支给。
 
 country_decisions = {
 
-	lixue_move_hard = {
+	# 朝华夷大防推（+10）
+	lixue_huayi_hard = {
 		potential = {
 			religion = confucianism
 		}
 		allow = {
-			# 冷却十年
 			NOT = { had_country_flag = { flag = lixue_cd days = 3650 } }
-			# 已到最低档则不能再推
-			NOT = { has_country_flag = lixue_a_m2 }
-			# 进入 A-2 的额外门槛（临时：用夏变夷 B <= 20；将来换成任务旗标 lixue_mission_po_xie）
+			# 接近顶端（65 以上）需要任务旗标，否则最多推到 74
 			OR = {
-				NOT = { has_country_flag = lixue_a_m1 }
-				OR = {
-					has_country_flag = lixue_mission_po_xie
-					NOT = { check_variable = { which = lixue_yongxia value = 21 } }
-				}
+				NOT = { check_variable = { which = lixue_huayi value = 65 } }
+				has_country_flag = lixue_mission_po_xie
 			}
 		}
 		effect = {
 			if = {
-				limit = { has_country_flag = lixue_a_p2 }
-				lixue_set_guoshi_p1 = yes
+				limit = { NOT = { has_country_flag = lixue_huayi_init } }
+				set_variable = { which = lixue_huayi value = 50 }
+				set_country_flag = lixue_huayi_init
 			}
-			else_if = {
-				limit = { has_country_flag = lixue_a_p1 }
-				lixue_set_guoshi_0 = yes
-			}
-			else_if = {
-				limit = { has_country_flag = lixue_a_m1 }
-				lixue_set_guoshi_m2 = yes
-			}
-			else = {
-				# 无标记（开局）或当前 A0
-				lixue_set_guoshi_m1 = yes
-			}
+			change_variable = { which = lixue_huayi value = 10 }
+			clamp_variable = { which = lixue_huayi min = 0 max = 100 }
+			lixue_update_huayi = yes
 			set_country_flag = lixue_cd
 		}
 		ai_will_do = {
@@ -46,38 +36,28 @@ country_decisions = {
 		}
 	}
 
-	lixue_move_soft = {
+	# 朝夷夏归一拉（-10）
+	lixue_huayi_soft = {
 		potential = {
 			religion = confucianism
 		}
 		allow = {
 			NOT = { had_country_flag = { flag = lixue_cd days = 3650 } }
-			NOT = { has_country_flag = lixue_a_p2 }
-			# 进入 A+2 的额外门槛（临时：B >= 60；将来换成任务旗标 lixue_mission_yixia）
+			# 接近底端（35 以下）需要任务旗标，否则最多拉到 26
 			OR = {
-				NOT = { has_country_flag = lixue_a_p1 }
-				OR = {
-					has_country_flag = lixue_mission_yixia
-					check_variable = { which = lixue_yongxia value = 60 }
-				}
+				NOT = { check_variable = { which = lixue_huayi value = 35 } }
+				has_country_flag = lixue_mission_yixia
 			}
 		}
 		effect = {
 			if = {
-				limit = { has_country_flag = lixue_a_p1 }
-				lixue_set_guoshi_p2 = yes
+				limit = { NOT = { has_country_flag = lixue_huayi_init } }
+				set_variable = { which = lixue_huayi value = 50 }
+				set_country_flag = lixue_huayi_init
 			}
-			else_if = {
-				limit = { has_country_flag = lixue_a_m1 }
-				lixue_set_guoshi_0 = yes
-			}
-			else_if = {
-				limit = { has_country_flag = lixue_a_m2 }
-				lixue_set_guoshi_m1 = yes
-			}
-			else = {
-				lixue_set_guoshi_p1 = yes
-			}
+			change_variable = { which = lixue_huayi value = -10 }
+			clamp_variable = { which = lixue_huayi min = 0 max = 100 }
+			lixue_update_huayi = yes
 			set_country_flag = lixue_cd
 		}
 		ai_will_do = {
