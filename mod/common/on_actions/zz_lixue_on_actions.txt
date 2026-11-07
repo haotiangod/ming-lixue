@@ -4,3 +4,12 @@ on_yearly_pulse_2 = {
 		lixue.1
 	}
 }
+
+# 开局也跑一次 lixue.1：lixue_state 决议的 tooltip 直接打印变量
+# [Root.lixue_rigidity.GetValue]，wiki 明说变量未设置时该命令报错、显示为空。
+# 所以必须在玩家第一次看决议之前把初值写好，不能等第一个年度脉冲。
+on_startup = {
+	events = {
+		lixue.1
+	}
+}
