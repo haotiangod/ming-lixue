@@ -24,7 +24,7 @@ lixue_update_huayi = {
 	#   <= -60            一档 夷夏归一
 	#   -60 .. -20        二档 蛮夷有礼
 	#   -20 ..  20        三档 华夷有别（基准，只给外交奖励）
-	#    20 ..  60        四档（名字待定）
+	#    20 ..  60        四档 华夷之防
 	#   >=  60            五档 华夷大防
 	if = {
 		limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
