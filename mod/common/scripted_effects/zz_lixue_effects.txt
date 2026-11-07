@@ -17,19 +17,30 @@ lixue_update_huayi = {
 	remove_country_modifier = lixue_huayi_yixia
 	remove_country_modifier = lixue_huayi_manyi
 	remove_country_modifier = lixue_huayi_youbie
+	remove_country_modifier = lixue_huayi_tier4
 	remove_country_modifier = lixue_huayi_dafang
 
+	# 用户 03:00：五档，每 40 点一档。
+	#   <= -60            一档 夷夏归一
+	#   -60 .. -20        二档 蛮夷有礼
+	#   -20 ..  20        三档 华夷有别（基准，只给外交奖励）
+	#    20 ..  60        四档（名字待定）
+	#   >=  60            五档 华夷大防
 	if = {
-		limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
 		add_country_modifier = { name = lixue_huayi_yixia duration = -1 }
 	}
 	else_if = {
-		limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
 		add_country_modifier = { name = lixue_huayi_manyi duration = -1 }
 	}
 	else_if = {
-		limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
 		add_country_modifier = { name = lixue_huayi_youbie duration = -1 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+		add_country_modifier = { name = lixue_huayi_tier4 duration = -1 }
 	}
 	else = {
 		add_country_modifier = { name = lixue_huayi_dafang duration = -1 }
@@ -61,109 +72,61 @@ lixue_update_b_tier = {
 	}
 }
 
-# 用夏变夷（占位）：把 10 个「接壤本国、且非国教」的省份转为本教。
-# [AI 2026-11-07] 用户要求「300 发展度，按华夷大防程度，优先接壤」。
-# 精确按发展度累计需要循环计数，脚本做不到逐点扣；先按「接壤 + 非本教」转 10 个，
-# 数量是 [AI 数值] 占位，以后按段位给不同次数。
-lixue_convert_neighbors = {
+# 用夏变夷：按意识形态档位决定转几个接壤省份（用户 03:00）
+#   一档 <= -60   禁止传教，不转
+#   二档 -60..-20 转 2 个
+#   三档 -20..20  转 4 个（基准，无额外奖励）
+#   四档  20..60  转 6 个
+#   五档 >= 60    转 10 个
+# [AI 数值] 先跑通；以后按「发展度额度」细算，脚本无法累计发展度，只能按次数近似。
+lixue_convert_one = {
 	random_owned_province = {
 		limit = {
 			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
-			any_neighbor_province = { owned_by = root }
-		}
-		change_religion = confucianism
-	}
-	random_owned_province = {
-		limit = {
-			NOT = { religion = confucianism }
-			# owned_by = root 是原版在省份 scope 判「邻省属本国」的标准写法
-			# （common/scripted_effects/01_scripted_effects_for_estates.txt:3313）。
-			# 原来写 owner = { tag = ROOT }，语义绕且不可靠。
+			# owned_by = root 是省份 scope 判「邻省属本国」的原版写法。
 			any_neighbor_province = { owned_by = root }
 		}
 		change_religion = confucianism
 	}
 }
+
+lixue_convert_tier = {
+	if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+		# 一档：夷夏归一，禁传教
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+	}
+	else = {
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+		lixue_convert_one = yes
+	}
+}
+

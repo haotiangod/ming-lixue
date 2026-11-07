@@ -28,8 +28,21 @@ lixue_huayi_manyi = {
 
 ### 三、华夷有别（开局）----------------------------------------------------------
 # 不加实质修正，只留一个极小的标记，让修正列表里能看到当前状态。
+# 用户 03:00：-20..+20 是基准档，不给融合速度、不给转教奖励，只给外交类奖励。
 lixue_huayi_youbie = {
 	stability_cost_modifier = -0.01
+	diplomatic_reputation = 1
+	advisor_cost = -0.05
+	improve_relations_power = 0.1
+}
+
+### 四档【名字待用户定】--------------------------------------------------------
+# +20..+60，介于华夷有别与华夷大防之间。[AI 数值]
+lixue_huayi_tier4 = {
+	tolerance_heretic = -2
+	tolerance_heathen = -1
+	harmonization_speed = -0.25
+	diplomatic_reputation = -1
 }
 
 ### 四、华夷大防（最排他）--------------------------------------------------------
