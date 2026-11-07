@@ -91,22 +91,6 @@ country_event = {
 }
 
 # ---------------------------------------------------------------------------
-# 调试用：控制台输入 event lixue.2 后，决议列表里会出现「调试：用夏变夷 +10」
-# 正式发布前删掉本事件和对应决议即可（两处都标了 DEBUG）
-# ---------------------------------------------------------------------------
-country_event = {
-	id = lixue.2
-	title = lixue.2.t
-	desc = lixue.2.d
-	hidden = yes
-	is_triggered_only = yes
-
-	immediate = {
-		set_country_flag = lixue_debug_mode
-	}
-}
-
-# ---------------------------------------------------------------------------
 # 虔诚低端（<= -75）：夷夏归一 —— 择一教相融
 # [AI 2026-11-07] 用户 20:54：这个按钮的效果要改成融合宗教。
 # 原版这里是「得人力 + 虔诚 +50」，人力已在 defines 里清零；
@@ -221,6 +205,58 @@ country_event = {
 	option = {
 		name = lixue.5.f
 		set_religious_school = lixue_school_li
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.5.g
+		set_religious_school = lixue_school_yue
+		set_country_flag = lixue_jing_chosen
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 改定经学（用户 21:21：像帝国风云那样可以转换学派）
+# 由决议 lixue_change_jing 触发，十年冷却。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue.6
+	title = lixue.6.t
+	desc = lixue.6.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.6.a
+		set_religious_school = lixue_school_bupian
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.6.b
+		set_religious_school = lixue_school_chunqiu
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.6.c
+		set_religious_school = lixue_school_yi
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.6.dd
+		set_religious_school = lixue_school_shu
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.6.e
+		set_religious_school = lixue_school_shi
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.6.f
+		set_religious_school = lixue_school_li
+		set_country_flag = lixue_jing_chosen
+	}
+	option = {
+		name = lixue.6.g
+		set_religious_school = lixue_school_yue
 		set_country_flag = lixue_jing_chosen
 	}
 }

@@ -1,7 +1,0 @@
-ï»¿l_english:
- # [AI 2026-11-07] This file kept only the debug decision text.
- # Religion rename lives in replace/zzzz_lixue_override_l_english.yml.
- # Old state-doctrine / assimilation / yearly-event keys were removed: they are dead
- # or duplicated in zz_lixue_schools_l_english.yml (lint reported duplicate keys).
- lixue_debug_bump_b_title:0 "ŒÕ‹ÿ(uYØS7Y +10"
- lixue_debug_bump_b_desc:0 "ÅNŒÕ‹(u0Šb(uYØS7Ype<P +10 v^7R°eRch0"
