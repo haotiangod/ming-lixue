@@ -1566,112 +1566,14 @@ eastern = {
 		heretic = { TAOIST }
 
 		# ===== 教廷（原版 papacy / 天主教廷机制）=====
-		# [AI 2026-11-07] 用户 18:19 指令：要天主教廷那一套，右下角教廷按钮，
-		# 六经（或不遵从）用教廷行动解决。写法照 帝国风云 chinese_religion 的 papacy 块。
-		# papal_tag = MNG：大明自己就是教廷所在，玩家本人可执行下列行动。
-		# 数值（cost / papal_influence / election_cost）全部待定，先保证能看见、能点。
+		# [AI 2026-11-07] 用户 18:41：五经遵从改由「金玺诏书」承载（教廷窗口里的“诏书”面板），
+		# 花费写 0，见 common/golden_bulls/00_golden_bulls.txt 与 common/defines/zz_lixue_defines.lua。
+		# 这里只留教廷本体（座位、tag），不再放教廷行动——否则同一个六选一会出现两套入口。
+		# papal_tag = MNG：大明即教廷所在，实测大明在“在职的枢机”表里几率为 100%。
 		papacy = {
 			papal_tag = MNG
 			election_cost = 5
 			seat_of_papacy = 1821		# 应天，1444 大明清都
-
-			# --- 五经遵从：颁布其一，其余五项即从教廷消失 ---
-			lixue_jing_wusuopian = {
-				cost = 50
-				potential = {
-					religion = confucianism
-					NOT = { has_country_flag = lixue_jing_locked }
-				}
-				allow = { always = yes }
-				effect = {
-					add_country_modifier = {
-						name = lixue_jing_wusuopian_mod
-						duration = -1
-					}
-					set_country_flag = lixue_jing_locked
-				}
-				ai_will_do = { factor = 1 }
-			}
-			lixue_jing_yi = {
-				cost = 50
-				potential = {
-					religion = confucianism
-					NOT = { has_country_flag = lixue_jing_locked }
-				}
-				allow = { always = yes }
-				effect = {
-					add_country_modifier = {
-						name = lixue_jing_yi_mod
-						duration = -1
-					}
-					set_country_flag = lixue_jing_locked
-				}
-				ai_will_do = { factor = 1 }
-			}
-			lixue_jing_shu = {
-				cost = 50
-				potential = {
-					religion = confucianism
-					NOT = { has_country_flag = lixue_jing_locked }
-				}
-				allow = { always = yes }
-				effect = {
-					add_country_modifier = {
-						name = lixue_jing_shu_mod
-						duration = -1
-					}
-					set_country_flag = lixue_jing_locked
-				}
-				ai_will_do = { factor = 1 }
-			}
-			lixue_jing_shi = {
-				cost = 50
-				potential = {
-					religion = confucianism
-					NOT = { has_country_flag = lixue_jing_locked }
-				}
-				allow = { always = yes }
-				effect = {
-					add_country_modifier = {
-						name = lixue_jing_shi_mod
-						duration = -1
-					}
-					set_country_flag = lixue_jing_locked
-				}
-				ai_will_do = { factor = 1 }
-			}
-			lixue_jing_li = {
-				cost = 50
-				potential = {
-					religion = confucianism
-					NOT = { has_country_flag = lixue_jing_locked }
-				}
-				allow = { always = yes }
-				effect = {
-					add_country_modifier = {
-						name = lixue_jing_li_mod
-						duration = -1
-					}
-					set_country_flag = lixue_jing_locked
-				}
-				ai_will_do = { factor = 1 }
-			}
-			lixue_jing_chunqiu = {
-				cost = 50
-				potential = {
-					religion = confucianism
-					NOT = { has_country_flag = lixue_jing_locked }
-				}
-				allow = { always = yes }
-				effect = {
-					add_country_modifier = {
-						name = lixue_jing_chunqiu_mod
-						duration = -1
-					}
-					set_country_flag = lixue_jing_locked
-				}
-				ai_will_do = { factor = 1 }
-			}
 		}
 
 		uses_piety = yes

@@ -1,0 +1,246 @@
+# 金玺诏书（教廷“颁布诏书”）—— 理学版
+#
+# [AI 2026-11-07] 用户 18:41 指令：沿用天主教廷的“金玺诏书”面板解决五经遵从；
+#   花费写 0（见 common/defines/zz_lixue_defines.lua）；
+#   六条为：不偏不移、遵从春秋、……（用户给了前两条，其余按同一句式补齐，命名待定）。
+#
+# 结构照抄原版 common/golden_bulls/00_golden_bulls.txt：
+#   本文件与原版同名 → 整份替换，所以原版六条必须原样搬过来（只加 potential 闸门）。
+#   原版六条 potential 加 NOT = { religion = confucianism }，避免理学国家看到天主教诏书；
+#   我们的六条 potential = religion = confucianism，避免天主教看到。
+#
+# 修正值照 common/event_modifiers/zz_lixue_jing.txt 的六组（同一套 [AI 数值]）。
+# 未验证：金玺诏书是否允许多次改选；若可改选，“选了不能改”要靠别的机制兜。
+
+######################## 原版六条（加闸门） ########################
+
+illius_qui_se_pro_divini = {
+    mechanics = {
+        crusades_after_age_limit
+    }
+	modifier = {
+		ae_impact = -0.1
+	}
+	potential = {
+		NOT = { religion = confucianism }
+	}
+    trigger = {
+        is_papal_controller = yes
+		NOT = { 
+			OR = {
+				current_age = age_of_discovery
+				current_age = age_of_reformation
+			}
+		}
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+apostolicae_servitutis = {
+    modifier = {
+        curia_powers_cost = -0.5
+    }
+	potential = {
+		NOT = { religion = confucianism }
+	}
+    trigger = {
+        is_papal_controller = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+praeclara_carissimi = {
+    modifier = {
+		tolerance_heathen = 2
+        development_cost = -0.05
+    }
+	potential = {
+		NOT = { religion = confucianism }
+	}
+    trigger = {
+        is_papal_controller = yes
+    }
+    ai_will_do = {
+        factor = 2
+    }
+}
+
+immensa_aeterni_dei = {
+    modifier = {
+        embracement_cost = -0.1
+        global_institution_spread = 0.25
+    }
+    mechanics = {
+        cardinals_spread_institution
+    }
+	potential = {
+		NOT = { religion = confucianism }
+	}
+    trigger = {
+        is_papal_controller = yes
+    }
+    ai_will_do = {
+        factor = 0
+        modifier = {
+            factor = 5
+            is_lacking_institutions = yes
+        }
+    }
+}
+
+libertas_ecclesiae = {
+    modifier = {
+        imperial_authority = 0.2
+		imperial_reform_catholic_approval = 5
+    }
+	potential = {
+		NOT = { religion = confucianism }
+	}
+    trigger = {
+        is_papal_controller = yes
+        is_emperor = yes
+    	hre_religion = catholic
+        hre_religion_locked = yes
+    }
+    ai_will_do = {
+        factor = 0
+        modifier = {
+            factor = 6
+            is_emperor = yes
+            hre_religion = catholic
+            hre_religion_locked = yes
+        }
+    }
+}
+
+dei_gratia_rex = {
+    modifier = {
+        yearly_absolutism = +0.5
+        unrest_catholic_provinces = -2
+        drill_decay_modifier = -0.25
+    }
+	potential = {
+		NOT = { religion = confucianism }
+	}
+    trigger = {
+        is_papal_controller = yes
+    }
+    ai_will_do = {
+        factor = 1
+        modifier = {
+            factor = 1
+            average_unrest = 2
+        }
+        modifier = {
+            factor = 1
+            average_unrest = 4
+        }
+        modifier = {
+            factor = 1
+            average_unrest = 6
+        }
+    }
+}
+
+######################## 理学六条 ########################
+
+# 1 不偏不移：不专主一经，兼采五经
+lixue_bull_bupianbuyi = {
+    modifier = {
+        legitimacy = 0.5
+        idea_cost = -0.02
+    }
+	potential = {
+		religion = confucianism
+	}
+    trigger = {
+        always = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+# 2 遵从春秋：正名分，谨华夷之辨
+lixue_bull_chunqiu = {
+    modifier = {
+        diplomatic_reputation = 1.0
+    }
+	potential = {
+		religion = confucianism
+	}
+    trigger = {
+        always = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+# 3 遵从易：知进退存亡
+lixue_bull_yi = {
+    modifier = {
+        stability_cost_modifier = -0.05
+    }
+	potential = {
+		religion = confucianism
+	}
+    trigger = {
+        always = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+# 4 遵从书：政事之书
+lixue_bull_shu = {
+    modifier = {
+        governing_capacity = 50
+    }
+	potential = {
+		religion = confucianism
+	}
+    trigger = {
+        always = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+# 5 遵从诗：赋诗专对
+lixue_bull_shi = {
+    modifier = {
+        prestige = 0.5
+    }
+	potential = {
+		religion = confucianism
+	}
+    trigger = {
+        always = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+# 6 遵从礼：礼者天地之序
+lixue_bull_li = {
+    modifier = {
+        legitimacy = 1.0
+    }
+	potential = {
+		religion = confucianism
+	}
+    trigger = {
+        always = yes
+    }
+    ai_will_do = {
+        factor = 0
+    }
+}
