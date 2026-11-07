@@ -22,6 +22,7 @@
 | **议会法案** `unlock_issue` | 奖励"多一个可选法案" | 英国 19 次 | 低，但只对议会制国家有意义 |
 | **任务分支** `enable_branching_mission_review` | 让玩家在界面上选分支 | 奥斯曼（教条/神秘）、奥地利（HRE/德意志）、拜占庭（军区） | 高。要吃 `02_scripted_effects_preview_missions.txt` 等 3357 行框架 |
 | **决议做分支**（2 决议 + 1 事件 + 4 效果 + flag） | 同样能"预览 + 确认 + 锁死"，但走决议面板 | 经纬万邦 4 个家族（council/economy/frontier/ocean） | 每个分支点约 220 行，**不碰原版**；代价是多两步操作。详见 `decision-branch.md` |
+| **决议收束／展开**（1 条开关决议 + flag，其余决议 `potential` 判 flag） | 控制决议面板显示多少条，可做多层树 | Advanced Automation XY（873→21）、Automation（14 文件一个闸）、女仆之国（72 条 major + 上色） | 极低，每条只多一行 `potential`。**原版无决议分类**，1.37.5 只此一法。详见 `decision-collapse.md` |
 | **flag 三态**：`a` / `b` / `pending` 三个同位置 series | 同类分支，但无界面 | 经纬万邦（`cc_ming_council_a/b/pending`） | 低。零框架，纯 `potential` 判断 |
 | **事件** | 一次性选择、一次性奖励、一次性代价 | 各家通用；奥地利 `hab_von_raab`（二选一，都疼） | 低。最灵活，但玩家容易略过 |
 | **学派间好感** `set_school_opinion` | 让"学派"之间有敌友关系 | 帝国风云（考工学派开局被所有苏非厌恶） | 中。要有学派体系才谈得上 |

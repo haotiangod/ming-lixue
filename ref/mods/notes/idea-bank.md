@@ -44,6 +44,9 @@
 | M16 | **用 disaster 解锁任务组**（`has_country_flag = tur_unlocked_disaster_missions`） | 奥斯曼停滞线 | "帝国会烂"也能做成任务 |
 | M17 | **用决议做分支**：review 决议开事件 → 预览（只设 preview flag）→ confirm 决议锁死（real flag）。锁死靠 `limit`，不靠删决议 | 经纬万邦 4 个家族 | **不碰原版 3357 行框架**，每点约 220 行；代价是多两步操作。详见 `decision-branch.md` |
 | M18 | **pending 占位任务**：未选分支时，那几格放"先去定分支"的假任务（`always = no`），选完才换成真任务 | 经纬万邦 | 面板不会塌，玩家知道这里有事要办 |
+| M19 | **决议收束成树**：总目录（唯一 `major`）→ 分类目录 → 功能开关，每层一条 switch 决议切自己的 flag，下层 `potential` 叠上层 flag。873 条收成 21 条 | Advanced Automation XY | 面板不被淹没，且收束比可到 1:40。详见 `decision-collapse.md` |
+| M20 | **两条镜像决议做显示总闸**（「收起全部」/「展开全部」互为 `potential`），永远只有一条可见，省掉 if/else 的歧义 | Automatic Operation | 卡片标题本身就是状态，玩家不用点开会错 |
+| M21 | **`color = { r g b }` 给决议上色分组**，同色同类 | 女仆之国（原版阶层行动也用） | 条目只是"多"而不"乱"时，上色比折叠省操作 |
 
 ## 3 我读到的"没说出口"的三条（`[AI]` 观察，不是别人的创意）
 
