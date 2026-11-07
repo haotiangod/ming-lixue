@@ -98,9 +98,9 @@
  lixue_li_zai_hefang:0 "t(WUO¹e"
  lixue_li_zai_hefang_disaster:0 "t(WUO¹e"
  lixue_li_zai_hefang_desc:0 ",ggtfRß`ŒÃV'`ÿNYBlø‹‹Nir0ëXº‹åeVÿºNÃVåe»y0"
- lixue.10.t:0 "t(WUO¹e"
- lixue.10.d:0 "TSåeñmÿëX—gß`ŒÃV'`ÿNYBlø‹‹Nir0bŒÃVsStÿNGPYBlÿbŒSVÔèluÿåNÏu:N­e0g÷^S‰RNbÎNÿ"
- lixue.10.a:0 "ÃVsSt"
+ lixue.10.t:0 "ÃVfR"
+ lixue.10.d:0 "ëX—gENðVŽN­‹Â‹ÿýV	g!P0ÃVsSt0wÿŒtN(W‹Nirw(W>TÃVÿNGPYBl0vQô‹Žrfôv*bÿfRwÕ6qÎNKN0"
+ lixue.10.a:0 "vQô‹ïSLˆ"
  lixue.10.b:0 "ÔŽNèlu"
  lixue.10.c:0 "<hirôåw"
  lixue.11.t:0 "ëX—gKN‰N"
@@ -114,10 +114,25 @@
  lixue.20.d:0 "ÃVfRâeLˆASt^ÿëX	gÔw»lÏuw0vQô‹åN­‹Â‹:NHQÿŒNû‹fNRtàe1uf0"
  lixue.20.a:0 "ÎNÏufR"
  lixue.20.b:0 "ÍNINÃVfR"
- lixue.21.t:0 "…QY|QY"
- lixue.21.d:0 "âe<hiråNwzvQtÿYÍS«ŽåNKSvQÃV0…QY2N—Vÿ,ggKNfRêbN¶R0"
+ lixue.21.t:0 "<hirKNfR"
+ lixue.21.d:0 ",ggâe‹TºNžRKm‹NirÿïyS	g—V0ëX	gNåN<hir:NfRwÿŒt(W‹NirÿïSŒšwåw0"
  lixue.21.a:0 "u„U"
  lixue.30.t:0 "<hirKN®‹"
  lixue.30.d:0 "	gŠÿt(W‹NirÿSVžRKmåNBlKN0¦N	gŠÿt(WÃVÿBlø‹Yw^—=f0"
  lixue.30.a:0 "‹TºNžRKm"
  lixue.30.b:0 "ÍNåNÏuIN:NHQ"
+
+ # ---------- li zai he fang rewrite ----------
+ lixue.2.t:0 "S¡‹"
+ lixue.2.d:0 "S¡‹0"
+ lixue.12.t:0 "t(WUO¹e"
+ lixue.12.d:0 "ÃVfRâeLˆÿëX—gRËz0bŒÃVsS=ftÿNÅVBlø‹YÿbŒSVÔèluÿåNÏu:N­eÿ¦N	gŠt(W‹NirÿSVžRKmåNBlKNw0g÷^S‰RNbÎNÿ"
+ lixue.12.a:0 "ÃVsSt"
+ lixue.12.b:0 "ÔŽNèlu"
+ lixue.12.c:0 "<hirôåw"
+ lixue.31.t:0 "SÕ‹"
+ lixue.31.d:0 "	gÛŠwÿÐgirKNtÿïSÕ‹wŒšKN0"
+ lixue.31.a:0 "Õ‹KN"
+ lixue.31.b:0 "NÅV"
+ lixue_gewu_expand_title:0 " R:VTY¢c0t"
+ lixue_gewu_expand_desc:0 "‹TºNžRKm‹NirÿåNBlvQt0wLˆ?e¹ppe”NASÿ—V<hirKNïy0ÃVfRâewÿëXËY¯wÎN‹NŽNdk0"

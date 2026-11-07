@@ -62,4 +62,22 @@ country_decisions = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	# ===== 4. 加强向外探索 =====
+	# 用户 22:18：心学出现正因为「不向外」，所以此时才做得了这个决议，
+	# 也是格物学（先向外探索到域值才出现）的唯一稳定来源。
+	# [AI 数值] 每次 +5 格物、耗 50 行政点，待调。
+	lixue_gewu_expand = {
+		potential = {
+			religion = confucianism
+			has_country_flag = lixue_xinxue_active
+			NOT = { has_country_flag = lixue_gewuxue }
+		}
+		allow = { always = yes }
+		effect = {
+			add_adm_power = -50
+			change_variable = { which = lixue_gewu_count value = 5 }
+		}
+		ai_will_do = { factor = 0 }
+	}
 }

@@ -51,9 +51,10 @@ country_event = {
 		else = {
 			change_variable = { which = lixue_rigidity value = 1 }
 		}
+		# 用户 22:18：上限放到 120。100 起每月随机概率触发心学，120 必定触发。
 		if = {
-			limit = { check_variable = { which = lixue_rigidity value = 100 } }
-			set_variable = { which = lixue_rigidity value = 100 }
+			limit = { check_variable = { which = lixue_rigidity value = 120 } }
+			set_variable = { which = lixue_rigidity value = 120 }
 		}
 
 		# --- 意识形态漂移：遵春秋者逐年向华夷大防（用户 20:18）---
@@ -111,23 +112,13 @@ country_event = {
 			75 = { }
 		}
 
-		# --- 心学出现满十年：经学登场（用户 22:08：类似原版改革宗）---
+		# --- 格物学：格物积累到阈值才出现（用户 22:18：必须先向外探索到域值）---
+		# [AI 数值] 阈值 20，待调。
 		if = {
 			limit = {
-				has_country_flag = lixue_xinxue
-				NOT = { has_country_flag = lixue_jingxue_offered }
-				had_country_flag = { flag = lixue_xinxue days = 3650 }
-			}
-			country_event = { id = lixue.20 days = 0 }
-			set_country_flag = lixue_jingxue_offered
-		}
-
-		# --- 格物累计够了：内外都有，跳过心学（用户 22:08 说的「阀」）---
-		# [AI 数值] 门槛 5 次，待调。
-		if = {
-			limit = {
-				NOT = { has_country_flag = lixue_neiwai }
-				check_variable = { which = lixue_gewu_count value = 5 }
+				NOT = { has_country_flag = lixue_gewuxue }
+				NOT = { has_country_flag = lixue_li_resolved }
+				check_variable = { which = lixue_gewu_count value = 20 }
 			}
 			country_event = { id = lixue.21 days = 0 }
 		}
@@ -347,34 +338,10 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
-	# 心学：向内到极致
+	# 心学出现本身不是灾难，只是向内走到头的必然结果（用户 22:18）。
 	option = {
 		name = lixue.10.a
-		set_country_flag = lixue_xinxue
-		set_country_flag = lixue_li_resolved
-	}
-
-	# 经学：回到注疏
-	option = {
-		name = lixue.10.b
-		set_country_flag = lixue_jingxue
-		set_country_flag = lixue_li_resolved
-	}
-
-	# 格物致知：只有统治者或顾问有实业家一类特质才出现
-	option = {
-		name = lixue.10.c
-		trigger = {
-			OR = {
-				ruler_has_personality = entrepreneur_personality
-				advisor = natural_scientist
-				advisor = master_of_mint
-				advisor = trader
-				advisor = navigator
-			}
-		}
-		set_country_flag = lixue_gewu
-		set_country_flag = lixue_li_resolved
+		set_country_flag = lixue_xinxue_active
 	}
 }
 
@@ -425,18 +392,31 @@ country_event = {
 	title = lixue.20.t
 	desc = lixue.20.d
 	picture = MYSTIC_IN_PRAYER_eventPicture
-	is_triggered_only = yes
 
-	# 改宗经学
+	# 用户 22:18：心学出现后，经学以 MTTH 读条方式出现（类似原版改革宗）。
+	# [AI 数值] 平均 120 个月，待调。
+	trigger = {
+		has_country_flag = lixue_xinxue_active
+		NOT = { has_country_flag = lixue_jingxue }
+		NOT = { has_country_flag = lixue_gewuxue }
+		NOT = { has_country_flag = lixue_jingxue_offered }
+	}
+
+	mean_time_to_happen = {
+		months = 120
+	}
+
+	# 从经学
 	option = {
 		name = lixue.20.a
 		set_country_flag = lixue_jingxue
-		clr_country_flag = lixue_xinxue
+		set_country_flag = lixue_jingxue_offered
 	}
 
 	# 仍主心学
 	option = {
 		name = lixue.20.b
+		set_country_flag = lixue_jingxue_offered
 	}
 }
 
@@ -450,10 +430,10 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
+	# 用户 22:18：格物学必须先「向外探索」攒够才算出现。
 	option = {
 		name = lixue.21.a
-		set_country_flag = lixue_neiwai
-		set_country_flag = lixue_li_resolved
+		set_country_flag = lixue_gewuxue
 	}
 }
 
@@ -481,5 +461,119 @@ country_event = {
 	option = {
 		name = lixue.30.b
 		change_variable = { which = lixue_rigidity value = 2 }
+	}
+}
+
+# ===========================================================================
+# 每月：心学是否出现（用户 22:18）
+#   僵化 100 起，每月随机概率；120 一定触发。
+#   触发的是「心学出现」，不是灾难。
+# ===========================================================================
+country_event = {
+	id = lixue.2
+	title = lixue.2.t
+	desc = lixue.2.d
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = { religion = confucianism }
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = lixue_xinxue_active }
+				check_variable = { which = lixue_rigidity value = 120 }
+			}
+			country_event = { id = lixue.10 days = 0 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = lixue_xinxue_active }
+				check_variable = { which = lixue_rigidity value = 100 }
+			}
+			# [AI 数值] 2% / 月，约合平均 4 年；待调。
+			random_list = {
+				2 = { country_event = { id = lixue.10 days = 0 } }
+				98 = { }
+			}
+		}
+	}
+
+	option = { }
+}
+
+# ===========================================================================
+# 理在何方（灾难开始时的三选一，用户 22:18）
+#   心学广泛传播之后才谈这个；心学出现本身不算灾难。
+# ===========================================================================
+country_event = {
+	id = lixue.12
+	title = lixue.12.t
+	desc = lixue.12.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+	is_triggered_only = yes
+
+	# 心即理：向内到底
+	option = {
+		name = lixue.12.a
+		set_country_flag = lixue_xinxue
+		set_country_flag = lixue_li_resolved
+	}
+
+	# 返于注疏
+	option = {
+		name = lixue.12.b
+		set_country_flag = lixue_jingxue
+		set_country_flag = lixue_li_resolved
+	}
+
+	# 格物致知：格物学已成，或统治者／顾问有实业家一类特质
+	option = {
+		name = lixue.12.c
+		trigger = {
+			OR = {
+				has_country_flag = lixue_gewuxue
+				ruler_has_personality = entrepreneur_personality
+				advisor = natural_scientist
+				advisor = master_of_mint
+				advisor = trader
+				advisor = navigator
+			}
+		}
+		set_country_flag = lixue_gewuxue
+		set_country_flag = lixue_li_resolved
+	}
+}
+
+# ===========================================================================
+# 心学出现前：格物的零星积累（用户 22:18）
+#   「心学启用前只有零星 mtth 获得格物积累，心学后才能通过决议获得」
+# ===========================================================================
+country_event = {
+	id = lixue.31
+	title = lixue.31.t
+	desc = lixue.31.d
+	picture = MYSTIC_IN_PRAYER_eventPicture
+
+	trigger = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_xinxue_active }
+		NOT = { has_country_flag = lixue_gewuxue }
+	}
+
+	# [AI 数值] 平均 60 个月一次，待调。
+	mean_time_to_happen = {
+		months = 60
+	}
+
+	# 命人试其法
+	option = {
+		name = lixue.31.a
+		change_variable = { which = lixue_gewu_count value = 1 }
+	}
+
+	# 不必
+	option = {
+		name = lixue.31.b
 	}
 }
