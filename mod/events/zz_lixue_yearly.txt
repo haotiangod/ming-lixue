@@ -22,23 +22,28 @@ country_event = {
 		}
 
 		# --- 初始化 B 轴变量 ---
+		# check_variable = { which = X value = 0 } 的语义是「X >= 0」，变量未设置时也按 0 算，
+		# 所以 limit = { NOT = { check_variable ... } } 永远不成立 —— 这三个变量从来没初始化过，
+		# 面板里 [Root.lixue_yishi.GetValue] 因此显示为空（用户 03:14 截图）。
+		# 改用国家 flag 记「已初始化」。
 		if = {
-			limit = {
-				NOT = { check_variable = { which = lixue_yongxia value = 0 } }
-			}
+			limit = { NOT = { has_country_flag = lixue_yongxia_init } }
 			set_variable = { which = lixue_yongxia value = 0 }
+			set_country_flag = lixue_yongxia_init
 		}
 
-		# --- 初始化意识形态层（用户 02:52：-100..100，只用来算时间）---
+		# --- 初始化意识形态层 ---
 		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 0 } } }
+			limit = { NOT = { has_country_flag = lixue_yishi_init } }
 			set_variable = { which = lixue_yishi value = 0 }
+			set_country_flag = lixue_yishi_init
 		}
 
-		# --- 初始化「格物」计数（用户 22:08 说的阀）---
+		# --- 初始化「格物」计数 ---
 		if = {
-			limit = { NOT = { check_variable = { which = lixue_gewu_count value = 0 } } }
+			limit = { NOT = { has_country_flag = lixue_gewu_init } }
 			set_variable = { which = lixue_gewu_count value = 0 }
+			set_country_flag = lixue_gewu_init
 		}
 
 		# --- 理学僵化：0-100 ---
@@ -129,12 +134,7 @@ country_event = {
 			country_event = { id = lixue.4 days = 0 }
 		}
 
-		# --- 逐年：格物之议（用户 22:08：随机事件谈「是否格物、适当探索」，会延缓危机）---
-		# [AI 数值] 25% 概率，待调。
-		random_list = {
-			25 = { country_event = { id = lixue.30 days = 0 } }
-			75 = { }
-		}
+		# 格物之议不在这里掷骰：它是独立的 MTTH 事件（见 lixue.30），开局不乱弹（用户 03:14）。
 
 		# --- 格物学：格物积累到阈值才出现（用户 22:18：必须先向外探索到域值）---
 		# [AI 数值] 阈值 20，待调。
@@ -155,8 +155,9 @@ country_event = {
 # ---------------------------------------------------------------------------
 # 虔诚低端（<= -75）：夷夏归一 —— 择一教相融
 # [AI 2026-11-07] 用户 20:54：这个按钮的效果要改成融合宗教。
-# 原版这里是「得人力 + 虔诚 +50」，人力已在 defines 里清零；
-# 事件里仍保留 +50 虔诚这一步（照原版 PIETY_COST），换成融合效果。
+# 原版这里对应什么效果：未核实（早前写「得人力 + 虔诚 +50」，2026-11-08 搜过
+# events/ 下所有 add_piety，没有找到同时给人力与虔诚的那段，已删）。
+# 现在保留的是 PIETY_COST = 0.50（defines.lua:2557），即选项扣 50 虔诚。
 # 融合效果名用原版在用的 add_harmonized_religion（events/ChineseEmpire.txt:108 有实例），
 # 直接置为已融合，即「瞬间相融」。harmonize_religion 不是有效效果名（error.log 有报）。
 # ---------------------------------------------------------------------------
@@ -664,7 +665,17 @@ country_event = {
 	title = lixue.30.t
 	desc = lixue.30.d
 	picture = MYSTIC_IN_PRAYER_eventPicture
-	is_triggered_only = yes
+
+	# 用户 03:14：格物之议走 MTTH，不再由年度结算掷骰。
+	# [AI 数值] 平均 60 个月一次，待调。
+	trigger = {
+		religion = confucianism
+		NOT = { has_country_flag = lixue_gewuxue }
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
 
 	# 命人实测（向外）
 	option = {
@@ -716,7 +727,7 @@ country_event = {
 		}
 
 		# --- 行动层：每月按意识形态给虔诚（用户 03:00）---
-		# 越偏一端，该端行动值越多；基准档（-20..20）不给也不扣。
+		# 越偏一端，该端行动值越多；基准档（-20..20）按偏向给 ±0.1 点，0 视为正值。
 		# 每月 1 点 = 0.01，一年约 12 点。[AI 数值]
 		if = {
 			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
@@ -732,8 +743,17 @@ country_event = {
 			add_piety = -0.005
 		}
 		else_if = {
+			limit = {
+				NOT = { check_variable = { which = lixue_yishi value = 20 } }
+				check_variable = { which = lixue_yishi value = 0 }
+			}
+			# 基准档偏大防（含 0）：+0.1 点/月（用户 03:14）
+			add_piety = 0.001
+		}
+		else_if = {
 			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			# 基准档：不动
+			# 基准档偏归一（< 0）：-0.1 点/月
+			add_piety = -0.001
 		}
 		else_if = {
 			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
@@ -864,8 +884,15 @@ country_event = {
 		desc = lixue.41.d.manyi
 	}
 	desc = {
+		trigger = {
+			NOT = { check_variable = { which = lixue_yishi value = 20 } }
+			check_variable = { which = lixue_yishi value = 0 }
+		}
+		desc = lixue.41.d.youbie_zheng
+	}
+	desc = {
 		trigger = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-		desc = lixue.41.d.youbie
+		desc = lixue.41.d.youbie_fu
 	}
 	desc = {
 		trigger = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }

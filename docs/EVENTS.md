@@ -9,10 +9,10 @@
 | ID | 标题 | 触发 | 做什么 | 测试命令 |
 |---|---|---|---|---|
 | `lixue.1` | 岁计 | 隐藏，`on_yearly_pulse_2` + `on_startup` | 年度结算：僵化 +1、乙轴漂移、华夷刷新、未择经则弹 `lixue.5`、格物 ≥20 弹 `lixue.21` | `event lixue.1` |
-| `lixue.2` | 岁计 | 隐藏，`on_monthly_pulse` | 每月检查：僵化 ≥120 必发心学；≥100 每月 2% 掷骰 | `event lixue.2` |
+| `lixue.2` | 岁计 | 隐藏，`on_monthly_pulse` | 每月：僵化 ≥120 必发心学、≥100 每月 2% 掷骰；并按意识形态档位增减虔诚（−1 / −0.5 / ∓0.1 / +0.5 / +1 点） | `event lixue.2` |
 | `lixue.10` | 心学 | 僵化达标，由 `lixue.2` 调起 | `enable_religion = xinxue`、转一个省份为心学、加宗教中心、置全局 flag（**第二时代条件**）、置 `lixue_xinxue_active` | `event lixue.10` |
 | `lixue.20` | 经学复起 | MTTH 120 月，需 `lixue_xinxue_active` | `enable_religion = jingxue`、转一个省份为经学；可选「从经学」（转国教）或「仍主心学」 | `event lixue.20` |
-| `lixue.30` | 格物之议 | 年度 25%（`lixue.1` 掷） | 实测：−50 行政点、僵化 −3、格物值 +1；或守经：僵化 +2 | `event lixue.30` |
+| `lixue.30` | 格物之议 | MTTH 60 月，未走格物学 | 实测：−50 行政点、僵化 −3、格物值 +1；或守经：僵化 +2 | `event lixue.30` |
 | `lixue.31` | 尝试 | MTTH 60 月，心学出现前 | 格物值 +1（零星积累） | `event lixue.31` |
 | `lixue.21` | 实学 | 格物值 ≥20（`lixue.1` 检查） | 置 `lixue_gewuxue`、挂 `lixue_shixue` 永久修正 | `event lixue.21` |
 

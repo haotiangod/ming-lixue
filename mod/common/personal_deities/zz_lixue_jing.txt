@@ -3,8 +3,14 @@
 # [AI 2026-11-07 试验·第二版] 第一版用 Catholic 的 aspects（信条）面板，进游戏后信条按钮没出现，
 # 且与和谐/虔诚条抢位置。改用印度教的 personal_deity：
 #   - 宗教块写 personal_deity = yes，面板下方出现一排可选「神祇」图标
-#   - 印度教同时有 karma 条 + 神祇列表（原版就这样），说明它与主机制条不是同一块位置，能共存
+#   - 印度教原版就有 personal_deity = yes（common/religions/00_religion.txt:1614），
+#     且它没有 uses_karma，说明神祇列表与和谐/虔诚条是两块独立位置。
+#     （karma 在佛教诸派，如 theravada common/religions/00_religion.txt:1488，不在印度教 ——
+#      早前这条写成了「印度教同时有 karma」，是错的，2026-11-08 核。）
 #   - 天朝日不落的儒教也写了 personal_deity = yes
+#
+# 注意：本 mod 的 confucianism / xinxue / jingxue 三个宗教块都没有 personal_deity，
+# 所以本文件目前不生效（死文件）。要启用必须先给对应宗教加 personal_deity = yes。
 #
 # 每个条目给一组**永久**修正，直接写在定义里（不需要 event_modifier）。
 # 选一个之后旧的自动移除（removed_effect），再选另一个就换掉——这是印度教换神的语义。

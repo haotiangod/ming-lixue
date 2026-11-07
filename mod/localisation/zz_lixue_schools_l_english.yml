@@ -154,7 +154,8 @@
  lixue.41.t:0 "NS7YOPT"
  lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T 3 t^0y.OYe0.OYe 10‡T¦^ +50%0VYe¹RÍV +60Y²NðXg +20T†Ú‹ 1/g0"
  lixue.41.d.manyi:0 ",ggî†7Y	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ60 ~ 20	ÿÿ‡T 10 t^0lYe 2 w0VYe¹RÍV +30Œ˜î•9 10%0‡T¦^ +25%0T†Ú‹ 0.5/g0"
- lixue.41.d.youbie:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ +20	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0"
+ lixue.41.d.youbie_fu:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ 0	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0T†Ú‹ 0.1/g0"
+ lixue.41.d.youbie_zheng:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ0 ~ +20	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0T†Ú‹ +0.1/g0"
  lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T 33 t^0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20‡T¦^ 50%0T†Ú‹ +1/g0"
  lixue.41.a:0 "åwS†N"
  lixue_convert_now_title:0 "(uYØS7Y"
