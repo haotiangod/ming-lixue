@@ -5,7 +5,10 @@ country_decisions = {
 	lixue_state = {
 		potential = { religion = confucianism }
 		allow = { always = yes }
-		effect = { custom_tooltip = lixue_state_value }
+		effect = {
+			custom_tooltip = lixue_state_value
+			custom_tooltip = lixue_state_yishi
+		}
 		ai_will_do = { factor = 0 }
 	}
 

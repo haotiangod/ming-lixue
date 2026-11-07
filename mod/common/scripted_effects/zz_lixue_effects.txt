@@ -1,11 +1,17 @@
-# [AI 2026-11-07] 华夷意识形态不再自建变量，直接用虔诚值（piety，-1..1）当拉条。
-# 用户 20:41：「-75 时候夷夏归一」——原版虔诚阈值就是 ±0.75（defines PIETY_ABS_THRESHOLD）。
-# 四段阈值：
-#   piety <= -0.75            夷夏归一
-#   -0.75 < piety <= -0.25    蛮夷有礼
-#   -0.25 < piety <  0.25     华夷有别（开局 0）
-#   piety >=  0.25            华夷大防
-# [AI 数值] 待调。
+# [AI 2026-11-08 重构] 两层分开，不许再混：
+#
+#   意识形态层  lixue_yishi   -100..100   只做「计算」：融合/转教要几年。
+#                                          -100 = 夷夏归一，+100 = 华夷大防。
+#   行动层      piety（虔诚）  -100..100   只做「执行」：融合/转教时扣的点数。
+#
+# 用户 02:52：意识形态是一个 -100..100 的连续值，用来算时间；
+# 「本来 20 年，-100 时变 2 年」是公式算出来的，不是把虔诚当拉条。
+#
+# 四段阈值（lixue_yishi）：
+#   <= -75            夷夏归一
+#   -75 .. -25        蛮夷有礼
+#   -25 ..  25        华夷有别（开局 0）
+#   >=  25            华夷大防
 
 lixue_update_huayi = {
 	remove_country_modifier = lixue_huayi_yixia
@@ -14,15 +20,15 @@ lixue_update_huayi = {
 	remove_country_modifier = lixue_huayi_dafang
 
 	if = {
-		limit = { NOT = { piety = -0.74 } }
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
 		add_country_modifier = { name = lixue_huayi_yixia duration = -1 }
 	}
 	else_if = {
-		limit = { NOT = { piety = -0.24 } }
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
 		add_country_modifier = { name = lixue_huayi_manyi duration = -1 }
 	}
 	else_if = {
-		limit = { NOT = { piety = 0.25 } }
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
 		add_country_modifier = { name = lixue_huayi_youbie duration = -1 }
 	}
 	else = {

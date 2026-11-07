@@ -29,6 +29,12 @@ country_event = {
 			set_variable = { which = lixue_yongxia value = 0 }
 		}
 
+		# --- 初始化意识形态层（用户 02:52：-100..100，只用来算时间）---
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 0 } } }
+			set_variable = { which = lixue_yishi value = 0 }
+		}
+
 		# --- 初始化「格物」计数（用户 22:08 说的阀）---
 		if = {
 			limit = { NOT = { check_variable = { which = lixue_gewu_count value = 0 } } }
@@ -58,23 +64,34 @@ country_event = {
 		}
 
 		# --- 意识形态漂移：遵春秋者逐年向华夷大防（用户 20:18）---
-		# 虔诚 0.01 = 1 点，+0.02/年 = 每年 2 点
+		# 加的是意识形态值，不是虔诚。虔诚是行动层，只由融合/转教扣。
 		if = {
 			limit = {
 				religious_school = { group = lixue_group school = lixue_school_chunqiu }
 			}
-			add_piety = 0.02
+			change_variable = { which = lixue_yishi value = 2 }
+		}
+
+		# 上下限 -100..100
+		if = {
+			limit = { check_variable = { which = lixue_yishi value = 100 } }
+			set_variable = { which = lixue_yishi value = 100 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -100 } } }
+			set_variable = { which = lixue_yishi value = -100 }
 		}
 
 		lixue_update_huayi = yes
 
-		# --- B 轴漂移：大防侧 +1/年，宽容侧 -1/年，中间两条都成立互相抵消 ---
+		# --- B 轴漂移：按意识形态档位走，不看虔诚 ---
+		# 大防（>=25）+1/年；归一/有礼（<-25）-1/年；中间不动。
 		if = {
-			limit = { piety = 0.24 }
+			limit = { check_variable = { which = lixue_yishi value = 25 } }
 			change_variable = { which = lixue_yongxia value = 1 }
 		}
 		if = {
-			limit = { NOT = { piety = -0.24 } }
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
 			change_variable = { which = lixue_yongxia value = -1 }
 		}
 		if = {
@@ -159,7 +176,23 @@ country_event = {
 			any_owned_province = { religion = buddhism }
 			NOT = { has_harmonized_with = buddhism }
 		}
-		add_harmonized_religion = buddhism
+		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
+		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+			country_event = { id = lixue.50 days = 730 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+			country_event = { id = lixue.50 days = 1825 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+			country_event = { id = lixue.50 days = 3650 }
+		}
+		else = {
+			country_event = { id = lixue.50 days = 7300 }
+		}
 		add_piety = 0.5
 	}
 	option = {
@@ -168,7 +201,23 @@ country_event = {
 			any_owned_province = { religion = mahayana }
 			NOT = { has_harmonized_with = mahayana }
 		}
-		add_harmonized_religion = mahayana
+		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
+		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+			country_event = { id = lixue.51 days = 730 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+			country_event = { id = lixue.51 days = 1825 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+			country_event = { id = lixue.51 days = 3650 }
+		}
+		else = {
+			country_event = { id = lixue.51 days = 7300 }
+		}
 		add_piety = 0.5
 	}
 	option = {
@@ -177,7 +226,23 @@ country_event = {
 			any_owned_province = { religion = shinto }
 			NOT = { has_harmonized_with = shinto }
 		}
-		add_harmonized_religion = shinto
+		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
+		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+			country_event = { id = lixue.52 days = 730 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+			country_event = { id = lixue.52 days = 1825 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+			country_event = { id = lixue.52 days = 3650 }
+		}
+		else = {
+			country_event = { id = lixue.52 days = 7300 }
+		}
 		add_piety = 0.5
 	}
 	option = {
@@ -186,7 +251,23 @@ country_event = {
 			any_owned_province = { religion = animism }
 			NOT = { has_harmonized_with = animism }
 		}
-		add_harmonized_religion = animism
+		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
+		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+			country_event = { id = lixue.53 days = 730 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+			country_event = { id = lixue.53 days = 1825 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+			country_event = { id = lixue.53 days = 3650 }
+		}
+		else = {
+			country_event = { id = lixue.53 days = 7300 }
+		}
 		add_piety = 0.5
 	}
 	option = {
@@ -195,7 +276,23 @@ country_event = {
 			any_owned_province = { religion = hinduism }
 			NOT = { has_harmonized_with = hinduism }
 		}
-		add_harmonized_religion = hinduism
+		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
+		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+			country_event = { id = lixue.54 days = 730 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+			country_event = { id = lixue.54 days = 1825 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+			country_event = { id = lixue.54 days = 3650 }
+		}
+		else = {
+			country_event = { id = lixue.54 days = 7300 }
+		}
 		add_piety = 0.5
 	}
 	option = {
@@ -204,7 +301,23 @@ country_event = {
 			any_owned_province = { religion = sunni }
 			NOT = { has_harmonized_with = sunni }
 		}
-		add_harmonized_religion = sunni
+		# 用户 02:52：耗时按意识形态算，不是瞬间融合。
+		# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值，待调]
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -75 } } }
+			country_event = { id = lixue.55 days = 730 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
+			country_event = { id = lixue.55 days = 1825 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 25 } } }
+			country_event = { id = lixue.55 days = 3650 }
+		}
+		else = {
+			country_event = { id = lixue.55 days = 7300 }
+		}
 		add_piety = 0.5
 	}
 	option = {
@@ -708,5 +821,81 @@ country_event = {
 		if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
 		if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
 		if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
+	}
+}
+# ===========================================================================
+# 合流完成（延迟事件，由 lixue.3 按意识形态算出的年数排入队列）
+# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值]
+# ===========================================================================
+
+country_event = {
+	id = lixue.50
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.50.a
+		add_harmonized_religion = buddhism
+	}
+}
+
+country_event = {
+	id = lixue.51
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.50.a
+		add_harmonized_religion = mahayana
+	}
+}
+
+country_event = {
+	id = lixue.52
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.50.a
+		add_harmonized_religion = shinto
+	}
+}
+
+country_event = {
+	id = lixue.53
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.50.a
+		add_harmonized_religion = animism
+	}
+}
+
+country_event = {
+	id = lixue.54
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.50.a
+		add_harmonized_religion = hinduism
+	}
+}
+
+country_event = {
+	id = lixue.55
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.50.a
+		add_harmonized_religion = sunni
 	}
 }

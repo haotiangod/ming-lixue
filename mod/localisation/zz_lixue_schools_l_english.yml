@@ -152,10 +152,16 @@
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "NS7YOPT"
- lixue.41.d.yixia:0 ",gg…VÜºNuËR0T†Ú‹(W 100 ó 75 KNô•ÿNS7YRVN	ÿÿ.OYe 10‡T¦^ +50%0VYe¹RÍV +60‡eSlS 25%0Y²NðXg +20"
- lixue.41.d.manyi:0 ",gg…VÜºN	g<y0T†Ú‹(W 75 ó 25 KNô•ÿî†7Y	g<y	ÿÿVYe¹RÍV +30Œ˜î•9 10%0‡T¦^ +25%0"
- lixue.41.d.youbie:0 ",ggNS7Y	g+R0T†Ú‹(W 25 ó +25 KNô•ÿàe˜YîOck0"
- lixue.41.d.dafang:0 ",ggNS7Y'Y2–0T†Ú‹(W +25 ó +100 KNô•ÿ.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20‡T¦^ 50%0"
+ lixue.41.d.yixia:0 ",gg…VÜºNuËR0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ó 75ÿ7YYRVN	ÿÿ.OYe 10‡T¦^ +50%0VYe¹RÍV +60‡eSlS 25%0Y²NðXg +20TAm¦u— 2 t^0"
+ lixue.41.d.manyi:0 ",gg…VÜºN	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ75 ó 25ÿî†7Y	g<y	ÿÿVYe¹RÍV +30Œ˜î•9 10%0‡T¦^ +25%0TAm¦u— 5 t^0"
+ lixue.41.d.youbie:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ25 ó +25	ÿÿàe˜YîOck0TAm¦u— 10 t^0"
+ lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+25 ó +100	ÿÿ.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20‡T¦^ 50%0TAm¦u— 20 t^0"
  lixue.41.a:0 "åwS†N"
  lixue_convert_now_title:0 "(uYØS7Y"
  lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0lAS*N¥cäXwýNÿwT†Ú‹”NAS0T†Ú‹‰˜(W +75 åNN0"
+
+ # ---------- ideology layer ----------
+ lixue.50.t:0 "TAmâeb"
+ lixue.50.d:0 ",ggNKNøvYâeENÿvQYenTŽNtfRÿNY:NV0"
+ lixue.50.a:0 "u„U"
+ lixue_state_yishi:0 ",ggaÆ‹bV`ÿ[Root.lixue_yishi.GetValue]ÿ100 7YYRVNÿ+100 NS7Y'Y2–	ÿ"
