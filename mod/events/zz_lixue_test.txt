@@ -1,0 +1,23 @@
+# [AI 2026-11-08] 虔诚测试专用事件。
+# 用户 02:38 要求：空文本、两个选项、虔诚 +100 / -100，用来验虔诚（华夷拉条）功能。
+# 控制台：event lixue_test.1
+# 测完可以整份删掉（连同 localisation 里的 lixue_test.* 四条）。
+namespace = lixue_test
+
+country_event = {
+	id = lixue_test.1
+	title = lixue_test.1.t
+	desc = lixue_test.1.d
+	is_triggered_only = yes
+
+	# 虔诚上限 +1.0（= 100 点，项目里 0.01 = 1 点）
+	option = {
+		name = lixue_test.1.a
+		add_piety = 1.0
+	}
+
+	option = {
+		name = lixue_test.1.b
+		add_piety = -1.0
+	}
+}

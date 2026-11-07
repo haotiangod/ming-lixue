@@ -143,3 +143,9 @@
  lixue_path_yiduan:0 "ÃVfR:NVïz"
  lixue_path_lixue:0 "tfRckS"
  lixue_shixue:0 "žRfR"
+
+ # ---------- test event (piety) ----------
+ lixue_test.1.t:0 " "
+ lixue_test.1.d:0 " "
+ lixue_test.1.a:0 "T†Ú‹ +100"
+ lixue_test.1.b:0 "T†Ú‹ -100"
