@@ -1,18 +1,26 @@
 # [AI 2026-11-07] 理在何方 —— 理学国家的意识形态灾难。
 #
-# 设计依据（用户 22:18 修正后的版本）：
+# 设计依据（用户 22:18 与 22:26 两轮）：
 #   1 僵化 100 起每月随机概率触发「心学出现」，120 必定触发（见 events lixue.2）
 #   2 心学出现本身不是灾难；等到心学广泛传播之后，才爆这个灾难
-#   3 灾难里三选一：心即理 / 返于注疏 / 格物致知（后者要格物学已成或有实业家特质）
-#   4 格物学必须先「向外探索」攒够域值才出现
-#   5 心学出现后经学以 MTTH 读条出现
+#   3 灾难里按实学值四选一（用户 22:26）：
+#       实学太低        -> 只有「言之有理」，变成心学
+#       经学已出现      -> 可选「返于注疏」，变成经学
+#       实学中等（>=10）-> 可选「异端学说」，仍为理学，心学被定为异端
+#       实学很高（>=20）-> 可选「理学正道」，仍为理学，吸收实学
+#   4 终局：本国境内没有其它学派的省份（其余国家不管）
 # 去掉时间门槛：不再用 is_year，改由心学是否出现 + 传播时间控制。
 
 lixue_li_zai_hefang = {
+	# 用户 22:26：做成三宗教之后，灾难要跨宗存在（选完路线转教也不算结束），
+	# 直到本国境内没有其它学派为止。
 	potential = {
-		religion = confucianism
+		OR = {
+			religion = confucianism
+			religion = xinxue
+			religion = jingxue
+		}
 		has_country_flag = lixue_xinxue_active
-		NOT = { has_country_flag = lixue_li_resolved }
 	}
 
 	# [AI 数值] 心学出现满 3 年即视为「广泛传播」，待调。
@@ -37,8 +45,48 @@ lixue_li_zai_hefang = {
 		global_unrest = 2
 	}
 
+	# 用户 22:26：终局是本地没有任何其它学派（其余国家有和我们没关系）。
+	# 按所选路线判断：本国境内不得再有另外两个学派的省份。
+	# 佛道等不算学派，不在此列。
 	can_end = {
-		has_country_flag = lixue_li_resolved
+		OR = {
+			AND = {
+				has_country_flag = lixue_path_xinxue
+				NOT = {
+					any_owned_province = {
+						OR = {
+							religion = confucianism
+							religion = jingxue
+						}
+					}
+				}
+			}
+			AND = {
+				has_country_flag = lixue_path_jingxue
+				NOT = {
+					any_owned_province = {
+						OR = {
+							religion = confucianism
+							religion = xinxue
+						}
+					}
+				}
+			}
+			AND = {
+				OR = {
+					has_country_flag = lixue_path_yiduan
+					has_country_flag = lixue_path_lixue
+				}
+				NOT = {
+					any_owned_province = {
+						OR = {
+							religion = xinxue
+							religion = jingxue
+						}
+					}
+				}
+			}
+		}
 	}
 
 	on_start = lixue.12

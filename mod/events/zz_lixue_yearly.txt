@@ -338,7 +338,17 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
-	# 心学出现本身不是灾难，只是向内走到头的必然结果（用户 22:18）。
+	# 用户 22:26：心学要做成真宗教，且「心学出现进入第二时代（和新教一样）」。
+	# 新教落地的方式是先在地方出现，所以这里转一个本国省份为 xinxue，
+	# 再置全局 flag —— 时代的 can_start 会读这个 flag（common/ages/00_default.txt）。
+	immediate = {
+		random_owned_province = {
+			limit = { religion = confucianism }
+			change_religion = xinxue
+		}
+		set_global_flag = lixue_xinxue_appeared
+	}
+
 	option = {
 		name = lixue.10.a
 		set_country_flag = lixue_xinxue_active
@@ -379,6 +389,8 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
+	# 用户 22:26：终局是本地没有任何其它学派（其余国家有和我们没关系）。
+	# 结束条件写在灾难的 can_end 里，这里只做收尾提示。
 	option = {
 		name = lixue.19.a
 	}
@@ -393,12 +405,12 @@ country_event = {
 	desc = lixue.20.d
 	picture = MYSTIC_IN_PRAYER_eventPicture
 
-	# 用户 22:18：心学出现后，经学以 MTTH 读条方式出现（类似原版改革宗）。
+	# 用户 22:18/22:26：心学出现后，经学以 MTTH 读条方式出现（类似原版改革宗）。
+	# 出现条件不再要求「还停在理学」，心学国家也可以走经学。
 	# [AI 数值] 平均 120 个月，待调。
 	trigger = {
 		has_country_flag = lixue_xinxue_active
 		NOT = { has_country_flag = lixue_jingxue }
-		NOT = { has_country_flag = lixue_gewuxue }
 		NOT = { has_country_flag = lixue_jingxue_offered }
 	}
 
@@ -406,9 +418,19 @@ country_event = {
 		months = 120
 	}
 
+	immediate = {
+		# 经学先在地方出现，成为一个真宗教
+		random_owned_province = {
+			limit = { religion = confucianism }
+			change_religion = jingxue
+		}
+		set_country_flag = lixue_jingxue_appeared
+	}
+
 	# 从经学
 	option = {
 		name = lixue.20.a
+		change_religion = jingxue
 		set_country_flag = lixue_jingxue
 		set_country_flag = lixue_jingxue_offered
 	}
@@ -430,10 +452,11 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
-	# 用户 22:18：格物学必须先「向外探索」攒够才算出现。
+	# 用户 22:26：实学只是 buff 面板，仍属理学，不单独成宗教。
 	option = {
 		name = lixue.21.a
 		set_country_flag = lixue_gewuxue
+		add_country_modifier = { name = lixue_shixue duration = -1 }
 	}
 }
 
@@ -513,34 +536,46 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 	is_triggered_only = yes
 
-	# 心即理：向内到底
+	# 用户 22:26：按实学值分支。
+	#   实学太低 -> 只有「言之有理」，变成心学
+	#   经学已出现 -> 可选经学
+	#   实学中等 -> 可选「异端学说」
+	#   实学很高 -> 可选「理学正道」
+	# [AI 数值] 中等 10、很高 20，待调。
+
+	# 言之有理：实学不足，只能承认心学
 	option = {
 		name = lixue.12.a
-		set_country_flag = lixue_xinxue
+		change_religion = xinxue
+		set_country_flag = lixue_path_xinxue
 		set_country_flag = lixue_li_resolved
 	}
 
-	# 返于注疏
+	# 返于注疏：经学已出现
 	option = {
 		name = lixue.12.b
-		set_country_flag = lixue_jingxue
+		trigger = { has_country_flag = lixue_jingxue_appeared }
+		change_religion = jingxue
+		set_country_flag = lixue_path_jingxue
 		set_country_flag = lixue_li_resolved
 	}
 
-	# 格物致知：格物学已成，或统治者／顾问有实业家一类特质
+	# 异端学说：实学中等，朝廷把心学定为异端，理学仍为正统
 	option = {
 		name = lixue.12.c
-		trigger = {
-			OR = {
-				has_country_flag = lixue_gewuxue
-				ruler_has_personality = entrepreneur_personality
-				advisor = natural_scientist
-				advisor = master_of_mint
-				advisor = trader
-				advisor = navigator
-			}
-		}
-		set_country_flag = lixue_gewuxue
+		trigger = { check_variable = { which = lixue_gewu_count value = 10 } }
+		add_country_modifier = { name = lixue_path_yiduan duration = -1 }
+		set_country_flag = lixue_path_yiduan
+		set_country_flag = lixue_li_resolved
+	}
+
+	# 理学正道：实学很高，以实学充实理学
+	option = {
+		name = lixue.12.d
+		trigger = { check_variable = { which = lixue_gewu_count value = 20 } }
+		add_country_modifier = { name = lixue_path_lixue duration = -1 }
+		add_country_modifier = { name = lixue_shixue duration = -1 }
+		set_country_flag = lixue_path_lixue
 		set_country_flag = lixue_li_resolved
 	}
 }

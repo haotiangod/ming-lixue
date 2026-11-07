@@ -2654,4 +2654,58 @@ lixue_group = {
 		uses_harmony = yes
 		uses_piety = yes
 	}
+
+	# =====================================================================
+	# 心学（用户 22:26：做成独立宗教，与经学同属理学一族）
+	# 数值全部 [AI 占位]，待用户定。
+	# =====================================================================
+	xinxue = {
+		color = { 255 102 51 }
+		icon = 30
+		country = {
+			land_morale = 0.05
+			stability_cost_modifier = -0.1
+			tolerance_heretic = 1
+		}
+		province = {
+			local_unrest = -1
+		}
+		country_as_secondary = {
+			adm_tech_cost_modifier = -0.1
+			land_morale = 0.05
+		}
+		allowed_conversion = {
+			confucianism
+			jingxue
+		}
+		uses_harmony = yes
+		uses_piety = yes
+	}
+
+	# =====================================================================
+	# 经学（用户 22:26：独立宗教）
+	# 数值全部 [AI 占位]，待用户定。
+	# =====================================================================
+	jingxue = {
+		color = { 255 248 31 }
+		icon = 31
+		country = {
+			global_tax_modifier = 0.05
+			governing_capacity_modifier = 0.05
+			tolerance_heretic = 1
+		}
+		province = {
+			local_governing_cost = -0.2
+		}
+		country_as_secondary = {
+			global_tax_modifier = 0.05
+			prestige = 0.5
+		}
+		allowed_conversion = {
+			confucianism
+			xinxue
+		}
+		uses_harmony = yes
+		uses_piety = yes
+	}
 }
