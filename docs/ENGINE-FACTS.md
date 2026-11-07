@@ -22,6 +22,7 @@
 | 新教出现事件不含改时代语句 | `events/Protestant.txt:145` | 只有 `enable_religion = protestant` + 转省份 + `add_reform_center`；时代由 `can_start` 自己起 |
 | 印度教 `personal_deity = yes`，**无** `uses_karma` | `common/religions/00_religion.txt:1614` | karma 在佛教诸派，如 `theravada` 的 `uses_karma` `:1488` |
 | `confucianism` / `xinxue` / `jingxue` 三个宗教块都没有 `personal_deity` | `mod/common/religions/00_religion.txt`（本仓库） | 所以 `personal_deities/zz_lixue_jing.txt` 目前不生效 |
+| 原版**没有**任何宗教同时写 `uses_harmony` 与 `uses_piety` | `common/religions/00_religion.txt`：`uses_harmony` 全文 1 处（`confucianism`），`uses_piety` 3 处（伊斯兰三派），无交集 | 我们三个教都同时写了两个，属原版空白的组合，UI 表现未验 |
 
 ## 未核（不许当依据）
 
