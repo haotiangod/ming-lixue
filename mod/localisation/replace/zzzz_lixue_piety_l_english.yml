@@ -1,6 +1,6 @@
 ﻿l_english:
  # [AI 2026-11-07] Piety axis = the two poles of the ideology. UTF-8 with BOM.
  # Names are [AI wording], taken from the four states the user gave.
- CURRENT_PIETY:0 "向化"
- positive_piety:0 "华夷大防"
- negative_piety:0 "夷夏归一"
+ CURRENT_PIETY:0 "TS"
+ positive_piety:0 "NS7Y'Y2–"
+ negative_piety:0 "7YYRVN"

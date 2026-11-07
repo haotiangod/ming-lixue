@@ -1,5 +1,5 @@
 ﻿l_english:
- # [AI 2026-11-07] Rename the vanilla Confucian religion to 理学.
+ # [AI 2026-11-07] Rename the vanilla Confucian religion to tfR.
  # Must stay UTF-8 with BOM: the engine reports "Couldn't find Latin1 character"
  # for any non-UTF-8 byte inside a localisation value.
- confucianism:0 "理学"
+ confucianism:0 "tfR"

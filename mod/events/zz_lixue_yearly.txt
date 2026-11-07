@@ -98,7 +98,8 @@ country_event = {
 # [AI 2026-11-07] 用户 20:54：这个按钮的效果要改成融合宗教。
 # 原版这里是「得人力 + 虔诚 +50」，人力已在 defines 里清零；
 # 事件里仍保留 +50 虔诚这一步（照原版 PIETY_COST），换成融合效果。
-# [AI 机制占位] 融合效果名待验证：add_harmonized_religion 报无效，这里改用 harmonize_religion。
+# 融合效果名用原版在用的 add_harmonized_religion（events/ChineseEmpire.txt:108 有实例），
+# 直接置为已融合，即「瞬间相融」。harmonize_religion 不是有效效果名（error.log 有报）。
 # ---------------------------------------------------------------------------
 country_event = {
 	id = lixue.3
@@ -112,32 +113,32 @@ country_event = {
 
 	option = {
 		name = lixue.3.a
-		harmonize_religion = buddhism
+		add_harmonized_religion = buddhism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.b
-		harmonize_religion = mahayana
+		add_harmonized_religion = mahayana
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.c
-		harmonize_religion = shinto
+		add_harmonized_religion = shinto
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.dd
-		harmonize_religion = animism
+		add_harmonized_religion = animism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.e
-		harmonize_religion = hinduism
+		add_harmonized_religion = hinduism
 		add_piety = 0.5
 	}
 	option = {
 		name = lixue.3.f
-		harmonize_religion = sunni
+		add_harmonized_religion = sunni
 		add_piety = 0.5
 	}
 	option = {

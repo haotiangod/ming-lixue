@@ -1,91 +1,95 @@
 ﻿l_english:
- # [AI 2026-11-07] All localisation in this mod is UTF-8 with BOM, same as the
- # Chinese language mod (`[UTF8] Chinese Language Mod for 1.37`). No escape
- # encoding is used: the engine reads values as UTF-8 and reports
- # "Couldn't find Latin1 character" for raw control bytes.
+ # [AI 2026-11-07] EU4 double-byte patch encoding (EU4dll / EU4SpecialEscape).
+ # File layer = UTF-8 with BOM; each BMP char >= U+0100 is stored as
+ # [0x10..0x13][low byte][high byte] with the escape rule, see tools/eu4_loc.py.
+ # Never write raw UTF-8 Chinese here: the engine reports
+ # "Couldn't find Latin1 character" and the value shows as question marks.
  # Contents: six schools, three decisions, events lixue.1/3/4/5/6.
- # 乐经不列：用户 21:29「乐丢了，和原来保持一致」，故只六项（不偏不移 + 五经）。
+ # No Yue-jing (Book of Music): keep six options only.
 
- # ---------- 学派（宗教面板里显示的名字）----------
- lixue_school_bupian:0 "不偏不移"
- lixue_school_chunqiu:0 "遵从春秋"
- lixue_school_yi:0 "遵从易"
- lixue_school_shu:0 "遵从书"
- lixue_school_shi:0 "遵从诗"
- lixue_school_li:0 "遵从礼"
+ # religion group name (shown under the religion name in the panel)
+ lixue_group:0 "tfR"
 
- # ---------- 决议一：改革呼声 ----------
- lixue_state_title:0 "改革呼声"
- lixue_state_desc:0 "察本朝理学僵化之数。呼声愈高，理在何方愈近。"
- lixue_state_value:0 "理学僵化：[Root.lixue_rigidity.GetValue]"
+ # ---------- schools (names shown in the religion panel) ----------
+ lixue_school_bupian:0 "NOPNûy"
+ lixue_school_chunqiu:0 "uÎN%fËy"
+ lixue_school_yi:0 "uÎNf"
+ lixue_school_shu:0 "uÎNfN"
+ lixue_school_shi:0 "uÎN×‹"
+ lixue_school_li:0 "uÎN<y"
 
- # ---------- 决议二：华夷偏向 ----------
- lixue_huayi_title:0 "华夷偏向"
- lixue_huayi_desc:0 "察本朝意识形态所在：夷夏归一、蛮夷有礼、华夷有别、华夷大防。"
- lixue_current_school_bupian:0 "本朝所尊：不偏不移"
- lixue_current_school_chunqiu:0 "本朝所尊：遵从春秋"
- lixue_current_school_yi:0 "本朝所尊：遵从易"
- lixue_current_school_shu:0 "本朝所尊：遵从书"
- lixue_current_school_shi:0 "本朝所尊：遵从诗"
- lixue_current_school_li:0 "本朝所尊：遵从礼"
- lixue_huayi_state_yixia:0 "意识形态：夷夏归一"
- lixue_huayi_state_manyi:0 "意识形态：蛮夷有礼"
- lixue_huayi_state_youbie:0 "意识形态：华夷有别"
- lixue_huayi_state_dafang:0 "意识形态：华夷大防"
- lixue_fused_buddhism:0 "已相融：小乘佛教"
- lixue_fused_mahayana:0 "已相融：大乘佛教"
- lixue_fused_shinto:0 "已相融：神道教"
- lixue_fused_animism:0 "已相融：泛灵信仰"
- lixue_fused_hinduism:0 "已相融：印度教"
- lixue_fused_sunni:0 "已相融：天方教"
+ # ---------- decision 1: reform pressure ----------
+ lixue_state_title:0 "9ei—|TðX"
+ lixue_state_desc:0 "ßR,ggtfRõPSKNpe0|TðXaØšÿt(WUO¹eaÑ0"
+ lixue_state_value:0 "tfRõPSÿ[Root.lixue_rigidity.GetValue]"
 
- # ---------- 四段意识形态修正（修正列表里显示）----------
- lixue_huayi_yixia:0 "华夷意识形态：夷夏归一"
- lixue_huayi_manyi:0 "华夷意识形态：蛮夷有礼"
- lixue_huayi_youbie:0 "华夷意识形态：华夷有别"
- lixue_huayi_dafang:0 "华夷意识形态：华夷大防"
+ # ---------- decision 2: Hua-Yi alignment ----------
+ lixue_huayi_title:0 "NS7YOPT"
+ lixue_huayi_desc:0 "ßR,ggaÆ‹bV`Nb(Wÿ7YYRVN0î†7Y	g<y0NS7Y	g+R0NS7Y'Y2–0"
+ lixue_current_school_bupian:0 ",ggNbSÿNOPNûy"
+ lixue_current_school_chunqiu:0 ",ggNbSÿuÎN%fËy"
+ lixue_current_school_yi:0 ",ggNbSÿuÎNf"
+ lixue_current_school_shu:0 ",ggNbSÿuÎNfN"
+ lixue_current_school_shi:0 ",ggNbSÿuÎN×‹"
+ lixue_current_school_li:0 ",ggNbSÿuÎN<y"
+ lixue_huayi_state_yixia:0 "aÆ‹bV`ÿ7YYRVN"
+ lixue_huayi_state_manyi:0 "aÆ‹bV`ÿî†7Y	g<y"
+ lixue_huayi_state_youbie:0 "aÆ‹bV`ÿNS7Y	g+R"
+ lixue_huayi_state_dafang:0 "aÆ‹bV`ÿNS7Y'Y2–"
+ lixue_fused_buddhism:0 "òTøv‡ÿSXNiOYe"
+ lixue_fused_mahayana:0 "òTøv‡ÿ'YXNiOYe"
+ lixue_fused_shinto:0 "òTøv‡ÿ^ySYe"
+ lixue_fused_animism:0 "òTøv‡ÿÛlupáOðN"
+ lixue_fused_hinduism:0 "òTøv‡ÿpS¦^Ye"
+ lixue_fused_sunni:0 "òTøv‡ÿ)Y¹eYe"
 
- # ---------- 决议三：重尊经学 ----------
- lixue_change_jing_title:0 "重尊经学"
- lixue_change_jing_desc:0 "重议本朝所尊之经，于五经中择一。行之十年，可再议。"
+ # ---------- four ideology modifiers (shown in modifier list) ----------
+ lixue_huayi_yixia:0 "NS7YaÆ‹bV`ÿ7YYRVN"
+ lixue_huayi_manyi:0 "NS7YaÆ‹bV`ÿî†7Y	g<y"
+ lixue_huayi_youbie:0 "NS7YaÆ‹bV`ÿNS7Y	g+R"
+ lixue_huayi_dafang:0 "NS7YaÆ‹bV`ÿNS7Y'Y2–"
 
- # ---------- 事件 lixue.1：岁计（隐藏）----------
- lixue.1.t:0 "岁计"
- lixue.1.d:0 "岁计。"
+ # ---------- decision 3: re-establish the venerated classic ----------
+ lixue_change_jing_title:0 "Í‘SÏufR"
+ lixue_change_jing_desc:0 "Í‘®‹,ggNbSKNÏuÿŽN”NÏu-NébN0LˆKNASt^ÿïSQ®‹0"
 
- # ---------- 事件 lixue.3：夷夏归一（虔诚至极低）----------
- lixue.3.t:0 "夷夏归一"
- lixue.3.d:0 "向化已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
- lixue.3.a:0 "融小乘佛教"
- lixue.3.b:0 "融大乘佛教"
- lixue.3.c:0 "融神道教"
- lixue.3.dd:0 "融泛灵信仰"
- lixue.3.e:0 "融印度教"
- lixue.3.f:0 "融天方教"
- lixue.3.g:0 "暂缓"
+ # ---------- event lixue.1: yearly bookkeeping (hidden) ----------
+ lixue.1.t:0 "S¡‹"
+ lixue.1.d:0 "S¡‹0"
 
- # ---------- 事件 lixue.4：用夏变夷（虔诚至极高）----------
- lixue.4.t:0 "用夏变夷"
- lixue.4.d:0 "向化已至极高，可推夏礼于接壤之地。"
- lixue.4.a:0 "行之于接壤诸省，耗虔诚五十"
- lixue.4.b:0 "暂缓"
+ # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
+ lixue.3.t:0 "7YYRVN"
+ lixue.3.d:0 "TSòTógNOÿ7YYKNLuïSïl0ébNYewøv‡ÿ)YNqQ1udkS0"
+ lixue.3.a:0 "‡SXNiOYe"
+ lixue.3.b:0 "‡'YXNiOYe"
+ lixue.3.c:0 "‡^ySYe"
+ lixue.3.dd:0 "‡ÛlupáOðN"
+ lixue.3.e:0 "‡pS¦^Ye"
+ lixue.3.f:0 "‡)Y¹eYe"
+ lixue.3.g:0 "‚f"
 
- # ---------- 事件 lixue.5：开局择经 ----------
- lixue.5.t:0 "本朝经学"
- lixue.5.d:0 "经各有其用。本朝取士，当先定所尊，以正学术。"
- lixue.5.a:0 "不偏不移"
- lixue.5.b:0 "遵从春秋"
- lixue.5.c:0 "遵从易"
- lixue.5.dd:0 "遵从书"
- lixue.5.e:0 "遵从诗"
- lixue.5.f:0 "遵从礼"
+ # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
+ lixue.4.t:0 "(uYØS7Y"
+ lixue.4.d:0 "TSòTógØšÿïS¨cY<yŽN¥cäXKN0W0"
+ lixue.4.a:0 "LˆKNŽN¥cäXø‹wÿwT†Ú‹”NAS"
+ lixue.4.b:0 "‚f"
 
- # ---------- 事件 lixue.6：重尊经学 ----------
- lixue.6.t:0 "重尊经学"
- lixue.6.d:0 "朝廷重议经学所尊。择一而定，以正学术。"
- lixue.6.a:0 "不偏不移"
- lixue.6.b:0 "遵从春秋"
- lixue.6.c:0 "遵从易"
- lixue.6.dd:0 "遵从书"
- lixue.6.e:0 "遵从诗"
- lixue.6.f:0 "遵从礼"
+ # ---------- event lixue.5: choose the classic at start ----------
+ lixue.5.t:0 ",ggÏufR"
+ lixue.5.d:0 "ÏuT	gvQ(u0,ggÖSëXÿSVHQšRNbSÿåNckfR=g0"
+ lixue.5.a:0 "NOPNûy"
+ lixue.5.b:0 "uÎN%fËy"
+ lixue.5.c:0 "uÎNf"
+ lixue.5.dd:0 "uÎNfN"
+ lixue.5.e:0 "uÎN×‹"
+ lixue.5.f:0 "uÎN<y"
+
+ # ---------- event lixue.6: re-establish the classic ----------
+ lixue.6.t:0 "Í‘SÏufR"
+ lixue.6.d:0 "g÷^Í‘®‹ÏufRNbS0ébNwšRÿåNckfR=g0"
+ lixue.6.a:0 "NOPNûy"
+ lixue.6.b:0 "uÎN%fËy"
+ lixue.6.c:0 "uÎNf"
+ lixue.6.dd:0 "uÎNfN"
+ lixue.6.e:0 "uÎN×‹"
+ lixue.6.f:0 "uÎN<y"
