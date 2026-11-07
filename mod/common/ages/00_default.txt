@@ -288,8 +288,9 @@ age_of_reformation = {
 	
 	# [AI 2026-11-07] 用户 22:26：心学出现进入第二时代（和新教一样）。
 	# 原版这里只认新教；现在把心学也算作触发条件。
-	# 注意：start = 1530 是硬年份，心学出现的年份再早，也要到 1530 才进第二时代
-	# ——新教同理（1517 出现、1530 进时代）。
+	# 上面的 start 只是后期剧本的初始时代占位，1444 开局不走它；
+	# 运行时时代切换只看 can_start 是否满足 + AGE_USHER_IN_TIME 的进度，
+	# 没有任何年份门槛（新教 2001 事件也是这样：enable_religion = protestant）。
 	can_start = {
 		OR = {
 			is_religion_enabled = protestant

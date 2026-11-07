@@ -342,6 +342,8 @@ country_event = {
 	# 新教落地的方式是先在地方出现，所以这里转一个本国省份为 xinxue，
 	# 再置全局 flag —— 时代的 can_start 会读这个 flag（common/ages/00_default.txt）。
 	immediate = {
+		# 和新教 2001 事件同一个 effect（events/Protestant.txt）：先启用宗教，再落地到省份。
+		enable_religion = xinxue
 		random_owned_province = {
 			limit = { religion = confucianism }
 			change_religion = xinxue
@@ -420,6 +422,7 @@ country_event = {
 
 	immediate = {
 		# 经学先在地方出现，成为一个真宗教
+		enable_religion = jingxue
 		random_owned_province = {
 			limit = { religion = confucianism }
 			change_religion = jingxue
