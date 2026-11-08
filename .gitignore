@@ -8,3 +8,5 @@ __pycache__/
 .vscode/
 # 本地镜像（原版与参考 mod 的相关文件，由 tools/mirror_ref.py 生成）
 _local/
+# 生成物：地图文件由 tools/build.sh 现算（provinces.bmp 35MB，不进 git）
+mod/map/

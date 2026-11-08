@@ -4,6 +4,12 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+
+# 地图文件不进 git，安装前先确保它们存在（没有就现算）。
+if [ ! -f "$REPO/mod/map/provinces.bmp" ]; then
+	echo "mod/map 缺失，先跑 tools/build.sh 生成……"
+	bash "$REPO/tools/build.sh"
+fi
 MOD_DIR="$HOME/Documents/Paradox Interactive/Europa Universalis IV/mod"
 DESC="$MOD_DIR/ming_lixue.mod"
 

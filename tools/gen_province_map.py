@@ -1,0 +1,617 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""把原版省份切成多块，生成新省份所需的整套地图文件。
+
+为什么需要它
+    EU4 的省份是「地图上的像素色块」，不是纯文本。新增省份必须同时满足：
+    provinces.bmp 有色块、definition.csv 有 RGB 行、area.txt 挂进区域、
+    positions.txt 有坐标、climate/terrain/continent 有归属、
+    default.map 的 max_provinces 覆盖新 id、history/provinces 有历史、loc 有名字。
+    这个脚本从原版地图出发，按 data/province_plan.json 的描述切块并写齐上面全部文件。
+
+输出（全部写进 mod/，不碰原版）
+    mod/map/provinces.bmp
+    mod/map/definition.csv
+    mod/map/default.map
+    mod/map/area.txt
+    mod/map/region.txt        （只有新建 area 时才写）
+    mod/map/positions.txt
+    mod/map/climate.txt  terrain.txt  continent.txt
+    mod/history/provinces/<id> - <Name>.txt
+    mod/localisation/zz_lixue_provinces_l_english.yml
+
+用法
+    python tools/gen_province_map.py                # 全部按 plan 执行
+    python tools/gen_province_map.py --only 662     # 只切这些源省份（调试）
+    python tools/gen_province_map.py --preview out.png --only 662
+    python tools/gen_province_map.py --dry-run
+"""
+
+import os
+import re
+import sys
+import json
+import math
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+EU4 = r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV"
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOD = os.path.join(HERE, "mod")
+PLAN = os.path.join(HERE, "data", "province_plan.json")
+
+SRC_MAP = os.path.join(EU4, "map")
+SRC_PROV = os.path.join(EU4, "history", "provinces")
+
+
+# --------------------------------------------------------------------------
+# 文本工具
+# --------------------------------------------------------------------------
+def strip_comments(text):
+    out = []
+    for line in text.split("\n"):
+        quote = False
+        buf = []
+        for ch in line:
+            if ch == '"':
+                quote = not quote
+            if ch == "#" and not quote:
+                break
+            buf.append(ch)
+        out.append("".join(buf))
+    return "\n".join(out)
+
+
+def block_spans(text):
+    """返回 [(name, start_of_body, end_of_body)]，只看顶层 name = { ... }。"""
+    s = strip_comments(text)
+    spans = []
+    i = 0
+    while True:
+        m = re.compile(r"([A-Za-z_0-9]+)\s*=\s*\{").search(s, i)
+        if not m:
+            break
+        k = m.end() - 1
+        depth = 0
+        j = k
+        while j < len(s):
+            if s[j] == "{":
+                depth += 1
+            elif s[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        spans.append((m.group(1), k + 1, j))
+        i = j + 1
+    return spans
+
+
+# --------------------------------------------------------------------------
+# 读原版数据
+# --------------------------------------------------------------------------
+def read_definition():
+    """id -> (r,g,b,name)，以及 rgb -> id。"""
+    by_id, by_rgb = {}, {}
+    with open(os.path.join(SRC_MAP, "definition.csv"), encoding="latin-1") as f:
+        for line in f:
+            p = line.rstrip("\n").split(";")
+            if len(p) < 5 or not p[0].isdigit():
+                continue
+            pid = int(p[0])
+            rgb = (int(p[1]), int(p[2]), int(p[3]))
+            by_id[pid] = (rgb, p[4])
+            by_rgb[rgb] = pid
+    return by_id, by_rgb
+
+
+def surrounding_ids(pid):
+    """某个省在 area/climate/terrain/continent 里所在的块名，用于新省继承。"""
+    out = {}
+    for fname, key in [("area.txt", "area"), ("climate.txt", "climate"),
+                       ("terrain.txt", "terrain"), ("continent.txt", "continent")]:
+        text = open(os.path.join(SRC_MAP, fname), encoding="utf-8-sig", errors="ignore").read()
+        hit = None
+        for name, a, b in block_spans(text):
+            ids = set(int(x) for x in re.findall(r"\b(\d{1,4})\b", text[a:b]))
+            if pid in ids:
+                hit = name
+                break
+        out[key] = hit
+    return out
+
+
+# --------------------------------------------------------------------------
+# 切块
+# --------------------------------------------------------------------------
+def split_mask(mask, k, rng, wobble=6.0):
+    """把一个二维布尔掩膜沿长轴切成 k 块，边界带平滑扰动。
+
+    先按像素数求分位得到 k-1 条切线，再给每条切线叠加一条「沿垂直方向平滑变化」
+    的偏移曲线（±wobble 像素），这样边界是缓弯而不是锯齿。
+    """
+    ys, xs = np.nonzero(mask)
+    if len(xs) < k:
+        raise ValueError("像素太少，切不动")
+    h = ys.max() - ys.min() + 1
+    w = xs.max() - xs.min() + 1
+    along_y = h >= w                       # 长轴方向
+
+    coord = ys.astype(np.int32) if along_y else xs.astype(np.int32)
+    perp = xs.astype(np.int32) if along_y else ys.astype(np.int32)
+    lo, hi = int(coord.min()), int(coord.max())
+    span = hi - lo + 1
+
+    # 按像素数分位求切线
+    counts = np.bincount(coord - lo, minlength=span)
+    csum = np.cumsum(counts)
+    total = int(csum[-1])
+    cuts = []
+    for i in range(1, k):
+        target = total * i / k
+        c = int(np.searchsorted(csum, target)) + lo
+        c = min(max(c, lo + 1), hi - 1)
+        if cuts and c <= cuts[-1]:
+            c = cuts[-1] + 1
+        cuts.append(c)
+
+    # 每条切线一条平滑偏移曲线
+    plo, phi = int(perp.min()), int(perp.max())
+    plen = phi - plo + 1
+    offsets = []
+    for _ in cuts:
+        noise = rng.normal(0.0, 1.0, plen)
+        kernel = np.ones(21) / 21.0
+        noise = np.convolve(noise, kernel, mode="same")
+        m = np.abs(noise).max()
+        if m > 0:
+            noise = noise / m * wobble
+        offsets.append(noise)
+
+    part_idx = np.zeros(len(xs), dtype=np.int16)
+    ppos = (perp - plo).astype(np.int32)
+    for j, c in enumerate(cuts):
+        thresh = c + offsets[j][ppos]
+        part_idx += (coord >= thresh).astype(np.int16)
+
+    result = []
+    for i in range(k):
+        m = np.zeros_like(mask, dtype=bool)
+        sel = part_idx == i
+        m[ys[sel], xs[sel]] = True
+        result.append(m)
+    result = fix_connectivity(result, mask)
+    return result
+
+
+def fix_connectivity(parts, whole):
+    """保证每块连通；散落像素归给接壤最多的那一块。"""
+    parts = [p.copy() for p in parts]
+    for _ in range(4):
+        changed = False
+        for i, p in enumerate(parts):
+            lab, n = ndimage.label(p)
+            if n <= 1:
+                continue
+            sizes = ndimage.sum(p, lab, range(1, n + 1))
+            keep = int(np.argmax(sizes)) + 1
+            stray = p & (lab != keep)
+            if not stray.any():
+                continue
+            # 每个散落像素看四邻属于哪块
+            others = None
+            for j, q in enumerate(parts):
+                if j == i:
+                    continue
+                nb = ndimage.binary_dilation(q, iterations=1) & stray
+                if not nb.any():
+                    continue
+                others = nb if others is None else (others | nb)
+                parts[j] = parts[j] | nb
+            # 没邻块的散点留在原块（宁可保留，也不制造空洞）
+            leftover = stray & ~others if others is not None else stray
+            parts[i] = parts[i] & ~stray
+            parts[i] = parts[i] | leftover
+            changed = True
+        if not changed:
+            break
+    return parts
+
+
+def rebalance_parts(parts, min_pixels):
+    """把过小的块并给接壤最多的兄弟块。"""
+    changed = True
+    while changed:
+        changed = False
+        sizes = [int(p.sum()) for p in parts]
+        for i, s in enumerate(sizes):
+            if s == 0 or s >= min_pixels:
+                continue
+            best, best_n = None, -1
+            for j, q in enumerate(parts):
+                if j == i or sizes[j] == 0:
+                    continue
+                nb = ndimage.binary_dilation(q, iterations=1) & parts[i]
+                n = int(nb.sum())
+                if n > best_n:
+                    best, best_n = j, n
+            if best is None:
+                continue
+            parts[best] = parts[best] | parts[i]
+            parts[i] = np.zeros_like(parts[i])
+            changed = True
+            break
+    return [p for p in parts if p.any()]
+
+
+def source_dev(pid):
+    """读源省份的三项 dev：data/dev_targets.json（重分配结果）优先，再 mod，再原版。"""
+    targets = os.path.join(HERE, "data", "dev_targets.json")
+    if os.path.exists(targets):
+        try:
+            data = json.load(open(targets, encoding="utf-8"))
+            if str(pid) in data:
+                return [int(x) for x in data[str(pid)]]
+        except Exception:
+            pass
+    mod_dir = os.path.join(MOD, "history", "provinces")
+    for d in (mod_dir, SRC_PROV):
+        if not os.path.isdir(d):
+            continue
+        for f in os.listdir(d):
+            if not (f.startswith("%d " % pid) or f.startswith("%d -" % pid)):
+                continue
+            text = open(os.path.join(d, f), encoding="utf-8-sig").read()
+            out = []
+            for key in ("base_tax", "base_production", "base_manpower"):
+                m = re.search(r"(?m)^%s\s*=\s*(\d+)" % key, text)
+                out.append(int(m.group(1)) if m else 1)
+            return out
+    return [1, 1, 1]
+
+
+def distribute_dev(dev, shares):
+    """把三项 dev 按份额拆成整数，最大余数法，保证每项 >= 1。"""
+    total_share = sum(shares)
+    shares = [s / total_share for s in shares]
+    n = len(shares)
+    out = [[1, 1, 1] for _ in range(n)]
+    for j in range(3):
+        rest = max(0, dev[j] - n)
+        raw = [rest * s for s in shares]
+        got = [int(x) for x in raw]
+        left = rest - sum(got)
+        order = sorted(range(n), key=lambda i: raw[i] - got[i], reverse=True)
+        for i in order[:left]:
+            got[i] += 1
+        for i in range(n):
+            out[i][j] = 1 + got[i]
+    return out
+
+
+def part_centroid(mask):
+    ys, xs = np.nonzero(mask)
+    return float(xs.mean()), float(ys.mean())
+
+
+def pick_rgb(used, rng):
+    while True:
+        rgb = (int(rng.integers(1, 255)), int(rng.integers(1, 255)), int(rng.integers(1, 255)))
+        if rgb not in used:
+            used.add(rgb)
+            return rgb
+
+
+# --------------------------------------------------------------------------
+# 写文件
+# --------------------------------------------------------------------------
+def ensure_dir(p):
+    os.makedirs(p, exist_ok=True)
+
+
+def append_ids_to_block(text, block_name, new_ids):
+    """在 area/climate/terrain/continent 的指定块里追加 id。"""
+    for name, a, b in block_spans(text):
+        if name != block_name:
+            continue
+        body = text[a:b]
+        add = "\n\t" + " ".join(str(i) for i in new_ids) + "\n"
+        body = body.rstrip()
+        if not body.endswith("\n"):
+            body += "\n"
+        body += add
+        return text[:a] + body + text[b:]
+    raise KeyError("找不到块 %s" % block_name)
+
+
+def main():
+    argv = sys.argv[1:]
+    dry = "--dry-run" in argv
+    preview = None
+    only = None
+    for i, a in enumerate(argv):
+        if a == "--preview":
+            preview = argv[i + 1]
+        if a == "--only":
+            only = set(int(x) for x in argv[i + 1].split(","))
+
+    plan = json.load(open(PLAN, encoding="utf-8"))
+    by_id, by_rgb = read_definition()
+
+    img = Image.open(os.path.join(SRC_MAP, "provinces.bmp")).convert("RGB")
+    arr = np.array(img)
+    used_rgb = set(by_rgb.keys())
+    rng = np.random.default_rng(20261109)
+
+    next_id = int(plan.get("id_start", 4942))
+    new_rows = []          # (id, rgb, name_en)
+    new_parts = []         # dict: id, source, mask, area, share, name_zh, name_en
+    src_keep = []          # 保留下来的源省份（改 dev/名字，不新增 id）
+    areas_to_touch = {}    # area_name -> [ids]
+    new_areas = []         # (area_name, [ids]) 需要新建
+
+    for entry in plan["splits"]:
+        src = int(entry["source"])
+        if only and src not in only:
+            continue
+        rgb, name = by_id[src]
+        mask = (arr[:, :, 0] == rgb[0]) & (arr[:, :, 1] == rgb[1]) & (arr[:, :, 2] == rgb[2])
+        if not mask.any():
+            print("跳过 %d：地图上找不到色块" % src)
+            continue
+
+        parts_spec = entry["parts"]
+        k = len(parts_spec)
+        pieces = split_mask(mask, k, rng)
+        pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
+        if len(pieces) != k:
+            print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))
+        # 不重排：split_mask 已按切分轴（西→东 或 北→南）给出顺序，
+        # plan 里 names 的顺序必须与之一致。
+
+        src_dev = source_dev(src)
+        shares = [float((parts_spec[i] if i < len(parts_spec) else parts_spec[-1]).get("share", 1.0))
+                  for i in range(len(pieces))]
+        devs = distribute_dev(src_dev, shares)
+
+        for idx, pmask in enumerate(pieces):
+            spec = parts_spec[idx] if idx < len(parts_spec) else parts_spec[-1]
+            if spec.get("keep"):
+                # 这一块仍属源省份，不改色、不分配新 id，只改它的 dev 与名字
+                src_keep.append({"source": src, "name_zh": spec["name_zh"],
+                                 "tax": devs[idx][0], "prod": devs[idx][1], "man": devs[idx][2]})
+                continue
+            pid = next_id
+            next_id += 1
+            nrgb = pick_rgb(used_rgb, rng)
+            arr[pmask] = np.array(nrgb, dtype=np.uint8)
+            new_rows.append((pid, nrgb, spec["name_en"]))
+            new_parts.append({
+                "id": pid, "source": src, "mask": pmask,
+                "area": spec.get("area") or entry["area"],
+                "share": float(spec.get("share", 1.0)),
+                "name_zh": spec["name_zh"], "name_en": spec["name_en"],
+                "tax": devs[idx][0], "prod": devs[idx][1], "man": devs[idx][2],
+                "terrain": spec.get("terrain"),
+                "climate": spec.get("climate"),
+            })
+            areas_to_touch.setdefault(spec.get("area") or entry["area"], []).append(pid)
+
+    if not new_parts:
+        raise SystemExit("没有切出任何省份，检查 --only 与 plan")
+
+    print("新省 %d 个，id %d–%d" % (len(new_parts), new_parts[0]["id"], new_parts[-1]["id"]))
+    for p in new_parts:
+        print("  %4d ← %d  %s  %d px  (%.0f,%.0f)"
+              % (p["id"], p["source"], p["name_zh"], p["mask"].sum(), *part_centroid(p["mask"])))
+
+    if preview:
+        crop = arr[890:1085, 4310:4545]
+        Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST).save(preview)
+        print("预览已写入", preview)
+
+    if dry:
+        return
+
+    # ---- 地图 ----
+    ensure_dir(os.path.join(MOD, "map"))
+    out_bmp = os.path.join(MOD, "map", "provinces.bmp")
+    Image.fromarray(arr).save(out_bmp, "BMP")
+    print("写入", out_bmp)
+
+    # definition.csv：原版整份 + 新行
+    src_def = open(os.path.join(SRC_MAP, "definition.csv"), encoding="latin-1").read()
+    if not src_def.endswith("\n"):
+        src_def += "\n"
+    for pid, rgb, nm in new_rows:
+        src_def += "%d;%d;%d;%d;%s;x\n" % (pid, rgb[0], rgb[1], rgb[2], nm)
+    with open(os.path.join(MOD, "map", "definition.csv"), "w", encoding="latin-1", newline="\n") as f:
+        f.write(src_def)
+
+    # default.map：max_provinces
+    dmap = open(os.path.join(SRC_MAP, "default.map"), encoding="utf-8-sig").read()
+    dmap = re.sub(r"max_provinces\s*=\s*\d+", "max_provinces = %d" % (next_id), dmap)
+    with open(os.path.join(MOD, "map", "default.map"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(dmap)
+
+    # area.txt
+    area_text = open(os.path.join(SRC_MAP, "area.txt"), encoding="utf-8-sig").read()
+    for area, ids in areas_to_touch.items():
+        try:
+            area_text = append_ids_to_block(area_text, area, ids)
+        except KeyError:
+            area_text = area_text.rstrip() + "\n\n%s = {\n\t%s\n}\n" % (area, " ".join(map(str, ids)))
+            new_areas.append(area)
+    with open(os.path.join(MOD, "map", "area.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(area_text)
+
+    # region.txt：只有新建 area 才写
+    if new_areas:
+        reg = open(os.path.join(SRC_MAP, "region.txt"), encoding="utf-8-sig").read()
+        for area in new_areas:
+            for name, a, b in block_spans(reg):
+                if name == "xinan_region":
+                    reg = reg[:a] + reg[a:b] + "\n\t" + area + "\n" + reg[b:]
+                    break
+        with open(os.path.join(MOD, "map", "region.txt"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(reg)
+
+    # positions.txt：给每个新省写一个块，取质心
+    pos = open(os.path.join(SRC_MAP, "positions.txt"), encoding="utf-8-sig", errors="ignore").read()
+
+    def src_arrays(pid):
+        m = re.search(r"(?m)^%d\s*=\s*\{" % pid, pos)
+        if not m:
+            return None, None
+        seg = pos[m.end():m.end() + 600]
+        rot = re.search(r"rotation\s*=\s*\{([^}]*)\}", seg)
+        hgt = re.search(r"height\s*=\s*\{([^}]*)\}", seg)
+        return (rot.group(1) if rot else None), (hgt.group(1) if hgt else None)
+
+    for p in new_parts:
+        cx, cy = part_centroid(p["mask"])
+        vals = " ".join("%.1f %.1f" % (cx, cy) for _ in range(7))
+        rot, hgt = src_arrays(p["source"])
+        if not rot:
+            rot = " ".join("%.3f" % 0.0 for _ in range(7))
+        if not hgt:
+            hgt = " ".join("%.3f" % 0.0 for _ in range(7))
+        pos += "\n#%s\n%d={\n\tposition={ %s }\n\trotation={ %s }\n\theight={ %s }\n}\n" % (
+            p["name_en"], p["id"], vals, rot.strip(), hgt.strip())
+    with open(os.path.join(MOD, "map", "positions.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(pos)
+
+    # climate / terrain / continent：继承源省份所在块
+    for fname, key in [("climate.txt", "climate"), ("terrain.txt", "terrain"),
+                       ("continent.txt", "continent")]:
+        text = open(os.path.join(SRC_MAP, fname), encoding="utf-8-sig").read()
+        by_block = {}
+        for p in new_parts:
+            if p.get(key):
+                by_block.setdefault(p[key], []).append(p["id"])
+        if not by_block:
+            for p in new_parts:
+                src_block = surrounding_ids(p["source"]).get(key)
+                if src_block:
+                    by_block.setdefault(src_block, []).append(p["id"])
+        for blk, ids in by_block.items():
+            try:
+                text = append_ids_to_block(text, blk, ids)
+            except KeyError:
+                print("警告：%s 找不到块 %s" % (fname, blk))
+        with open(os.path.join(MOD, "map", fname), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+
+    # ---- 历史与本地化 ----
+    cleanup_stale(int(plan.get("id_start", 4942)))
+    write_history(new_parts)
+    write_source_dev(src_keep)
+    write_loc(new_parts, src_keep, int(plan.get('id_start', 4942)))
+    print("完成")
+
+
+def write_history(new_parts):
+    ensure_dir(os.path.join(MOD, "history", "provinces"))
+    for p in new_parts:
+        src_file = None
+        for f in os.listdir(SRC_PROV):
+            if f.startswith("%d " % p["source"]) or f.startswith("%d -" % p["source"]):
+                src_file = os.path.join(SRC_PROV, f)
+                break
+        if not src_file:
+            print("警告：找不到源省文件", p["source"])
+            continue
+        text = open(src_file, encoding="utf-8-sig").read()
+        for key, val in (("base_tax", p["tax"]), ("base_production", p["prod"]),
+                         ("base_manpower", p["man"])):
+            text = re.sub(r"(?m)^%s\s*=\s*\d+" % key, "%s = %d" % (key, val), text, count=1)
+        # 贸易中心、要塞这类「唯一性」字段只留在源省，不复制给新省
+        text = re.sub(r"(?m)^center_of_trade\s*=.*\n", "", text)
+        text = re.sub(r"(?m)^fort_\w+\s*=.*\n", "", text)
+        text = re.sub(r"(?m)^add_fort\s*=.*\n", "", text)
+        name = p["name_en"].replace(" ", "_")
+        if re.search(r"(?m)^capital\s*=", text):
+            text = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % p["name_en"], text, count=1)
+        dst = os.path.join(MOD, "history", "provinces", "%d - %s.txt" % (p["id"], name))
+        with open(dst, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+
+
+def cleanup_stale(id_start):
+    """删掉上一轮生成、但这一轮 plan 里已经没有的新省历史文件。"""
+    mod_dir = os.path.join(MOD, "history", "provinces")
+    if not os.path.isdir(mod_dir):
+        return
+    for f in os.listdir(mod_dir):
+        m = re.match(r"(\d+)", f)
+        if m and int(m.group(1)) >= id_start:
+            os.remove(os.path.join(mod_dir, f))
+
+
+def write_source_dev(src_keep):
+    """把保留下来的源省份 dev 改成它应得的份额。"""
+    mod_dir = os.path.join(MOD, "history", "provinces")
+    ensure_dir(mod_dir)
+    for item in src_keep:
+        fname = None
+        for f in os.listdir(mod_dir):
+            if f.startswith("%d " % item["source"]) or f.startswith("%d -" % item["source"]):
+                fname = f
+                break
+        if not fname:
+            print("警告：源省 %d 在 mod 里没有历史文件，跳过 dev 改写" % item["source"])
+            continue
+        path = os.path.join(mod_dir, fname)
+        text = open(path, encoding="utf-8-sig").read()
+        for key, val in (("base_tax", item["tax"]), ("base_production", item["prod"]),
+                         ("base_manpower", item["man"])):
+            text = re.sub(r"(?m)^%s\s*=\s*\d+" % key, "%s = %d" % (key, val), text, count=1)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        print("  源省 %d dev → %d/%d/%d" % (item["source"], item["tax"], item["prod"], item["man"]))
+
+
+def write_loc(new_parts, src_keep=None, id_start_global=4942):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("eu4loc", os.path.join(HERE, "tools", "eu4_loc.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+
+    ensure_dir(os.path.join(MOD, "localisation", "replace"))
+    path = os.path.join(MOD, "localisation", "replace", "zzzz_lixue_provinces_l_english.yml")
+    if os.path.exists(path):
+        text = m.decode_text(m.read_text(path))
+    else:
+        text = "l_english:\n"
+    keep_ids = set(item["source"] for item in (src_keep or []))
+    have = set()
+    kept = []
+    for line in text.split("\n"):
+        st = line.strip()
+        pm = re.match(r"PROV(\d+):", st)
+        if pm and (int(pm.group(1)) >= int(id_start_global) or int(pm.group(1)) in keep_ids):
+            continue                      # 上一轮生成的 / 源省改名，删掉重写
+        kept.append(line)
+        if ":0 \"" in line:
+            have.add(st.split(":")[0])
+    text = "\n".join(kept)
+    lines = []
+    for p in new_parts:
+        key = "PROV%d" % p["id"]
+        if key in have:
+            continue
+        lines.append(' %s:0 "%s"' % (key, p["name_zh"]))
+    for item in (src_keep or []):
+        key = "PROV%d" % item["source"]
+        lines = [l for l in lines if not l.strip().startswith(key + ":")]
+        lines.append(' %s:0 "%s"' % (key, item["name_zh"]))
+    if lines:
+        header = "" if "# 新省份" in text else "\n # 新省份（tools/gen_province_map.py 生成）\n"
+        text = text.rstrip("\n") + "\n" + header + "\n".join(lines) + "\n"
+    m.write_encoded(path, text)
+
+
+if __name__ == "__main__":
+    main()

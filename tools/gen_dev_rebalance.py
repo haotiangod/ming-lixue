@@ -22,6 +22,7 @@
 """
 
 import os
+import json
 import re
 import sys
 import glob
@@ -202,8 +203,10 @@ def main():
 
     new_total = 0
     written = 0
+    targets = {}
     for (pid, path, text, old, _raw), tgt in zip(plan, ints):
         newdev = scale_province(old, tgt)
+        targets[str(pid)] = [newdev["base_tax"], newdev["base_production"], newdev["base_manpower"]]
         new_total += sum(newdev.values())
         if dry:
             continue
@@ -213,6 +216,12 @@ def main():
         with open(dst, "w", encoding="utf-8", newline="\n") as f:
             f.write(out_text)
         written += 1
+
+    if not dry:
+        os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
+        with open(os.path.join(HERE, "data", "dev_targets.json"), "w", encoding="utf-8") as f:
+            json.dump(targets, f, ensure_ascii=False, indent=0, sort_keys=True)
+            f.write("\n")
 
     print("汉地省份 %d 个，原 dev 合计 %d，目标 %d，系数 %.4f" % (len(plan), old_total, target, factor))
     print("新 dev 合计 %d，%s %d 个文件" % (new_total, "将写入" if dry else "已写入", len(plan) if dry else written))
