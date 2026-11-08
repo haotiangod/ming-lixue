@@ -3,7 +3,7 @@ country_decisions = {
 	# ===== 1. 改革呼声：查看理学僵化数值（1-100）=====
 	# 用户 20:18：改革呼声用数值，不允许四档，不允许和天主弄混。
 	lixue_state = {
-		potential = { religion = confucianism }
+		potential = { religion_group = lixue_group }
 		allow = { always = yes }
 		effect = {
 			custom_tooltip = lixue_state_value
@@ -23,7 +23,7 @@ country_decisions = {
 	# 虔诚值即华夷拉条：<= -0.75 夷夏归一 / -0.75..-0.25 蛮夷有礼 /
 	#                    -0.25..0.25 华夷有别 / >= 0.25 华夷大防
 	lixue_huayi = {
-		potential = { religion = confucianism }
+		potential = { religion_group = lixue_group }
 		allow = { always = yes }
 		effect = {
 			# 用户 02:45：点开后要能看到当前数值与档位，不要只在 tooltip 里。
@@ -35,7 +35,7 @@ country_decisions = {
 	# ===== 3. 重定经学：重新从六经（含无所偏私，共七项）择一所尊 =====
 	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却冷却。
 	lixue_change_jing = {
-		potential = { religion = confucianism }
+		potential = { religion_group = lixue_group }
 		# [AI 2026-11-08] had_country_flag 的语义是「这个 flag 已存在至少 N 天」。
 		# 上一版写成 NOT = { had_country_flag ... }，等于「未满 10 年才能点」，正好反了，
 		# 满 10 年后反而不能点。改成：没这个 flag（开局）或已满 3650 天才允许。
@@ -58,7 +58,7 @@ country_decisions = {
 	# [AI 数值] 每次 +5 格物、耗 50 行政点，待调。
 	lixue_gewu_expand = {
 		potential = {
-			religion = confucianism
+			religion_group = lixue_group
 			has_country_flag = lixue_xinxue_active
 			NOT = { has_country_flag = lixue_gewuxue }
 		}
@@ -75,7 +75,7 @@ country_decisions = {
 	# 虔诚 >= +75（华夷大防）才出现；点了弹 lixue.4，选第一项转 10 个接壤省份。
 	lixue_convert_now = {
 		potential = {
-			religion = confucianism
+			religion_group = lixue_group
 			piety = 0.74
 		}
 		allow = {

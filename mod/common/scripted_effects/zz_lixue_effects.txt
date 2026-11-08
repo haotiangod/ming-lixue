@@ -83,11 +83,25 @@ lixue_update_b_tier = {
 lixue_convert_one = {
 	random_owned_province = {
 		limit = {
-			NOT = { religion = confucianism }
+			# 省份宗教 ≠ 本国宗教。`has_owner_religion = no` 是原版省份触发，
+			# 灾难那边 already 在用（zz_lixue_disasters.txt:31）。
+			NOT = { has_owner_religion = yes }
 			# owned_by = root 是省份 scope 判「邻省属本国」的原版写法。
 			any_neighbor_province = { owned_by = root }
 		}
-		change_religion = confucianism
+		# [AI 2026-11-09] 原来写死 change_religion = confucianism：国家改宗心学/经学后，
+		# 「用夏变夷」还在把省份变回理学，转教方向就反了。改成推本国当前这一派。
+		if = {
+			limit = { root = { religion = xinxue } }
+			change_religion = xinxue
+		}
+		else_if = {
+			limit = { root = { religion = jingxue } }
+			change_religion = jingxue
+		}
+		else = {
+			change_religion = confucianism
+		}
 	}
 }
 

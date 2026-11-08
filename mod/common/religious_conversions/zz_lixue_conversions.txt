@@ -1,0 +1,131 @@
+# =============================================================================
+# 心学 / 经学的宗教中心（传教中心）
+# =============================================================================
+# [AI 2026-11-09] 用户 03:07：「心学没有加传教中心（参考别的mod是做出了的）」
+#
+# 为什么必须有这个文件：
+#   `add_reform_center = xinxue` 只是「在省份上挂一个中心」；中心在地图上显示哪个图标、
+#   按什么速度向周围传播，全由 common/religious_conversions/ 里同名的
+#   `<宗教>_center_of_reformation` 块决定：
+#     religion                = 哪个宗教的中心
+#     map_icon                = 地图图标（原版只给 protestant / trading_policy 两枚，
+#                               自造宗教只能复用，见 interface/mapicons.gfx:14、:20）
+#     base_conversion_speed   = 每年传播速度
+#     target_province_weights = 传播目标权重
+#   没有这个块，中心等于「挂了但什么也不做、也画不出来」——就是用户看到的现象。
+#
+# 写法来源：天朝日不落 1728520255 的 `common/religious_conversions/00_CE_religious_conversions.txt`
+#   `yangmingism_center_of_reformation` / `jingxueism_center_of_reformation`（同机制的已做成先例）。
+#   map_icon 他们也是直接复用 GFX_religious_conversion_center_protestant。
+#
+# 数值全部 [AI 数值]，对齐先例，待用户调。
+# =============================================================================
+
+xinxue_center_of_reformation = {
+
+	religion = xinxue
+
+	# 原版没有自造宗教的图标，先复用新教中心那枚（先例同做法）。以后自造 dds 再换。
+	map_icon = GFX_religious_conversion_center_protestant
+
+	max_distance = 150.0
+	base_conversion_speed = 5.0
+
+	target_province_weights = {
+		factor = 2
+
+		modifier = { factor = 0 is_empty = yes }
+		modifier = { factor = 0 has_missionary = yes }
+		modifier = { factor = 0 province_id = 118 }				# 罗马
+		modifier = { factor = 0 has_province_modifier = religious_center }
+		modifier = { factor = 0 has_province_modifier = religious_zeal_at_conv }
+		modifier = { factor = 0 is_reformation_center = yes }
+
+		# 已经是心学的省不再传
+		modifier = { factor = 0 religion = xinxue }
+
+		# 佛道一类更容易被心学化（先例取值 1.5）
+		modifier = { factor = 1.5 religion = buddhism }
+		modifier = { factor = 1.5 religion = vajrayana }
+
+		# 出了东亚/南亚/中东/欧洲的范围不传
+		modifier = {
+			factor = 0
+			NOT = {
+				religion_group = lixue_group
+				religion_group = eastern
+				religion_group = pagan
+				religion_group = muslim
+				religion_group = christian
+			}
+		}
+		modifier = { factor = 0 NOT = { continent = FROM } }
+
+		# 枢机所在省慢一些（照先例）
+		modifier = { factor = 0.6 owner = { num_of_cardinals = 1 } }
+		modifier = { factor = 0.6 owner = { num_of_cardinals = 2 } }
+		modifier = { factor = 0.6 owner = { num_of_cardinals = 3 } }
+
+		# 同宗国家、同文化组传得快；异文化慢
+		modifier = { factor = 2 owner = { religion = xinxue } }
+		modifier = { factor = 2 culture_group = FROM }
+		modifier = { factor = 0.5 NOT = { culture_group = FROM } }
+		modifier = { factor = 1.02 culture = FROM }
+
+		# 具体宗教的偏向（照先例）
+		modifier = { factor = 0 religion = mahayana }
+		modifier = { factor = 1 religion = shinto }
+		modifier = { factor = 3 religion = confucianism }
+	}
+}
+
+jingxue_center_of_reformation = {
+
+	religion = jingxue
+
+	map_icon = GFX_religious_conversion_center_protestant
+
+	max_distance = 150.0
+	base_conversion_speed = 5.0
+
+	target_province_weights = {
+		factor = 2
+
+		modifier = { factor = 0 is_empty = yes }
+		modifier = { factor = 0 has_missionary = yes }
+		modifier = { factor = 0 province_id = 118 }
+		modifier = { factor = 0 has_province_modifier = religious_center }
+		modifier = { factor = 0 has_province_modifier = religious_zeal_at_conv }
+		modifier = { factor = 0 is_reformation_center = yes }
+
+		modifier = { factor = 0 religion = jingxue }
+
+		modifier = { factor = 1.5 religion = buddhism }
+		modifier = { factor = 1.5 religion = vajrayana }
+
+		modifier = {
+			factor = 0
+			NOT = {
+				religion_group = lixue_group
+				religion_group = eastern
+				religion_group = pagan
+				religion_group = muslim
+				religion_group = christian
+			}
+		}
+		modifier = { factor = 0 NOT = { continent = FROM } }
+
+		modifier = { factor = 0.6 owner = { num_of_cardinals = 1 } }
+		modifier = { factor = 0.6 owner = { num_of_cardinals = 2 } }
+		modifier = { factor = 0.6 owner = { num_of_cardinals = 3 } }
+
+		modifier = { factor = 2 owner = { religion = jingxue } }
+		modifier = { factor = 2 culture_group = FROM }
+		modifier = { factor = 0.5 NOT = { culture_group = FROM } }
+		modifier = { factor = 1.02 culture = FROM }
+
+		modifier = { factor = 0 religion = mahayana }
+		modifier = { factor = 1 religion = shinto }
+		modifier = { factor = 3 religion = confucianism }
+	}
+}
