@@ -27,7 +27,7 @@ CE_religion.txt:170   aspects = { ... }
 
 `aspects_name` 是本地化键前缀，`aspects = { }` 里逐条写效果。这套是原版圣公宗/新教的机制，任何宗教都能挂。
 
-**对我们的意义**：经学的「注法」「信条」可以走这条路，不需要自造面板。`blueprint.md` 里写「见 spec-classics.md」的部分可以按这个结构落。
+**对我们的意义**：经学的「注法」「信条」可以走这条路，不需要自造面板。`archive/blueprint.md` 里写「见 archive/spec-classics.md」的部分可以按这个结构落。
 
 ## 3 能借什么
 

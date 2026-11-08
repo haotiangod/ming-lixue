@@ -2,6 +2,9 @@
 
 `[AI 2026-11-07]` 这一份只验「已做的东西是否真的通了」，不验新内容。目的是在动宗教重写之前，确认底座不塌。
 
+> **2026-11-09 注**：本地化文件已改名 `zz_lixue_schools_l_english.yml`，且内容改为中文三字节编码。
+> 原文里「目前全是英文」「显示 Lixue」这类说法已过时；下面各验证项本身仍有效。
+
 **版本**：`mod/descriptor.mod` v0.1.3
 **改动范围**：宗教改名 + 图标 + 国是五档 + 乙轴 + 三派学说 + 任务面板对大明关空 + 宗教块占位修正（`tolerance_own = 1`）
 **未做**：宗教语义重写、经学、灾难、终局、大部分任务树
@@ -28,7 +31,7 @@
 | 任务系列关空 | **17 个全关**：`Chinese_Missions.txt` 2 个（`chinese_missions_1/2`）、`DOM_Chinese_Missions.txt` 15 个（`ming_missions_1`、`1_b`、`1_c`、`2`、`2_b`、`3`、`3_b`、`4`、`4_generic`、`4_dynamic_1/2`、`4_b`、`4_moh`、`5`、`5_b`） |
 | 未关的系列 | `chinese_kingdoms_1..5`、`DOM_Qing_*` —— **故意不关**，只改大明 |
 | 宗教块改动 | 与原版 diff 仅 **1 行**：`confucianism` 块内加 `tolerance_own = 1`（`:1559`） |
-| 本地化 | `replace/zzzz_lixue_override_l_english.yml` 里 `confucianism:0 "理学"`（三字节编码）；其余文案在 `zz_lixue_l_english.yml`，**目前全是英文** |
+| 本地化 | `replace/zzzz_lixue_override_l_english.yml` 里 `confucianism:0 "理学"`（三字节编码）；其余文案在 `zz_lixue_schools_l_english.yml`，**目前全是英文** |
 | 语法自检 | `tools/lint.py`：0 错 1 警告（`confucianism` 键在两个文件重复，属预期——`replace/` 那份是覆盖用） |
 
 **预期里要接受的一件事**：国是名、学说名、决议名现在都是英文（`State Doctrine: Son of Heaven` 等）。不是 bug，是文案还没写。
@@ -69,14 +72,14 @@
 
 | 文件 | 值 |
 |---|---|
-| `localisation/zz_lixue_l_english.yml` | `"Lixue"`（英文） |
+| `localisation/zz_lixue_schools_l_english.yml` | `"Lixue"`（英文） |
 | `localisation/replace/zzzz_lixue_override_l_english.yml` | `"理学"`（三字节） |
 
 `tools/lint.py` 已报这一条警告。按 P 语言的本地化规则是**先抢占后**，而 `zz_lixue` 的字典序在 `zzzz_lixue` 之前——**如果真按先抢占后，赢的是 `"Lixue"`**。`replace/` 目录是否例外，没验过。
 
 所以 T3 的第一条「显示理学」其实同时在验两件事：
 - 显示 **理学** → `replace/` 优先级确实最高；
-- 显示 **Lixue** → 不走 replace 优先，得把 `zz_lixue_l_english.yml` 里那行删掉（单键单处定义）。
+- 显示 **Lixue** → 不走 replace 优先，得把 `zz_lixue_schools_l_english.yml` 里那行删掉（单键单处定义）。
 
 ### T4 决议
 

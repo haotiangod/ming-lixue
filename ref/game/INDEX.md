@@ -26,7 +26,7 @@
 | 国家理念 | `common/ideas/*.txt` | 大明在 `00_country_ideas.txt` 或国别文件 |
 | 界面元素 | `interface/*.gui` | 宗教面板 `countryreligionview.gui` |
 | 自定义界面 | `common/custom_gui/*.txt` | 配合 `.gui` 里 `scripted = yes` |
-| 本地化中文编码 | 见 `PROJECT_RULES.md` §3 | 三字节位图字体编码，不是 UTF-8 |
+| 本地化中文编码 | 见 `AGENTS.md` §3 | 三字节位图字体编码，不是 UTF-8 |
 
 ## 2 已核实的行号（改动前重新确认）
 

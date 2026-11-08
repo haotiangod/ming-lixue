@@ -1,6 +1,6 @@
 # 中文本地化：三种方案
 
-> 当前状态：每写一个中文词都要手工按「三字节位图字体编码」生成（见 `PROJECT_RULES.md` §3），因为依赖汉化 mod 的自制字体。
+> 当前状态：每写一个中文词都要手工按「三字节位图字体编码」生成（见 `AGENTS.md` §3），因为依赖汉化 mod 的自制字体。
 > 这条链路很脆：改一个字要跑脚本、编辑器直接打会乱码、换汉化 mod 就全废。
 
 ## 1 三个已装的中文 mod
@@ -53,5 +53,5 @@ README 原文（`patch/EU4UnicodePatch.README.txt`）：
 
 ## 6 参考
 
-- `PROJECT_RULES.md` §3 现有编码规则
+- `AGENTS.md` §3 现有编码规则
 - `ref/mods/INDEX.md` 中文 mod 三个版本

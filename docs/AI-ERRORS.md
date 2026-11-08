@@ -1,8 +1,9 @@
 # AI 错误台账
 
 > 给下一个接手的 AI（也包括我）看。只记**已经发生、有证据**的错误，一条一行，不写感想。
-> 规则正文在 `../AGENTS.md` 与 `~/.workbuddy/AGENTS.md`；这里只放案例。
+> 规则正文在 `../AGENTS.md`（§3 授权、§6 禁断言）；这里只放案例。
 > 新增条目：编号递增，格式不变，日期写实际发生日。
+> 2026-11-09：并入原 `AI-ERRORS.md` 的技术踩坑（下 §技术踩坑）与待验证清单。
 
 ## 速查表
 
@@ -33,3 +34,83 @@
 
 - **UI 崩溃（E07）**：`error.log` 原文 `Parsing Error. File: "interface/countryview.gfx", Error: Unexpected token: ﻿spriteTypes`。修法：去 BOM，首字节恢复 `sprite`。commit `c00dc2d`。
 - **时代误判（E06）**：新教事件 `events/Protestant.txt:145` 只有 `enable_religion = protestant` + 转省份 + `add_reform_center`，没有任何改时代语句；时代由 `can_start` 自己开始。commit `cc161a5`。
+
+---
+
+# 技术踩坑（原 `AI-ERRORS.md`）
+
+> 记的是「试过什么、为什么不行」，不是结论。按时间排序。
+
+## P1 B 轴定义反了（v0.1 → v0.2）
+
+v0.1 把「用夏变夷」理解成「我们吸收了多少外来东西」，于是 B 高 = 我们被同化。
+错。孟子原话「用夏变夷」主语是夏、宾语是夷，改的是夷。B 应该是**他们接受我朝法律礼制到什么程度**。
+**教训**：名词先查原典再用，别按字面猜。
+
+## P2 buff 尺度离谱（v0.2 → v0.3）
+
+v0.2 给 A+2 写 `tolerance_heathen +2`，看着挺多。实际容忍基准是异教 **−3**，上限 +3，
++2 只到 −1，连「省份算不算统一度」的门槛（0）都没跨过。
+**教训**：改任何修正前，先查它的值域和门槛（见 `../ref/notes/eu4-numbers.md`）。
+
+## P3 断言「和谐的档位效果硬编码」是错的（v0.2）
+
+当时只看了 `defines.lua` 的 4 个常量，就下结论说效果改不了。
+实际 `high_harmony` / `low_harmony` 在 `common/static_modifiers/00_static_modifiers.txt:1797-1813`，整份可覆盖。
+**教训**：说「改不了」之前，先在 `static_modifiers` / `event_modifiers` / `scripted_effects` 里各搜一遍。
+
+## P4 想砍掉和谐 → 归一路线直接死（v0.3）
+
+原计划把理学换成 isolationism，砍掉 `uses_harmony`。
+但文化转化的前置是「省份宗教 = 国教，**或已和谐**」。砍了和谐，禁传教的归一路线永远无法转化任何
+异教省份的文化，「禁传教 + 缓慢同化」这个组合归零。
+**教训**：删一个机制前，先 grep 它是不是别的机制的前置条件。
+
+## P5 isolationism 的档位是全局共享的
+
+原本想直接把理学的 A 轴挂到 `uses_isolationism`，复用幕府那五档。wiki 明确写
+「isolationism level can only be changed globally」——挂上去日本会一起吃你的修正，档位名也共享。
+**现在做法**：借交互模式（离散五档、事件推动、每档一个国策包），实现用自建 flag + 国家修正。
+
+## P6 on_startup / on_yearly_pulse 已被原版占用
+
+- `on_startup`（`common/on_actions/00_on_actions.txt:4`）有原版内容，**不能覆盖**。
+- `on_yearly_pulse`（同文件 2048 行）挂了 `flavor_mos.3`，覆盖会丢掉它。
+- 原版留了空槽 `on_yearly_pulse_2` ~ `_5`（2053-2060 行），mod 应该用这里。
+
+**现在做法**：年度结算挂 `on_yearly_pulse_2`；开局初始化另建 `common/on_actions/zz_lixue_on_actions.txt`，
+只列 `on_startup = { events = { lixue.1 } }`。**这份写法会不会顶掉原版 `on_startup` 的事件清单，
+未验证**（见待验证清单第 7 条）。
+
+## P7 本地化文件必须 UTF-8 带 BOM
+
+`.yml` 没有 BOM，EU4 会整份忽略，表现为「所有文字变成键名」。`tools/lint.py` 会检查 BOM。
+
+## P8 决议的本地化键是 `_title` / `_desc`
+
+不是 `<id>` 本身。`<id>` 是修正/事件的键名，决议要 `_title` 和 `_desc`。
+
+## P9 一神教不能当整体处理
+
+原以为「一神教省份」是一个变量。实际景教（东方教会）容祖、天主教禁祭祖，对儒家祭祀的兼容性完全相反。
+**现在做法**：按宗教组分开给规则。
+
+## P10 `.yml` 里的中文看上去像乱码，不是坏了
+
+`mod/localisation/*.yml` 的字节层是「`0x10` + 低字节 + 高字节」三字节编码（EU4 双字节补丁），
+在编辑器里看是控制字符。判定「编码炸了」之前先跑 `python tools/eu4_loc.py decode <file>`；
+只有解码后仍读不通，才是真坏了。（2026-11-09 差点把这个误判成 bug。）
+
+---
+
+# 待验证清单（写代码前必须实测，不要假设）
+
+1. `on_yearly_pulse_2` 是否真的每年触发（现有代码依赖它）——**未验证**。
+2. `missionaries = -1` 在**国家修正**里是否生效（原版只在 `subject_type_upgrades` 的 modifier 块里用过）。
+3. `missionaries` 归零后，省份面板的传教按钮是否消失。
+4. `custom_gui` 元素挂进 `interface/countryreligionview.gui` 是否可行。
+5. 非 shinto 宗教带 `uses_isolationism` 时面板是否显示。
+6. 一个宗教同时写 `uses_harmony` 与 `uses_piety`，面板是否两个条都出（原版没有这种宗教，
+   我们三教都这么写了，`error.log` 无报错但界面未验）。
+7. 另建 `on_startup` 块（不覆盖原版文件）时，原版 `on_startup` 的事件清单是否仍然生效。
+
