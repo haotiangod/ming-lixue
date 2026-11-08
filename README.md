@@ -120,6 +120,7 @@ mod/                    # mod 本体。descriptor.mod 是唯一描述文件，in
   interface/                宗教面板 + 两份 gfx 覆盖（只为 noOfFrames = 32，必须无 BOM）
   localisation/             普通层
   localisation/replace/     覆盖层（盖汉化的宗教名）
+  history/provinces/        汉地 107 省的整份覆盖（只改 dev 三项，见 spec-provinces.md）
   missions/                 清空原版中国任务树
 tools/install.sh        # 安装
 tools/lint.py           # 花括号配平、BOM、重复键、缺 _title/_desc

@@ -87,6 +87,7 @@
 | 避免重踩坑 | `pitfalls.md`、`experiments/log.md` |
 | 查自己的事件 ID / 控制台测试命令 | `EVENTS.md` |
 | 查引擎／原版事实（带文件行号） | `ENGINE-FACTS.md` |
+| 改省份发展度／新增省份 | `spec-provinces.md`（含 5 个参考 mod 的对比数据） |
 | 看 AI 犯过的错（案例+自查） | `AI-ERRORS.md` |
 | 交接给别人 | `handover.md` |
 | 装和测 | `install.md` |
