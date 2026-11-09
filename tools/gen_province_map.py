@@ -219,18 +219,31 @@ def surrounding_ids(pid):
 # --------------------------------------------------------------------------
 # 切块
 # --------------------------------------------------------------------------
-def split_mask(mask, k, rng, wobble=6.0):
+def split_mask(mask, k, rng, wobble=6.0, axis=None):
     """把一个二维布尔掩膜沿长轴切成 k 块，边界带平滑扰动。
 
     先按像素数求分位得到 k-1 条切线，再给每条切线叠加一条「沿垂直方向平滑变化」
     的偏移曲线（±wobble 像素），这样边界是缓弯而不是锯齿。
+
+    axis 可强制切分方向（plan 里的 "axis"）：
+      None  按长轴自动（原行为）
+      "ew"  自西向东切，块序即 西→东
+      "ns"  自北向南切，块序即 北→南
+    需要它是因为「地名沿哪条线排」由地理决定，不由外接矩形决定：
+    北京是 44×44 的正方形，自动判成南北切，可通州在城东；真定府也是方形，
+    可顺德府在南。这类必须人工指定。
     """
     ys, xs = np.nonzero(mask)
     if len(xs) < k:
         raise ValueError("像素太少，切不动")
     h = ys.max() - ys.min() + 1
     w = xs.max() - xs.min() + 1
-    along_y = h >= w                       # 长轴方向
+    if axis == "ew":
+        along_y = False
+    elif axis == "ns":
+        along_y = True
+    else:
+        along_y = h >= w                   # 长轴方向
 
     coord = ys.astype(np.int32) if along_y else xs.astype(np.int32)
     perp = xs.astype(np.int32) if along_y else ys.astype(np.int32)
@@ -253,15 +266,18 @@ def split_mask(mask, k, rng, wobble=6.0):
     # 每条切线一条平滑偏移曲线
     plo, phi = int(perp.min()), int(perp.max())
     plen = phi - plo + 1
+    # 波浪幅度不能超过跨度的一小部分，否则切线会横穿整个省
+    amp = min(wobble, plen * 0.2)
+    n_ctrl = max(2, plen // 8 + 1)
+    ctrl_x = np.linspace(0, plen - 1, n_ctrl)
     offsets = []
     for _ in cuts:
-        noise = rng.normal(0.0, 1.0, plen)
-        kernel = np.ones(21) / 21.0
-        noise = np.convolve(noise, kernel, mode="same")
-        m = np.abs(noise).max()
-        if m > 0:
-            noise = noise / m * wobble
-        offsets.append(noise)
+        # 用少量控制点线性插值，而不是「白噪声 + 滑动平均再归一化」。
+        # 旧做法把幅度拉回 ±wobble 的同时也把相邻列的差放大到 2–4 px，
+        # 于是切出来的边界是一排 1 px 宽的梳齿（2026-11-10 在蒲州/平阳府
+        # 交界处查到）。插值出来的曲线单调，相邻列最多差 1–2 px。
+        ctrl_y = rng.uniform(-amp, amp, n_ctrl)
+        offsets.append(np.interp(np.arange(plen), ctrl_x, ctrl_y))
 
     part_idx = np.zeros(len(xs), dtype=np.int16)
     ppos = (perp - plo).astype(np.int32)
@@ -280,35 +296,45 @@ def split_mask(mask, k, rng, wobble=6.0):
 
 
 def fix_connectivity(parts, whole):
-    """保证每块连通；散落像素归给接壤最多的那一块。"""
+    """保证每块连通。
+
+    做法：每块只保留最大的连通块，其余连通块**整块**搬给「接触像素最多」的兄弟块，
+    反复到不再变化为止。
+
+    旧版把散落像素一起塞给所有接触到它的兄弟块，结果既可能把某像素判给两块，
+    也可能因为来回搬而震荡，跑满 4 轮就退出——2026-11-10 查到两个真实后果：
+    4958 忠州有一块 58 px 的飞地、4962 巴州有一块 53 px 的飞地，都脱离了本体。
+    整块搬则不会震荡：每次搬完，源块的连通块数至少减一。
+
+    搬不动（四周没有任何兄弟块）的连通块保留原样——那是原省本来就有的岛，
+    例如 1822 苏州带崇明、2139 莱州带 4 px 小岛，原版如此，不该抹掉。
+    """
     parts = [p.copy() for p in parts]
-    for _ in range(4):
-        changed = False
+    for _ in range(12):
+        moved = False
         for i, p in enumerate(parts):
             lab, n = ndimage.label(p)
             if n <= 1:
                 continue
             sizes = ndimage.sum(p, lab, range(1, n + 1))
             keep = int(np.argmax(sizes)) + 1
-            stray = p & (lab != keep)
-            if not stray.any():
-                continue
-            # 每个散落像素看四邻属于哪块
-            others = None
-            for j, q in enumerate(parts):
-                if j == i:
+            for c in range(1, n + 1):
+                if c == keep:
                     continue
-                nb = ndimage.binary_dilation(q, iterations=1) & stray
-                if not nb.any():
+                comp = (lab == c)
+                best, best_n = None, 0
+                for j, q in enumerate(parts):
+                    if j == i:
+                        continue
+                    nb = int((ndimage.binary_dilation(q, iterations=1) & comp).sum())
+                    if nb > best_n:
+                        best_n, best = nb, j
+                if best is None:
                     continue
-                others = nb if others is None else (others | nb)
-                parts[j] = parts[j] | nb
-            # 没邻块的散点留在原块（宁可保留，也不制造空洞）
-            leftover = stray & ~others if others is not None else stray
-            parts[i] = parts[i] & ~stray
-            parts[i] = parts[i] | leftover
-            changed = True
-        if not changed:
+                parts[best] = parts[best] | comp
+                parts[i] = parts[i] & ~comp
+                moved = True
+        if not moved:
             break
     return parts
 
@@ -514,7 +540,7 @@ def main():
 
         parts_spec = entry["parts"]
         k = len(parts_spec)
-        pieces = split_mask(mask, k, rng)
+        pieces = split_mask(mask, k, rng, axis=entry.get("axis"))
         pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
         if len(pieces) != k:
             print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))

@@ -9,10 +9,18 @@
     "jianchang_area": "xinan_region",
     "jingxiang_area": "south_china_region",
     "xiangnan_area": "south_china_region",
-    "nan_zhejiang_area": "south_china_region"
+    "nan_zhejiang_area": "south_china_region",
+    "jiaodong_area": "north_china_region",
+    "datong_area": "north_china_region",
+    "shaanbei_area": "north_china_region",
+    "hexi_area": "north_china_region",
+    "longyou_area": "north_china_region",
+    "gannan_area": "south_china_region"
   },
   "area_moves": {
-    "1824": "nan_zhejiang_area"
+    "1824": "nan_zhejiang_area",
+    "690": "jiaodong_area",
+    "2180": "longyou_area"
   },
   "splits": [
     {
@@ -703,6 +711,534 @@
         {
           "name_zh": "广德州",
           "name_en": "Guangde",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 703,
+      "area": "hebei_area",
+      "parts": [
+        {
+          "name_zh": "开平卫",
+          "name_en": "Kaiping",
+          "share": 0.45
+        },
+        {
+          "name_zh": "大宁卫",
+          "name_en": "Daning",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 1816,
+      "area": "hebei_area",
+      "axis": "ew",
+      "parts": [
+        {
+          "name_zh": "顺天府",
+          "name_en": "Shuntian",
+          "share": 0.62,
+          "keep": true
+        },
+        {
+          "name_zh": "通州",
+          "name_en": "Tongzhou",
+          "share": 0.38
+        }
+      ]
+    },
+    {
+      "source": 695,
+      "area": "south_hebei_area",
+      "axis": "ew",
+      "parts": [
+        {
+          "name_zh": "河间府",
+          "name_en": "Hejian",
+          "share": 0.6,
+          "keep": true
+        },
+        {
+          "name_zh": "天津卫",
+          "name_en": "Tianjin",
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "source": 4195,
+      "area": "south_hebei_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "真定府",
+          "name_en": "Zhending",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "顺德府",
+          "name_en": "Shunde",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 2140,
+      "area": "shandong_area",
+      "parts": [
+        {
+          "name_zh": "兖州府",
+          "name_en": "Yanzhou",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "沂州",
+          "name_en": "Yizhou",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 691,
+      "area": "shandong_area",
+      "parts": [
+        {
+          "name_zh": "东昌府",
+          "name_en": "Dongchang",
+          "share": 0.45
+        },
+        {
+          "name_zh": "济南府",
+          "name_en": "Jinan",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 2139,
+      "area": "jiaodong_area",
+      "parts": [
+        {
+          "name_zh": "莱州府",
+          "name_en": "Laizhou",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "登州府",
+          "name_en": "Dengzhou",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 697,
+      "area": "datong_area",
+      "parts": [
+        {
+          "name_zh": "大同府",
+          "name_en": "Datong",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "阳和卫",
+          "name_en": "Yanghe",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 2177,
+      "area": "datong_area",
+      "parts": [
+        {
+          "name_zh": "偏头关",
+          "name_en": "Pianguan",
+          "share": 0.45
+        },
+        {
+          "name_zh": "宁武关",
+          "name_en": "Ningwu",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 693,
+      "area": "shanxi_area",
+      "parts": [
+        {
+          "name_zh": "汾州府",
+          "name_en": "Fenzhou",
+          "share": 0.45
+        },
+        {
+          "name_zh": "太原府",
+          "name_en": "Taiyuan",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 694,
+      "area": "shanxi_area",
+      "parts": [
+        {
+          "name_zh": "平阳府",
+          "name_en": "Pingyang",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "蒲州",
+          "name_en": "Puzhou",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 2178,
+      "area": "shanxi_area",
+      "parts": [
+        {
+          "name_zh": "潞安府",
+          "name_en": "Lu'an",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "泽州",
+          "name_en": "Zezhou",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 1836,
+      "area": "north_henan_area",
+      "parts": [
+        {
+          "name_zh": "陕州",
+          "name_en": "Shanzhou",
+          "share": 0.4
+        },
+        {
+          "name_zh": "河南府",
+          "name_en": "Henan",
+          "share": 0.6,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 687,
+      "area": "henan_area",
+      "parts": [
+        {
+          "name_zh": "南阳府",
+          "name_en": "Nanyang",
+          "share": 0.6,
+          "keep": true
+        },
+        {
+          "name_zh": "裕州",
+          "name_en": "Yuzhou",
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "source": 2175,
+      "area": "henan_area",
+      "parts": [
+        {
+          "name_zh": "汝宁府",
+          "name_en": "Runing",
+          "share": 0.6,
+          "keep": true
+        },
+        {
+          "name_zh": "信阳州",
+          "name_en": "Xinyang",
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "source": 2179,
+      "area": "shaanbei_area",
+      "parts": [
+        {
+          "name_zh": "榆林卫",
+          "name_en": "Yulin",
+          "share": 0.33
+        },
+        {
+          "name_zh": "延安府",
+          "name_en": "Yan'an",
+          "share": 0.34,
+          "keep": true
+        },
+        {
+          "name_zh": "庆阳府",
+          "name_en": "Qingyang",
+          "share": 0.33
+        }
+      ]
+    },
+    {
+      "source": 700,
+      "area": "shaanxi_area",
+      "parts": [
+        {
+          "name_zh": "西安府",
+          "name_en": "Xi'an",
+          "share": 0.6,
+          "keep": true
+        },
+        {
+          "name_zh": "潼关卫",
+          "name_en": "Tongguan",
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "source": 689,
+      "area": "shaanxi_area",
+      "parts": [
+        {
+          "name_zh": "汉中府",
+          "name_en": "Hanzhong",
+          "share": 0.6,
+          "keep": true
+        },
+        {
+          "name_zh": "兴安州",
+          "name_en": "Xing'an",
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "source": 707,
+      "area": "hexi_area",
+      "parts": [
+        {
+          "name_zh": "沙州卫",
+          "name_en": "Shazhou",
+          "share": 0.32
+        },
+        {
+          "name_zh": "玉门",
+          "name_en": "Yumen",
+          "share": 0.34,
+          "keep": true
+        },
+        {
+          "name_zh": "酒泉",
+          "name_en": "Jiuquan",
+          "share": 0.34
+        }
+      ]
+    },
+    {
+      "source": 708,
+      "area": "hexi_area",
+      "parts": [
+        {
+          "name_zh": "甘州卫",
+          "name_en": "Zhangye",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "山丹卫",
+          "name_en": "Shandan",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 2182,
+      "area": "west_gansu_area",
+      "parts": [
+        {
+          "name_zh": "凉州卫",
+          "name_en": "Liangzhou",
+          "share": 0.58,
+          "keep": true
+        },
+        {
+          "name_zh": "庄浪卫",
+          "name_en": "Zhuanglang",
+          "share": 0.42
+        }
+      ]
+    },
+    {
+      "source": 2184,
+      "area": "west_gansu_area",
+      "parts": [
+        {
+          "name_zh": "西宁卫",
+          "name_en": "Xining",
+          "share": 0.58,
+          "keep": true
+        },
+        {
+          "name_zh": "河州卫",
+          "name_en": "Hezhou",
+          "share": 0.42
+        }
+      ]
+    },
+    {
+      "source": 698,
+      "area": "gansu_area",
+      "parts": [
+        {
+          "name_zh": "宁夏卫",
+          "name_en": "Ningxia",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "中卫",
+          "name_en": "Zhongwei",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 699,
+      "area": "gansu_area",
+      "parts": [
+        {
+          "name_zh": "靖虏卫",
+          "name_en": "Jinglu",
+          "share": 0.4
+        },
+        {
+          "name_zh": "兰州",
+          "name_en": "Lanzhou",
+          "share": 0.6,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 2181,
+      "area": "longyou_area",
+      "parts": [
+        {
+          "name_zh": "平凉府",
+          "name_en": "Pingliang",
+          "share": 0.6,
+          "keep": true
+        },
+        {
+          "name_zh": "泾川",
+          "name_en": "Jingchuan",
+          "share": 0.4
+        }
+      ]
+    },
+    {
+      "source": 2183,
+      "area": "longyou_area",
+      "parts": [
+        {
+          "name_zh": "洮州卫",
+          "name_en": "Taozhou",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "岷州卫",
+          "name_en": "Minzhou",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 683,
+      "area": "jiangxi_area",
+      "parts": [
+        {
+          "name_zh": "瑞州府",
+          "name_en": "Ruizhou",
+          "share": 0.3
+        },
+        {
+          "name_zh": "南昌府",
+          "name_en": "Nanchang",
+          "share": 0.4,
+          "keep": true
+        },
+        {
+          "name_zh": "临川",
+          "name_en": "Linchuan",
+          "share": 0.3
+        }
+      ]
+    },
+    {
+      "source": 1833,
+      "area": "gannan_area",
+      "parts": [
+        {
+          "name_zh": "袁州府",
+          "name_en": "Yuanzhou",
+          "share": 0.45
+        },
+        {
+          "name_zh": "吉安府",
+          "name_en": "Ji'an",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 670,
+      "area": "gannan_area",
+      "parts": [
+        {
+          "name_zh": "南安府",
+          "name_en": "Nan'an",
+          "share": 0.45
+        },
+        {
+          "name_zh": "赣州府",
+          "name_en": "Ganzhou",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 2151,
+      "area": "jiangxi_area",
+      "parts": [
+        {
+          "name_zh": "饶州府",
+          "name_en": "Poyang",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "广信府",
+          "name_en": "Guangxin",
           "share": 0.45
         }
       ]
