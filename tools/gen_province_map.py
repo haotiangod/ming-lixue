@@ -50,16 +50,28 @@ SRC_PROV = os.path.join(EU4, "history", "provinces")
 # 文本工具
 # --------------------------------------------------------------------------
 def strip_comments(text):
+    """把注释字符替换成空格，**保持字符串长度不变**。
+
+    为什么必须等长
+        block_spans() 返回的括号位置会被拿去切原文（text[:a] + body + text[b:]）。
+        早期版本遇到 # 就 break，丢掉注释字符，得到的索引比原文位置小；
+        原版 continent.txt / area.txt 里满是 `# Germany 1.30`、`4020# Comoros`
+        这样的注释，索引一错位就切出重复片段——
+        实际后果是 mod/map/continent.txt 里 4、232 被同时写进 europe 和 asia，
+        并且 4232 掉出所有块（2026-11-10 查实）。
+        等长遮罩后，索引在原文与去注释文本里通用。
+    """
     out = []
     for line in text.split("\n"):
         quote = False
+        in_comment = False
         buf = []
         for ch in line:
             if ch == '"':
                 quote = not quote
             if ch == "#" and not quote:
-                break
-            buf.append(ch)
+                in_comment = True
+            buf.append(" " if in_comment else ch)
         out.append("".join(buf))
     return "\n".join(out)
 
@@ -107,11 +119,92 @@ def read_definition():
     return by_id, by_rgb
 
 
+def parse_tree(text):
+    """嵌套解析全部 name = { ... } 块，返回 [(name, body_start, body_end, depth)]。
+
+    block_spans() 只看顶层；terrain.txt 的省份分配却在两层深处
+    （categories → <地形名> → terrain_override），所以需要这个。
+    strip_comments 是等长遮罩，返回值可以直接拿去切原文。
+    """
+    s = strip_comments(text)
+    out = []
+
+    def walk(i, end, depth):
+        while i < end:
+            m = re.compile(r"([A-Za-z_0-9]+)\s*=\s*\{").search(s, i, end)
+            if not m:
+                break
+            k = m.end() - 1
+            d = 0
+            j = k
+            while j < end:
+                if s[j] == "{":
+                    d += 1
+                elif s[j] == "}":
+                    d -= 1
+                    if d == 0:
+                        break
+                j += 1
+            out.append((m.group(1), k + 1, j, depth))
+            walk(k + 1, j, depth + 1)
+            i = j + 1
+
+    walk(0, len(s), 0)
+    return out
+
+
+def terrain_assignments(text):
+    """terrain.txt 专用：返回 {province_id: 地形名}。
+
+    文件结构是 categories = { <地形> = { color = {...} terrain_override = { 省份id } } }，
+    省份藏在第三层，且 categories 本体里全是 RGB 数字，
+    所以「按块名找源省」会误判成 categories（2026-11-10 的实际事故）。
+    """
+    tree = parse_tree(text)
+    lvl1 = [(n, a, b) for n, a, b, d in tree if d == 1]
+    result = {}
+    for name, a, b, d in tree:
+        if name != "terrain_override" or d != 2:
+            continue
+        parent = None
+        for n1, a1, b1 in lvl1:
+            if a1 <= a and b <= b1:
+                parent = n1
+                break
+        if not parent:
+            continue
+        for pid in re.findall(r"\b(\d{1,4})\b", text[a:b]):
+            result[int(pid)] = parent
+    return result
+
+
+def append_terrain_ids(text, terrain_name, ids):
+    """把省份 id 追加到 <地形名> 的 terrain_override 里（不是 categories 本体）。"""
+    tree = parse_tree(text)
+    lvl1 = [(n, a, b) for n, a, b, d in tree if d == 1 and n == terrain_name]
+    if not lvl1:
+        raise KeyError("地形 %s 不存在" % terrain_name)
+    _, a1, b1 = lvl1[0]
+    target = None
+    for name, a, b, d in tree:
+        if name == "terrain_override" and d == 2 and a1 <= a and b <= b1:
+            target = (a, b)
+            break
+    if not target:
+        raise KeyError("地形 %s 没有 terrain_override" % terrain_name)
+    a, b = target
+    return text[:a] + _insert_ids(text[a:b], ids, indent="\t\t\t") + text[b:]
+
+
 def surrounding_ids(pid):
-    """某个省在 area/climate/terrain/continent 里所在的块名，用于新省继承。"""
+    """某个省在 area/climate/continent 里所在的块名，用于新省继承。
+
+    terrain.txt 不在这里处理——它的省份写在两层深的 terrain_override 里，
+    见 terrain_assignments()。
+    """
     out = {}
     for fname, key in [("area.txt", "area"), ("climate.txt", "climate"),
-                       ("terrain.txt", "terrain"), ("continent.txt", "continent")]:
+                       ("continent.txt", "continent")]:
         text = open(os.path.join(SRC_MAP, fname), encoding="utf-8-sig", errors="ignore").read()
         hit = None
         for name, a, b in block_spans(text):
@@ -311,18 +404,24 @@ def ensure_dir(p):
     os.makedirs(p, exist_ok=True)
 
 
+def _insert_ids(body, ids, indent="\t"):
+    """在块体末尾插入一行 id，保留闭合括号原有的缩进。
+
+    直接 body.rstrip() 会把 `}` 前面的缩进一起吃掉，插完变成顶格的 `}`，
+    文件能读但格式会乱（2026-11-10 对 diff 时发现）。
+    """
+    m = re.search(r"\n([ \t]*)$", body)
+    close_indent = m.group(1) if m else ""
+    return (body.rstrip() + "\n" + indent + " ".join(str(i) for i in ids)
+            + "\n" + close_indent)
+
+
 def append_ids_to_block(text, block_name, new_ids):
-    """在 area/climate/terrain/continent 的指定块里追加 id。"""
+    """在 area/climate/continent 的指定块里追加 id。"""
     for name, a, b in block_spans(text):
         if name != block_name:
             continue
-        body = text[a:b]
-        add = "\n\t" + " ".join(str(i) for i in new_ids) + "\n"
-        body = body.rstrip()
-        if not body.endswith("\n"):
-            body += "\n"
-        body += add
-        return text[:a] + body + text[b:]
+        return text[:a] + _insert_ids(text[a:b], new_ids) + text[b:]
     raise KeyError("找不到块 %s" % block_name)
 
 
@@ -408,9 +507,25 @@ def main():
               % (p["id"], p["source"], p["name_zh"], p["mask"].sum(), *part_centroid(p["mask"])))
 
     if preview:
-        crop = arr[890:1085, 4310:4545]
-        Image.fromarray(crop).resize((crop.shape[1] * 4, crop.shape[0] * 4), Image.NEAREST).save(preview)
-        print("预览已写入", preview)
+        # 按本轮切出的块自动裁剪，不再写死某一块区域（上一版写死云贵范围，
+        # 换到四川就什么都看不到）。新块画洋红描边，否则整张图本来就是一省一色，
+        # 分不出哪块是这轮切出来的。
+        allmask = np.zeros(arr.shape[:2], dtype=bool)
+        edge = np.zeros(arr.shape[:2], dtype=bool)
+        for p in new_parts:
+            m = p["mask"]
+            allmask |= m
+            edge |= m & ~ndimage.binary_erosion(m, iterations=1)
+        ys, xs = np.nonzero(allmask)
+        pad = 10
+        y0, y1 = max(0, ys.min() - pad), min(arr.shape[0], ys.max() + pad)
+        x0, x1 = max(0, xs.min() - pad), min(arr.shape[1], xs.max() + pad)
+        crop = arr[y0:y1, x0:x1].copy()
+        crop[edge[y0:y1, x0:x1]] = np.array([255, 0, 255], dtype=np.uint8)
+        scale = 4 if max(crop.shape[:2]) < 220 else 3
+        Image.fromarray(crop).resize((crop.shape[1] * scale, crop.shape[0] * scale),
+                                     Image.NEAREST).save(preview)
+        print("预览已写入 %s（x %d-%d y %d-%d，放大 %dx）" % (preview, x0, x1, y0, y1, scale))
 
     if dry:
         return
@@ -483,9 +598,8 @@ def main():
     with open(os.path.join(MOD, "map", "positions.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(pos)
 
-    # climate / terrain / continent：继承源省份所在块
-    for fname, key in [("climate.txt", "climate"), ("terrain.txt", "terrain"),
-                       ("continent.txt", "continent")]:
+    # climate / continent：继承源省份所在块
+    for fname, key in [("climate.txt", "climate"), ("continent.txt", "continent")]:
         text = open(os.path.join(SRC_MAP, fname), encoding="utf-8-sig").read()
         by_block = {}
         for p in new_parts:
@@ -503,6 +617,25 @@ def main():
                 print("警告：%s 找不到块 %s" % (fname, blk))
         with open(os.path.join(MOD, "map", fname), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
+
+    # terrain：省份写在 categories 内每个地形项的 terrain_override 里，必须单独走
+    ttext = open(os.path.join(SRC_MAP, "terrain.txt"), encoding="utf-8-sig").read()
+    tmap = terrain_assignments(ttext)
+    tby = {}
+    for p in new_parts:
+        tname = p.get("terrain") or tmap.get(p["source"])
+        if tname:
+            tby.setdefault(tname, []).append(p["id"])
+        else:
+            print("警告：源省 %d 在 terrain.txt 里查不到地形" % p["source"])
+    for blk, ids in tby.items():
+        try:
+            ttext = append_terrain_ids(ttext, blk, ids)
+            print("  terrain %-12s +%d 省" % (blk, len(ids)))
+        except KeyError as e:
+            print("警告：terrain.txt %s" % e)
+    with open(os.path.join(MOD, "map", "terrain.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(ttext)
 
     # ---- 历史与本地化 ----
     cleanup_stale(int(plan.get("id_start", 4942)))

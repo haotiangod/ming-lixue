@@ -103,6 +103,33 @@ v0.2 给 A+2 写 `tolerance_heathen +2`，看着挺多。实际容忍基准是�
 
 ---
 
+## P11 `block_spans` 用去注释后的位置去切原文，写坏了 `continent.txt`
+
+`gen_province_map.py` 的 `strip_comments` 原来遇到 `#` 就 break，把注释字符丢掉，
+返回的字符串比原文短；`block_spans` 在它上面算括号位置，`append_ids_to_block` 又拿这个位置
+去切**原文**。原版 `continent.txt` 里满是 `# Germany 1.30`、`4020# Comoros` 这类注释，
+索引一错位，`text[:a] + body + text[b:]` 就切出重复片段。
+
+实际后果（2026-11-09 那一轮埋下的）：`mod/map/continent.txt` 里 4、232 同时出现在
+`europe` 和 `asia`，4232 掉出所有块 → `error.log` 报 `4232 not assigned to a continent`。
+`area/climate/terrain` 因为注释分布不同侥幸没坏，属于运气。
+
+**修法**：`strip_comments` 改成等长遮罩（注释字符替换成空格，位置不变）。
+**教训**：凡是「先规范化再算位置、然后回原文改」的写法，规范化必须等长；不等长就要建索引映射。
+
+## P12 `terrain.txt` 的省份藏在第三层，按块名找会命中 `categories`
+
+`terrain.txt` 的结构是 `categories = { <地形> = { color = {...} terrain_override = { 省份id } } }`，
+省份在第三层；`categories` 本体全是 RGB 数字，碰巧会包含某个省份 id。
+用「顶层块里找 pid」的办法，源省 679 被判成 `categories`，新省 id 被追加进 `categories` 本体
+（地形定义区），属于非法位置。
+
+**修法**：`parse_tree()` 递归解析，`terrain_assignments()` 只认 `depth==2 且 name=='terrain_override'`，
+并按位置回溯父块拿地形名；`append_terrain_ids()` 也只往 `terrain_override` 里插。
+**教训**：`block_spans` 这种「只看顶层」的解析器不能套到所有 map 文件上，先看清层级再写。
+
+---
+
 # 待验证清单（写代码前必须实测，不要假设）
 
 1. `on_yearly_pulse_2` 是否真的每年触发（现有代码依赖它）——**未验证**。
