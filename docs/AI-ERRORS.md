@@ -130,6 +130,21 @@ v0.2 给 A+2 写 `tolerance_heathen +2`，看着挺多。实际容忍基准是�
 
 ---
 
+## P13 前三批切省没动 area，state 跟着变成巨型
+
+前三批（云贵/四川/湖广）只把新省 `append` 进原 area，没检查 area 会不会太大。
+结果 `yun_gui_area` 到 12 省、`hunan_area` 11 省、`huguang_area` 10 省，
+而原版**陆地** area 上限是 6 省（7 省只有 20 个，≥9 省的全是海洋）。
+
+1.30 之后没有 `history/states/`，state 由 area 动态派生 ——
+改 area 就是改 state 组成。所以那三个 state 会变成 10–12 省的巨型州。
+
+**修法**：`gen_province_map.py` 加 `new_area_region` / `area_moves` / part 级 `area`，
+area 整块重写（只重写真正变了的块），17 个 area 全部落到 3–7 省。
+**教训**：切省不是只改 `provinces.bmp`，`area`（以及由它派生的 state）要同步检查。
+
+---
+
 # 待验证清单（写代码前必须实测，不要假设）
 
 1. `on_yearly_pulse_2` 是否真的每年触发（现有代码依赖它）——**未验证**。

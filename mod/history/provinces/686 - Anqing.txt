@@ -8,9 +8,9 @@ religion = confucianism
 capital = "Anqing"
 trade_goods = cloth
 hre = no
-base_tax = 13
-base_production = 13
-base_manpower = 5
+base_tax = 7
+base_production = 7
+base_manpower = 3
 is_city = yes
 
 

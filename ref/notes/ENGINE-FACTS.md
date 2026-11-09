@@ -4,6 +4,17 @@
 > 用途：下结论前先查这里；这里没有的，就是没核过，不许当依据。
 > 出处路径相对于游戏根目录 `Europa Universalis IV/`。
 
+## 已核（2026-11-10，地图结构）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| 1.30 之后**没有** `history/states/` 目录 | 游戏根目录 `history/` 只有 `countries/ provinces/ units/ wars/` 等，无 `states/` | state 由 area 动态派生，改 area 就等于改 state 组成；不需要维护 state 文件 |
+| 原版**陆地** area 最多 6 省（含 7 省共 20 个 area） | `map/area.txt` 全量统计：3 省 26 个、4 省 254 个、5 省 269 个、6 省 251 个、7 省 20 个；≥9 省的全部是海洋/大洋（`east_pacific_ocean_area` 23、`south_pacific_area` 22 等） | 切省后单个 area 到 12–13 省属异常，应拆 |
+| 中国与印度在地图上的**总像素几乎相同**（97941 vs 97959），但中国 110 省、印度 266 省 | `map/provinces.bmp` 按 `definition.csv` RGB 统计 | 印度平均 368 px/省，中国 890 px/省。「细化到印度量级」= 366 省左右、368 px/省 |
+| `area.txt` 块名的行内注释是「本区省数」（`yun_gui_area = { #5 (Yun-Gui Hinterland)`） | 同上；原版 `yun_gui_area` 恰好 5 省 | 解析 area 时必须先去掉 `#...`，否则 `#5` 会被当成省份 id 5（Värmland） |
+| `terrain.txt` 的省份写在 `categories → <地形> → terrain_override` 三层，且 `categories` 本体全是 RGB 数字 | `map/terrain.txt`，`categories` 块内 `farmlands = { color = {...} terrain_override = { 679 ... } }` | 按顶层块找「源省属于哪个地形」会误命中 `categories` |
+| 原版 `definition.csv` 的 name、`history/provinces` 文件名、`localisation` 的 `PROV<id>` 三者**经常不一致** | 682：def `Hanyang` / file `Wuchang` / loc `Wuchang`；672：def `Chenzhou` / file `Wulin` / loc `Wuling`；685：def `Huai'an` / file `Yangzhou` / loc `Yangzhou` | 拟名以 `localisation` 的 `PROV<id>` 为准 |
+
 ## 已核（2026-11-08）
 
 | 事实 | 出处 | 备注 |

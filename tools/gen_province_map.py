@@ -425,6 +425,48 @@ def append_ids_to_block(text, block_name, new_ids):
     raise KeyError("找不到块 %s" % block_name)
 
 
+def parse_area(text):
+    """area.txt → {块名: [省份 id]}。
+
+    body 里有原版的行内注释（`yun_gui_area = { #5 (Yun-Gui Hinterland)`），
+    `#5` 是「本区 5 省」的标注，必须去掉否则会被当成省份 id 5（Värmland）。
+    """
+    out = {}
+    for name, a, b in block_spans(text):
+        body = re.sub(r"#.*", "", text[a:b])
+        out[name] = [int(x) for x in re.findall(r"\b(\d{1,4})\b", body)]
+    return out
+
+
+def rewrite_area_block(text, name, ids):
+    """整块重写一个 area 的成员，保留块名后的行内注释并更新其中的省数。
+
+    切省会同时发生三件事：源省留在原 area、部分新省留在原 area、
+    部分新省搬去新 area。只「追加」表达不了搬走，所以整块重写。
+    """
+    for n, a, b in block_spans(text):
+        if n != name:
+            continue
+        body = text[a:b]
+        m = re.match(r"([ \t]*#[^\n]*)", body)
+        head = m.group(1) if m else ""
+        head = re.sub(r"#\s*\d+", "#%d" % len(ids), head, count=1)
+        close = re.search(r"\n([ \t]*)$", body)
+        indent = close.group(1) if close else ""
+        new = head + "\n\t" + " ".join(str(i) for i in ids) + "\n" + indent
+        return text[:a] + new + text[b:]
+    raise KeyError("找不到 area %s" % name)
+
+
+def append_names_to_block(text, block_name, names):
+    """往 region.txt 的块里追加 area 名（不是数字，单独一个函数）。"""
+    for name, a, b in block_spans(text):
+        if name != block_name:
+            continue
+        return text[:a] + _insert_ids(text[a:b], names) + text[b:]
+    raise KeyError("找不到 region %s" % block_name)
+
+
 def main():
     argv = sys.argv[1:]
     dry = "--dry-run" in argv
@@ -437,6 +479,13 @@ def main():
             only = set(int(x) for x in argv[i + 1].split(","))
 
     plan = json.load(open(PLAN, encoding="utf-8"))
+    # 每个源省必须恰好有一个 keep 块：源省 id 靠它保留像素。
+    # 全切走会让 definition.csv 里那个 id 变成没有像素的死省。
+    for entry in plan["splits"]:
+        keeps = [q for q in entry["parts"] if q.get("keep")]
+        if len(keeps) != 1:
+            raise SystemExit("源省 %s 必须恰好有一个 keep 块，现在 %d 个"
+                             % (entry["source"], len(keeps)))
     by_id, by_rgb = read_definition()
 
     img = Image.open(os.path.join(SRC_MAP, "provinces.bmp")).convert("RGB")
@@ -448,8 +497,10 @@ def main():
     new_rows = []          # (id, rgb, name_en)
     new_parts = []         # dict: id, source, mask, area, share, name_zh, name_en
     src_keep = []          # 保留下来的源省份（改 dev/名字，不新增 id）
-    areas_to_touch = {}    # area_name -> [ids]
-    new_areas = []         # (area_name, [ids]) 需要新建
+    part_area = {}         # 省份 id -> 它最终属于哪个 area（含 keep 的源省）
+    # 不切但需要换 area 的省（拆分 area 时用，例如温州不切但要归到浙南）
+    for _pid, _area in (plan.get("area_moves") or {}).items():
+        part_area[int(_pid)] = _area
 
     for entry in plan["splits"]:
         src = int(entry["source"])
@@ -481,6 +532,7 @@ def main():
                 # 这一块仍属源省份，不改色、不分配新 id，只改它的 dev 与名字
                 src_keep.append({"source": src, "name_zh": spec["name_zh"],
                                  "tax": devs[idx][0], "prod": devs[idx][1], "man": devs[idx][2]})
+                part_area[src] = spec.get("area") or entry["area"]
                 continue
             pid = next_id
             next_id += 1
@@ -496,7 +548,7 @@ def main():
                 "terrain": spec.get("terrain"),
                 "climate": spec.get("climate"),
             })
-            areas_to_touch.setdefault(spec.get("area") or entry["area"], []).append(pid)
+            part_area[pid] = spec.get("area") or entry["area"]
 
     if not new_parts:
         raise SystemExit("没有切出任何省份，检查 --only 与 plan")
@@ -551,25 +603,52 @@ def main():
     with open(os.path.join(MOD, "map", "default.map"), "w", encoding="utf-8", newline="\n") as f:
         f.write(dmap)
 
-    # area.txt
+    # area.txt：按 plan 重建成员。
+    # 切省会同时出现「留在原 area」「新省进原 area」「新省进新 area」「源省搬到新 area」，
+    # 只追加表达不了「搬走」，所以整块重写。
+    orig_areas = parse_area(open(os.path.join(SRC_MAP, "area.txt"), encoding="utf-8-sig").read())
+    final = {k: list(v) for k, v in orig_areas.items()}
+    id_start_v = int(plan.get("id_start", 4942))
+    # 先放新省（追加到目标 area 末尾），再处理需要搬家的源省，
+    # 这样留在原地的源省保持原顺序，diff 里只看到新增的 id。
+    for pid, area in part_area.items():
+        if pid >= id_start_v:
+            final.setdefault(area, []).append(pid)
+    for pid, area in part_area.items():
+        if pid >= id_start_v:
+            continue
+        if pid in final.get(area, []):
+            continue                      # 本来就在这个 area，不动
+        for ids in final.values():
+            if pid in ids:
+                ids.remove(pid)
+        final.setdefault(area, []).append(pid)
+    # 省数过大的 area 必须拆，否则 state 会跟着变形（原版陆地 area 上限 6–7 省）
     area_text = open(os.path.join(SRC_MAP, "area.txt"), encoding="utf-8-sig").read()
-    for area, ids in areas_to_touch.items():
-        try:
-            area_text = append_ids_to_block(area_text, area, ids)
-        except KeyError:
-            area_text = area_text.rstrip() + "\n\n%s = {\n\t%s\n}\n" % (area, " ".join(map(str, ids)))
-            new_areas.append(area)
+    new_areas = [a for a in final if a not in orig_areas]
+    for area, ids in final.items():
+        if area in orig_areas:
+            # 只重写真正变了的块。全部重写会让 area.txt 产生上千行无意义 diff
+            # （每行塞几个 id 的排版会被统一掉）。
+            if ids == orig_areas[area]:
+                continue
+            area_text = rewrite_area_block(area_text, area, ids)
+        else:
+            area_text = area_text.rstrip() + "\n\n%s = { #%d\n\t%s\n}\n" % (
+                area, len(ids), " ".join(str(i) for i in ids))
     with open(os.path.join(MOD, "map", "area.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(area_text)
 
-    # region.txt：只有新建 area 才写
+    # region.txt：新建的 area 要挂进 region（plan 的 new_area_region 指定）
     if new_areas:
+        mapping = plan.get("new_area_region", {})
         reg = open(os.path.join(SRC_MAP, "region.txt"), encoding="utf-8-sig").read()
         for area in new_areas:
-            for name, a, b in block_spans(reg):
-                if name == "xinan_region":
-                    reg = reg[:a] + reg[a:b] + "\n\t" + area + "\n" + reg[b:]
-                    break
+            region = mapping.get(area)
+            if not region:
+                print("警告：新 area %s 没写 new_area_region，跳过挂 region" % area)
+                continue
+            reg = append_names_to_block(reg, region, [area])
         with open(os.path.join(MOD, "map", "region.txt"), "w", encoding="utf-8", newline="\n") as f:
             f.write(reg)
 
