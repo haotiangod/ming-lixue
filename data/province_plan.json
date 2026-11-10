@@ -18,7 +18,9 @@
     "gannan_area": "south_china_region",
     "guangxi_west_area": "south_china_region",
     "dianxi_area": "xinan_region",
-    "diandong_area": "xinan_region"
+    "diandong_area": "xinan_region",
+    "minnan_area": "south_china_region",
+    "gan_dong_area": "south_china_region"
   },
   "area_moves": {
     "1824": "nan_zhejiang_area",
@@ -713,7 +715,8 @@
         {
           "name_zh": "台州府",
           "name_en": "Taizhou",
-          "share": 0.45
+          "share": 0.45,
+          "area": "nan_zhejiang_area"
         }
       ]
     },
@@ -1233,38 +1236,53 @@
     {
       "source": 683,
       "area": "jiangxi_area",
+      "_note": "第八批 江西：赣北按南北排 南康-瑞州-南昌-临川。切 5 块会塌成 4 块（连通性），故只切 4；建昌府改从建宁府切",
+      "axis": "ns",
       "parts": [
+        {
+          "name_zh": "南康府",
+          "name_en": "Nankang",
+          "share": 0.22
+        },
         {
           "name_zh": "瑞州府",
           "name_en": "Ruizhou",
-          "share": 0.3
+          "share": 0.22
         },
         {
           "name_zh": "南昌府",
           "name_en": "Nanchang",
-          "share": 0.4,
+          "share": 0.3,
           "keep": true
         },
         {
           "name_zh": "临川",
           "name_en": "Linchuan",
-          "share": 0.3
+          "share": 0.26,
+          "area": "gan_dong_area"
         }
       ]
     },
     {
       "source": 1833,
       "area": "gannan_area",
+      "axis": "ns",
       "parts": [
+        {
+          "name_zh": "临江府",
+          "name_en": "Linjiang",
+          "share": 0.28,
+          "area": "jiangxi_area"
+        },
         {
           "name_zh": "袁州府",
           "name_en": "Yuanzhou",
-          "share": 0.45
+          "share": 0.34
         },
         {
           "name_zh": "吉安府",
           "name_en": "Ji'an",
-          "share": 0.55,
+          "share": 0.38,
           "keep": true
         }
       ]
@@ -1299,7 +1317,8 @@
         {
           "name_zh": "广信府",
           "name_en": "Guangxin",
-          "share": 0.45
+          "share": 0.45,
+          "area": "gan_dong_area"
         }
       ]
     },
@@ -1362,6 +1381,7 @@
       "source": 2164,
       "area": "guangxi_west_area",
       "axis": "ns",
+      "wobble": 3.0,
       "parts": [
         {
           "name_zh": "思恩府",
@@ -1401,6 +1421,131 @@
           "name_zh": "镇安府",
           "name_en": "Zhen'an",
           "share": 0.45
+        }
+      ]
+    },
+    {
+      "_note": "第八批 福建：福州切福宁/兴化，泉州切漳州，建宁切延平，汀州切邵武；fujian_area 拆成闽北/闽南二区",
+      "source": 669,
+      "area": "fujian_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "福宁州",
+          "name_en": "Funing",
+          "share": 0.3
+        },
+        {
+          "name_zh": "福州府",
+          "name_en": "Fuzhou",
+          "share": 0.4,
+          "keep": true
+        },
+        {
+          "name_zh": "兴化府",
+          "name_en": "Xinghua",
+          "share": 0.3,
+          "area": "minnan_area"
+        }
+      ]
+    },
+    {
+      "source": 1829,
+      "area": "minnan_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "泉州府",
+          "name_en": "Quanzhou",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "漳州府",
+          "name_en": "Zhangzhou",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 2152,
+      "area": "fujian_area",
+      "axis": "ew",
+      "parts": [
+        {
+          "name_zh": "建昌府",
+          "name_en": "Jianchang",
+          "share": 0.25,
+          "area": "gan_dong_area"
+        },
+        {
+          "name_zh": "建宁府",
+          "name_en": "Jianning",
+          "share": 0.4,
+          "keep": true
+        },
+        {
+          "name_zh": "延平府",
+          "name_en": "Yanping",
+          "share": 0.35
+        }
+      ]
+    },
+    {
+      "source": 2153,
+      "area": "fujian_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "邵武府",
+          "name_en": "Shaowu",
+          "share": 0.42
+        },
+        {
+          "name_zh": "汀州府",
+          "name_en": "Tingzhou",
+          "share": 0.58,
+          "keep": true,
+          "area": "minnan_area"
+        }
+      ]
+    },
+    {
+      "_note": "第八批 江西：九江从黄州南段切出（江北与赣北同属一个色块），归江西区",
+      "source": 4197,
+      "area": "huguang_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "黄州府",
+          "name_en": "Huangzhou",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "九江府",
+          "name_en": "Jiujiang",
+          "share": 0.45,
+          "area": "jiangxi_area"
+        }
+      ]
+    },
+    {
+      "_note": "第八批 浙江：嘉兴从绍兴北段切出",
+      "source": 2148,
+      "area": "zhejiang_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "嘉兴府",
+          "name_en": "Jiaxing",
+          "share": 0.45
+        },
+        {
+          "name_zh": "绍兴府",
+          "name_en": "Shaoxing",
+          "share": 0.55,
+          "keep": true
         }
       ]
     }

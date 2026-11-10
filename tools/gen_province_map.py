@@ -540,7 +540,11 @@ def main():
 
         parts_spec = entry["parts"]
         k = len(parts_spec)
-        pieces = split_mask(mask, k, rng, axis=entry.get("axis"))
+        # wobble 可逐条覆盖：窄省切多块时，默认 6 px 的摆动会让边界越过省界，
+        # 连通性修复把两块并回一块，结果少切出一块（2164 南宁、683 南昌都撞过）。
+        # 设小或设 0 就退化成直切线。默认值仍是 6.0，不影响没写这一项的条目。
+        pieces = split_mask(mask, k, rng, wobble=float(entry.get("wobble", 6.0)),
+                            axis=entry.get("axis"))
         pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
         if len(pieces) != k:
             print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))
