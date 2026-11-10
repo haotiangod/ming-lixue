@@ -1,0 +1,11 @@
+# 决议「平衡」加重档用的国家修正
+#
+# 原版只有 25/20/15/10/5 五档（mng_starting_malus_5..1_modifier），没有 40。
+# 所以 +40 这一档只能自己定义，也就享受不到原版那条「改革行政」逐级递减的决议。
+#
+# [用户 2026-11-10 23:40]「如何+40自治度放上去」
+# 单位是百分点，与 estate_privileges 里 `min_autonomy = 25` 的写法一致，不是 0.40。
+
+lixue_balance_min_autonomy_40 = {
+	min_autonomy = 40
+}

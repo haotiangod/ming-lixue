@@ -485,6 +485,6 @@ common/event_modifiers/
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
 #@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue_test.1
-#@ DECISIONS: lixue_state, lixue_huayi, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_balance
+#@ DECISIONS: lixue_state, lixue_huayi, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

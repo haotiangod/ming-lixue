@@ -37,4 +37,27 @@ country_decisions = {
 		}
 		ai_will_do = { factor = 0 }
 	}
+
+	# ===== 加重档：最低自治度 +40% =====
+	# [用户 2026-11-10 23:40]「如何+40自治度放上去」
+	# 原版没有 40 这一档，用自定义修饰符（mod/common/event_modifiers/zz_lixue_balance.txt）。
+	# 代价：不能像原版 25 那档一样用「改革行政」逐级削掉。
+	lixue_balance_40 = {
+		major = yes
+		potential = {
+			tag = MNG
+			NOT = { has_country_flag = lixue_balance_chosen }
+			NOT = { has_country_modifier = mng_starting_malus_5_modifier }
+			NOT = { has_country_modifier = lixue_balance_min_autonomy_40 }
+		}
+		allow = { always = yes }
+		effect = {
+			set_country_flag = lixue_balance_chosen
+			add_country_modifier = {
+				name = lixue_balance_min_autonomy_40
+				duration = -1
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
 }
