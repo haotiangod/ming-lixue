@@ -489,3 +489,72 @@ D 换高分辨率底图），我标 `[AI 判断]` 建议 B 打底、C 补重点�
   要追上得整份换底图（heightmap / rivers / terrain / positions 全套重做），不在本次范围。
 - `tools/gen_province_map.py` 保留但不再被 `build.sh` 调用，`data/province_plan.json` 成为历史文件。
 - 4 个非汉地省（660/703/707/2166）的历史文件仍是早先 `gen_dev_rebalance.py` 写下的，本次未动。
+
+---
+
+## D-0016 天朝行政容量 +2000；撤销原版给大明的自治度，改由决议三选一
+
+**状态**：已定　**日期**：2026-11-10　**决定人**：用户
+
+**用户原话**（2026-11-10 22:55）：
+
+> 「1.天朝行政容量改为+2000，2.新的省份自制度、发展度需要打印（发展度可以核实参考一下，找个基准）
+> 3.汉地直属州全部直辖。4.p社给了大明直属州+25%自治上限，我们撤销这个。但考虑一些人想要体验这张感觉，
+> 加决议玩家自己选，1.不要2.汉文化自治度+25%，3.汉文化自治度+40%（如果不好弄，看代价，
+> 改成省份最低自治度上限也行，两边都是）5.地图代码考虑隔离，或者说代码最后有隔离性，
+> 不会一地方崩溃，别的也崩溃，日后也可以单独用。」
+
+### 1 行政容量 +2000
+
+`common/government_reforms/01_government_reforms_monarchies.txt` 第 516 行，`celestial_empire`（天朝）
+的 `governing_capacity = 500` 改为 `2000`。整份文件从原版复制进 `mod/common/`，因为 EU4 的政体库
+是整文件覆盖，不能只写一个 reform。
+
+同文件第 644 行的另一个政体（`governing_capacity = 500`）**没有动**，脚本只改 `celestial_empire` 块内那一处。
+
+### 2 撤销原版给大明的自治度
+
+原版 `history/countries/MNG - Ming.txt` 第 33–49 行，在 `has_dlc = "Domination"` 下按 region 给
+开局自治度：`south_china_region +25` / `north_china_region +10` / `xinan_region +50`。
+本 mod 复制了该文件并删掉这一段（换成三行注释说明去掉了什么），其余 594 行与原版逐字一致
+（`diff` 只差这一段 + BOM）。
+
+### 3 三档决议
+
+`mod/decisions/zz_lixue_autonomy_decisions.txt` 三张卡，选一张后三张一起消失：
+
+| 决议 | 效果 |
+|---|---|
+| `lixue_ming_autonomy_none` | 什么都不加（默认感受） |
+| `lixue_ming_autonomy_25` | 国家修正 `lixue_ming_autonomy_25`：`min_autonomy = 25` |
+| `lixue_ming_autonomy_40` | 国家修正 `lixue_ming_autonomy_40`：`min_autonomy = 40` |
+
+**口径说明（重要，别当成「按汉文化」）**：`min_autonomy` 在引擎里是**国家**修正，没有按文化过滤的写法，
+所以 2/3 档作用的是「全境省份的最低自治度上限」，不是只作用于汉文化。这正是用户给的后备口径
+「改成省份最低自治度上限也行」。`[AI 落地选择，2026-11-10]`
+
+单位是百分点（`25` 而不是 `0.25`），与 `estate_privileges` 里 `min_autonomy = 25` 的写法一致。
+
+### 4 发展度 / 自治度打印
+
+`tools/report_provinces.py` 只读 `mod/` 的产物，生成 `docs/PROVINCE-DEV.md` 和
+`data/province_dev_autonomy.tsv`。基准取三样，全部从原版算：
+
+- 原版汉地 103 省 dev 合计 = 2366，重建后仍是 2366（对得上）
+- 原版全图 3272 省单省 dev：中位 6、P10 3、P90 12；新汉地单省中位 9、均值 11.2，落在 P10–P90 内
+- 无 1/1/1 之外的异常：有 4 个省是 1/1/1（琼州府、镇远府、思州府、镇安府），总量守恒说明是分摊结果，
+  不是漏算。**没有改**，要不要抬到 3/1/1 等用户定。
+
+### 5 地图代码隔离
+
+`tools/rebuild_han.py` 新增统一产物出口 `emit()`：
+
+- 单个产物写失败只记一笔，不中断整轮，最后统一报「有 N 处没写成功」并以退出码 2 结束
+- 先写 `.tmp` 再 `os.replace`，中途崩不会留下半个 `provinces.bmp`
+- `--only=history` / `--skip=provinces.bmp` 可以单跑某一组
+- `write_all` 整体包了 try/except，抛异常不会让已经写好的产物白写
+
+验证：写入被占用的路径时 `emit` 返回 -1 并记入 `FAILED`，随后其它文件照常写入，无 `.tmp` 残留。
+
+**没做**：`rebuild_han.py` 还是单文件（900 行），没有拆成包。真要「日后单独用」还得把
+「读 CHGIS / 指派 id / 写地图」三段拆成模块，这次只做了失败隔离和按组重跑。

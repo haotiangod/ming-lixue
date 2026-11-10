@@ -1,0 +1,62 @@
+# 大明自治度口径：三选一
+#
+# [用户 2026-11-10 22:55]「p社给了大明直属州+25%自治上限，我们撤销这个。但考虑一些人
+# 想要体验这张感觉，加决议玩家自己选，1.不要 2.汉文化自治度+25%，3.汉文化自治度+40%
+# （如果不好弄，看代价，改成省份最低自治度上限也行，两边都是）」
+#
+# 「撤销」的那一笔在 mod/history/countries/MNG - Ming.txt 里：原版按 region
+# 给 south_china_region +25 / north_china_region +10 / xinan_region +50 的
+# add_local_autonomy，本 mod 的该文件已删掉那一段（D-0016）。
+#
+# 本文件只提供「想体验那种感觉」的开关，选完一次三张卡一起消失。
+
+country_decisions = {
+
+	# ===== 1. 不设自治度下限（默认感受）=====
+	lixue_ming_autonomy_none = {
+		potential = {
+			tag = MNG
+			NOT = { has_country_flag = lixue_ming_autonomy_chosen }
+		}
+		allow = { always = yes }
+		effect = {
+			set_country_flag = lixue_ming_autonomy_chosen
+			set_country_flag = lixue_ming_autonomy_none_taken
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# ===== 2. 全境省份最低自治度 +25% =====
+	lixue_ming_autonomy_25 = {
+		potential = {
+			tag = MNG
+			NOT = { has_country_flag = lixue_ming_autonomy_chosen }
+		}
+		allow = { always = yes }
+		effect = {
+			set_country_flag = lixue_ming_autonomy_chosen
+			add_country_modifier = {
+				name = lixue_ming_autonomy_25
+				duration = -1
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	# ===== 3. 全境省份最低自治度 +40% =====
+	lixue_ming_autonomy_40 = {
+		potential = {
+			tag = MNG
+			NOT = { has_country_flag = lixue_ming_autonomy_chosen }
+		}
+		allow = { always = yes }
+		effect = {
+			set_country_flag = lixue_ming_autonomy_chosen
+			add_country_modifier = {
+				name = lixue_ming_autonomy_40
+				duration = -1
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

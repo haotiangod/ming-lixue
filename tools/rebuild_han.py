@@ -38,6 +38,7 @@ id 怎么给
 import os
 import re
 import sys
+import traceback
 import json
 import shutil
 import importlib.util
@@ -87,6 +88,53 @@ G = load_helper()
 
 def to_px(lon, lat):
     return (lon + 173.5307) / 0.062700, (80.6470 - lat) / 0.056072
+
+
+# --------------------------------------------------------------------------
+# 产物出口：所有写文件都走这里
+#
+# 目的（用户 2026-11-10 22:55「地图代码考虑隔离，不会一地方崩溃别的也崩溃」）：
+#   1. 单个产物写失败不中断整轮，失败清单在最后一起报，退出码非 0；
+#   2. 先写 .tmp 再改名，中途崩不会留下半个 provinces.bmp；
+#   3. --only / --skip 可以单跑某一组（比如只重出 history，不重算 bmp）。
+# --------------------------------------------------------------------------
+ONLY = set()
+SKIP = set()
+FAILED = []
+
+
+def _group_of(path):
+    return os.path.basename(path)
+
+
+def emit(path, data, encoding="utf-8", group=None):
+    """把 data（str / bytes / PIL.Image）写到 path。失败只记一笔，不抛。"""
+    g = group or _group_of(path)
+    if ONLY and g not in ONLY:
+        return 0
+    if g in SKIP:
+        return 0
+    tmp = path + ".tmp"
+    try:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        if hasattr(data, "save"):          # PIL.Image
+            data.save(tmp, "BMP")
+        elif isinstance(data, bytes):
+            with open(tmp, "wb") as f:
+                f.write(data)
+        else:
+            with open(tmp, "w", encoding=encoding, newline="\n") as f:
+                f.write(data)
+        os.replace(tmp, path)
+        return 1
+    except Exception as e:                 # noqa: BLE001 - 故意兜住，隔离用
+        FAILED.append((g, path, repr(e)))
+        print("  [失败] %s：%s（跳过，继续后面的步骤）" % (g, e))
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        return -1
 
 
 def spans(text):
@@ -432,6 +480,11 @@ def rewrite_area_block(text, name, ids):
 def main():
     argv = sys.argv[1:]
     dry = "--dry-run" in argv
+    global ONLY, SKIP
+    if "--only" in argv:
+        ONLY = set(x.strip() for x in argv[argv.index("--only") + 1].split(",") if x.strip())
+    if "--skip" in argv:
+        SKIP = set(x.strip() for x in argv[argv.index("--skip") + 1].split(",") if x.strip())
     preview = argv[argv.index("--preview") + 1] if "--preview" in argv else None
 
     spec = json.load(open(UNITS, encoding="utf-8"))
@@ -581,8 +634,19 @@ def main():
     if dry:
         return
 
-    write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
-              by_rgb, land, id_start)
+    try:
+        write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
+                  by_rgb, land, id_start)
+    except Exception:
+        # 上面任何一步抛出来，都只记一笔，不吞掉已经写好的产物
+        traceback.print_exc()
+        FAILED.append(("write_all", "", "中途异常，后续产物未生成"))
+
+    if FAILED:
+        print("\n有 %d 处产物没写成功（其余已正常写入）：" % len(FAILED))
+        for g, path, err in FAILED:
+            print("  - %s  %s  %s" % (g, path, err))
+        sys.exit(2)
 
 
 def render_preview(lab, units, id_of, arr, path):
@@ -641,7 +705,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
     out = arr.copy()
     for i in range(1, K + 1):
         out[lab == i] = np.array(rgb_of[i], np.uint8)
-    Image.fromarray(out).save(os.path.join(MOD, "map", "provinces.bmp"), "BMP")
+    emit(os.path.join(MOD, "map", "provinces.bmp"), Image.fromarray(out), "provinces.bmp")
     print("写入 provinces.bmp")
 
     new_rows = []
@@ -654,14 +718,12 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         src_def += "\n"
     for pid, rgb, nm in new_rows:
         src_def += "%d;%d;%d;%d;%s;x\n" % (pid, rgb[0], rgb[1], rgb[2], nm)
-    open(os.path.join(MOD, "map", "definition.csv"), "w",
-         encoding="latin-1", newline="\n").write(src_def)
+    emit(os.path.join(MOD, "map", "definition.csv"), src_def, encoding="latin-1")
 
     max_id = max(id_of.values())
     dmap = open(os.path.join(SRC_MAP, "default.map"), encoding="utf-8-sig").read()
     dmap = re.sub(r"max_provinces\s*=\s*\d+", "max_provinces = %d" % (max_id + 1), dmap)
-    open(os.path.join(MOD, "map", "default.map"), "w",
-         encoding="utf-8", newline="\n").write(dmap)
+    emit(os.path.join(MOD, "map", "default.map"), dmap)
 
     # ---- area ----
     area_text = open(os.path.join(SRC_MAP, "area.txt"), encoding="utf-8-sig").read()
@@ -707,8 +769,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         else:
             area_text = area_text.rstrip() + "\n\n%s = { #%d\n\t%s\n}\n" % (
                 name, len(final[name]), " ".join(str(x) for x in final[name]))
-    open(os.path.join(MOD, "map", "area.txt"), "w",
-         encoding="utf-8", newline="\n").write(area_text)
+    emit(os.path.join(MOD, "map", "area.txt"), area_text)
 
     # ---- region ----
     reg_text = open(os.path.join(SRC_MAP, "region.txt"), encoding="utf-8-sig").read()
@@ -721,8 +782,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
                       if PROV_REGION[units[i - 1]["prov"]] == rname})
         merged = keep + [a for a in add if a not in keep]
         reg_text = rewrite_region_areas(reg_text, rname, merged)
-    open(os.path.join(MOD, "map", "region.txt"), "w",
-         encoding="utf-8", newline="\n").write(reg_text)
+    emit(os.path.join(MOD, "map", "region.txt"), reg_text)
 
     # ---- positions ----
     pos = open(os.path.join(SRC_MAP, "positions.txt"), encoding="utf-8-sig",
@@ -740,8 +800,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
                 " ".join("%.1f %.1f" % (cx, cy) for _ in range(7)),
                 " ".join("0.000" for _ in range(7)),
                 " ".join("0.000" for _ in range(7)))
-    open(os.path.join(MOD, "map", "positions.txt"), "w",
-         encoding="utf-8", newline="\n").write(pos)
+    emit(os.path.join(MOD, "map", "positions.txt"), pos)
     print("positions 补写 %d 个" % miss)
 
     # ---- climate / terrain / continent ----
@@ -776,8 +835,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         if lost:
             print("  %s 未写归属 %d 个（按该文件默认处理）：%s"
                   % (fname, len(lost), " ".join(lost[:6])))
-        open(os.path.join(MOD, "map", fname), "w",
-             encoding="utf-8", newline="\n").write(text)
+        emit(os.path.join(MOD, "map", fname), text)
 
     # terrain 走 terrain_override；同样先抹掉再按新归属挂
     ttext = open(os.path.join(SRC_MAP, "terrain.txt"), encoding="utf-8-sig").read()
@@ -796,8 +854,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
             ttext = G.append_terrain_ids(ttext, blk, pp)
         except KeyError as e:
             print("  警告：terrain.txt %s" % e)
-    open(os.path.join(MOD, "map", "terrain.txt"), "w",
-         encoding="utf-8", newline="\n").write(ttext)
+    emit(os.path.join(MOD, "map", "terrain.txt"), ttext, group="terrain.txt")
 
     # ---- 贸易节点：先摘掉再按新归属挂 ----
     ttext = open(SRC_TRADE, encoding="utf-8-sig").read()
@@ -831,8 +888,8 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
     for s0, s1, newc in sorted(edits, reverse=True):
         ttext = ttext[:s0] + newc + ttext[s1:]
     os.makedirs(os.path.join(MOD, "common", "tradenodes"), exist_ok=True)
-    open(os.path.join(MOD, "common", "tradenodes", "00_tradenodes.txt"), "w",
-         encoding="utf-8", newline="\n").write(ttext)
+    emit(os.path.join(MOD, "common", "tradenodes", "00_tradenodes.txt"), ttext,
+         group="00_tradenodes.txt")
     print("贸易节点：%s" % ", ".join("%s +%d" % (k, len(v)) for k, v in add.items()))
 
     # ---- 历史 ----
@@ -860,7 +917,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
                       "# %d - %s" % (pid, u["en"]), text, count=1)
         if re.search(r"(?m)^capital\s*=", text):
             text = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % u["en"], text, count=1)
-        open(os.path.join(pdir, fname), "w", encoding="utf-8", newline="\n").write(text)
+        emit(os.path.join(pdir, fname), text, group="history")
 
     # ---- 清理旧文件（移到 _local/trash_stale，不直接删）----
     os.makedirs(TRASH, exist_ok=True)
@@ -901,7 +958,8 @@ def write_loc(units, id_of, id_start):
     lines = [' PROV%d:0 "%s"' % (id_of[i], units[i - 1]["name"]) for i in range(1, len(units) + 1)]
     out = "\n".join(kept).rstrip("\n") + "\n # 明代府州（tools/rebuild_han.py 生成）\n" \
         + "\n".join(lines) + "\n"
-    m.write_encoded(path, out)
+    # 走同一个出口：编码后的字节 + BOM
+    emit(path, b"\xef\xbb\xbf" + m.encode_text(out).encode("utf-8"), group="loc")
 
 
 if __name__ == "__main__":

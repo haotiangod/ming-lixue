@@ -1,0 +1,17 @@
+# 大明自治度口径：由 mod/decisions/zz_lixue_autonomy_decisions.txt 的三张决议授予
+#
+# [用户 2026-11-10 22:55]「p社给了大明直属州+25%自治上限，我们撤销这个。但考虑一些人
+# 想要体验这张感觉，加决议玩家自己选 1.不要 2.汉文化自治度+25% 3.汉文化自治度+40%」
+#
+# 落地口径：min_autonomy 是**国家级**修正在引擎里没有按文化过滤的写法，
+# 所以 2/3 档作用的是「全境省份的最低自治度」，不是只作用于汉文化。
+# 这正是用户给的后备口径（「改成省份最低自治度上限也行」）。
+# 单位是百分点，与 estate_privileges 里 `min_autonomy = 25` 的写法一致，不是 0.25。
+
+lixue_ming_autonomy_25 = {
+	min_autonomy = 25
+}
+
+lixue_ming_autonomy_40 = {
+	min_autonomy = 40
+}
