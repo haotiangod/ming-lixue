@@ -13,7 +13,7 @@
 # → 本次正式启用：给 confucianism / xinxue / jingxue 三个宗教块加 personal_deity = yes，
 #   本文件从「死文件」变成生效（之前三个宗教块都没有 personal_deity，所以它一直被忽略）。
 #
-# [用户 2026-11-11 01:51] 重定六条 buff（原话摘要）：
+# [用户 2026-11-11 01:51] 重定六条 buff（第一版）：
 #   春秋：省份花费 -5%，意识形态每月 +1
 #   诗　：外交声誉 +1，外交吞并 -5%
 #   书　：生产 / 税收效率 +10%
@@ -21,6 +21,19 @@
 #   中庸：理念花费 -5%，虔诚所得翻倍
 #   礼　：造核花费 -5%，全国叛乱 -1，意识形态每月 -1（往夷夏归一方向）
 #   「诗和易不动意识形态和虔诚（中性）」——诗、易中性；礼带 -1，春秋带 +1。
+#
+# [用户 2026-11-11 02:23] 再改一版，本轮生效：
+#   「枣核并入春秋，改为枣核 -5%，外交割地 -5%；礼记改成全国叛乱 -1、异端异教 +1；
+#     书确实应该突出治水，行政容量 +10%，建造花费 -5%」
+#   → 造核（core_creation）从「礼」移到「春秋」；「礼」换成叛乱 + 双容忍；
+#     「书」从生产/税收改为行政容量 + 建造花费（治水 = 工程与治理，不再是钱袋子）。
+#   → 诗、易、中庸三条不变。
+#
+# [用户 2026-11-11 02:23]「之后我们任务可以升级他们，比如治黄河后可以升级，
+#   因此先靠近。先跑通，日后好调」
+#   → 本文件只写「基础档」（已经比上一版收窄）；任务升级走另一层叠加修正，
+#     见 common/event_modifiers/zz_lixue_jing_upgrades.txt 与 scripted_effects
+#     里的 lixue_upgrade_jing。基础档与升级档分开，日后调数值互不影响。
 #
 # sprite = 12..17，对应 gfx/interface/lixue_deities_strip.tga 的第 13–18 格
 #   （前 12 格是从原版 hindu_deities_strip.dds 搬过来的，所以印度教/诺斯的主神图不变）。
@@ -38,6 +51,9 @@ lixue_jing_chunqiu = {
 	sprite = 12
 	potential = { religion_group = lixue_group }
 	trigger = { }
+	# 尊王攘夷：以《春秋》断夷夏，故征伐有名、割地有据。
+	# 「外交割地」按原版 province_warscore_cost（谈判索地所需战争分数）落地。
+	core_creation = -0.05
 	province_warscore_cost = -0.05
 
 	effect = {
@@ -104,8 +120,10 @@ lixue_jing_shu = {
 	sprite = 14
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	production_efficiency = 0.1
-	global_tax_modifier = 0.1
+	# 《尚书》之要在大禹治水、洪范九畴：治水即治土，治土即治民。
+	# 所以给的是「治理能力」与「工程花费」，不是上一版的生产/税收。
+	governing_capacity_modifier = 0.10
+	build_cost = -0.05
 
 	effect = {
 		set_country_flag = lixue_jing_shu_flag
@@ -148,8 +166,11 @@ lixue_jing_li = {
 	sprite = 16
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	core_creation = -0.05
+	# 《礼记·王制》「修其教，不易其俗；齐其政，不易其宜」——
+	# 礼的作用是「因俗而制」：先求不乱，再求同。故给叛乱与双容忍，不给造核。
 	global_unrest = -1
+	tolerance_heretic = 1
+	tolerance_heathen = 1
 
 	effect = {
 		custom_tooltip = lixue_jing_li_tt

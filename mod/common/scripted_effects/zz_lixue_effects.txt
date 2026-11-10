@@ -265,8 +265,7 @@ lixue_widen_yishi = {
 }
 
 # 把 lixue_yishi 夹在容量内。容量变大时不用另做处理：每月再夹一次就会自然放开。
-lixue_clamp_yishi = {
-	if = {
+lixue_clamp_yishi = {	if = {
 		limit = { has_country_flag = lixue_yishi_cap4 }
 		if = { limit = { check_variable = { which = lixue_yishi value = 100 } } set_variable = { which = lixue_yishi value = 100 } }
 		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -100 } } } set_variable = { which = lixue_yishi value = -100 } }
@@ -320,5 +319,70 @@ lixue_drift_qiancheng = {
 	if = {
 		limit = { NOT = { check_variable = { which = lixue_qiancheng value = -100 } } }
 		set_variable = { which = lixue_qiancheng value = -100 }
+	}
+}
+
+# ===========================================================================
+# 2026-11-11 02:23 新增：学说升级（任务奖励层）
+#
+# [用户]「之后我们任务可以升级他们，比如治黄河后可以升级，因此先靠近。
+#   先跑通，日后好调」
+#
+# 用法：任务 / 事件里写一行 `lixue_upgrade_jing = yes`。
+# 它按当前尊的经挂对应升级修正（定义在 event_modifiers/zz_lixue_jing_upgrades.txt），
+# 每经只升一阶，flag 防重复；没选学说时什么也不做。
+#
+# 已知取舍（先跑通，未处理）：升级修正一旦挂上就是永久的，换学说不会带走。
+# 若日后要「跟着学说走」，在 personal_deities 各块的 removed_effect 里
+# remove_country_modifier 同名的升级修正即可，届时再定。
+# ===========================================================================
+lixue_upgrade_jing = {
+	if = {
+		limit = {
+			has_personal_deity = lixue_jing_chunqiu
+			NOT = { has_country_flag = lixue_up_chunqiu_1 }
+		}
+		add_country_modifier = { name = lixue_jing_up_chunqiu_1 duration = -1 }
+		set_country_flag = lixue_up_chunqiu_1
+	}
+	if = {
+		limit = {
+			has_personal_deity = lixue_jing_li
+			NOT = { has_country_flag = lixue_up_li_1 }
+		}
+		add_country_modifier = { name = lixue_jing_up_li_1 duration = -1 }
+		set_country_flag = lixue_up_li_1
+	}
+	if = {
+		limit = {
+			has_personal_deity = lixue_jing_shu
+			NOT = { has_country_flag = lixue_up_shu_1 }
+		}
+		add_country_modifier = { name = lixue_jing_up_shu_1 duration = -1 }
+		set_country_flag = lixue_up_shu_1
+	}
+	if = {
+		limit = {
+			has_personal_deity = lixue_jing_shi
+			NOT = { has_country_flag = lixue_up_shi_1 }
+		}
+		add_country_modifier = { name = lixue_jing_up_shi_1 duration = -1 }
+		set_country_flag = lixue_up_shi_1
+	}
+	if = {
+		limit = {
+			has_personal_deity = lixue_jing_yi
+			NOT = { has_country_flag = lixue_up_yi_1 }
+		}
+		add_country_modifier = { name = lixue_jing_up_yi_1 duration = -1 }
+		set_country_flag = lixue_up_yi_1
+	}
+	if = {
+		limit = {
+			has_personal_deity = lixue_jing_bupian
+			NOT = { has_country_flag = lixue_up_bupian_1 }
+		}
+		add_country_modifier = { name = lixue_jing_up_bupian_1 duration = -1 }
+		set_country_flag = lixue_up_bupian_1
 	}
 }

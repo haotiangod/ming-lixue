@@ -877,3 +877,86 @@ immediate = { define_heir = { name = "Jianshen" dynasty = "Zhu" claim = 100 age 
 - **书 / 礼 的定位重合**：用户问「还给什么好」，这是设计取舍，我没有替用户决定，
   只在汇报里给了两组候选（礼→秩序类、书→行政类），等拍板。
 - 任务解锁容量的入口还没有，只有 `lixue_widen_yishi` 这个被调用的函数。
+
+---
+
+## D-0020 六学说定值改版：枣核归春秋、礼改双容忍、书改治水；任务升级层预留
+
+`[用户 2026-11-11 02:23]` 原话：
+
+> 「我支持说的枣核并入春秋，改为枣核-5%，外交割地-5%，礼记改成全国叛乱-1，异端异教+1，
+> 工确实应该突出治水，行政容量+10%，建造花费-5%」
+>
+> 「之后我们任务可以升级他们，比如治黄河后可以升级，因此先靠近。先跑通，日后好调，
+> 宗教是独立模块吧，这样好修」
+
+### 1 定值表（本轮生效）
+
+| 学说 | 修正 | 与上一版（D-0019）的差 |
+|---|---|---|
+| 春秋 | `core_creation = -0.05`、`province_warscore_cost = -0.05` | **新增造核**（从礼移来） |
+| 礼 | `global_unrest = -1`、`tolerance_heretic = 1`、`tolerance_heathen = 1` | **删造核**，**新增双容忍** |
+| 书 | `governing_capacity_modifier = 0.10`、`build_cost = -0.05` | **删生产/税收**，改为治理与工程 |
+| 诗 | `diplomatic_reputation = 1`、`diplomatic_annexation_cost = -0.05` | 不变 |
+| 易 | `stability_cost_modifier = -0.1`、`advisor_cost = -0.1` | 不变 |
+| 中庸 | `idea_cost = -0.05`、虔诚月涨落 ×2 | 不变 |
+
+意识形态推进不变：春秋 +1/月、礼 −1/月，其余中性。
+
+`[AI]` 用户原话写的是「工确实应该突出治水，行政容量+10%，建造花费-5%」。
+六经里没有「工」，有「书」；《尚书》禹贡治水、洪范九畴，与「治水 = 治理」对得上。
+我按「书」落地。若用户本意是新增一经，这条要撤回重做。
+
+### 2 为什么拆成「基础档 + 升级档」
+
+用户要的「先靠近，日后好调」：基础档就是这张表，升级档另存一层。
+
+- 基础档：`common/personal_deities/zz_lixue_jing.txt`，deity 块自带修正，选了就有
+- 升级档：`common/event_modifiers/zz_lixue_jing_upgrades.txt`，`country_modifier`，可以运行时挂、可以叠
+- 通道：`scripted_effects` 里的 `lixue_upgrade_jing`，任务完成时写一行即可
+
+分开的理由是 deity 的修正是静态定义，改一次要重开档；`country_modifier` 可以逐个任务加。
+
+`[AI 占位]` 一阶升级 = 基础档的一半。这个倍数没有依据，是「先靠近」的保守取值。
+要改只改 `zz_lixue_jing_upgrades.txt`，不动 deity。
+
+### 3 已核对的修正名（原版 grep，全部存在）
+
+`core_creation`（原版 `00_hindu_deities.txt` 的 `shiva` 就是 `core_creation = -0.10`）、
+`province_warscore_cost`（`00_event_modifiers.txt:2588`）、`global_unrest`、`tolerance_heretic`、
+`tolerance_heathen`、`governing_capacity_modifier`（`00_event_modifiers.txt:3042`）、
+`build_cost`、`diplomatic_reputation`、`diplomatic_annexation_cost`、
+`stability_cost_modifier`、`advisor_cost`、`idea_cost`。
+
+### 4 史料
+
+见 `docs/HISTORY-LIXUE-TENSION.md`。核心一条：
+田丰《王船山礼学的双重建构》（《孔子研究》2020 年第 2 期）明确指出，
+「在道学性善论下，庶民与君子、夷狄与华夏之性皆无分别，此义可间接证成清人统治合法性」——
+用户「明亡时人们就发现性善为元清提供了合法性」这个判断，在当事人与今日学界两头都站得住。
+
+### 5 没做
+
+- **任务挂载点没做**：治黄河要挂哪个任务、给几阶，用户未指定。只留了 `lixue_upgrade_jing` 通道。
+- **升级修正不随学说切换清除**：现在挂上就是永久的。要「跟着学说走」得在 deity 的
+  `removed_effect` 里 `remove_country_modifier`，本轮没动，等用户定。
+- **意识形态容量的任务入口还是没有**：`lixue_widen_yishi` 至今无调用点。
+
+### 6 宗教模块独立性（核实结果）
+
+不是「一个目录一个模块」，EU4 没有模块系统；但代码边界是干净的：
+
+| 类别 | 文件 |
+|---|---|
+| 独占（`zz_lixue_*`） | deities、effects、on_actions、events、decisions、disasters、conversions、interface gfx、loc |
+| 必须整份覆盖原版 | `common/religions/00_religion.txt`、`interface/countryreligionview.gui` |
+| 二进制资源 | `gfx/interface/lixue_deities_strip.tga` |
+
+两份覆盖文件是**入口**，不是耦合：
+- `00_religion.txt` 必须整份覆盖，因为要把原版 `confucianism` 从 `taoism_group` 里摘出来
+  再放进新建的 `lixue_group`（原版 1553–1567 行整块删除，末尾新建组）
+- `countryreligionview.gui` 必须整份覆盖，因为要改 `GFX_hindu_deities_strip` →
+  `GFX_lixue_deities_strip` 并去掉和谐数值条
+
+`[AI]` 真实风险只有一条：别的 mod 若也改宗教面板，会与这份 gui 相互覆盖。
+地图、历史、任务完全不碰宗教文件，改地图不会波及宗教，反之亦然。
