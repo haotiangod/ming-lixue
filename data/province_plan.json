@@ -15,7 +15,10 @@
     "shaanbei_area": "north_china_region",
     "hexi_area": "north_china_region",
     "longyou_area": "north_china_region",
-    "gannan_area": "south_china_region"
+    "gannan_area": "south_china_region",
+    "guangxi_west_area": "south_china_region",
+    "dianxi_area": "xinan_region",
+    "diandong_area": "xinan_region"
   },
   "area_moves": {
     "1824": "nan_zhejiang_area",
@@ -26,22 +29,28 @@
     {
       "source": 662,
       "area": "yun_gui_area",
+      "_note": "第七批 云南：追加澄江府（滇中四府）",
       "parts": [
         {
           "name_zh": "安宁州",
           "name_en": "Anning",
-          "share": 0.25
+          "share": 0.22
         },
         {
           "name_zh": "云南府",
           "name_en": "Yunnanfu",
-          "share": 0.5,
+          "share": 0.34,
           "keep": true
         },
         {
           "name_zh": "曲靖府",
           "name_en": "Qujing",
-          "share": 0.25
+          "share": 0.22
+        },
+        {
+          "name_zh": "澄江府",
+          "name_en": "Chengjiang",
+          "share": 0.22
         }
       ]
     },
@@ -52,71 +61,107 @@
         {
           "name_zh": "云龙州",
           "name_en": "Yunlong",
-          "share": 0.2
+          "share": 0.16
         },
         {
           "name_zh": "大理府",
           "name_en": "Dali",
-          "share": 0.5,
+          "share": 0.26,
           "keep": true
         },
         {
           "name_zh": "姚安府",
           "name_en": "Yao'an",
-          "share": 0.3
+          "share": 0.2,
+          "area": "dianxi_area"
+        },
+        {
+          "name_zh": "蒙化府",
+          "name_en": "Menghua",
+          "share": 0.19,
+          "area": "dianxi_area"
+        },
+        {
+          "name_zh": "楚雄府",
+          "name_en": "Chuxiong",
+          "share": 0.19,
+          "area": "dianxi_area"
         }
       ]
     },
     {
       "source": 2167,
       "area": "yun_gui_borderland_area",
+      "axis": "ns",
       "parts": [
         {
           "name_zh": "永宁州",
           "name_en": "Yongning",
-          "share": 0.4
+          "share": 0.3
         },
         {
           "name_zh": "丽江府",
           "name_en": "Lijiang",
-          "share": 0.6,
+          "share": 0.45,
           "keep": true
+        },
+        {
+          "name_zh": "鹤庆府",
+          "name_en": "Heqing",
+          "share": 0.25
         }
       ]
     },
     {
       "source": 2166,
-      "area": "yun_gui_borderland_area",
+      "area": "dianxi_area",
+      "axis": "ew",
       "parts": [
         {
           "name_zh": "干崖司",
           "name_en": "Ganya",
-          "share": 0.5,
-          "keep": true,
-          "area": "diannan_area"
+          "share": 0.32,
+          "keep": true
         },
         {
           "name_zh": "陇川司",
           "name_en": "Longchuan",
-          "share": 0.5,
-          "area": "diannan_area"
+          "share": 0.32
+        },
+        {
+          "name_zh": "永昌府",
+          "name_en": "Yongchang",
+          "share": 0.36
         }
       ]
     },
     {
       "source": 2165,
       "area": "yun_gui_borderland_area",
+      "axis": "ns",
       "parts": [
+        {
+          "name_zh": "顺宁府",
+          "name_en": "Shunning",
+          "share": 0.22,
+          "area": "diannan_area"
+        },
         {
           "name_zh": "景东府",
           "name_en": "Jingdong",
-          "share": 0.5,
+          "share": 0.26,
+          "area": "diannan_area"
+        },
+        {
+          "name_zh": "镇沅府",
+          "name_en": "Zhenyuan",
+          "share": 0.26,
           "area": "diannan_area"
         },
         {
           "name_zh": "普洱府",
           "name_en": "Pu'er",
-          "share": 0.5,
+          "share": 0.26,
           "keep": true,
           "area": "diannan_area"
         }
@@ -144,17 +189,32 @@
     {
       "source": 663,
       "area": "yun_gui_area",
+      "axis": "ew",
       "parts": [
+        {
+          "name_zh": "元江府",
+          "name_en": "Yuanjiang",
+          "share": 0.2,
+          "area": "diandong_area"
+        },
         {
           "name_zh": "临安府",
           "name_en": "Lin'an",
-          "share": 0.55
+          "share": 0.26,
+          "area": "diandong_area"
+        },
+        {
+          "name_zh": "广西府",
+          "name_en": "Guangxifu",
+          "share": 0.24,
+          "area": "diandong_area"
         },
         {
           "name_zh": "广南府",
           "name_en": "Guangnan",
-          "share": 0.45,
-          "keep": true
+          "share": 0.3,
+          "keep": true,
+          "area": "diandong_area"
         }
       ]
     },
@@ -1239,6 +1299,107 @@
         {
           "name_zh": "广信府",
           "name_en": "Guangxin",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "_note": "第六批 广西：补平乐/庆远/浔州/思恩/太平/思明/镇安 7 府，guangxi_area 5→12 省，拆成东西二区",
+      "source": 1840,
+      "area": "guangxi_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "桂林府",
+          "name_en": "Guilin",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "平乐府",
+          "name_en": "Pingle",
+          "share": 0.45
+        }
+      ]
+    },
+    {
+      "source": 2163,
+      "area": "guangxi_area",
+      "axis": "ew",
+      "parts": [
+        {
+          "name_zh": "庆远府",
+          "name_en": "Qingyuan",
+          "share": 0.45
+        },
+        {
+          "name_zh": "柳州府",
+          "name_en": "Liuzhou",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 2162,
+      "area": "guangxi_area",
+      "axis": "ew",
+      "parts": [
+        {
+          "name_zh": "浔州府",
+          "name_en": "Xunzhou",
+          "share": 0.45
+        },
+        {
+          "name_zh": "梧州府",
+          "name_en": "Wuzhou",
+          "share": 0.55,
+          "keep": true
+        }
+      ]
+    },
+    {
+      "source": 2164,
+      "area": "guangxi_west_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "思恩府",
+          "name_en": "Si'en",
+          "share": 0.25
+        },
+        {
+          "name_zh": "太平府",
+          "name_en": "Taiping",
+          "share": 0.25
+        },
+        {
+          "name_zh": "南宁府",
+          "name_en": "Nanning",
+          "share": 0.25,
+          "keep": true
+        },
+        {
+          "name_zh": "思明府",
+          "name_en": "Siming",
+          "share": 0.25
+        }
+      ]
+    },
+    {
+      "source": 664,
+      "area": "guangxi_west_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "泗城州",
+          "name_en": "Sicheng",
+          "share": 0.55,
+          "keep": true
+        },
+        {
+          "name_zh": "镇安府",
+          "name_en": "Zhen'an",
           "share": 0.45
         }
       ]
