@@ -115,6 +115,86 @@ def load_units():
     return out
 
 
+NEB = r"C:/Program Files (x86)/Steam/steamapps/workshop/content/236850/1728520255"
+
+# 外部参照物：拿别人（原版 / 参考 mod）的同一批数字来比，而不是自己跟自己比。
+# [用户 2026-11-11 00:38]「参考 Mod 以及印度西欧等重新赋值」「至少不低于印度，历史上更高」
+REGION_GROUPS = [
+    ("原版·中国三区", "EU4", ["north_china_region", "south_china_region", "xinan_region"]),
+    ("原版·印度", "EU4", ["hindusthan_region", "bengal_region", "west_india_region",
+                        "deccan_region", "coromandel_region"]),
+    ("原版·西欧", "EU4", ["france_region", "low_countries_region", "italy_region",
+                        "north_german_region", "south_german_region", "iberia_region",
+                        "british_isles_region"]),
+    ("天朝日不落·中国", "NEB", ["north_china_region", "south_china_region", "xinan_region"]),
+]
+
+
+def _blocks(text):
+    out = {}
+    for m in re.finditer(r"(?m)^([a-z_0-9]+)\s*=\s*\{", text):
+        i = m.end() - 1
+        d = 0
+        j = i
+        while j < len(text):
+            if text[j] == "{":
+                d += 1
+            elif text[j] == "}":
+                d -= 1
+                if d == 0:
+                    break
+            j += 1
+        out[m.group(1)] = text[i + 1:j]
+    return out
+
+
+def _region_ids(mdir):
+    """region → 该 region 下所有省 id。"""
+    area = _blocks(open(os.path.join(mdir, "area.txt"), encoding="utf-8-sig").read())
+    reg = _blocks(open(os.path.join(mdir, "region.txt"), encoding="utf-8-sig").read())
+    area_ids = {a: set(int(x) for x in re.findall(r"\b\d{1,4}\b", b)) for a, b in area.items()}
+    out = {}
+    for r, b in reg.items():
+        s = set()
+        for a in re.findall(r"([a-z_0-9]+)", b):
+            if a in area_ids:
+                s |= area_ids[a]
+        out[r] = s
+    return out
+
+
+def region_stats():
+    """各组外部基准的省数 / dev 合计 / 均值 / 中位 / 最大。"""
+    cache = {}
+    out = []
+    for name, which, regions in REGION_GROUPS:
+        base = EU4 if which == "EU4" else NEB
+        if not os.path.isdir(base):
+            continue
+        if base not in cache:
+            dev = {}
+            for f in glob.glob(os.path.join(base, "history", "provinces", "*.txt")):
+                v = parse_history(f)
+                if all(k in v for k in DEV_KEYS):
+                    dev[os.path.basename(f)[:5].strip(" -").strip()] = sum(v[k] for k in DEV_KEYS)
+            dev = {int(k): v for k, v in dev.items() if k.isdigit()}
+            cache[base] = (dev, _region_ids(os.path.join(base, "map")))
+        dev, rid = cache[base]
+        ids = set()
+        for r in regions:
+            ids |= rid.get(r, set())
+        vals = [dev[p] for p in ids if p in dev and dev[p] > 0]
+        if not vals:
+            continue
+        vals.sort()
+        out.append({
+            "name": name, "n": len(vals), "sum": sum(vals),
+            "mean": sum(vals) / len(vals), "median": statistics.median(vals),
+            "max": max(vals),
+        })
+    return out
+
+
 def vanilla_baseline():
     """原版全图单省 dev 的均值 / 中位数，当量级基准。"""
     d = os.path.join(EU4, "history", "provinces")
@@ -191,6 +271,7 @@ def main():
         by_region[r["region"] or "(无)"][1] += r["dev"]
     by_aut = Counter(r["start_autonomy"] for r in rows)
     base = vanilla_baseline()
+    regs = region_stats()
 
     lines = []
     w = lines.append
@@ -207,26 +288,30 @@ def main():
     w("| 单省均值 | %.1f |" % (total / len(rows)))
     w("| 单省中位数 | %.1f |" % statistics.median(devs))
     w("| 最小 / 最大 | %d / %d |" % (min(devs), max(devs)))
-    if base:
-        w("| 原版全图单省均值（基准） | %.1f |" % base["mean"])
-        w("| 原版全图单省中位数 | %d |" % base["median"])
-        w("| 原版全图单省 P10 / P90 | %d / %d |" % (base["p10"], base["p90"]))
     w("")
     w("## 2 基准核对")
     w("")
-    if base:
-        w("原版 %d 个省（含未开发荒地）：单省 dev 中位数 %d，P10 %d，P90 %d，最大 %d。"
-          % (base["n"], base["median"], base["p10"], base["p90"], base["max"]))
+    w("外部基准全部实测，不是估的（同一套算法，`region_stats()`）：")
+    w("")
+    w("| 范围 | 省数 | dev 合计 | 单省均值 | 单省中位 | 最大 |")
+    w("|---|---|---|---|---|---|")
+    for s_ in regs:
+        w("| %s | %d | %d | %.1f | %.1f | %d |"
+          % (s_["name"], s_["n"], s_["sum"], s_["mean"], s_["median"], s_["max"]))
+    w("| **本 mod 汉地** | %d | %d | %.1f | %.1f | %d |"
+      % (len(rows), total, total / len(rows), statistics.median(devs), max(devs)))
+    w("")
+    india = next((x for x in regs if "印度" in x["name"]), None)
+    if india:
+        w("口径（用户 2026-11-11 00:38）：**至少不低于印度，历史上更高**。"
+          "本 mod 汉地 %d，是印度 %d 的 **%.2f 倍**。" % (total, india["sum"], total / india["sum"]))
         w("")
-        w("新汉地单省均值 %.1f、中位数 %.1f，落在原版 P10–P50 之间——"
-          % (total / len(rows), statistics.median(devs)))
-        w("这是**省数翻倍**后的正常结果：总量按 D-0015 保持 %d 不变，摊到 %d 个省上。"
-          % (total, len(rows)))
+    w("单省 dev 按明代府 / 直隶州 / 卫所的实际地位逐省定值（`data/dev_table.json`），"
+      "**不再按像素重叠摊**——那样会出「滁州 34、商州 18、石砫司 22，"
+      "而顺天只有 29、太原 8、真定 7」这种和史实无关的结果。")
     w("")
     w("| 检查 | 结果 |")
     w("|---|---|")
-    w("| 总量是否与原版汉地一致（2366） | %s（%d） |"
-      % ("是" if total == 2366 else "**否**", total))
     w("| 有无 1/1/1 省（疑似分摊出错） | %s |"
       % ("无" if not tiny else "**有 %d 个**：%s"
          % (len(tiny), "、".join("%s(%s)" % (r["cn"] or r["en"], r["dev"]) for r in tiny))))

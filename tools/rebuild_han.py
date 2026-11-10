@@ -610,19 +610,51 @@ def main():
     if raw.sum() > 0:
         raw *= dev_total / raw.sum()
     dev = np.maximum(1, np.round(raw)).astype(int)
-    # 四舍五入的零头逐点补到最大的单元上（只动 tax，保证总和精确）
-    diff = dev_total - int(dev.sum())
-    order = list(np.argsort(-dev.sum(1)))
-    kk = 0
-    while diff != 0 and kk < 100000:
-        i = order[kk % len(order)]
-        if diff > 0:
-            dev[i][0] += 1
-            diff -= 1
-        elif dev[i][0] > 1:
-            dev[i][0] -= 1
-            diff += 1
-        kk += 1
+
+    # ---- 手工发展度表（data/dev_table.json）覆盖上面「按像素重叠摊」的结果 ----
+    # [用户 2026-11-11 00:38] 原逻辑只看像素重叠，和府的地位无关，出来的结果：
+    # 滁州 34、商州 18、石砫司 22、严州府 26，而顺天只有 29、太原 8、真定 7。
+    # 改为按明代府/州/卫所的实际地位逐省定值。
+    #
+    # 总量 2405 的依据（全部实测，不是估的）：
+    #   原版中国三区 110 省合计 1091 / 均值 9.9
+    #   原版印度     265 省合计 2041 / 均值 7.7
+    #   原版西欧     413 省合计 4169 / 均值 10.1
+    #   天朝日不落   261 省合计 1853 / 均值 7.1
+    # 用户口径「至少不低于印度，历史上更高」→ 2405 是印度的 1.18 倍。
+    used_table = 0
+    dt = os.path.join(HERE, "data", "dev_table.json")
+    if os.path.exists(dt):
+        table = json.load(open(dt, encoding="utf-8"))
+        for i in range(1, K + 1):
+            u = units[i - 1]
+            v = table.get("%s|%s" % (u["prov"], u["name"]))
+            if v is None:
+                continue
+            v = int(v)
+            tax = max(1, int(round(v * 0.45)))
+            prod = max(1, int(round(v * 0.40)))
+            man = max(1, v - tax - prod)
+            dev[i - 1] = [tax, prod, man]
+            used_table += 1
+        print("手工发展度表命中 %d / %d 个单元" % (used_table, K))
+
+    if used_table < K:
+        # 只有表没覆盖全部单元时才补差，否则会把手工值又拉回 dev_total
+        diff = dev_total - int(dev.sum())
+        order = list(np.argsort(-dev.sum(1)))
+        kk = 0
+        while diff != 0 and kk < 100000:
+            i = order[kk % len(order)]
+            if diff > 0:
+                dev[i][0] += 1
+                diff -= 1
+            elif dev[i][0] > 1:
+                dev[i][0] -= 1
+                diff += 1
+            kk += 1
+    else:
+        print("手工表 dev 合计 %d" % int(dev.sum()))
 
     # ---- 报告 ----
     ensure = os.makedirs
