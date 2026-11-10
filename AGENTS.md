@@ -215,7 +215,10 @@ EU4 是扩张游戏，150 年统一世界很常见，高手 100 年；玩家的�
 ## 7 目录与命名
 
 ```
-mod/                        # mod 本体，游戏直接读这里（.mod 的 path 指向它）
+src/                        # 源码树（2026-11-11 起）。路径与 mod/ 恒等映射：
+  religion/                 #   src/religion/events/x.txt → mod/events/x.txt
+    common/ events/ decisions/ interface/ gfx/
+mod/                        # 产物 + 尚未迁移的源码；游戏直接读这里（.mod 的 path 指向它）
   descriptor.mod            # 唯一描述文件；install.sh 用它 + 一行 path 生成启动器读的 .mod
   common/
     ages/                   # 时代 can_start
@@ -223,8 +226,8 @@ mod/                        # mod 本体，游戏直接读这里（.mod 的 path
     disasters/              # 灾难
     event_modifiers/        # 永久修正，一档一个
     on_actions/             # 只挂原版预留的空槽
-    personal_deities/       # 空壳，见 §8.6
-    religions/              # 整份覆盖（生成脚本维护）
+    personal_deities/       # 六学说主神（产物，源码 src/religion/）
+    religions/              # 整份覆盖（产物，源码 src/religion/）
     scripted_effects/       # 所有状态切换都走这里
     static_modifiers/       # 覆盖原版同名修正
   decisions/                # 玩家可见的按钮
@@ -268,6 +271,24 @@ experiments/                # 试过但没采用的路，先看 log.md
 
 **前缀统一 `lixue_`**，不许出现 `ming_`、`neo_`、`conf_` 之类变体。
 文件名一律 `zz_` 开头：Paradox 按文件名字典序合并，`zz_` 保证排在其他 mod 之后。
+
+### 7.1 源码与产物（2026-11-11 起，宗教模块已执行）
+
+EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/`、`missions/` …），没法按功能分目录。
+所以沿用地图那一套：**源码进 `src/`，`mod/` 是产物**。
+
+| 模块 | 源码 | 产物 |
+|---|---|---|
+| 宗教 | `src/religion/**`（17 个文件） | `mod/**` 同路径，已 gitignore |
+| 地图 | `tools/rebuild_han.py` + `data/*.json` | `mod/map`、`mod/history` |
+| 本地化 | `_local/*_plain.yml` | `mod/localisation`（`tools/eu4_loc.py` 编码后） |
+| 任务/国家/宫廷 | 仍在 `mod/`（未迁） | — |
+
+**改宗教一律改 `src/religion/…`，然后 `python tools/build_module.py --module=religion`。**
+不要手改 `mod/` 下那 17 个路径：它们被 `.gitignore` 挡住，改了 git 看不到，下次 build 还会覆盖。
+
+模块清单在 `data/modules.json`（`religion` / `missions` / `state` / `court` / `experiment`）。
+`--plan` 看划分，`--check` 逐字节比对，`--migrate=<模块>` 把 mod 下的文件搬进 src。
 
 ---
 
@@ -325,8 +346,10 @@ bash tools/install.sh     # 挂到游戏 mod 目录（只写 .mod，不动游戏
 
 ### 8.6 已知死文件
 
-`common/personal_deities/zz_lixue_jing.txt` 是空壳，引擎不读。留着是为了记录「试过这条路」，
-删之前先看 `experiments/log.md`。
+**当前没有。**（2026-11-11 更正：这一节原先写「`common/personal_deities/zz_lixue_jing.txt`
+是空壳，引擎不读」——那句话已不成立。它曾是空壳，因为三个宗教块都没写
+`personal_deity = yes`；2026-11-11 补上后六学说就是靠它承载的，
+现在文件在 `src/religion/common/personal_deities/`。）
 
 ---
 
