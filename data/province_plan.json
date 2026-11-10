@@ -20,7 +20,9 @@
     "dianxi_area": "xinan_region",
     "diandong_area": "xinan_region",
     "minnan_area": "south_china_region",
-    "gan_dong_area": "south_china_region"
+    "gan_dong_area": "south_china_region",
+    "minjiang_area": "xinan_region",
+    "qiandong_area": "xinan_region"
   },
   "area_moves": {
     "1824": "nan_zhejiang_area",
@@ -227,23 +229,30 @@
         {
           "name_zh": "平越卫",
           "name_en": "Pingyue",
-          "share": 0.25,
+          "share": 0.22,
           "area": "guizhou_area"
         },
         {
           "name_zh": "贵阳府",
           "name_en": "Guiyang",
-          "share": 0.45,
+          "share": 0.3,
           "keep": true,
           "area": "guizhou_area"
         },
         {
           "name_zh": "都匀府",
           "name_en": "Duyun",
-          "share": 0.3,
+          "share": 0.24,
+          "area": "guizhou_area"
+        },
+        {
+          "name_zh": "安顺府",
+          "name_en": "Anshun",
+          "share": 0.24,
           "area": "guizhou_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 673,
@@ -252,17 +261,24 @@
         {
           "name_zh": "镇远府",
           "name_en": "Zhenyuan",
-          "share": 0.5,
+          "share": 0.4,
           "keep": true,
-          "area": "guizhou_area"
+          "area": "qiandong_area"
+        },
+        {
+          "name_zh": "思州府",
+          "name_en": "Sizhou",
+          "share": 0.28,
+          "area": "qiandong_area"
         },
         {
           "name_zh": "黎平府",
           "name_en": "Liping",
-          "share": 0.5,
-          "area": "guizhou_area"
+          "share": 0.32,
+          "area": "qiandong_area"
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 4199,
@@ -271,17 +287,24 @@
         {
           "name_zh": "思南府",
           "name_en": "Sinan",
-          "share": 0.45,
-          "area": "guizhou_area"
+          "share": 0.36,
+          "area": "qiandong_area"
         },
         {
           "name_zh": "铜仁府",
           "name_en": "Tongren",
-          "share": 0.55,
+          "share": 0.32,
           "keep": true,
-          "area": "guizhou_area"
+          "area": "qiandong_area"
+        },
+        {
+          "name_zh": "石阡府",
+          "name_en": "Shiqian",
+          "share": 0.32,
+          "area": "qiandong_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 679,
@@ -290,20 +313,26 @@
         {
           "name_zh": "成都府",
           "name_en": "Chengdu",
-          "share": 0.4,
+          "share": 0.34,
           "keep": true
         },
         {
           "name_zh": "资州",
           "name_en": "Zizhou",
-          "share": 0.3
+          "share": 0.22
         },
         {
           "name_zh": "遂宁州",
           "name_en": "Suining",
-          "share": 0.3
+          "share": 0.22
+        },
+        {
+          "name_zh": "潼川州",
+          "name_en": "Tongchuan",
+          "share": 0.22
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 680,
@@ -312,23 +341,30 @@
         {
           "name_zh": "重庆府",
           "name_en": "Chongqing",
-          "share": 0.45,
+          "share": 0.4,
           "keep": true,
           "area": "chuandong_area"
         },
         {
           "name_zh": "涪州",
           "name_en": "Fuzhou",
-          "share": 0.3,
+          "share": 0.22,
           "area": "chuandong_area"
         },
         {
           "name_zh": "忠州",
           "name_en": "Zhongzhou",
-          "share": 0.25,
+          "share": 0.18,
+          "area": "chuandong_area"
+        },
+        {
+          "name_zh": "夔州府",
+          "name_en": "Kuizhou",
+          "share": 0.2,
           "area": "chuandong_area"
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 2748,
@@ -452,16 +488,25 @@
       "parts": [
         {
           "name_zh": "嘉定州",
-          "name_en": "Jiading",
-          "share": 0.55,
-          "keep": true
+          "name_en": "Jiazhou",
+          "share": 0.5,
+          "keep": true,
+          "area": "minjiang_area"
         },
         {
           "name_zh": "犍为",
           "name_en": "Qianwei",
-          "share": 0.45
+          "share": 0.25,
+          "area": "minjiang_area"
+        },
+        {
+          "name_zh": "叙州府",
+          "name_en": "Xuzhou",
+          "share": 0.25,
+          "area": "minjiang_area"
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 681,
