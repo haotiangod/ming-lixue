@@ -20,6 +20,16 @@ country_decisions = {
 			if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
 			if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
 			if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
+			# [用户 2026-11-11 02:45]「把融合的宗教从决议里看」
+			# 上面六条只看得到「正在合流」；已经合流完的也要能查，否则面板上又没有和谐条，
+			# 玩家就完全看不到自己融过哪些。引擎原生记录在 has_harmonized_with 里
+			# （由 add_harmonized_religion 写入，见 events/zz_lixue_yearly.txt:161），不需要另存 flag。
+			if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_done_buddhism }
+			if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_done_mahayana }
+			if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_done_shinto }
+			if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_done_animism }
+			if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_done_hinduism }
+			if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_done_sunni }
 		}
 		ai_will_do = { factor = 0 }
 	}

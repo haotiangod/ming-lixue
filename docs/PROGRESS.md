@@ -60,7 +60,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 三宗教：理学 / 心学 / 经学 | `common/religions/00_religion.txt`（整份覆盖，`lixue_group` 内） | 各自有国家修正、`uses_harmony`、`uses_piety`、互转 |
 | 宗教图标「理」「心」「经」 | `gfx/interface/icon_religion*.dds` + `interface/countryview.gfx`、`ledger.gfx` | 图集 29 → 32 帧；两份 gfx 覆盖只为把 `noOfFrames` 改 32，**必须无 BOM**（`AI-ERRORS.md` E07） |
 | 两层分离 | `scripted_effects/zz_lixue_effects.txt` 头注释 | 意识形态层 `lixue_yishi`（−100~100，只算时间/档位）／行动层 `piety`（只在融合/转教时扣） |
-| 华夷五档 | 同上 + `event_modifiers/zz_lixue_guoshi.txt` | ≤−60 夷夏归一／−60~−20 蛮夷有礼／−20~20 华夷有别／20~60 华夷之防／≥60 华夷大防 |
+| 华夷五档 | 同上 + `event_modifiers/zz_lixue_guoshi.txt` | ≤−60 夷夏归一／−60~−20 蛮夷有礼／−20~20 华夷有别／20~60 华夷应防／≥60 华夷大防 |
 | 融合年数 | `lixue_set_fuse_years` | 3 / 10 / 20 / 27 / 33 年（`[AI 数值]`，33 对齐原版 3%/年） |
 | 合流倒计时 | `lixue_tick_fuse` + `lixue.50–55` | 选目标 → 每年 −1 → 归零才真正 `add_harmonized_religion`；进度在决议 tooltip 可见 |
 | 转教按档位 | `lixue_convert_tier` | 0 / 2 / 4 / 6 / 10 个接壤省份 |

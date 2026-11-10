@@ -171,8 +171,8 @@
  lixue_state_qiancheng:0 "T†Ú‹ÿ[Root.lixue_qiancheng.GetValue]ÿ100 ~ +100ÿêS1uaÆ‹bV`Ïkg¨mK„ÿ0R +75 ïS(u0(uYØS7Y0	ÿ"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 ",ggNS7YKN2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T 27 t^0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10‡T¦^ 25%0Y²NðXg 10T†Ú‹ +2/g0"
- lixue_huayi_tier4:0 "NS7YaÆ‹bV`ÿNS7YKN2–"
+ lixue.41.d.tier4:0 ",ggNS7Y”^2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T 27 t^0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10‡T¦^ 25%0Y²NðXg 10T†Ú‹ +2/g0"
+ lixue_huayi_tier4:0 "NS7YaÆ‹bV`ÿNS7Y”^2–"
 
  # ---------- fuse countdown ----------
  lixue_state_fuse_buddhism:0 "ck(WTAmÿiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
@@ -181,6 +181,14 @@
  lixue_state_fuse_animism:0 "ck(WTAmÿÛlupº‹ÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_hinduism:0 "ck(WTAmÿpS¦^YeÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_sunni:0 "ck(WTAmÿ<S>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
+
+ # ---------- òTTAmŒRbÿ³Q®‹Ì‘ågÿùR”^ has_harmonized_with	ÿ----------
+ lixue_fused_done_buddhism:0 "òTøv‡ÿiOYe"
+ lixue_fused_done_mahayana:0 "òTøv‡ÿ'YXNiOYe"
+ lixue_fused_done_shinto:0 "òTøv‡ÿ^yS"
+ lixue_fused_done_animism:0 "òTøv‡ÿÛlupº‹"
+ lixue_fused_done_hinduism:0 "òTøv‡ÿpS¦^Ye"
+ lixue_fused_done_sunni:0 "òTøv‡ÿ<S>m"
 
  # ---------- heir eventÿ1447 eˆ‡vãU	ÿ----------
  lixue_heir.1.t:0 "‡vãU"
@@ -195,6 +203,15 @@
  lixue_jing_shu:0 "fN"
  lixue_jing_shi:0 "×‹"
  lixue_jing_li:0 "<y"
+
+ # deity 	-NTþVhN¹e>f:y„vNµkÝ‹0ŸSHrÏk*N deity ý	g <name>_desc
+ # ÿlocalisation/religion_l_english.yml „v shiva_desc	ÿÿ:†N1Sôv¥c>f:y.•T0
+ lixue_jing_chunqiu_desc:0 "TRPRjO0%fËy0ÿø‹¯O(u7Y<yR7YKNÿ7YwÛŽN-NýVR-NýVKN0‰,âeËzÿVO	gTÿÖS0W	gnc0"
+ lixue_jing_bupian_desc:0 "NOPNPÿ2Nïz†vïS»S0àeNbYu¾–ÿEeT†Ú‹KNg¨mK„PŽN8^pe0"
+ lixue_jing_yi_desc:0 "fwÿØSfmN0³Q‘ušR×VÿåN”^)YNKNEe0"
+ lixue_jing_shu_desc:0 "0SfN0KN‰ÿ(W¹y!»l4l0*mƒkNtu0»l4lsS»lWÿ»lWsS»ll0"
+ lixue_jing_shi_desc:0 "×‹wÿK×‹NùRÿLˆºNž‹T0ŠKNàe‡eÿLˆwNÜ0"
+ lixue_jing_li_desc:0 "0<y°‹·‹s6R0ÿîOvQYeÿNfvQ×OÿPŸvQ?eÿNfvQœR0HQBlNqNÿVþVvQT0"
 
  # ---------- event lixue.62ÿÏkg·T†Ú‹Fd¨Rÿhidden	ÿ----------
  lixue.62.t:0 "T†Ú‹"

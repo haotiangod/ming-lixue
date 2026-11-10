@@ -36,7 +36,7 @@ lixue_huayi_youbie = {
 	improve_relation_modifier = 0.1		# 原写 improve_relations_power，引擎不认（EU4 wiki: improve_relation_modifier）
 }
 
-### 四档 华夷之防 --------------------------------------------------------------
+### 四档 华夷应防 --------------------------------------------------------------
 # +20..+60，介于华夷有别与华夷大防之间。[AI 数值]
 lixue_huayi_tier4 = {
 	tolerance_heretic = -2
