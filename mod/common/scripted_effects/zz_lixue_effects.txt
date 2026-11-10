@@ -229,7 +229,8 @@ lixue_tick_fuse = {
 # 用户原话：「现在看看能不能加意识形态两个容量 max 和 min，必须做任务才能增加去两端，
 # 否则永久不推荐增加。」
 #
-# 做法：默认容量 ±40，靠任务/决议调 lixue_widen_yishi 一级一级放宽到 ±60 / ±80 / ±100。
+# 做法：默认容量 ±30，靠任务/决议调 lixue_widen_yishi 一级一级放宽到 ±60 / ±80 / ±100。
+#   30 的意思是「±40 那一档够不到」，用户 2026-11-11 02:01 的原话就是 [−30,+30]。
 #   引擎没有 clamp_variable，也没有「变量和变量比大小」的写法（原版 0 例，exe 里也没有
 #   clamp_variable 这个令牌），所以用 flag 分档 + 固定数字夹。
 #   显示用的数值放在 lixue_yishi_cap（40/60/80/100），只给 tooltip 读。
@@ -238,7 +239,7 @@ lixue_tick_fuse = {
 lixue_yishi_cap_init = {
 	if = {
 		limit = { NOT = { has_country_flag = lixue_yishi_cap_inited } }
-		set_variable = { which = lixue_yishi_cap value = 40 }
+		set_variable = { which = lixue_yishi_cap value = 30 }
 		set_country_flag = lixue_yishi_cap_inited
 	}
 }
@@ -281,8 +282,8 @@ lixue_clamp_yishi = {
 		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } } set_variable = { which = lixue_yishi value = -60 } }
 	}
 	else = {
-		if = { limit = { check_variable = { which = lixue_yishi value = 40 } } set_variable = { which = lixue_yishi value = 40 } }
-		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -40 } } } set_variable = { which = lixue_yishi value = -40 } }
+		if = { limit = { check_variable = { which = lixue_yishi value = 30 } } set_variable = { which = lixue_yishi value = 30 } }
+		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -30 } } } set_variable = { which = lixue_yishi value = -30 } }
 	}
 }
 

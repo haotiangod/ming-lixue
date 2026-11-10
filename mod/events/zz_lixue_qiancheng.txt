@@ -10,8 +10,8 @@ namespace = lixue
 #
 # 所以：
 #   意识形态 lixue_yishi
-#     - 只有「尊春秋」推动，+1/月（原来是年度 +2，改成月度）
-#     - 每月夹在容量 [−cap, +cap] 内；容量默认 40，任务放宽到 60/80/100
+#     - 尊春秋 +1/月、尊礼 -1/月；诗/易/书/中庸 中性（原来是年度 +2，改成月度）
+#     - 每月夹在容量 [−cap, +cap] 内；容量默认 30，任务放宽到 60/80/100
 #   虔诚 lixue_qiancheng
 #     - 只由意识形态决定，按档位每月 ±1..±3（见 lixue_drift_qiancheng）
 #     - 中庸（不偏不移）让涨落翻倍
@@ -43,10 +43,14 @@ country_event = {
 		}
 		lixue_yishi_cap_init = yes
 
-		# --- 意识形态：只有尊春秋推动，每月 +1 ---
+		# --- 意识形态：学说各自推一把，春秋 +1、礼 -1，其余（诗/易/书/中庸）中性 ---
 		if = {
 			limit = { has_personal_deity = lixue_jing_chunqiu }
 			change_variable = { which = lixue_yishi value = 1 }
+		}
+		if = {
+			limit = { has_personal_deity = lixue_jing_li }
+			change_variable = { which = lixue_yishi value = -1 }
 		}
 
 		# 夹进容量（默认 ±40；任务放宽后自动跟着放开）

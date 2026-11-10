@@ -19,9 +19,8 @@
 #   书　：生产 / 税收效率 +10%
 #   易　：稳定花费 -10%，雇用顾问 -10%
 #   中庸：理念花费 -5%，虔诚所得翻倍
-#   礼　：全国叛乱 -2
-#   「诗和礼不动意识形态和虔诚（中性）」——按这句执行，所以礼只留叛乱，不带意识形态。
-#   （那一条与前面草稿里「礼：意识形态每年 -1」冲突，以最后这句为准，见汇报。）
+#   礼　：造核花费 -5%，全国叛乱 -1，意识形态每月 -1（往夷夏归一方向）
+#   「诗和易不动意识形态和虔诚（中性）」——诗、易中性；礼带 -1，春秋带 +1。
 #
 # sprite = 12..17，对应 gfx/interface/lixue_deities_strip.tga 的第 13–18 格
 #   （前 12 格是从原版 hindu_deities_strip.dds 搬过来的，所以印度教/诺斯的主神图不变）。
@@ -29,6 +28,7 @@
 #
 # 两处「不是修正、是脚本」的效果用 custom_tooltip 说明：
 #   春秋：意识形态每月 +1（在 events/zz_lixue_qiancheng.txt 的月度事件里执行）
+#   礼　：意识形态每月 -1（同上）
 #   中庸：虔诚涨落翻倍（同上）
 #
 # effect 记下「本朝所尊」，供换皇帝后自动恢复
@@ -148,9 +148,11 @@ lixue_jing_li = {
 	sprite = 16
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	global_unrest = -2
+	core_creation = -0.05
+	global_unrest = -1
 
 	effect = {
+		custom_tooltip = lixue_jing_li_tt
 		set_country_flag = lixue_jing_li_flag
 		clr_country_flag = lixue_jing_bupian_flag
 		clr_country_flag = lixue_jing_chunqiu_flag
