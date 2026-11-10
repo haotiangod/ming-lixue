@@ -101,6 +101,24 @@ def to_px(lon, lat):
 ONLY = set()
 SKIP = set()
 FAILED = []
+WRITTEN = {}
+
+# 产物清单：group → (相对 mod/ 的路径, 说明)。--list-groups 打印它，
+# 维护时按 group 名就能判断「这条线现在归谁写、只重跑它会动哪些文件」。
+GROUPS = [
+    ("provinces.bmp", "map/provinces.bmp", "底图色块，一个省一块颜色"),
+    ("definition.csv", "map/definition.csv", "省份颜色 ↔ id 表"),
+    ("default.map", "map/default.map", "max_provinces 等地图主表"),
+    ("area.txt", "map/area.txt", "area 与成员省"),
+    ("region.txt", "map/region.txt", "region 挂哪些 area"),
+    ("positions.txt", "map/positions.txt", "单位 / 城市坐标"),
+    ("climate.txt", "map/climate.txt", "气候归属"),
+    ("continent.txt", "map/continent.txt", "洲归属"),
+    ("terrain.txt", "map/terrain.txt", "地形归属（terrain_override）"),
+    ("00_tradenodes.txt", "common/tradenodes/00_tradenodes.txt", "贸易节点成员"),
+    ("history", "history/provinces/", "每省一个历史文件"),
+    ("loc", "localisation/replace/", "省份中文本地化"),
+]
 
 
 def _group_of(path):
@@ -126,6 +144,7 @@ def emit(path, data, encoding="utf-8", group=None):
             with open(tmp, "w", encoding=encoding, newline="\n") as f:
                 f.write(data)
         os.replace(tmp, path)
+        WRITTEN[g] = WRITTEN.get(g, 0) + 1
         return 1
     except Exception as e:                 # noqa: BLE001 - 故意兜住，隔离用
         FAILED.append((g, path, repr(e)))
@@ -481,10 +500,23 @@ def main():
     argv = sys.argv[1:]
     dry = "--dry-run" in argv
     global ONLY, SKIP
-    if "--only" in argv:
-        ONLY = set(x.strip() for x in argv[argv.index("--only") + 1].split(",") if x.strip())
-    if "--skip" in argv:
-        SKIP = set(x.strip() for x in argv[argv.index("--skip") + 1].split(",") if x.strip())
+    if "--list-groups" in argv:
+        for g, path, desc in GROUPS:
+            print("%-18s %-42s %s" % (g, path, desc))
+        return
+    # 支持 `--only history` 与 `--only=history` 两种写法（后者之前被漏掉，导致白跑一轮）
+    def _arg(name):
+        for i, a in enumerate(argv):
+            if a == name and i + 1 < len(argv):
+                return argv[i + 1]
+            if a.startswith(name + "="):
+                return a.split("=", 1)[1]
+        return None
+
+    if _arg("--only"):
+        ONLY = set(x.strip() for x in _arg("--only").split(",") if x.strip())
+    if _arg("--skip"):
+        SKIP = set(x.strip() for x in _arg("--skip").split(",") if x.strip())
     preview = argv[argv.index("--preview") + 1] if "--preview" in argv else None
 
     spec = json.load(open(UNITS, encoding="utf-8"))
@@ -642,6 +674,8 @@ def main():
         traceback.print_exc()
         FAILED.append(("write_all", "", "中途异常，后续产物未生成"))
 
+    if WRITTEN:
+        print("\n产物分组写入：" + "、".join("%s×%d" % (g, n) for g, n in sorted(WRITTEN.items())))
     if FAILED:
         print("\n有 %d 处产物没写成功（其余已正常写入）：" % len(FAILED))
         for g, path, err in FAILED:
@@ -705,7 +739,7 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
     out = arr.copy()
     for i in range(1, K + 1):
         out[lab == i] = np.array(rgb_of[i], np.uint8)
-    emit(os.path.join(MOD, "map", "provinces.bmp"), Image.fromarray(out), "provinces.bmp")
+    emit(os.path.join(MOD, "map", "provinces.bmp"), Image.fromarray(out), group="provinces.bmp")
     print("写入 provinces.bmp")
 
     new_rows = []

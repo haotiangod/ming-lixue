@@ -1,0 +1,40 @@
+# 平衡：把「大明开局最低自治度 +25%」的选择权交给玩家
+#
+# [用户 2026-11-10 23:18]「现在p社让大明开局触发一个事件，直属州最低自制度上限+25，
+# 我的意思是撤销这个，同时如果想恢复的玩家也决议，按这个修改。同时决议用+最低自治
+# （平衡决议就叫）」
+#
+# 原版链路（已核对）：
+#   common/on_actions/00_on_actions.txt:26        on_startup 的 events 里列了 flavor_mng.42
+#   events/flavorMNG.txt:2445                      country_event id = flavor_mng.42
+#   events/flavorMNG.txt:2463                      immediate 里 add_country_modifier = mng_starting_malus_5_modifier
+#   common/event_modifiers/01_mission_modifiers.txt:8570   mng_starting_malus_5_modifier = { min_autonomy = 25 }
+#
+# 撤销方式：mod/history/countries/MNG - Ming.txt 里置 mng_received_starting_event
+# （该事件的 trigger 就是 `NOT = { has_country_flag = mng_received_starting_event }`），
+# 事件不触发，修饰符不会加，其它内容一个字没改。
+#
+# 这张卡就是「想体验原版那套」的开关：加回同一个修饰符，
+# 于是原版决议 reform_the_administration_of_china_decision（decisions/EmpireofChina.txt:2）
+# 也会照常出现，可以按原版 25→20→15→10→5→0 逐级改革掉。
+
+country_decisions = {
+
+	lixue_balance = {
+		major = yes
+		potential = {
+			tag = MNG
+			NOT = { has_country_flag = lixue_balance_chosen }
+			NOT = { has_country_modifier = mng_starting_malus_5_modifier }
+		}
+		allow = { always = yes }
+		effect = {
+			set_country_flag = lixue_balance_chosen
+			add_country_modifier = {
+				name = mng_starting_malus_5_modifier
+				duration = -1
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

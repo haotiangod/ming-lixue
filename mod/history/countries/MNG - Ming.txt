@@ -30,9 +30,31 @@ if = {
 
 add_prestige = 45
 
-# [mod] 原版这里按 region 给大明加开局自治度（南中国 +25 / 北中国 +10 / 西南 +50），
-# 已按用户 2026-11-10 22:55 的指令删除。想复现那种感受的玩家用决议
-# 「大明自治度口径」自己选（mod/decisions/zz_lixue_autonomy_decisions.txt，D-0016）。
+# [mod 2026-11-10] 撤销原版开局那笔「大明最低自治度 +25%」。
+# 来源不是本文件，而是 events/flavorMNG.txt 的 flavor_mng.42（on_startup 里触发），
+# 它在 immediate 里加 mng_starting_malus_5_modifier（min_autonomy = 25）。
+# 该事件的 trigger 要求 NOT = { has_country_flag = mng_received_starting_event }，
+# 所以在这里直接把 flag 置上，事件不触发、修饰符不会加上，其它内容一律不动。
+# 想体验原版那套的玩家用决议「平衡」，见 mod/decisions/zz_lixue_balance_decisions.txt。
+set_country_flag = mng_received_starting_event
+
+if = { 
+	limit = { has_dlc = "Domination" }
+	every_owned_province = { 
+		limit = { region = south_china_region } 
+		add_local_autonomy = 25 
+	}
+
+	every_owned_province = { 
+		limit = { region = north_china_region } 
+		add_local_autonomy = 10
+	}
+
+	every_owned_province = { 
+		limit = { region = xinan_region } 
+		add_local_autonomy = 50
+	}
+}
 
 if = { 
 	limit = { has_dlc = "Domination" }

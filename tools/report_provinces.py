@@ -270,6 +270,16 @@ def main():
           % (sum(n for a, n in by_aut.items() if a),
              round(100 * sum(n for a, n in by_aut.items() if a) / len(rows)),
              sum(r["start_autonomy"] for r in rows) / len(rows)))
+    # 最低自治度下限是国家级修正，与「开局自治度」不是一回事，单独说一句
+    mng = os.path.join(MOD, "history", "countries", "MNG - Ming.txt")
+    blocked = os.path.exists(mng) and "mng_received_starting_event" in read(mng)
+    if blocked:
+        w("")
+        w("另：原版开局事件 `flavor_mng.42` 会给大明加 `mng_starting_malus_5_modifier`"
+          "（**最低自治度 +25%**）。本 mod 已抑制该事件，所以开局最低自治度下限是 **0**；"
+          "玩家点决议「平衡」可以把它加回来。`[用户 2026-11-10 23:18]`")
+    if bonus:
+        pass
     else:
         w("**全部 %d 个省开局自治度 0。** 想要原版那种「地方管不动」的感受，"
           "玩家可以在决议「大明自治度口径」里选 +25%% 或 +40%%——"

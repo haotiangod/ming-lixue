@@ -269,10 +269,10 @@ C（按府治经纬度指定种子）尚未做，`lonlat_to_px` 与 `seeds` 通�
 | 项 | 落点 | 状态 |
 |---|---|---|
 | 天朝行政容量 500 → 2000 | `mod/common/government_reforms/01_government_reforms_monarchies.txt:516` | 已改，未进游戏验证 |
-| 撤销原版给大明的开局自治度（南 25/北 10/西南 50） | `mod/history/countries/MNG - Ming.txt` 删掉 33–49 行 | 已删 |
-| 三档自治度决议（不要 / +25 / +40） | `mod/decisions/zz_lixue_autonomy_decisions.txt` + `common/event_modifiers/zz_lixue_autonomy.txt` | 已加，未进游戏验证 |
+| 撤销原版开局 `flavor_mng.42` 的「最低自治度 +25%」 | `mod/history/countries/MNG - Ming.txt` 置 `mng_received_starting_event` | 已置（D-0017 更正，上一版删错了对象已回滚） |
+| 决议「平衡」：想恢复原版惩罚的玩家自己开关 | `mod/decisions/zz_lixue_balance_decisions.txt` | 已加，未进游戏验证 |
 | 发展度 / 自治度报表 | `tools/report_provinces.py` → `docs/PROVINCE-DEV.md`、`data/province_dev_autonomy.tsv` | 已生成 |
-| 地图代码失败隔离 | `tools/rebuild_han.py` 的 `emit()` + `--only/--skip` | 已加，隔离行为做过单测 |
+| 地图代码失败隔离 | `tools/rebuild_han.py` 的 `emit()` + `--only/--skip` + `--list-groups` | 已加；`--only=history` 实测只写 212 个历史文件 |
 
 汉地 212 省 dev 合计 2366 与原版一致；单省中位 9、均值 11.2，原版全图中位 6、P90 12。
 **没进游戏**：三张决议是否能正常显示、`min_autonomy = 25` 是否按百分点生效、行政容量 2000 在

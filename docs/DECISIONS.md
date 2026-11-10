@@ -494,7 +494,7 @@ D 换高分辨率底图），我标 `[AI 判断]` 建议 B 打底、C 补重点�
 
 ## D-0016 天朝行政容量 +2000；撤销原版给大明的自治度，改由决议三选一
 
-**状态**：已定　**日期**：2026-11-10　**决定人**：用户
+**状态**：**第 2、3 节已作废，见 D-0017**（认错了对象：+25% 不是本文件那段，是开局事件）　**日期**：2026-11-10　**决定人**：用户
 
 **用户原话**（2026-11-10 22:55）：
 
@@ -558,3 +558,88 @@ D 换高分辨率底图），我标 `[AI 判断]` 建议 B 打底、C 补重点�
 
 **没做**：`rebuild_han.py` 还是单文件（900 行），没有拆成包。真要「日后单独用」还得把
 「读 CHGIS / 指派 id / 写地图」三段拆成模块，这次只做了失败隔离和按组重跑。
+
+---
+
+## D-0017 更正 D-0016：+25% 来自开局事件 `flavor_mng.42`，不是 `MNG - Ming.txt` 里那段
+
+**状态**：已定　**日期**：2026-11-10　**决定人**：用户
+
+**用户原话**（2026-11-10 23:18）：
+
+> 「你理解错了我 的意思，现在p社让大明开局触发一个事件，直属州最低自制度上限+25，我的意思是撤销这个，
+> 同时如果想恢复的玩家也决议，按这个修改。同时决议用+最低自治（平衡决议就叫）
+> 2.查询其余Mod怎么解决的开局直属州完全的问题　3.同2，其余mod(如天朝日不落撤销最低上限+25惩罚）
+> 4.核实各部分隔离，这样好维护和定位」
+
+### 1 D-0016 错在哪（留痕，不静默改）
+
+D-0016 §2 把「P 社给大明直属州 +25% 自治上限」认成了 `history/countries/MNG - Ming.txt`
+第 33–49 行那段 `add_local_autonomy`（南 25 / 北 10 / 西南 50）。**那不是用户说的东西**：
+
+| | 我删掉的 | 用户指的 |
+|---|---|---|
+| 来源 | `history/countries/MNG - Ming.txt:33-49` | `events/flavorMNG.txt` 的 `flavor_mng.42` |
+| 触发 | 开局直接执行 | `on_startup` 的 `events` 列表（`00_on_actions.txt:26`） |
+| 效果 | 各省 +10/+25/+50 **当前自治度** | 国家修正 `mng_starting_malus_5_modifier`，`min_autonomy = 25` |
+| 范围 | 按 region 分档 | 全境（**最低自治度上限**） |
+
+前者是「开局自治度数值」，后者才是用户说的「直属州最低自治度上限 +25」。
+**已把那一段恢复成原版**，现在 `diff` 与原版只差我新增的 8 行（见下）。
+
+### 2 撤销方式
+
+`mod/history/countries/MNG - Ming.txt` 第 33–40 行加：
+
+```
+set_country_flag = mng_received_starting_event
+```
+
+理由：`flavor_mng.42` 的 trigger 就是 `NOT = { has_country_flag = mng_received_starting_event }`
+（`flavorMNG.txt:2454`），置上 flag 事件整个不触发，修饰符自然不加。
+没有改 3677 行的 `flavorMNG.txt`——虽然工坊里 6 个 mod 是整份复制这个文件的，
+但这里只需要让触发条件不成立，一行就够，也不会随版本更新失配。
+
+`set_country_flag` 在 `history/countries` 里是合法写法，原版 Ayutthaya / Brandenburg / Denmark
+都在用（`AYU - Ayutthaya.txt:78` 等）。
+
+### 3 决议「平衡」
+
+`mod/decisions/zz_lixue_balance_decisions.txt` 一张 major 决议 `lixue_balance`：
+效果是 `add_country_modifier = { name = mng_starting_malus_5_modifier duration = -1 }`。
+
+加回的是**原版同一个修饰符**，所以原版决议 `reform_the_administration_of_china_decision`
+（`decisions/EmpireofChina.txt:2`）也会照常出现，可以按 25→20→15→10→5→0 逐级改革掉——
+「想体验那种感觉」是完整体验，不是加个死数字。
+
+上一轮 D-0016 §3 那三张决议（不要 / +25 / +40）与两个自定义修饰符**已删除**，
+因为用户这次把决议口径改成了「+最低自治」的单一「平衡」卡。
+`[AI 2026-11-10 23:30，如要保留 +40 一档，加一张卡即可]`
+
+### 4 其余 mod 怎么做的（用户第 2、3 点）
+
+装了 56 个工坊 mod，逐个查过：
+
+| 问题 | 结果 |
+|---|---|
+| 有没有 mod 用脚本预建州（开局全直辖） | **没有**。全库 `add_state` / `make_state` 作为效果 **0 命中**（原版 + 56 mod）。`can_make_state` 是 `common/scripted_functions` 里的**判定钩子**（天朝日不落、帝国风云、东方风云等都在用），管的是「能不能点建州」，不是创建。州是运行时对象，只存在存档里。 |
+| 有没有 mod 撤销 `mng_starting_malus_5_modifier` | **没有撤销的**。天朝日不落（1728520255）保留 25 不动，但加了任务奖励按步 -10（`events/flavorMNG.txt:2039` 起）；帝国风云（2334831204）、2152606065 直接沿用原版 25/20/15/10/5（各自 `common/event_modifiers/01_mission_modifiers.txt:8570` 起）。 |
+
+所以「开局全直辖」这条路没有现成先例可抄；「撤销 +25」我们是第一个这么做的。
+
+### 5 产物隔离（用户第 4 点）
+
+`tools/rebuild_han.py` 现在有产物清单，`--list-groups` 打印 12 组（组名 / 落盘路径 / 说明）。
+每轮结束打印实际写入的组与条数，例如：
+
+```
+产物分组写入：00_tradenodes.txt×1、area.txt×1、climate.txt×1、continent.txt×1、
+default.map×1、definition.csv×1、history×212、loc×1、positions.txt×1、
+provinces.bmp×1、region.txt×1、terrain.txt×1
+```
+
+实测：`--only=history` 只写 `history×212`，`provinces.bmp` / `area.txt` 的 mtime 不变。
+（顺带修了一个真 bug：参数解析只认 `--only history`，不认 `--only=history`，
+第一次验证时白跑了一轮却没生效。）
+
+**没做**：还是单文件，没拆包；`--only` 只是不写，计算仍然全跑（45 秒）。
