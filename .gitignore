@@ -10,3 +10,32 @@ __pycache__/
 _local/
 # 生成物：地图文件由 tools/build.sh 现算（provinces.bmp 35MB，不进 git）
 mod/map/
+
+# ===========================================================================
+# 模块产物（2026-11-11 起）
+#
+# 源码在 src/<模块>/，见 data/modules.json 与 tools/build_module.py。
+# 下面这些路径是构建产物，**不要手改**——改了会被下次 build 覆盖，
+# 而且因为被 ignore，git status 也看不到你的改动。
+# 改法：改 src/religion/... 对应文件，然后
+#       python tools/build_module.py --module=religion
+#
+# 地图同理：源码 tools/rebuild_han.py + data/*.json，产物 mod/map 与 mod/history。
+# ===========================================================================
+mod/common/religions/
+mod/common/personal_deities/
+mod/common/static_modifiers/
+mod/common/religious_conversions/
+mod/common/disasters/
+mod/common/scripted_effects/
+mod/gfx/interface/
+mod/common/event_modifiers/zz_lixue_guoshi.txt
+mod/common/event_modifiers/zz_lixue_jing.txt
+mod/common/event_modifiers/zz_lixue_jing_upgrades.txt
+mod/common/event_modifiers/zz_lixue_paths.txt
+mod/common/on_actions/zz_lixue_on_actions.txt
+mod/events/zz_lixue_qiancheng.txt
+mod/events/zz_lixue_yearly.txt
+mod/decisions/zz_lixue_schools_decisions.txt
+mod/interface/countryreligionview.gui
+mod/interface/zz_lixue_religion.gfx

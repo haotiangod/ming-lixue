@@ -921,12 +921,11 @@ guiTypes = {
 				horizontalBorder = ""
 				Orientation = "UPPER_LEFT"
 
-					iconType = {
-						name ="harmonize_religion_window_bg"
-						spriteType = "GFX_country_religion_harmony_bg_standard"
-						position = { x= 13 y = 376 }
-					}
-
+					# [用户 2026-11-11 02:53]「背景图应该去掉」
+					# 原来是 iconType harmonize_religion_window_bg，贴
+					# GFX_country_religion_harmony_bg_standard —— 原版印着和谐度的那块板。
+					# 本 mod 不用和谐数值（融合走 zz_lixue_yearly.txt 的倒计时节流），
+					# 留着会误导。整块删掉，列表与按钮照旧，窗口自身 backGround 本就是空。
 					listboxType = {
 						name = "religion_select_listbox"
 						backGround = ""
