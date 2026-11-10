@@ -1325,15 +1325,24 @@
         {
           "name_zh": "靖虏卫",
           "name_en": "Jinglu",
-          "share": 0.4
+          "share": 0.32,
+          "area": "gansu_area"
         },
         {
           "name_zh": "兰州",
           "name_en": "Lanzhou",
-          "share": 0.6,
-          "keep": true
+          "share": 0.36,
+          "keep": true,
+          "area": "gansu_area"
+        },
+        {
+          "name_zh": "临洮府",
+          "name_en": "Lintao",
+          "share": 0.32,
+          "area": "shaanxi_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 2181,
@@ -1625,7 +1634,8 @@
           "name_en": "Yanping",
           "share": 0.35
         }
-      ]
+      ],
+      "wobble": 3.0
     },
     {
       "source": 2153,
@@ -1737,6 +1747,75 @@
           "name_en": "Yanqing",
           "share": 0.32,
           "area": "xuanfu_area"
+        }
+      ]
+    },
+    {
+      "_note": "第十一批 南直隶：庐州切出滁州、和州两个直隶州",
+      "source": 1838,
+      "area": "anhui_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "滁州",
+          "name_en": "Chuzhou",
+          "share": 0.34,
+          "area": "anhui_area"
+        },
+        {
+          "name_zh": "庐州府",
+          "name_en": "Luzhou",
+          "share": 0.36,
+          "keep": true,
+          "area": "anhui_area"
+        },
+        {
+          "name_zh": "和州",
+          "name_en": "Hezhou2",
+          "share": 0.3,
+          "area": "anhui_area"
+        }
+      ]
+    },
+    {
+      "_note": "第十一批 广东：韶州切出南雄府",
+      "source": 2158,
+      "area": "guangdong_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "南雄府",
+          "name_en": "Nanxiong",
+          "share": 0.45,
+          "area": "guangdong_area"
+        },
+        {
+          "name_zh": "韶州府",
+          "name_en": "Shaozhou",
+          "share": 0.55,
+          "keep": true,
+          "area": "guangdong_area"
+        }
+      ]
+    },
+    {
+      "_note": "第十一批 广东：廉州切出高州府",
+      "source": 2161,
+      "area": "west_guangdong_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "高州府",
+          "name_en": "Gaozhou",
+          "share": 0.48,
+          "area": "west_guangdong_area"
+        },
+        {
+          "name_zh": "廉州府",
+          "name_en": "Lianzhou",
+          "share": 0.52,
+          "keep": true,
+          "area": "west_guangdong_area"
         }
       ]
     }
