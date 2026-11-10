@@ -22,12 +22,19 @@
     "minnan_area": "south_china_region",
     "gan_dong_area": "south_china_region",
     "minjiang_area": "xinan_region",
-    "qiandong_area": "xinan_region"
+    "qiandong_area": "xinan_region",
+    "xiangbei_area": "south_china_region",
+    "xiangxi_area": "south_china_region",
+    "yubei_area": "north_china_region",
+    "hejian_area": "north_china_region",
+    "shannan_area": "north_china_region",
+    "xuanfu_area": "north_china_region"
   },
   "area_moves": {
     "1824": "nan_zhejiang_area",
     "690": "jiaodong_area",
-    "2180": "longyou_area"
+    "2180": "longyou_area",
+    "696": "hejian_area"
   },
   "splits": [
     {
@@ -551,20 +558,30 @@
         {
           "name_zh": "郧阳府",
           "name_en": "Yunyang",
-          "share": 0.3
+          "share": 0.24,
+          "area": "xiangbei_area"
         },
         {
           "name_zh": "襄阳府",
           "name_en": "Xiangyang",
-          "share": 0.4,
-          "keep": true
+          "share": 0.3,
+          "keep": true,
+          "area": "xiangbei_area"
         },
         {
           "name_zh": "枣阳",
           "name_en": "Zaoyang",
-          "share": 0.3
+          "share": 0.22,
+          "area": "xiangbei_area"
+        },
+        {
+          "name_zh": "德安府",
+          "name_en": "Dean",
+          "share": 0.24,
+          "area": "huguang_area"
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 2172,
@@ -573,39 +590,52 @@
         {
           "name_zh": "枝江",
           "name_en": "Zhijiang",
-          "share": 0.45,
+          "share": 0.3,
           "area": "jingxiang_area"
         },
         {
           "name_zh": "荆州府",
           "name_en": "Jingzhou",
-          "share": 0.55,
+          "share": 0.4,
           "keep": true,
           "area": "jingxiang_area"
+        },
+        {
+          "name_zh": "承天府",
+          "name_en": "Chengtiang",
+          "share": 0.3,
+          "area": "jingxiang_area"
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 671,
       "area": "hunan_area",
       "parts": [
         {
-          "name_zh": "湘潭",
-          "name_en": "Xiangtan",
-          "share": 0.3
+          "name_zh": "岳州府",
+          "name_en": "Yuezhou",
+          "share": 0.26
         },
         {
           "name_zh": "长沙府",
           "name_en": "Changsha",
-          "share": 0.45,
+          "share": 0.34,
           "keep": true
         },
         {
           "name_zh": "浏阳",
           "name_en": "Liuyang",
-          "share": 0.25
+          "share": 0.2
+        },
+        {
+          "name_zh": "湘潭",
+          "name_en": "Xiangtan",
+          "share": 0.2
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 672,
@@ -631,48 +661,68 @@
         {
           "name_zh": "永顺司",
           "name_en": "Yongshun",
-          "share": 0.3,
-          "area": "xiangnan_area"
+          "share": 0.22,
+          "area": "xiangxi_area"
         },
         {
           "name_zh": "辰州府",
           "name_en": "Chenzhou",
-          "share": 0.4,
+          "share": 0.26,
           "keep": true,
-          "area": "xiangnan_area"
+          "area": "xiangxi_area"
+        },
+        {
+          "name_zh": "宝庆府",
+          "name_en": "Baoqing",
+          "share": 0.2,
+          "area": "xiangxi_area"
+        },
+        {
+          "name_zh": "靖州",
+          "name_en": "Jingzhou2",
+          "share": 0.16,
+          "area": "xiangxi_area"
         },
         {
           "name_zh": "通道",
           "name_en": "Tongdao",
-          "share": 0.3,
-          "area": "xiangnan_area"
+          "share": 0.16,
+          "area": "xiangxi_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 2174,
       "area": "hunan_area",
       "parts": [
         {
-          "name_zh": "永州府",
-          "name_en": "Yongzhou",
-          "share": 0.3,
+          "name_zh": "衡州府",
+          "name_en": "Hengyang",
+          "share": 0.28,
+          "keep": true,
           "area": "xiangnan_area"
         },
         {
-          "name_zh": "衡州府",
-          "name_en": "Hengyang",
-          "share": 0.4,
-          "keep": true,
+          "name_zh": "永州府",
+          "name_en": "Yongzhou",
+          "share": 0.26,
+          "area": "xiangnan_area"
+        },
+        {
+          "name_zh": "郴州",
+          "name_en": "Chenzhou2",
+          "share": 0.23,
           "area": "xiangnan_area"
         },
         {
           "name_zh": "宜章",
           "name_en": "Yizhang",
-          "share": 0.3,
+          "share": 0.23,
           "area": "xiangnan_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 1821,
@@ -830,13 +880,15 @@
         {
           "name_zh": "开平卫",
           "name_en": "Kaiping",
-          "share": 0.45
+          "share": 0.45,
+          "area": "xuanfu_area"
         },
         {
           "name_zh": "大宁卫",
           "name_en": "Daning",
           "share": 0.55,
-          "keep": true
+          "keep": true,
+          "area": "hebei_area"
         }
       ]
     },
@@ -867,12 +919,14 @@
           "name_zh": "河间府",
           "name_en": "Hejian",
           "share": 0.6,
-          "keep": true
+          "keep": true,
+          "area": "hejian_area"
         },
         {
           "name_zh": "天津卫",
           "name_en": "Tianjin",
-          "share": 0.4
+          "share": 0.4,
+          "area": "hejian_area"
         }
       ]
     },
@@ -884,13 +938,21 @@
         {
           "name_zh": "真定府",
           "name_en": "Zhending",
-          "share": 0.55,
+          "share": 0.36,
+          "area": "south_hebei_area",
           "keep": true
         },
         {
           "name_zh": "顺德府",
           "name_en": "Shunde",
-          "share": 0.45
+          "share": 0.32,
+          "area": "south_hebei_area"
+        },
+        {
+          "name_zh": "广平府",
+          "name_en": "Guangping",
+          "share": 0.32,
+          "area": "south_hebei_area"
         }
       ]
     },
@@ -984,17 +1046,26 @@
       "area": "shanxi_area",
       "parts": [
         {
-          "name_zh": "汾州府",
-          "name_en": "Fenzhou",
-          "share": 0.45
-        },
-        {
           "name_zh": "太原府",
           "name_en": "Taiyuan",
-          "share": 0.55,
-          "keep": true
+          "share": 0.4,
+          "keep": true,
+          "area": "shanxi_area"
+        },
+        {
+          "name_zh": "汾州府",
+          "name_en": "Fenzhou",
+          "share": 0.32,
+          "area": "shanxi_area"
+        },
+        {
+          "name_zh": "沁州",
+          "name_en": "Qinzhou",
+          "share": 0.28,
+          "area": "shanxi_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 694,
@@ -1004,12 +1075,14 @@
           "name_zh": "平阳府",
           "name_en": "Pingyang",
           "share": 0.55,
-          "keep": true
+          "keep": true,
+          "area": "shannan_area"
         },
         {
           "name_zh": "蒲州",
           "name_en": "Puzhou",
-          "share": 0.45
+          "share": 0.45,
+          "area": "shannan_area"
         }
       ]
     },
@@ -1018,17 +1091,26 @@
       "area": "shanxi_area",
       "parts": [
         {
+          "name_zh": "辽州",
+          "name_en": "Liaozhou",
+          "share": 0.3,
+          "area": "shanxi_area"
+        },
+        {
           "name_zh": "潞安府",
           "name_en": "Lu'an",
-          "share": 0.55,
-          "keep": true
+          "share": 0.4,
+          "keep": true,
+          "area": "shannan_area"
         },
         {
           "name_zh": "泽州",
           "name_en": "Zezhou",
-          "share": 0.45
+          "share": 0.3,
+          "area": "shannan_area"
         }
-      ]
+      ],
+      "axis": "ns"
     },
     {
       "source": 1836,
@@ -1037,15 +1119,24 @@
         {
           "name_zh": "陕州",
           "name_en": "Shanzhou",
-          "share": 0.4
+          "share": 0.3,
+          "area": "north_henan_area"
         },
         {
           "name_zh": "河南府",
-          "name_en": "Henan",
-          "share": 0.6,
-          "keep": true
+          "name_en": "Henanfu",
+          "share": 0.45,
+          "keep": true,
+          "area": "north_henan_area"
+        },
+        {
+          "name_zh": "汝州",
+          "name_en": "Ruzhou",
+          "share": 0.25,
+          "area": "north_henan_area"
         }
-      ]
+      ],
+      "axis": "ew"
     },
     {
       "source": 687,
@@ -1591,6 +1682,61 @@
           "name_en": "Shaoxing",
           "share": 0.55,
           "keep": true
+        }
+      ]
+    },
+    {
+      "_note": "第十批 河南豫北：怀庆一块地装彰德/卫辉/怀庆三府",
+      "source": 692,
+      "area": "yubei_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "彰德府",
+          "name_en": "Zhangde",
+          "share": 0.36,
+          "area": "yubei_area"
+        },
+        {
+          "name_zh": "卫辉府",
+          "name_en": "Weihui",
+          "share": 0.32,
+          "area": "yubei_area"
+        },
+        {
+          "name_zh": "怀庆府",
+          "name_en": "Huaiqing",
+          "share": 0.32,
+          "keep": true,
+          "area": "yubei_area"
+        }
+      ],
+      "wobble": 3.0
+    },
+    {
+      "_note": "第十批 宣府：切出保安州、延庆州两个直隶州",
+      "source": 2136,
+      "area": "hebei_area",
+      "axis": "ns",
+      "parts": [
+        {
+          "name_zh": "宣府",
+          "name_en": "Xuanfu",
+          "share": 0.4,
+          "keep": true,
+          "area": "xuanfu_area"
+        },
+        {
+          "name_zh": "保安州",
+          "name_en": "Baoan",
+          "share": 0.28,
+          "area": "xuanfu_area"
+        },
+        {
+          "name_zh": "延庆州",
+          "name_en": "Yanqing",
+          "share": 0.32,
+          "area": "xuanfu_area"
         }
       ]
     }
