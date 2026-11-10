@@ -1,0 +1,12 @@
+spriteTypes = {
+
+	# 六经「学说」图标条带（用户 2026-11-11 01:02：改成印度主神那样的选择界面）。
+	# 前 12 帧是从原版 hindu_deities_strip.dds 逐像素搬过来的，所以印度教、诺斯的主神
+	# 仍然是原来的图；13–18 帧（索引 12–17）是六经：春秋 / 易 / 书 / 诗 / 礼 / 中。
+	# 换成一整份新图不覆盖原图，是为了不动别的宗教的界面。
+	spriteType = {
+		name = "GFX_lixue_deities_strip"
+		texturefile = "gfx/interface/lixue_deities_strip.tga"
+		noOfFrames = 18
+	}
+}

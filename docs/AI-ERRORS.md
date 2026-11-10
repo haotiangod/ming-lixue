@@ -374,3 +374,24 @@ y_pos = 地图高(2048) − y_像素
 **规则**：以后凡是往 `positions.txt` 写坐标，Y 一律 `地图高 − 像素 y`。
 另外 `rebuild_han.py` 的 `--only=positions.txt` 正好能只重写这一个产物，这次就是用它修的，
 `provinces.bmp` / `area.txt` 等 11 个产物一个字节没动。
+
+---
+
+## P22 正则没加边界，把 `set_religious_school` 改成了 `set_has_personal_deity`（2026-11-11 01:10）
+
+**现象**：把六经从「学派」改成「个人主神」时，用正则
+
+```python
+religious_school\s*=\s*\{\s*group\s*=\s*lixue_group\s*school\s*=\s*lixue_school_(\w+)\s*\}
+```
+
+替换成 `has_personal_deity = lixue_jing_\1`。意图是改「判定」，结果连「设置」一起吃了：
+`set_religious_school = { ... }` 里包含 `religious_school = { ... }` 这一段，
+于是 12 处 `set_religious_school` 全变成 `set_has_personal_deity`。
+
+**为什么当场发现了**：替换后打印「判定 20 处、设置 0 处」——设置应当是 12 处，
+0 就说明被前一条吃了。改回 `change_personal_deity` 后 lint 通过。
+
+**规则**：替换「某关键字 = {」这类片段时，正则前面必须加边界（`(?:^|[^a-z_])` 或 `\b`），
+因为目标词常常是另一个词的后缀（`religious_school` / `set_religious_school`）。
+**并且替换完要打印两类计数**，计数与预期不符就是吃错了，不能只看「替换成功」。

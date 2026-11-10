@@ -152,23 +152,25 @@
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "NS7YOPT"
- lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T 3 t^0y.OYe0.OYe 10‡T¦^ +50%0VYe¹RÍV +60Y²NðXg +20T†Ú‹ 1/g0"
- lixue.41.d.manyi:0 ",ggî†7Y	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ60 ~ 20	ÿÿ‡T 10 t^0lYe 2 w0VYe¹RÍV +30Œ˜î•9 10%0‡T¦^ +25%0T†Ú‹ 0.5/g0"
- lixue.41.d.youbie_fu:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ 0	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0T†Ú‹ 0.1/g0"
- lixue.41.d.youbie_zheng:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ0 ~ +20	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0T†Ú‹ +0.1/g0"
- lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T 33 t^0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20‡T¦^ 50%0T†Ú‹ +1/g0"
+ lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T 3 t^0y.OYe0.OYe 10‡T¦^ +50%0VYe¹RÍV +60Y²NðXg +20T†Ú‹ 3/g0"
+ lixue.41.d.manyi:0 ",ggî†7Y	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ60 ~ 20	ÿÿ‡T 10 t^0lYe 2 w0VYe¹RÍV +30Œ˜î•9 10%0‡T¦^ +25%0T†Ú‹ 2/g0"
+ lixue.41.d.youbie_fu:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ 0	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0T†Ú‹ 1/g0"
+ lixue.41.d.youbie_zheng:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ0 ~ +20	ÿÿ‡T 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0T†Ú‹ +1/g0"
+ lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T 33 t^0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20‡T¦^ 50%0T†Ú‹ +3/g0"
  lixue.41.a:0 "åwS†N"
  lixue_convert_now_title:0 "(uYØS7Y"
- lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0lAS*N¥cäXwýNÿwT†Ú‹”NAS0T†Ú‹‰˜(W +75 åNN0"
+ lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0T†Ú‹‰˜(W +75 åNNÿLˆKNwT†Ú‹ŒNAS”NÿlAS*N¥cäXwýN0"
 
  # ---------- ideology layer ----------
  lixue.50.t:0 "TAmâeb"
  lixue.50.d:0 ",ggNKNøvYâeENÿvQYenTŽNtfRÿNY:NV0"
  lixue.50.a:0 "u„U"
  lixue_state_yishi:0 ",ggaÆ‹bV`ÿ[Root.lixue_yishi.GetValue]ÿ100 7YYRVNÿ+100 NS7Y'Y2–	ÿ"
+ lixue_state_sishu:0 "ÛVfNÿ0'YfR00-N¸^00º‹í‹00mRPR0	ÿ:N,ggÖSëX„vúW,gÏuxQÿvQHeòT¡‹eQtfR,g«ŽÿmQÏuRébN:NNÏuÿqVÍTNS7YOPT0"
+ lixue_state_qiancheng:0 "T†Ú‹ÿ[Root.lixue_qiancheng.GetValue]ÿ100 ~ +100ÿêS1uaÆ‹bV`Ïkg¨mK„ÿ0R +75 ïS(u0(uYØS7Y0	ÿ"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 ",ggNS7YKN2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T 27 t^0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10‡T¦^ 25%0Y²NðXg 10T†Ú‹ +0.5/g0"
+ lixue.41.d.tier4:0 ",ggNS7YKN2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T 27 t^0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10‡T¦^ 25%0Y²NðXg 10T†Ú‹ +2/g0"
  lixue_huayi_tier4:0 "NS7YaÆ‹bV`ÿNS7YKN2–"
 
  # ---------- fuse countdown ----------
@@ -178,3 +180,21 @@
  lixue_state_fuse_animism:0 "ck(WTAmÿÛlupº‹ÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_hinduism:0 "ck(WTAmÿpS¦^YeÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_sunni:0 "ck(WTAmÿ<S>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
+
+ # ---------- heir eventÿ1447 eˆ‡vãU	ÿ----------
+ lixue_heir.1.t:0 "‡vãU"
+ lixue_heir.1.d:0 "NsSMOòTENÿ-N«R*g	gNbúQÿýV,g¬`w*gšR0<yèwQuÿ÷‹éeú^N«RÿåNû|)YNKNÃV0"
+ lixue_heir.1.a:0 "Ëz‡vPRÁ‰ñm:N‡v*YPR"
+
+ # ---------- mQÏu0fRô‹0ÿ*NºNIN^yÿpersonal_deity	ÿ----------
+ # .•TÅV‰˜IrŽN common/personal_deities Ì‘„v deity hŒrÿ&TRb—gN>f:yŸSËY.•T0
+ lixue_jing_chunqiu:0 "%fËy"
+ lixue_jing_bupian:0 "NOPNûy"
+ lixue_jing_yi:0 "f"
+ lixue_jing_shu:0 "fN"
+ lixue_jing_shi:0 "×‹"
+ lixue_jing_li:0 "<y"
+
+ # ---------- event lixue.62ÿÏkg·T†Ú‹Fd¨Rÿhidden	ÿ----------
+ lixue.62.t:0 "T†Ú‹"
+ lixue.62.d:0 "gòTôfÿgÎ‘TÌw–ÏufRNbSwûy0"

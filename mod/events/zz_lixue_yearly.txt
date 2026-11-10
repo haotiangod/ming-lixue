@@ -45,6 +45,13 @@ country_event = {
 			set_country_flag = lixue_yishi_init
 		}
 
+		# --- 初始化虔诚（用户 2026-11-11 00:51：虔诚改为自定义变量）---
+		if = {
+			limit = { NOT = { has_country_flag = lixue_qiancheng_init } }
+			set_variable = { which = lixue_qiancheng value = 0 }
+			set_country_flag = lixue_qiancheng_init
+		}
+
 		# --- 初始化「格物」计数 ---
 		if = {
 			limit = { NOT = { has_country_flag = lixue_gewu_init } }
@@ -78,7 +85,7 @@ country_event = {
 		# 加的是意识形态值，不是虔诚。虔诚是行动层，只由融合/转教扣。
 		if = {
 			limit = {
-				religious_school = { group = lixue_group school = lixue_school_chunqiu }
+				has_personal_deity = lixue_jing_chunqiu
 			}
 			log = "LIXUE school_chunqiu MATCHED, yishi will +2"
 			change_variable = { which = lixue_yishi value = 2 }
@@ -86,7 +93,7 @@ country_event = {
 		# [临时诊断 2026-11-11] 没匹配上时也留一行，用来区分「事件没跑」和「学派条件不成立」。
 		if = {
 			limit = {
-				NOT = { religious_school = { group = lixue_group school = lixue_school_chunqiu } }
+				NOT = { has_personal_deity = lixue_jing_chunqiu }
 			}
 			log = "LIXUE school_chunqiu NOT matched (no +2)"
 		}
@@ -128,7 +135,7 @@ country_event = {
 		# --- 虔诚到达两端阈值时的行动（用户 20:54：-75 融合、+75 宗教转换）---
 		if = {
 			limit = {
-				NOT = { piety = -0.74 }
+				NOT = { check_variable = { which = lixue_qiancheng value = -75 } }
 				# had_country_flag = 已满 N 天；冷却期满才允许再来一次。
 				OR = {
 					NOT = { has_country_flag = lixue_fuse_cd }
@@ -137,16 +144,9 @@ country_event = {
 			}
 			country_event = { id = lixue.3 days = 0 }
 		}
-		if = {
-			limit = {
-				piety = 0.74
-				OR = {
-					NOT = { has_country_flag = lixue_convert_cd }
-					had_country_flag = { flag = lixue_convert_cd days = 1825 }
-				}
-			}
-			country_event = { id = lixue.4 days = 0 }
-		}
+		# [mod 2026-11-11 00:51] 原来这里有一条「虔诚 >= +75 就自动弹 lixue.4」。
+		# 用户改成「被动积累 -> 玩家查看 -> 自己点决议花 25 虔诚」，
+		# 自动弹等于替玩家把虔诚花掉，已删。入口只剩决议 lixue_convert_now。
 
 		# 格物之议不在这里掷骰：它是独立的 MTTH 事件（见 lixue.30），开局不乱弹（用户 03:14）。
 
@@ -200,7 +200,7 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_buddhism
-		add_piety = 0.5
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.b
@@ -214,7 +214,7 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_mahayana
-		add_piety = 0.5
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.c
@@ -228,7 +228,7 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_shinto
-		add_piety = 0.5
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.dd
@@ -242,7 +242,7 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_animism
-		add_piety = 0.5
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.e
@@ -256,7 +256,7 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_hinduism
-		add_piety = 0.5
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.f
@@ -270,7 +270,7 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_sunni
-		add_piety = 0.5
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.g
@@ -294,7 +294,7 @@ country_event = {
 
 	option = {
 		name = lixue.4.a
-		add_piety = -0.5
+		# 25 点成本在决议 lixue_convert_now 里扣，这里不再扣（否则一共 75，与用户口径不符）。
 		lixue_convert_tier = yes
 	}
 	option = {
@@ -314,50 +314,32 @@ country_event = {
 
 	option = {
 		name = lixue.5.a
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_bupian
-		}
+		change_personal_deity = lixue_jing_bupian
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.b
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_chunqiu
-		}
+		change_personal_deity = lixue_jing_chunqiu
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.c
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_yi
-		}
+		change_personal_deity = lixue_jing_yi
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.dd
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_shu
-		}
+		change_personal_deity = lixue_jing_shu
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.e
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_shi
-		}
+		change_personal_deity = lixue_jing_shi
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.5.f
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_li
-		}
+		change_personal_deity = lixue_jing_li
 		set_country_flag = lixue_jing_chosen
 	}
 }
@@ -374,50 +356,32 @@ country_event = {
 
 	option = {
 		name = lixue.6.a
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_bupian
-		}
+		change_personal_deity = lixue_jing_bupian
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.b
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_chunqiu
-		}
+		change_personal_deity = lixue_jing_chunqiu
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.c
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_yi
-		}
+		change_personal_deity = lixue_jing_yi
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.dd
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_shu
-		}
+		change_personal_deity = lixue_jing_shu
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.e
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_shi
-		}
+		change_personal_deity = lixue_jing_shi
 		set_country_flag = lixue_jing_chosen
 	}
 	option = {
 		name = lixue.6.f
-		set_religious_school = {
-			group = lixue_group
-			school = lixue_school_li
-		}
+		change_personal_deity = lixue_jing_li
 		set_country_flag = lixue_jing_chosen
 	}
 }
@@ -647,47 +611,6 @@ country_event = {
 			}
 		}
 
-		# --- 行动层：每月按意识形态给虔诚（用户 03:00）---
-		# 越偏一端，该端行动值越多；基准档（-20..20）按偏向给 ±0.1 点，0 视为正值。
-		# 每月 1 点 = 0.01，一年约 12 点。[AI 数值]
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
-			add_piety = -0.01
-			# 极端偏归一，偶有严正之举（另一端的行动值，5%）
-			random_list = {
-				5 = { add_piety = 0.02 }
-				95 = { }
-			}
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
-			add_piety = -0.005
-		}
-		else_if = {
-			limit = {
-				NOT = { check_variable = { which = lixue_yishi value = 20 } }
-				check_variable = { which = lixue_yishi value = 0 }
-			}
-			# 基准档偏大防（含 0）：+0.1 点/月（用户 03:14）
-			add_piety = 0.001
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-			# 基准档偏归一（< 0）：-0.1 点/月
-			add_piety = -0.001
-		}
-		else_if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-			add_piety = 0.005
-		}
-		else = {
-			add_piety = 0.01
-			# 极端偏大防，偶有怀柔（另一端的行动值，5%）
-			random_list = {
-				5 = { add_piety = -0.02 }
-				95 = { }
-			}
-		}
 	}
 
 	option = { }
@@ -828,12 +751,12 @@ country_event = {
 		name = lixue.41.a
 
 		# 所尊之经
-		if = { limit = { religious_school = { group = lixue_group school = lixue_school_bupian } } custom_tooltip = lixue_current_school_bupian }
-		if = { limit = { religious_school = { group = lixue_group school = lixue_school_yi } } custom_tooltip = lixue_current_school_yi }
-		if = { limit = { religious_school = { group = lixue_group school = lixue_school_shu } } custom_tooltip = lixue_current_school_shu }
-		if = { limit = { religious_school = { group = lixue_group school = lixue_school_shi } } custom_tooltip = lixue_current_school_shi }
-		if = { limit = { religious_school = { group = lixue_group school = lixue_school_li } } custom_tooltip = lixue_current_school_li }
-		if = { limit = { religious_school = { group = lixue_group school = lixue_school_chunqiu } } custom_tooltip = lixue_current_school_chunqiu }
+		if = { limit = { has_personal_deity = lixue_jing_bupian } custom_tooltip = lixue_current_school_bupian }
+		if = { limit = { has_personal_deity = lixue_jing_yi } custom_tooltip = lixue_current_school_yi }
+		if = { limit = { has_personal_deity = lixue_jing_shu } custom_tooltip = lixue_current_school_shu }
+		if = { limit = { has_personal_deity = lixue_jing_shi } custom_tooltip = lixue_current_school_shi }
+		if = { limit = { has_personal_deity = lixue_jing_li } custom_tooltip = lixue_current_school_li }
+		if = { limit = { has_personal_deity = lixue_jing_chunqiu } custom_tooltip = lixue_current_school_chunqiu }
 
 		# 已合流之教
 		if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }

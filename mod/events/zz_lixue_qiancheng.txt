@@ -1,0 +1,91 @@
+namespace = lixue
+
+# ===========================================================================
+# 虔诚（lixue_qiancheng）被动积累
+#
+# [用户 2026-11-11 01:02]「只能被动积累，有意识形态决定……意识形态决定虔诚摆动，
+# 然后玩家可以查看，然后点决议：如用夏变夷，虔诚至少 +75，失去 25 虔诚」
+#
+# 为什么要单独一个月度事件：
+#   原来这段代码写在 lixue.1（年度）里，注释却按「每月」写的点数，
+#   实际一年才走一次 —— 到 -75 要 25 年，与注释的「约 2 年」差 12 倍。
+#   年度事件里还混着僵化 +1/年、融合倒计时、格物计数，不能改成每月跑。
+#   所以单独拆一个月度事件，规格固定为「每月一次」。
+#
+# 摆动规则（[AI 数值]，按 lixue_yishi 的档位，每月）：
+#   yishi <= -60  夷夏归一  -3
+#   -60 .. -20    蛮夷有礼  -2
+#   -20 .. 0      华夷有别  -1
+#      0 .. 20    华夷有别  +1
+#   20 .. 60      华夷之防  +2
+#   >= 60         华夷大防  +3
+#   到 +75 大约 25 个月（满档），到 -75 同理。
+#
+# 注意：目前只有「遵从春秋」会让 lixue_yishi 每年 +2（用户 20:18 定的），
+# 所以只有走春秋这条路才攒得出虔诚；其余五学说 yishi 恒为 0，虔诚不动。
+# 这一条见汇报，不擅自给别的经加方向。
+# ===========================================================================
+
+country_event = {
+	id = lixue.62
+	title = lixue.62.t
+	desc = lixue.62.d
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		religion_group = lixue_group
+	}
+
+	immediate = {
+		# 变量初值：与 lixue.1 同款写法（check_variable 对未设变量按 0 算，不能用来判断「没设过」）
+		if = {
+			limit = { NOT = { has_country_flag = lixue_qiancheng_init } }
+			set_variable = { which = lixue_qiancheng value = 0 }
+			set_country_flag = lixue_qiancheng_init
+		}
+
+		# 意识形态也是变量，同样兜一次底，避免开局第一个月读到空值
+		if = {
+			limit = { NOT = { has_country_flag = lixue_yishi_init } }
+			set_variable = { which = lixue_yishi value = 0 }
+			set_country_flag = lixue_yishi_init
+		}
+
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+			change_variable = { which = lixue_qiancheng value = -3 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+			change_variable = { which = lixue_qiancheng value = -2 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 0 } } }
+			change_variable = { which = lixue_qiancheng value = -1 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
+			change_variable = { which = lixue_qiancheng value = 1 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+			change_variable = { which = lixue_qiancheng value = 2 }
+		}
+		else = {
+			change_variable = { which = lixue_qiancheng value = 3 }
+		}
+
+		# 上下限 -100..100
+		if = {
+			limit = { check_variable = { which = lixue_qiancheng value = 100 } }
+			set_variable = { which = lixue_qiancheng value = 100 }
+		}
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_qiancheng value = -100 } } }
+			set_variable = { which = lixue_qiancheng value = -100 }
+		}
+	}
+
+	option = { }
+}

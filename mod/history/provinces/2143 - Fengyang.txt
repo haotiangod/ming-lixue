@@ -8,9 +8,9 @@ religion = confucianism
 capital = "Fengyang"
 trade_goods = silk
 hre = no
-base_tax = 8 
-base_production = 7
-base_manpower = 3
+base_tax = 6 
+base_production = 6
+base_manpower = 2
 is_city = yes
 
 

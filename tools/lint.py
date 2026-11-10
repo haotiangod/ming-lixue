@@ -141,7 +141,9 @@ def check_docs_consistency(txt_files):
                 errors.append(f"宗教 {name} 不在 lixue_group 内（或文件里没有）")
                 continue
             body = members[name]
-            for field in ("uses_harmony = yes", "uses_piety = yes"):
+            # 2026-11-11：虔诚改为自定义变量 lixue_qiancheng，三教不再挂 uses_piety
+            # （挂上就会触发原版伊斯兰虔诚事件）。这里只校验 harmony。
+            for field in ("uses_harmony = yes",):
                 if field not in body:
                     errors.append(f"宗教 {name} 缺 `{field}`")
             if icon:

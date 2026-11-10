@@ -1,0 +1,48 @@
+namespace = lixue_heir
+
+# ===========================================================================
+# 朱见深（用户 2026-11-11 01:02：「写一个触发条件 1447、当前没有继承、
+# MTTH 1 月的事件，添加朱见深」）
+#
+# 为什么需要它：1444 开局按用户要求删掉了原版 1435 那条 heir（朱祁钰），
+# 所以大明开局没有继承人。史实上朱见深生于正统十二年（1447 年 5 月 9 日），
+# 这里就等到 1447 年再由事件把他立为皇太子。
+#
+# 字段依据（不是猜的）：
+#   - define_heir 支持 name / dynasty / claim / age
+#     （原版 events/flavorZAN.txt:328-334 就是 name = "Suleiman" + age = 50 的写法）
+#   - 它不支持 adm/dip/mil，所以三维由引擎随机；要固定得另想办法，见汇报。
+# ===========================================================================
+
+country_event = {
+	id = lixue_heir.1
+	title = lixue_heir.1.t
+	desc = lixue_heir.1.d
+	picture = NEW_HEIR_eventPicture
+
+	trigger = {
+		tag = MNG
+		year = 1447
+		NOT = { has_heir = yes }
+	}
+
+	mean_time_to_happen = {
+		months = 1
+	}
+
+	immediate = {
+		hidden_effect = {
+			define_heir = {
+				name = "Jianshen"
+				dynasty = "Zhu"
+				claim = 100
+				age = 0
+			}
+		}
+	}
+
+	option = {
+		name = lixue_heir.1.a
+		add_legitimacy = 5
+	}
+}

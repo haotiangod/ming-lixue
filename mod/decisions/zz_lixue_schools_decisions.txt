@@ -8,6 +8,10 @@ country_decisions = {
 		effect = {
 			custom_tooltip = lixue_state_value
 			custom_tooltip = lixue_state_yishi
+			custom_tooltip = lixue_state_qiancheng
+			# [用户 2026-11-11 01:02]「目前没提示四书重要性……四书应该是理学基本效果」
+			# 四书不是六经里的一项，而是理学本身的基本功，所以做成一条常驻说明。
+			custom_tooltip = lixue_state_sishu
 			# 用户 03:29：融合改成倒计时后，要能看见「正在合流哪一个、还剩几年」。
 			if = { limit = { has_country_flag = lixue_fuse_buddhism } custom_tooltip = lixue_state_fuse_buddhism }
 			if = { limit = { has_country_flag = lixue_fuse_mahayana } custom_tooltip = lixue_state_fuse_mahayana }
@@ -76,7 +80,9 @@ country_decisions = {
 	lixue_convert_now = {
 		potential = {
 			religion_group = lixue_group
-			piety = 0.74
+			# 用户 2026-11-11 00:51：「虔诚至少 +75」才点得动这张卡。
+			# 虔诚改为自定义变量后，这里读 lixue_qiancheng（-100..100，只由意识形态被动积累）。
+			check_variable = { which = lixue_qiancheng value = 75 }
 		}
 		allow = {
 			OR = {
@@ -85,6 +91,9 @@ country_decisions = {
 			}
 		}
 		effect = {
+			# 用户 2026-11-11 00:51：「失去 25 虔诚」。成本扣在这里（点决议时即扣），
+			# 事件 lixue.4 里不再扣，选项放弃也不会白扣第二次。
+			change_variable = { which = lixue_qiancheng value = -25 }
 			country_event = { id = lixue.4 days = 0 }
 		}
 		ai_will_do = { factor = 0 }

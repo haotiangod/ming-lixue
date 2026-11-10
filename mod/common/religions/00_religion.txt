@@ -2586,54 +2586,11 @@ zoroastrian_group = {
 
 lixue_group = {
 
-	# [AI 2026-11-07] 结构对齐帝国风云 chinese_religions：
-	# religious_schools 放在组内最前，每个学派补齐 on_invite_scholar
-	# （缺这个字段时学派不会被注册，set_religious_school 报 Invalid school in scope）。
-	religious_schools = {
-		lixue_school_bupian = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_hanafi"
-			legitimacy = 0.5
-			idea_cost = -0.02
-		}
-		lixue_school_chunqiu = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_shafii"
-			diplomatic_reputation = 1.0
-		}
-		lixue_school_yi = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_hanbali"
-			stability_cost_modifier = -0.05
-		}
-		lixue_school_shu = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_maliki"
-			governing_capacity = 50
-		}
-		lixue_school_shi = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_ismaili"
-			prestige = 0.5
-		}
-		lixue_school_li = {
-			potential_invite_scholar = { always = no }
-			can_invite_scholar = { always = no }
-			on_invite_scholar = { }
-			picture = "GFX_icon_muslim_school_jafari"
-			legitimacy = 1.0
-		}
-	}
+	# [用户 2026-11-11 01:02] 六经不再用 religious_schools（伊斯兰学派那套），
+	# 改成印度教式的个人主神（personal_deity）：面板上一排图标点选，界面更直观。
+	# 主神定义见 common/personal_deities/zz_lixue_jing.txt，
+	# 图标见 gfx/interface/lixue_deities_strip.tga（第 13–18 格）。
+	
 
 	confucianism = {
 		color = { 214 229 140 }
@@ -2652,7 +2609,7 @@ lixue_group = {
 		# [AI 2026-11-07] 用户 20:27：加回 harmony，只为「融合」这一件事；
 		# 和谐数值本身不显示、不给原版那两档奖惩（见 static_modifiers 覆盖文件）。
 		uses_harmony = yes
-		uses_piety = yes
+		personal_deity = yes
 	}
 
 	# =====================================================================
@@ -2679,7 +2636,7 @@ lixue_group = {
 			jingxue
 		}
 		uses_harmony = yes
-		uses_piety = yes
+		personal_deity = yes
 	}
 
 	# =====================================================================
@@ -2706,6 +2663,6 @@ lixue_group = {
 			xinxue
 		}
 		uses_harmony = yes
-		uses_piety = yes
+		personal_deity = yes
 	}
 }

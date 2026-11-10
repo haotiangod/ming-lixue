@@ -9,15 +9,14 @@ country_event = {
 	title = lixue_test.1.t
 	desc = lixue_test.1.d
 	is_triggered_only = yes
-
-	# 虔诚上限 +1.0（= 100 点，项目里 0.01 = 1 点）
+	# 虔诚上限 ±100（虔诚已改为自定义变量 lixue_qiancheng，引擎虔诚不再生效）
 	option = {
 		name = lixue_test.1.a
-		add_piety = 1.0
+		set_variable = { which = lixue_qiancheng value = 100 }
 	}
 
 	option = {
 		name = lixue_test.1.b
-		add_piety = -1.0
+		set_variable = { which = lixue_qiancheng value = -100 }
 	}
 }

@@ -652,3 +652,105 @@ provinces.bmp×1、region.txt×1、terrain.txt×1
 第一次验证时白跑了一轮却没生效。）
 
 **没做**：还是单文件，没拆包；`--only` 只是不写，计算仍然全跑（45 秒）。
+
+---
+
+## D-0018 虔诚被动积累；朱见深 1447；发展度关系微调；六经改个人主神
+
+**状态**：已定　**日期**：2026-11-11　**决定人**：用户
+
+**用户原话**（2026-11-11 01:02）：
+
+> 「1.只能被动积累有意识形态决定啊，不是说了吗意识形态决定虔诚摆动，然后玩家可以查看然后点决议：
+> 如用夏变夷，虔诚至少+75，失去25虔诚，（触发事件或者直接实星，看什么效果好）
+> 2.我说的是个增加机器人事件，写一个触发条件1447，当前没有继承，mtth 1月的世界，添加朱见深
+> 3.评估现在的发展度是否合理（总发展度应该不错，或许要微上调或下？）但需要注意各省份发展度大概关系要对
+> （虽然玩家很少看，但我们设计要解决），可以以一个省份当基准调试
+> 4.既然我们不再是用拉条了，那就参考天朝日不落做法，直接不要选择，改为选择学说（类似印度主神，
+> 这样界面也好看？看日不落怎么做的，当然这个前提是拉条做不到。），遵从经学（不过有个问题，
+> 目前没提示四书重要性，或许得提示，主要是四书应该是理学基本效果，所以没写，应该给理学加点描述？还是怎么办呢）」
+
+### 1 虔诚：改成真的「被动积累」
+
+`lixue_qiancheng`（−100..100）与决议「用夏变夷」（≥75 才出现、点下去扣 25）上一轮已就位，
+缺的是「涨」——上一版漂移代码写在 **年度** 事件 `lixue.1` 里，注释却按每月点数写，
+实际一年走一次，到 −75 要 25 年，和注释的「约 2 年」差 12 倍。
+
+- 新文件 `mod/events/zz_lixue_qiancheng.txt`：`lixue.62`，hidden，挂 `on_monthly_pulse`。
+- `lixue.1` 里那段漂移整段移走，年度事件只留僵化 / 融合倒计时 / 格物计数。
+- 档位（按 `lixue_yishi`，每月）：≤−60 → −3；−60..−20 → −2；−20..0 → −1；
+  0..20 → +1；20..60 → +2；≥60 → +3。到 ±75 约 25 个月（满档）。`[AI 数值]`
+
+**已知缺口（没擅自补）**：目前只有「遵从春秋」让 `lixue_yishi` 每年 +2（用户 20:18 定），
+其余五个学说 `yishi` 恒为 0 → 虔诚不动。也就是说只有春秋这条路攒得出虔诚。
+要不要给易/书/诗/礼/中各自一个方向，等你定。
+
+### 2 朱见深：1447 年、无继承人、MTTH 1 月
+
+`mod/events/zz_lixue_heir.txt`，`lixue_heir.1`：
+
+```
+trigger = { tag = MNG  year = 1447  NOT = { has_heir = yes } }
+mean_time_to_happen = { months = 1 }
+immediate = { define_heir = { name = "Jianshen" dynasty = "Zhu" claim = 100 age = 0 } }
+```
+
+`define_heir` 支持 name / dynasty / claim / age（原版 `events/flavorZAN.txt:328-334` 就这么写），
+**不支持 adm/dip/mil**，所以三维由引擎随机。要固定三维得另走门路，没做。
+
+### 3 发展度：关系核过一遍，六处微调
+
+总量 2411 → 2414（净 +3），**没有大改**。判断依据：2415 / 2036（印度）= 1.19 倍，
+符合用户 00:38 的口径「至少不低于印度、历史上更高」；单府均值 11.4，原版中国三区 9.9。
+
+只改了六处明显和史料相悖的关系（`data/dev_table.json`）：
+
+| 府 | 改前 | 改后 | 理由 |
+|---|---|---|---|
+| 苏州府 | 30 | 34 | 明代苏州一府税粮冠天下（约全国十分之一），与松江/扬州的差距应更大 |
+| 扬州府 | 24 | 26 | 两淮盐运中心 + 运河枢纽 |
+| 凤阳府 | 18 | 14 | 疆域最大但经济凋敝，颍州已单列，不该与淮安同档 |
+| 吉安府 | 14 | 16 | 庐陵，江西文教与经济重镇，不应低于饶州/九江 |
+| 梧州府 | 10 | 12 | 明中叶后两广总督驻地、西江航运枢纽 |
+| 临安府 | 14 | 11 | 滇南边疆府，不该与曲靖/楚雄同档偏高 |
+
+基准省取 **顺天府 46**（京师，全表最高），其余按与它的比例核。表与报表见 `docs/PROVINCE-DEV.md`。
+
+### 4 六经：从「学派」改成「个人主神」（学说）
+
+用户点名参考天朝日不落 + 印度主神。查到的先例：
+
+- 原版 `common/personal_deities/00_hindu_deities.txt`（7 位印度主神）
+- 天朝日不落 `common/personal_deities/CE_confucianism_deities.txt`（孔子/孟子/荀子/陆九渊/朱熹/王守仁），
+  对应 `CE_religion.txt` 里 confucianism 写了 `personal_deity = yes` —— **跨宗教组可用，先例确凿**
+- 本仓库 2026-11-07 其实已经建过 `mod/common/personal_deities/zz_lixue_jing.txt`，
+  但三个宗教块都没写 `personal_deity = yes`，所以一直是死文件（文件头自己写着「目前不生效」）
+
+这次真正接上：
+
+| 改哪 | 内容 |
+|---|---|
+| `common/religions/00_religion.txt` | lixue_group 三个宗教（confucianism / xinxue / jingxue）加 `personal_deity = yes`；摘掉整个 `religious_schools` 块 |
+| `common/personal_deities/zz_lixue_jing.txt` | 六条主神：春秋 / 不偏不移 / 易 / 书 / 诗 / 礼，**数值沿用原六学派，不新增不改平衡** |
+| `gfx/interface/lixue_deities_strip.tga` | 18 格条带：前 12 格从原版 `hindu_deities_strip.dds` 逐像素搬来（印度/诺斯不变），13–18 格是楷体六字 |
+| `interface/countryreligionview.gui` | 6 处 `GFX_hindu_deities_strip` → `GFX_lixue_deities_strip` |
+| `interface/zz_lixue_religion.gfx` | 新 sprite 定义，`noOfFrames = 18` |
+| `events/zz_lixue_yearly.txt` | `religious_school = { group school }` → `has_personal_deity = lixue_jing_x`（20 处）；`set_religious_school` → `change_personal_deity`（12 处） |
+| `common/on_actions/zz_lixue_on_actions.txt` | 新增 `on_new_monarch`：换皇帝后按 flag 把「本朝所尊」挂回去 |
+
+**为什么保留开局事件 lixue.5 与「重尊经学」决议**：用户 21:13 明确要「开局调一个事件选六经」，
+21:24 要「可以转换学派」，这两条没有作废，所以只是把选项的实现从 `set_religious_school`
+换成 `change_personal_deity`，按钮和入口都不变。真要只靠面板选、把这两处删掉，说一声。
+
+**引擎行为（wiki 原文）**：主神选择「持续到现任君主死亡」，即换皇帝会清空。
+所以加了 `on_new_monarch` 自动恢复，否则每换一次皇帝经学就归零。
+
+**四书**：按用户判断「四书应该是理学基本效果」，做成 `lixue_state` 决议里的一条常驻说明
+（`lixue_state_sishu`），不进六经选择。
+
+### 没做 / 待验证
+
+- **没进游戏**。要验证四件事：宗教面板有没有出现那一排六经图标、点选是否生效、
+  换皇帝后有没有自动挂回、1447 年朱见深事件是否弹出。
+- 图标是 `.tga`（Pillow 生成），EU4 支持 tga，但我没有实机确认渲染。
+- `lixue.1` 里两条临时诊断 `log` 还留着（grep LIXUE 可见），下一轮清。

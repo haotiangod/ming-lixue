@@ -1,83 +1,150 @@
-# 五经遵从：用「个人神祇」（personal_deity）承载
+# 六经「学说」——用「个人主神」（personal_deity）承载
 #
 # [AI 2026-11-07 试验·第二版] 第一版用 Catholic 的 aspects（信条）面板，进游戏后信条按钮没出现，
 # 且与和谐/虔诚条抢位置。改用印度教的 personal_deity：
 #   - 宗教块写 personal_deity = yes，面板下方出现一排可选「神祇」图标
 #   - 印度教原版就有 personal_deity = yes（common/religions/00_religion.txt:1614），
 #     且它没有 uses_karma，说明神祇列表与和谐/虔诚条是两块独立位置。
-#     （karma 在佛教诸派，如 theravada common/religions/00_religion.txt:1488，不在印度教 ——
-#      早前这条写成了「印度教同时有 karma」，是错的，2026-11-08 核。）
 #   - 天朝日不落的儒教也写了 personal_deity = yes
+#     （common/personal_deities/CE_confucianism_deities.txt，六位圣贤）
 #
-# 注意：本 mod 的 confucianism / xinxue / jingxue 三个宗教块都没有 personal_deity，
-# 所以本文件目前不生效（死文件）。要启用必须先给对应宗教加 personal_deity = yes。
+# [用户 2026-11-11 01:02]「参考天朝日不落做法……直接不要选择，改为选择学说
+# （类似印度主神，这样界面也好看？看日不落怎么做的）」
+# → 本次正式启用：给 confucianism / xinxue / jingxue 三个宗教块加 personal_deity = yes，
+#   本文件从「死文件」变成生效（之前三个宗教块都没有 personal_deity，所以它一直被忽略）。
 #
-# 每个条目给一组**永久**修正，直接写在定义里（不需要 event_modifier）。
-# 选一个之后旧的自动移除（removed_effect），再选另一个就换掉——这是印度教换神的语义。
-# 若将来要「选了不能改」，再另加 flag 挡。
+# 数值：全部沿用原来 religious_schools 里的六条（不新增、不改平衡），换机制不顺手改数值。
 #
-# sprite = 印度教神祇图集的帧号（1-6），现在借用，图标仍是印度神像。
-#   要换成本 mod 的图标，需要自己做 DDS 并改 gfx，等语义定了再说。
+# sprite = 12..17，对应 gfx/interface/lixue_deities_strip.tga 的第 13–18 格
+#   （前 12 格是从原版 hindu_deities_strip.dds 搬过来的，所以印度教/诺斯的主神图不变）。
+#   图标是楷体的六个字：春 / 易 / 书 / 诗 / 礼 / 中。
 #
-# 名称与数值全部待用户拍板。本地化键见 localisation/zz_lixue_jing_l_english.yml。
+# effect 只做一件事：记下「本朝所尊」，供换皇帝后自动恢复
+#   （主神选择在引擎里随君主更替清空，见 common/on_actions/zz_lixue_on_actions.txt 的 on_new_monarch）。
 
-lixue_jing_wusuopian = {
-	sprite = 1
-	potential = { religion = confucianism }
+lixue_jing_chunqiu = {
+	sprite = 12
+	potential = { religion_group = lixue_group }
+	trigger = { }
+	diplomatic_reputation = 1.0
+
+	effect = {
+		set_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
+		modifier = { factor = 2 personality = ai_militarist }
+	}
+}
+
+lixue_jing_bupian = {
+	sprite = 17
+	potential = { religion_group = lixue_group }
 	trigger = { }
 	legitimacy = 0.5
 	idea_cost = -0.02
-	effect = { }
+
+	effect = {
+		set_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
 	removed_effect = { }
-	ai_will_do = { factor = 1 }
+	ai_will_do = {
+		factor = 1
+		modifier = { factor = 2 personality = ai_balanced }
+	}
 }
 
 lixue_jing_yi = {
-	sprite = 2
-	potential = { religion = confucianism }
+	sprite = 13
+	potential = { religion_group = lixue_group }
 	trigger = { }
 	stability_cost_modifier = -0.05
-	effect = { }
+
+	effect = {
+		set_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
 	removed_effect = { }
-	ai_will_do = { factor = 1 }
+	ai_will_do = {
+		factor = 1
+		modifier = { factor = 2 personality = ai_balanced }
+	}
 }
 
 lixue_jing_shu = {
-	sprite = 3
-	potential = { religion = confucianism }
+	sprite = 14
+	potential = { religion_group = lixue_group }
 	trigger = { }
 	governing_capacity = 50
-	effect = { }
+
+	effect = {
+		set_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
 	removed_effect = { }
-	ai_will_do = { factor = 1 }
+	ai_will_do = {
+		factor = 1
+		modifier = { factor = 2 personality = ai_capitalist }
+	}
 }
 
 lixue_jing_shi = {
-	sprite = 4
-	potential = { religion = confucianism }
+	sprite = 15
+	potential = { religion_group = lixue_group }
 	trigger = { }
 	prestige = 0.5
-	effect = { }
+
+	effect = {
+		set_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
 	removed_effect = { }
-	ai_will_do = { factor = 1 }
+	ai_will_do = {
+		factor = 1
+		modifier = { factor = 2 personality = ai_diplomat }
+	}
 }
 
 lixue_jing_li = {
-	sprite = 5
-	potential = { religion = confucianism }
+	sprite = 16
+	potential = { religion_group = lixue_group }
 	trigger = { }
 	legitimacy = 1.0
-	effect = { }
-	removed_effect = { }
-	ai_will_do = { factor = 1 }
-}
 
-lixue_jing_chunqiu = {
-	sprite = 6
-	potential = { religion = confucianism }
-	trigger = { }
-	diplomatic_reputation = 1.0
-	effect = { }
+	effect = {
+		set_country_flag = lixue_jing_li_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+	}
 	removed_effect = { }
-	ai_will_do = { factor = 1 }
+	ai_will_do = {
+		factor = 1
+		modifier = { factor = 2 personality = ai_balanced }
+	}
 }
