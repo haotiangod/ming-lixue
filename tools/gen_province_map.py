@@ -40,7 +40,8 @@ from scipy.interpolate import PchipInterpolator
 
 EU4 = r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MOD = os.path.join(HERE, "mod")
+# LIXUE_MOD_DIR 可把输出改到临时目录，用于「只试算、不入库」的对比。
+MOD = os.environ.get("LIXUE_MOD_DIR") or os.path.join(HERE, "mod")
 PLAN = os.path.join(HERE, "data", "province_plan.json")
 
 SRC_MAP = os.path.join(EU4, "map")
@@ -223,7 +224,8 @@ def surrounding_ids(pid):
 WOB_STATS = {"full": 0, "reduced": 0, "straight": 0}
 
 
-def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1):
+def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1,
+               harmonics=1):
     """把一个二维布尔掩膜沿长轴切成 k 块，边界带平滑扰动。
 
     先定 k-1 条切线，再给每条切线叠加一条「沿垂直方向平滑变化」的偏移曲线
@@ -236,6 +238,11 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1):
     需要它是因为「地名沿哪条线排」由地理决定，不由外接矩形决定：
     北京是 44×44 的正方形，自动判成南北切，可通州在城东；真定府也是方形，
     可顺德府在南。这类必须人工指定。
+
+    harmonics 定扰动曲线的尺度数（plan 里的 "harmonics"，默认 1）：
+      1 = 只有一种波长，看起来像「用波浪尺子画的一条线」；
+      3 = 长/中/短三种波长按 0.55/0.30/0.15 分摊幅度，接近真实海岸线的自相似观感。
+    总幅度仍受 wobble 与剪裁约束，不会因为叠尺度而越界。
 
     cuts_at 可按「沿轴相对位置」指定切线（plan 里的 "cuts"，0–1 的升序列表）。
     不写则按像素数等分，也就是每块面积相等。
@@ -295,7 +302,25 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1):
     # 扰动曲线的随机数从一份独立种子派生：主 rng 只在这里取一次整数。
     # 这样下面「试到切出 k 块为止」的重试不会改动后续 plan 的随机流。
     crng = np.random.default_rng(int(rng.integers(0, 2 ** 31 - 1)))
-    ctrl_y = [crng.uniform(-1.0, 1.0, n_ctrl) for _ in cut_list]
+    # 多尺度：波长长的分量权重最大，短的分量只做纹理。
+    # 单一尺度画出来的边界只有一种"摆动频率"，放大看像被尺子推过的波浪；
+    # 真实边界是自相似的，大湾里套小湾，所以要叠几层。
+    if int(harmonics) >= 3:
+        layers = [(max(3, plen // 12 + 2), 0.55),
+                  (max(4, plen // 6 + 2), 0.30),
+                  (max(6, plen // 3 + 2), 0.15)]
+    elif int(harmonics) == 2:
+        layers = [(max(3, plen // 10 + 2), 0.65),
+                  (max(5, plen // 4 + 2), 0.35)]
+    else:
+        layers = [(n_ctrl, 1.0)]
+    ctrl_y = []
+    for _ in cut_list:
+        per_layer = []
+        for n, w in layers:
+            xs_c = np.linspace(0, plen - 1, n)
+            per_layer.append((xs_c, crng.uniform(-1.0, 1.0, n), w))
+        ctrl_y.append(per_layer)
 
     # 每一列（沿切分轴）在切分方向上的真实范围。切线必须落在这一段里，
     # 否则那一列会被整段判给某一侧，切出来的碎块被 fix_connectivity 并进邻居，
@@ -312,7 +337,10 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1):
         """按当前幅度比例造偏移曲线，并夹在省界以内。"""
         out = []
         for j, c in enumerate(cut_list):
-            curve = PchipInterpolator(ctrl_x, ctrl_y[j] * amp * scale)(np.arange(plen))
+            gx = np.arange(plen)
+            curve = np.zeros(plen)
+            for xs_c, ys_c, w in ctrl_y[j]:
+                curve += PchipInterpolator(xs_c, ys_c * amp * scale * w)(gx)
             low = np.maximum(-amp, cmin + 1 - c)
             high = np.minimum(amp, cmax - 1 - c)
             bad = (~has) | (low > high)
@@ -558,6 +586,9 @@ def main():
             only = set(int(x) for x in argv[i + 1].split(","))
 
     plan = json.load(open(PLAN, encoding="utf-8"))
+    # --harmonics N 临时覆盖扰动尺度数，用来对比试算（不写进 plan）
+    if "--harmonics" in argv:
+        plan["harmonics"] = int(argv[argv.index("--harmonics") + 1])
     # 每个源省必须恰好有一个 keep 块：源省 id 靠它保留像素。
     # 全切走会让 definition.csv 里那个 id 变成没有像素的死省。
     for entry in plan["splits"]:
@@ -598,7 +629,8 @@ def main():
         # 设小或设 0 就退化成直切线。默认值仍是 6.0，不影响没写这一项的条目。
         pieces = split_mask(mask, k, rng, wobble=float(entry.get("wobble", 6.0)),
                             axis=entry.get("axis"), cuts_at=entry.get("cuts"),
-                            min_pixels=int(plan.get("min_pixels", 90)))
+                            min_pixels=int(plan.get("min_pixels", 90)),
+                            harmonics=int(entry.get("harmonics", plan.get("harmonics", 1))))
         pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
         if len(pieces) != k:
             print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))
