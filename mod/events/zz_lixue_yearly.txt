@@ -18,6 +18,9 @@ country_event = {
 	}
 
 	immediate = {
+		# [临时诊断 2026-11-11] 确认 lixue.1 到底有没有每年跑。跑完删掉。
+		log = "LIXUE yearly lixue.1 fired in year [GetYear]"
+
 		# --- 开局第一次：请玩家择本朝所尊之经（用户 21:13）---
 		if = {
 			limit = { NOT = { has_country_flag = lixue_jing_chosen } }
@@ -77,7 +80,15 @@ country_event = {
 			limit = {
 				religious_school = { group = lixue_group school = lixue_school_chunqiu }
 			}
+			log = "LIXUE school_chunqiu MATCHED, yishi will +2"
 			change_variable = { which = lixue_yishi value = 2 }
+		}
+		# [临时诊断 2026-11-11] 没匹配上时也留一行，用来区分「事件没跑」和「学派条件不成立」。
+		if = {
+			limit = {
+				NOT = { religious_school = { group = lixue_group school = lixue_school_chunqiu } }
+			}
+			log = "LIXUE school_chunqiu NOT matched (no +2)"
 		}
 
 		# 上下限 -100..100

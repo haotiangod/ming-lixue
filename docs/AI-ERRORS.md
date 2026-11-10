@@ -291,3 +291,40 @@ Parsing Error. Unexpected token: feudalism_reform, near line: 19
 
 **验证方法上的规则**：比对「我改过的原版文件」和原版时，必须比**字节**（长度、首字节、首个差异偏移），
 不能只比 decode 之后的文本——文本层会把 BOM、换行符、行尾空格这些差异吃掉。
+
+---
+
+## P20 修正名写错，引擎静默丢弃：功能完全不生效，但游戏不报错（2026-11-11 00:10）
+
+**报障**：用户问「这两个是什么修正为什么没生效，比如我发现遵从春秋让意识形态增加都没生效」。
+
+### 两处确凿错误
+
+| 位置 | 原来的写法 | 问题 | 改成 |
+|---|---|---|---|
+| `event_modifiers/zz_lixue_guoshi.txt:36` | `improve_relations_power = 0.1` | 这个修正名**不存在**。EU4 wiki 的 Modifier list 里「改善关系速度」叫 `improve_relation_modifier`（1.18 起，乘法型）。`improve_relations` 在 exe 里只作为界面元素名出现（`improve_relations_window`、`stop_improve_relations_command`），不是修正 | `improve_relation_modifier = 0.1` |
+| `event_modifiers/zz_lixue_paths.txt:15` | `missionary_strength = 0.01` | `missionary_strength` 是**省份作用域的触发条件名**，不是国家修正。原版 13 次全部出现在 `any_owned_province = { ... missionary_strength = 0.01 }` 这种 trigger 里（`estate_agendas/001_brahmin_agendas.txt:154`）。国家作用域必须写 `global_missionary_strength` | `global_missionary_strength = 0.01` |
+
+**为什么"没生效"**：Clausewitz 遇到不认识的修正名，只在 `error.log` 写一行
+`Unknown modifier. Type: "xxx"`，然后**把整条丢掉**。整个修正块里那一条等于不存在，
+游戏不崩、不进游戏根本发现不了。
+
+### 顺手做了一次全量排查
+
+拿「原版所有 .txt 里出现过的 `键 = 数值`」当白名单（1439 个键；只算国家作用域的目录是 1121 个），
+扫 `mod/common/{event,static,triggered}_modifiers/` 下全部 5 个文件：
+
+- 修之前：只有 `improve_relations_power` 一个不在白名单
+- 修之后：**0 个**
+
+`missionary_strength` 这条白名单抓不到（原版确实用过它，只是当 trigger），
+是 `error.log` 里那两行 `Unknown modifier` 直接指出来的。两种手段要一起用。
+
+### 我在这一轮里自己也错了一次
+
+一开始我用 `grep "religious_school = {[^}]*}"` 得出「原版从没有块形式，0 次」，
+据此判断 `zz_lixue_yearly.txt` 里的 `religious_school = { group = X school = Y }` 是错的写法。
+**这个结论是错的**：那条正则是单行匹配，块形式是多行的，所以全被漏掉。
+改用多行搜索后，原版其实有 **130 处**这种写法（`estate_privileges/01_church_privileges.txt:2051` 等）。
+
+**规则**：判断「某写法存不存在」不能用单行正则，必须多行搜索（`re` 去掉 `.` 不跨行，或直接找 `关键词\s*=\s*\{`）。

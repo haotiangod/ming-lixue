@@ -12,7 +12,7 @@
 
 ### 异端学说（心学被定为异端，理学仍为正统）-------------------------------
 lixue_path_yiduan = {
-	missionary_strength = 0.01		# 朝廷禁讲学，传教更顺
+	global_missionary_strength = 0.01	# 原写 missionary_strength，那是省份触发条件名、不是修正（国家作用域应加 global_）
 	tolerance_heretic = -1			# 但异端更难容
 	stability_cost_modifier = 0.1	# 士林不安
 }

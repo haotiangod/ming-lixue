@@ -33,7 +33,7 @@ lixue_huayi_youbie = {
 	stability_cost_modifier = -0.01
 	diplomatic_reputation = 1
 	advisor_cost = -0.05
-	improve_relations_power = 0.1
+	improve_relation_modifier = 0.1		# 原写 improve_relations_power，引擎不认（EU4 wiki: improve_relation_modifier）
 }
 
 ### 四档 华夷之防 --------------------------------------------------------------
