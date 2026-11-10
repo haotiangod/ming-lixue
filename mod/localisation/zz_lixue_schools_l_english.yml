@@ -206,12 +206,20 @@
 
  # deity 	-NTþVhN¹e>f:y„vNµkÝ‹0ŸSHrÏk*N deity ý	g <name>_desc
  # ÿlocalisation/religion_l_english.yml „v shiva_desc	ÿÿ:†N1Sôv¥c>f:y.•T0
- lixue_jing_chunqiu_desc:0 "TRPRjO0%fËy0ÿø‹¯O(u7Y<yR7YKNÿ7YwÛŽN-NýVR-NýVKN0‰,âeËzÿVO	gTÿÖS0W	gnc0"
- lixue_jing_bupian_desc:0 "NOPNPÿ2Nïz†vïS»S0àeNbYu¾–ÿEeT†Ú‹KNg¨mK„PŽN8^pe0"
- lixue_jing_yi_desc:0 "fwÿØSfmN0³Q‘ušR×VÿåN”^)YNKNEe0"
- lixue_jing_shu_desc:0 "0SfN0KN‰ÿ(W¹y!»l4l0*mƒkNtu0»l4lsS»lWÿ»lWsS»ll0"
- lixue_jing_shi_desc:0 "×‹wÿK×‹NùRÿLˆºNž‹T0ŠKNàe‡eÿLˆwNÜ0"
- lixue_jing_li_desc:0 "0<y°‹·‹s6R0ÿîOvQYeÿNfvQ×OÿPŸvQ?eÿNfvQœR0HQBlNqNÿVþVvQT0"
+ #
+ # [(u7b 2026-11-11 03:16] ‡e,g‰¹pf0(u„vêTè.O0+0:NÀNHN=fÙ*NHeœg00
+ # fgÑy>NšR,gÿ8lPN0”NÏu'YhQ0ÿ1415 t^bfN01417 ˜Lˆ	ÿÿ
+ #   %fËy’!áw‰RýV0%fËy.O0ÿfN’!!…ˆl0fNÆ–.O0ÿ×‹’!1g¹q0×‹Æ–.O0ÿ
+ #   <y°‹’!H–”o0<y°‹Æ–ô‹0ÿf’!z˜0f.O0+1g¹q0,gIN0ÿÛVfN’!1g¹q0àzåSÆ–èl00
+ # V‡eúQYÿáw.OÖPlQŒNAS	Nt^0-NýVNbåN:N-NýVÿåN<yINmNÿN1YR:N7YÄr0ÿ
+ # 0<y°‹·‹s6R00îOvQYeÿNfvQ×O0ÿ!…ˆl0fNÆ–.O0KN0¹y!00*mƒ0Çrÿ
+ # 0º‹í‹·PRï00OŽNÛV¹eÿýwNùR0ÿ0f·û|ž00wzRØSÿØSR00
+ lixue_jing_chunqiu_desc:0 ",gg0%fËy0(uáw‰RýV.O0áwlðfÿ-NýVNbåN:N-NýVÿåN<yINmNÿN1YR:N7YÄr0S‹se7YÿVO	gT0ÖS0W	gncÿEe.8hrR0W†vwÿNS7YKN¨¦Nåe%N0"
+ lixue_jing_bupian_desc:0 "”NÏuTeˆNOPÿNNSNÏuÿRß`ˆRÛVfNKN8^0fR	gšR,gÿEetõVwÿNOPNPÿ2Nïz†vïSŽVÿT†Ú‹KNg¨mK„PKN0"
+ lixue_jing_yi_desc:0 ",gg0f0(uz.O1gIN0wzRØSÿØSRÿ¾‹fSÂ‰aŒåN³Q‘uÿEe4N'Y‹NNÑ`ÿŒëX¦Nfô0"
+ lixue_jing_shu_desc:0 ",gg0SfN0(u!…ˆlÆ–.O00¹y!0–qSZmÝTåN+RkNÞTÿ0*mƒ0H–kNtuåNÙSkV&O0»l4lsS»lWÿ»lWsS»llÿEeNb»la^ÿtQjOaw0"
+ lixue_jing_shi_desc:0 ",gg0×‹0(u1g¹qÆ–.O0×‹åNS×Vÿ)nÔgfešSÿõ‹KNwOŽNÛV¹eÿýwNùR0EeðX‰Šåewÿ»¦fD–0"
+ lixue_jing_li_desc:0 ",gg0<y°‹0(uH–”oÆ–ô‹0vQã‰0‹s6R0ÿîOvQYeÿNfvQ×O0üRKNåN<ywNëÿEelNqN0VïzVYeïS¹Rÿ7YYKN¨¦N0"
 
  # ---------- event lixue.62ÿÏkg·T†Ú‹Fd¨Rÿhidden	ÿ----------
  lixue.62.t:0 "T†Ú‹"
