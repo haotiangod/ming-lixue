@@ -921,8 +921,7 @@
       "cuts": [
         0.5,
         0.72
-      ],
-      "wobble": 2.0
+      ]
     },
     {
       "source": 695,
@@ -1033,8 +1032,7 @@
       "cuts": [
         0.47,
         0.77
-      ],
-      "wobble": 2.0
+      ]
     },
     {
       "source": 697,
@@ -1082,8 +1080,7 @@
       "cuts": [
         0.38,
         0.62
-      ],
-      "wobble": 2.0
+      ]
     },
     {
       "source": 693,
@@ -1474,8 +1471,7 @@
           "share": 0.38,
           "keep": true
         }
-      ],
-      "wobble": 0.0
+      ]
     },
     {
       "source": 670,
@@ -1571,7 +1567,6 @@
       "source": 2164,
       "area": "guangxi_west_area",
       "axis": "ns",
-      "wobble": 3.0,
       "parts": [
         {
           "name_zh": "思恩府",
@@ -1679,8 +1674,7 @@
           "name_en": "Yanping",
           "share": 0.35
         }
-      ],
-      "wobble": 3.0
+      ]
     },
     {
       "source": 2153,
@@ -1765,8 +1759,7 @@
           "keep": true,
           "area": "yubei_area"
         }
-      ],
-      "wobble": 3.0
+      ]
     },
     {
       "_note": "第十批 宣府：切出保安州、延庆州两个直隶州",
@@ -1793,8 +1786,7 @@
           "share": 0.32,
           "area": "xuanfu_area"
         }
-      ],
-      "wobble": 0.0
+      ]
     },
     {
       "_note": "第十一批 南直隶：庐州切出滁州、和州两个直隶州",
@@ -1821,8 +1813,7 @@
           "share": 0.3,
           "area": "anhui_area"
         }
-      ],
-      "wobble": 0.0
+      ]
     },
     {
       "_note": "第十一批 广东：韶州切出南雄府",
@@ -1874,7 +1865,6 @@
       "cuts": [
         0.7
       ],
-      "wobble": 0.0,
       "parts": [
         {
           "name_zh": "永平府",

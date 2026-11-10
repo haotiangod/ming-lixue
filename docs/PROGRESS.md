@@ -110,6 +110,14 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 块数都对、没有省消失，只是形状换了。根治办法是让每条 plan 用 `source` 派生的独立种子，
 但那会一次性重排全部省界，`[AI 建议]` 未做。
 
+**省界弧度（2026-11-10 第二次修）**：`split_mask` 的扰动曲线原先没有任何约束，
+幅度一大切线就越出省界、整块被 `fix_connectivity` 并回邻居，所以窄省只能把 `wobble` 设 0，
+省界于是全是直线（用户在游戏里截图指出，见 `AI-ERRORS.md` P16）。
+现在先把每列的省界范围算出来、把曲线夹在范围以内，再按 1.0→0…0 逐档降幅重试，
+并同时校验 `min_pixels`。结果 82 条切分里满幅 80、降幅 2、直线 0；
+plan 里 10 条 `wobble` 覆写全部删除。省数、dev、像素总数都不变。
+生成器新增一行统计输出「省界弧度：满幅 X 条、降幅 Y 条、直线 Z 条」，以后能直接看出退化。
+
 | area 重划（第一次） | `gen_province_map.py` + plan 的 `new_area_region` / `area_moves` | 7 个新 area（guizhou/diannan/chuandong/jianchang/jingxiang/xiangnan/nan_zhejiang），17 个 area 全部落到 3–7 省 |
 | 汉地 dev 重算 | `tools/gen_dev_rebalance.py` + `data/dev_targets.json` | 107 省等比 ×2.1983 → 合计 2350（`[AI 数值]`） |
 | 事件总表 | `docs/EVENTS-INDEX.txt` | 22 个事件分 A–H/Z 九档 + 决议/灾难/效果/flag 清单 |

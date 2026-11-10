@@ -36,6 +36,7 @@ import math
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from scipy.interpolate import PchipInterpolator
 
 EU4 = r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -219,7 +220,10 @@ def surrounding_ids(pid):
 # --------------------------------------------------------------------------
 # 切块
 # --------------------------------------------------------------------------
-def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None):
+WOB_STATS = {"full": 0, "reduced": 0, "straight": 0}
+
+
+def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1):
     """把一个二维布尔掩膜沿长轴切成 k 块，边界带平滑扰动。
 
     先定 k-1 条切线，再给每条切线叠加一条「沿垂直方向平滑变化」的偏移曲线
@@ -285,31 +289,62 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None):
     plo, phi = int(perp.min()), int(perp.max())
     plen = phi - plo + 1
     # 波浪幅度不能超过跨度的一小部分，否则切线会横穿整个省
-    amp = min(wobble, plen * 0.2)
-    n_ctrl = max(2, plen // 8 + 1)
+    amp = min(wobble, plen * 0.28)
+    n_ctrl = max(3, plen // 6 + 2)
     ctrl_x = np.linspace(0, plen - 1, n_ctrl)
-    offsets = []
-    for _ in cut_list:
-        # 用少量控制点线性插值，而不是「白噪声 + 滑动平均再归一化」。
-        # 旧做法把幅度拉回 ±wobble 的同时也把相邻列的差放大到 2–4 px，
-        # 于是切出来的边界是一排 1 px 宽的梳齿（2026-11-10 在蒲州/平阳府
-        # 交界处查到）。插值出来的曲线单调，相邻列最多差 1–2 px。
-        ctrl_y = rng.uniform(-amp, amp, n_ctrl)
-        offsets.append(np.interp(np.arange(plen), ctrl_x, ctrl_y))
+    # 扰动曲线的随机数从一份独立种子派生：主 rng 只在这里取一次整数。
+    # 这样下面「试到切出 k 块为止」的重试不会改动后续 plan 的随机流。
+    crng = np.random.default_rng(int(rng.integers(0, 2 ** 31 - 1)))
+    ctrl_y = [crng.uniform(-1.0, 1.0, n_ctrl) for _ in cut_list]
 
-    part_idx = np.zeros(len(xs), dtype=np.int16)
+    # 每一列（沿切分轴）在切分方向上的真实范围。切线必须落在这一段里，
+    # 否则那一列会被整段判给某一侧，切出来的碎块被 fix_connectivity 并进邻居，
+    # 一整块就此消失——这正是 2026-11-10 只能把 wobble 压到 0、省界全是直线的根因。
     ppos = (perp - plo).astype(np.int32)
-    for j, c in enumerate(cut_list):
-        thresh = c + offsets[j][ppos]
-        part_idx += (coord >= thresh).astype(np.int16)
+    cmin = np.full(plen, 10 ** 9, dtype=np.int32)
+    cmax = np.full(plen, -10 ** 9, dtype=np.int32)
+    np.minimum.at(cmin, ppos, coord)
+    np.maximum.at(cmax, ppos, coord)
+    has = cmax >= cmin
+    rowmid = np.where(has, (cmin + cmax) / 2.0, 0.0)
 
-    result = []
-    for i in range(k):
-        m = np.zeros_like(mask, dtype=bool)
-        sel = part_idx == i
-        m[ys[sel], xs[sel]] = True
-        result.append(m)
-    result = fix_connectivity(result, mask)
+    def build_offsets(scale):
+        """按当前幅度比例造偏移曲线，并夹在省界以内。"""
+        out = []
+        for j, c in enumerate(cut_list):
+            curve = PchipInterpolator(ctrl_x, ctrl_y[j] * amp * scale)(np.arange(plen))
+            low = np.maximum(-amp, cmin + 1 - c)
+            high = np.minimum(amp, cmax - 1 - c)
+            bad = (~has) | (low > high)
+            low = np.where(bad, rowmid - c, low)
+            high = np.where(bad, rowmid - c, high)
+            out.append(np.clip(curve, low, high))
+        return out
+
+    def build_pieces(offs):
+        part_idx = np.zeros(len(xs), dtype=np.int16)
+        for j, c in enumerate(cut_list):
+            part_idx += (coord >= c + offs[j][ppos]).astype(np.int16)
+        out = []
+        for i in range(k):
+            m = np.zeros_like(mask, dtype=bool)
+            sel = part_idx == i
+            m[ys[sel], xs[sel]] = True
+            out.append(m)
+        return out
+
+    # 从满幅度往下降，直到真的切出 k 块。窄省/细腰处满幅度仍会塌，
+    # 依次降幅比直接设 0 好：多数条目第一档就成，形状仍是弯的。
+    result = None
+    for scale in (1.0, 0.75, 0.5, 0.3, 0.15, 0.0):
+        cand = fix_connectivity(build_pieces(build_offsets(scale)), mask)
+        if sum(1 for p in cand if p.any()) == k and min(int(p.sum()) for p in cand) >= min_pixels:
+            result = cand
+            WOB_STATS["full" if scale == 1.0 else ("straight" if scale == 0.0 else "reduced")] += 1
+            break
+    if result is None:
+        result = fix_connectivity(build_pieces(build_offsets(0.0)), mask)
+        WOB_STATS["straight"] += 1
     return result
 
 
@@ -562,7 +597,8 @@ def main():
         # 连通性修复把两块并回一块，结果少切出一块（2164 南宁、683 南昌都撞过）。
         # 设小或设 0 就退化成直切线。默认值仍是 6.0，不影响没写这一项的条目。
         pieces = split_mask(mask, k, rng, wobble=float(entry.get("wobble", 6.0)),
-                            axis=entry.get("axis"), cuts_at=entry.get("cuts"))
+                            axis=entry.get("axis"), cuts_at=entry.get("cuts"),
+                            min_pixels=int(plan.get("min_pixels", 90)))
         pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
         if len(pieces) != k:
             print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))
@@ -765,10 +801,12 @@ def main():
         f.write(ttext)
 
     # ---- 历史与本地化 ----
-    cleanup_stale(int(plan.get("id_start", 4942)))
+    cleanup_stale(int(plan.get("id_start", 4942)), new_parts)
     write_history(new_parts)
     write_source_dev(src_keep)
     write_loc(new_parts, src_keep, int(plan.get('id_start', 4942)))
+    print("省界弧度：满幅 %d 条、降幅 %d 条、直线 %d 条"
+          % (WOB_STATS["full"], WOB_STATS["reduced"], WOB_STATS["straight"]))
     print("完成")
 
 
@@ -799,14 +837,27 @@ def write_history(new_parts):
             f.write(text)
 
 
-def cleanup_stale(id_start):
-    """删掉上一轮生成、但这一轮 plan 里已经没有的新省历史文件。"""
+def cleanup_stale(id_start, new_parts):
+    """删掉上一轮生成、但这一轮已经不再需要的省历史文件。
+
+    只删「本轮没有这个 id」或「id 相同但名字变了」的文件，不再整段清空。
+    整段清空的写法每轮要删一百多个文件，2026-11-10 连撞两次沙箱的批量删除保护
+    （一次删除跨过 50 个即被拦下，进程直接退出），结果留下「删了一半、还没写回」的残局。
+    换成按名单删之后，每轮通常只删几个。
+    """
     mod_dir = os.path.join(MOD, "history", "provinces")
     if not os.path.isdir(mod_dir):
         return
+    expected = {p["id"]: "%d - %s.txt" % (p["id"], p["name_en"].replace(" ", "_"))
+                for p in new_parts}
     for f in os.listdir(mod_dir):
         m = re.match(r"(\d+)", f)
-        if m and int(m.group(1)) >= id_start:
+        if not m:
+            continue
+        pid = int(m.group(1))
+        if pid < id_start:
+            continue
+        if expected.get(pid) != f:
             os.remove(os.path.join(mod_dir, f))
 
 
