@@ -187,19 +187,11 @@ if = {
 	add_ruler_personality = naive_personality
 }
 
-1435.1.31 = {
-	heir = {
-		name = "Qiyu" #Jingtai Emperor
-		monarch_name = "Qiyu"
-		dynasty = "Zhu"
-		birth_date = 1428.9.21
-		death_date = 1457.3.14
-		claim = 95
-		adm = 3
-		dip = 3
-		mil = 4
-	}
-}
+# [mod 2026-11-11 00:38] 用户：开局空位，不要继承人。
+# 原版这里把朱祁钰（Qiyu）设为朱祁镇的继承人——史实上 1444 年朱祁镇无子，
+# 朱祁钰是唯一人选，但用户要"开局空位"，让游戏自己生成，
+# 故删除这个 heir 块。后面的 1449.11.23 monarch = Qiyu（景泰即位）、
+# 1457.2.23 monarch = Qizhen（夺门复辟）都保持原样，历史进程不受影响。
 
 1444.11.10 = {
 	change_estate_land_share = {
