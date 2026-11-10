@@ -15,29 +15,11 @@ on_monthly_pulse = {
 # 开局也跑一次 lixue.1：lixue_state 决议的 tooltip 直接打印变量
 # [Root.lixue_rigidity.GetValue]，wiki 明说变量未设置时该命令报错、显示为空。
 # 所以必须在玩家第一次看决议之前把初值写好，不能等第一个年度脉冲。
+#
+# 注意：on_startup 本身就是 effect 上下文（原版里面直接写 emperor = { ... }、if = { ... }），
+# 不要再套一层 effect = { }。2026-11-10 我就是多套了那一层（AI-ERRORS P19 附带）。
 on_startup = {
 	events = {
 		lixue.1
-	}
-
-	# ===== 实验：开局把大明的省份直接设为直属州 =====
-	# [用户 2026-11-10 23:50]「一键生成永远的省份直辖不行吗」
-	#
-	# 依据：eu4.exe 的字符串表里有一组并列的效果名
-	#   concentrate_development / abandon_state / make_state / set_state_edict
-	# 其中 concentrate_development、set_state_edict 都是确实存在的脚本效果，
-	# 所以 make_state 很可能也是效果名（不是只有界面动作）。原版和 56 个工坊 mod
-	# 都没用过它，所以没有任何现成写法可抄，参数形式只能实测。
-	#
-	# 验证方法：进游戏看任意大明省份的面板写「直属州」还是「领土」。
-	# 若报错，看 Documents/Paradox Interactive/Europa Universalis IV/logs/error.log
-	# 里 make_state 那一行，把原文发我，按报错换写法（备选：make_state = this / = area）。
-	effect = {
-		every_country = {
-			limit = { tag = MNG }
-			every_owned_province = {
-				make_state = yes
-			}
-		}
 	}
 }

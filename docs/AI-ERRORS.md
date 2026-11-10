@@ -250,3 +250,44 @@ area 整块重写（只重写真正变了的块），17 个 area 全部落到 3�
   是 `_local/verify_rebuild.py` 的「地形覆盖」检查抓出来的。
 - 参考 mod「天朝日不落」的 `provinces.bmp` 是 6400×2560，我们是 5632×2048。
   省界的锯齿感一半来自分辨率，不是画法问题；这点在交付时要说清，不能拿它当「画得不好」的借口。
+
+---
+
+## P19 覆盖原版 .txt 时加了 BOM，游戏启动直接报错（2026-11-10 23:59）
+
+**现象**：用户进游戏，加载期报错打不开。`error.log` 822 行里 **201 条 Parsing Error**，
+全部指向同一个文件 `common/government_reforms/01_government_reforms_monarchies.txt`，
+外加几十条 `Government reform tag not found: xxx_reform`。
+
+**根因**：上一轮为把天朝 `governing_capacity` 500 改 2000，用
+`open(..., encoding="utf-8-sig")` 读、`encoding="utf-8-sig"` 写。原版这个文件**没有 BOM**，
+而 `utf-8-sig` 写出时会**主动加** 3 字节 BOM（`EF BB BF`）。
+
+该文件第 1 行原本是一个空行，第 2 行是 `monarchy_mechanic = {`。加了 BOM 之后，
+解析器把 BOM 当成一个待赋值的名字，第 2 行的 `=` 就成了多余的 token：
+
+```
+Parsing Error. Unexpected token: =, near line: 2
+Parsing Error. Unexpected token: feudalism_reform, near line: 19
+...
+```
+
+即**第 2 行起整个文件就废了**，201 条报错是它的连锁，后面 6727 行往后的 reform
+定义全被丢掉，所以大量 `reform tag not found` 跟着出现。
+
+**为什么我的验证没抓到**：我上一轮的检查是「`difflib` 逐行 diff，只差第 516 行 1 处」，
+结论是「安全」。但那次 diff 是**把两个文件都 decode 成字符串之后**比的，
+`utf-8-sig` 解码会把 BOM 吃掉——**验证方法本身掩盖了被验证的缺陷**。
+
+**修法**：读原版 `rb` → `decode("utf-8")`（不带 sig）→ 只替换目标那一处 → `encode("utf-8")` 写 `wb`。
+结果：150868 → 150869 字节（只多 1 个字符），开头字节与原版完全一致，无 BOM。
+
+**规则（写下来别再犯）**：
+
+| 文件类型 | BOM |
+|---|---|
+| 原版 `.txt`（common / events / history / map / decisions） | **绝对不能有**。原版绝大多数没有，覆盖时一律按字节改，不要用文本模式读写 |
+| `localisation/*.yml` | **必须有**（`EF BB BF`）。这是 EU4 本地化的格式要求，`tools/eu4_loc.py encode` 就是专门加它的 |
+
+**验证方法上的规则**：比对「我改过的原版文件」和原版时，必须比**字节**（长度、首字节、首个差异偏移），
+不能只比 decode 之后的文本——文本层会把 BOM、换行符、行尾空格这些差异吃掉。
