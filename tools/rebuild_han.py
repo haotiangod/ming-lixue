@@ -670,7 +670,11 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
     mine = {}
     for i in range(1, K + 1):
         mine.setdefault(units[i - 1]["area"], []).append(id_of[i])
-    final.update({k: mine[k] for k in mine})
+    # 沿用的老 area 名（本次只用到 gansu_area）里可能还有非汉地省（707 玉门，哈密属），
+    # 不能整块覆盖，否则那个省会掉出 area。
+    for k, ids in mine.items():
+        keep = [x for x in orig_areas.get(k, []) if x not in han]
+        final[k] = keep + ids
 
     # 空块必须删，否则是「有 area 没省」的脏数据
     # 只删「因为这次重建才变空」的 area。原版本来就有几个空块（netherlands_area 等），
