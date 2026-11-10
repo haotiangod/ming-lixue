@@ -42,7 +42,8 @@ EU4 = r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # LIXUE_MOD_DIR 可把输出改到临时目录，用于「只试算、不入库」的对比。
 MOD = os.environ.get("LIXUE_MOD_DIR") or os.path.join(HERE, "mod")
-PLAN = os.path.join(HERE, "data", "province_plan.json")
+# LIXUE_PLAN 可指向另一份 plan（试算用），默认是仓库里那份。
+PLAN = os.environ.get("LIXUE_PLAN") or os.path.join(HERE, "data", "province_plan.json")
 
 SRC_MAP = os.path.join(EU4, "map")
 SRC_PROV = os.path.join(EU4, "history", "provinces")
@@ -376,6 +377,319 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None, min_pixels=1,
     return result
 
 
+_FIELD_CACHE = {}
+
+
+def terrain_fields():
+    """读原版 heightmap.bmp（高程）与 rivers.bmp（河道），全图只读一次。
+
+    两个文件与 provinces.bmp 同为 5632×2048，坐标直接对齐，不需要缩放。
+    rivers.bmp 的编码：122,122,122 是陆地底色、255,255,255 是海，其余颜色是河道。
+    heightmap 是 8-bit 灰度，全球高程压进 0–255；实测华北平原 97、太行以西 125，
+    落差够用来分辨山地与平地。
+    """
+    if "elev" not in _FIELD_CACHE:
+        h = np.array(Image.open(os.path.join(SRC_MAP, "heightmap.bmp")).convert("L"),
+                     dtype=np.float32)
+        r = np.array(Image.open(os.path.join(SRC_MAP, "rivers.bmp")).convert("RGB"),
+                     dtype=np.uint8)
+        land = (r[:, :, 0] == 122) & (r[:, :, 1] == 122) & (r[:, :, 2] == 122)
+        sea = (r[:, :, 0] == 255) & (r[:, :, 1] == 255) & (r[:, :, 2] == 255)
+        _FIELD_CACHE["elev"] = h
+        _FIELD_CACHE["river"] = ~land & ~sea
+    return _FIELD_CACHE["elev"], _FIELD_CACHE["river"]
+
+
+# 2026-11-10 用八城（顺天/应天/西安/济南/成都/重庆/汉中/兰州）的已知经纬度拟合，
+# 残差 ≤0.4°（≈6 px）。plan 里写经纬度当种子时按这条线换成像素。
+def lonlat_to_px(lon, lat):
+    return ((float(lon) + 173.5307) / 0.062700, (80.6470 - float(lat)) / 0.056072)
+
+
+def _balance_area(lab, caps, cost, local, rounds=80):
+    """把超额块的相接像素成批划给欠额块，直到各块面积接近 caps。
+
+    为什么要它：扩张是「先到先得」，种子落在窄处、角落的那块抢不过邻居，
+    面积会严重偏（实测 4194 永平府 651/41、2164 南宁 565/9/204/280）。
+
+    搬给 under 的像素一定与 under 相邻，所以 under 不会因此碎裂；
+    over 会掉一层外皮，但只掉最外层，主体保得住。
+    每轮搬「差额的一半」，两三轮就收敛，不用逐像素跑上千轮。
+    """
+    k = len(caps)
+    for _ in range(rounds):
+        known = local & (lab >= 0)
+        sizes = np.bincount(lab[known], minlength=k).astype(np.int64)
+        diff = sizes - caps
+        over = int(np.argmax(diff))
+        under = int(np.argmin(diff))
+        if diff[over] <= 0 or diff[under] >= 0:
+            break
+        nbr = ndimage.binary_dilation(lab == under, iterations=1)
+        cand = (lab == over) & nbr
+        if not cand.any():
+            # 两块不相邻：找任意一个与 under 相接的超额块来出地
+            picked = False
+            for o in np.unique(lab[nbr & local]):
+                if o < 0 or o == under or diff[o] <= 0:
+                    continue
+                cand = (lab == o) & nbr
+                if cand.any():
+                    over = int(o)
+                    picked = True
+                    break
+            if not picked:
+                break
+        ys, xs = np.nonzero(cand)
+        need = int(min(diff[over], -diff[under]))
+        take = min(len(ys), max(1, need // 2))
+        if take >= len(ys):
+            lab[ys, xs] = under
+        else:
+            # 优先搬代价最高的：它在代价场上本来就最不像属于 over
+            idx = np.argsort(-cost[ys, xs])[:take]
+            lab[ys[idx], xs[idx]] = under
+    return lab
+
+
+_NEIGH8 = ((1, 0), (-1, 0), (0, 1), (0, -1),
+           (1, 1), (1, -1), (-1, 1), (-1, -1))
+
+
+def _grow_weighted(local, seeds_local, cost, speed, H, W):
+    """多源最短路扩张，每块的边权再除以 speed[i]——speed 越大扩张越快、占得越多。
+
+    与 `_grow_capped` 的区别：这里不设硬上限，所有像素都会被认领。
+    硬上限会留下空洞（吃满 cap 的块已经挡住了路，没吃满的邻块又够不着），
+    空洞随后按最近邻补，反而把面积推得更偏。面积改成事后用 speed 迭代来匹配。
+    """
+    import heapq
+    k = len(seeds_local)
+    lab = np.full((H, W), -1, np.int16)
+    heap = []
+    for i, (sx, sy) in enumerate(seeds_local):
+        x, y = int(round(sx)), int(round(sy))
+        if not (0 <= y < H and 0 <= x < W and local[y, x]):
+            yy, xx = np.nonzero(local)
+            j = int(np.argmin((xx - x) ** 2 + (yy - y) ** 2))
+            y, x = int(yy[j]), int(xx[j])
+        # 3×3 的核 + 核外邻居入堆，等价于从一小片起步而不是单像素，
+        # 避免种子挨太近时弱的那块还没扩张就被围死。
+        core = []
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                ny, nx = y + dy, x + dx
+                if 0 <= ny < H and 0 <= nx < W and local[ny, nx] and lab[ny, nx] == -1:
+                    lab[ny, nx] = i
+                    core.append((ny, nx))
+        if not core:
+            lab[y, x] = i
+            core = [(y, x)]
+        for cy, cx in core:
+            for dy, dx in _NEIGH8:
+                ny, nx = cy + dy, cx + dx
+                if 0 <= ny < H and 0 <= nx < W and local[ny, nx] and lab[ny, nx] == -1:
+                    step = 1.41421356 if (dy and dx) else 1.0
+                    heapq.heappush(heap, (cost[ny, nx] * step / speed[i], i, ny, nx))
+    while heap:
+        c, i, y, x = heapq.heappop(heap)
+        if lab[y, x] != -1:
+            continue
+        lab[y, x] = i
+        si = speed[i]
+        for dy, dx in _NEIGH8:
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < H and 0 <= nx < W and local[ny, nx] and lab[ny, nx] == -1:
+                step = 1.41421356 if (dy and dx) else 1.0
+                heapq.heappush(heap, (c + cost[ny, nx] * step / si, i, ny, nx))
+    return lab
+
+
+def _grow_capped(local, seeds_local, cost, caps, H, W):
+    """带面积额度的最短路扩张：每块最多吃 caps[i] 个像素，按累计代价最小优先。
+
+    为什么用额度而不是调权重：调权重靠 1/w 改扩散速度，二维下面积对权重并不线性，
+    实测反复迭代也不收敛（1838 曾出现 740/32/42 这种一边倒）。额度是硬约束，
+    份额写多少就是多少，且先到先得保证每块都连通、都非空。
+
+    代价场里山与河被抬高，于是大家都绕开它们，**在抬高处相遇**——
+    分界线因此贴着山脚、沿着河走，而不是一把尺子推过去的一条波浪。
+    """
+    import heapq
+    k = len(seeds_local)
+    lab = np.full((H, W), -1, np.int16)
+    cnt = [0] * k
+    heap = []
+    for i, (sx, sy) in enumerate(seeds_local):
+        x, y = int(round(sx)), int(round(sy))
+        if not (0 <= y < H and 0 <= x < W and local[y, x]):
+            yy, xx = np.nonzero(local)
+            j = int(np.argmin((xx - x) ** 2 + (yy - y) ** 2))
+            y, x = int(yy[j]), int(xx[j])
+        # 先占一个 3×3 的核，再把核的未占邻居压进堆当扩张起点。
+        # 只给单像素种子时，种子挨得近的那块可能在第二次扩张前就被邻居围死
+        # （面积停在 1，随后被 rebalance 当碎块并掉，块数就少一块）。
+        core = []
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                ny, nx = y + dy, x + dx
+                if 0 <= ny < H and 0 <= nx < W and local[ny, nx] and lab[ny, nx] == -1:
+                    lab[ny, nx] = i
+                    cnt[i] += 1
+                    core.append((ny, nx))
+        if not core:                      # 两个种子几乎重合，核被先来的占满
+            lab[y, x] = i
+            cnt[i] += 1
+            core = [(y, x)]
+        for cy, cx in core:
+            for dy, dx in _NEIGH8:
+                ny, nx = cy + dy, cx + dx
+                if 0 <= ny < H and 0 <= nx < W and local[ny, nx] and lab[ny, nx] == -1:
+                    step = 1.41421356 if (dy and dx) else 1.0
+                    heapq.heappush(heap, (cost[ny, nx] * step, i, ny, nx))
+    while heap:
+        c, i, y, x = heapq.heappop(heap)
+        if lab[y, x] != -1 or cnt[i] >= caps[i]:
+            continue
+        lab[y, x] = i
+        cnt[i] += 1
+        for dy, dx in _NEIGH8:
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < H and 0 <= nx < W and local[ny, nx] and lab[ny, nx] == -1:
+                # 对角步长按 √2 计。只用 4 邻域时最短路天然贴着网格轴走，
+                # 边界会出现成排的水平/垂直段——那正是用户说的「线条太直」。
+                step = 1.41421356 if (dy and dx) else 1.0
+                heapq.heappush(heap, (c + cost[ny, nx] * step, i, ny, nx))
+    return lab
+
+
+def _multiscale_noise(shape, rng, layers):
+    """三层不同波长的平滑噪声叠加，模拟自相似的边界。
+
+    单一波长加出来只有一种摆动频率，放大看像被尺子推过的波浪；真实边界是大湾套小湾。
+    每层先归一化到标准差 1 再乘权重，保证各层贡献可控。
+    """
+    out = np.zeros(shape, dtype=np.float64)
+    for sigma, weight in layers:
+        f = rng.normal(0.0, 1.0, shape).astype(np.float64)
+        f = ndimage.gaussian_filter(f, sigma=max(0.8, float(sigma)), mode="nearest")
+        sd = f.std()
+        if sd > 1e-9:
+            f = f / sd
+        out += float(weight) * f
+    return out
+
+
+def split_terrain(mask, k, rng, axis=None, cuts_at=None, seeds=None, weights=None,
+                  elev_w=6.0, river_w=1.6, noise_w=1.4, min_pixels=1):
+    """按地形分区：界线沿山脚、沿河谷走，而不是沿一条直/波浪切线走。
+
+    为什么要它：`split_mask` 的界线是「每个纵列一个阈值」的函数图像 y=f(x)，
+    画不出半岛、凹湾这类二维形状。用户 2026-11-10 20:0x 指出，参考 mod 与历史
+    府界都是「随山川形便」，问怎么做到。
+
+    做法分两步：
+    1. 用 `split_mask(wobble=0)` 取一份**直线参考分段**，每段质心当种子。
+       这样块序、份额、大致方位都沿用 plan 里已经定好的东西，地名不会错位——
+       这是安全的关键：不重排，只换边界形状。
+       plan 里显式给了 seeds（经纬度或像素）时跳过这一步，直接用给的。
+    2. 在这些种子上做带额度的最短路扩张。代价场里山与河被抬高，各块绕开它们，
+       在抬高处相遇，于是分界贴着山脚与河道。
+
+    高程基准是**按块自适应**的（取 mask 内 25 分位当平地基准），因为平原 97、
+    云贵高原 120+，用全局常数会让高原整片变成「山」，块被压成条。
+    """
+    ys, xs = np.nonzero(mask)
+    y0, y1 = int(ys.min()), int(ys.max())
+    x0, x1 = int(xs.min()), int(xs.max())
+    H, W = y1 - y0 + 1, x1 - x0 + 1
+    local = mask[y0:y1 + 1, x0:x1 + 1]
+
+    # 主随机流只取一个整数，内部全从这个种子派生。
+    # 这样改本条的参数（幅度、层数）不会连带挪动后面其它省的随机流——
+    # 2026-11-10 已经因为共用一条流踩过两次「前面加一条、后面少切一块」。
+    sub = int(rng.integers(0, 2 ** 31 - 1))
+
+    # 1) 种子
+    if seeds:
+        pts = []
+        for s in seeds:
+            if isinstance(s, dict):
+                if "px" in s:
+                    px, py = s["px"]
+                else:
+                    px, py = lonlat_to_px(s["lon"], s["lat"])
+            else:
+                px, py = s[0], s[1]
+                if abs(px) <= 180 and abs(py) <= 90:      # 像经纬度就按经纬度换
+                    px, py = lonlat_to_px(px, py)
+            pts.append((float(px) - x0, float(py) - y0))
+        if len(pts) != k:
+            raise SystemExit("seeds 数 %d 与块数 %d 不一致" % (len(pts), k))
+    else:
+        ref = split_mask(mask, k, np.random.default_rng(sub),
+                         wobble=0.0, axis=axis, cuts_at=cuts_at,
+                         min_pixels=min_pixels, harmonics=1)
+        pts = []
+        for p in ref:
+            px, py = part_centroid(p)     # part_centroid 返回 (x, y)
+            pts.append((px - x0, py - y0))
+        if len(pts) != k:                                  # 参考分段没切够，退回绝对切法
+            pts = [((i + 0.5) * W / k, H / 2) for i in range(k)]
+
+    # 2) 代价场
+    elev, river = terrain_fields()
+    e = elev[y0:y1 + 1, x0:x1 + 1].astype(np.float32)
+    rv = river[y0:y1 + 1, x0:x1 + 1]
+    lo = float(np.percentile(e[local], 25)) if local.any() else 0.0
+    span = max(6.0, float(np.percentile(e[local], 90) - lo))
+    z = np.clip((e - lo) / span, 0.0, 3.0)
+    cost = 1.0 + float(elev_w) * z * z
+    if river_w:
+        # 河流两侧各留 1 px 缓冲区：只标河道本身时，分界线会紧贴某一岸，
+        # 看起来像「河只归一家」；加缓冲后两侧都贵，界线更可能落在河心上。
+        halo = ndimage.binary_dilation(rv, iterations=1)
+        cost = cost + float(river_w) * rv + 0.5 * float(river_w) * (halo & ~rv)
+    cost = cost.astype(np.float64)
+
+    # 噪声项：地形只决定「界线大致贴哪里」，真正让界线不规则的是这一项。
+    # 2026-11-10 实测：只有地形时，均匀平原上的生长等于欧氏 Voronoi，
+    # 界线是等距双曲线，比原来的波浪切线**更平滑**（周长比 1.28→1.58 只在扁块成立，
+    # 692 怀庆反而 1.21→1.06）。加噪声后才有自相似的曲折。
+    if noise_w:
+        span_px = max(H, W)
+        # 尺度必须和块同量级才看得见。2026-11-10 第一版取 块宽/9（约 6 px），
+        # 边界只是微微抖，周长比几乎不动；改成 宽/4 起才有「大湾套小湾」。
+        layers = [(max(2.5, span_px / 4.0), 0.55),
+                  (max(1.6, span_px / 10.0), 0.30),
+                  (max(1.0, span_px / 25.0), 0.15)]
+        cost = cost + float(noise_w) * np.clip(
+            _multiscale_noise((H, W), np.random.default_rng(sub + 1), layers), -2.5, 2.5)
+
+    # 3) 扩张与面积匹配
+    #    扩张不设上限（设了会留空洞：吃满的块已经挡住路，没吃满的邻块又够不着），
+    #    面积改用「成批划界」校正，见 _balance_area。
+    total = int(local.sum())
+    w = np.array([max(1e-6, float(t)) for t in (weights or [1.0] * k)], dtype=float)
+    w = w / w.sum()
+    caps = np.maximum(1, np.round(w * total).astype(int))
+    caps[int(np.argmax(w))] += total - int(caps.sum())
+    lab = _grow_weighted(local, pts, cost, np.ones(k), H, W)
+    lab = _balance_area(lab, caps, cost, local)
+
+    if (lab < 0).any():                     # 万一有够不着的像素（洞），按最近邻归位
+        idx = ndimage.distance_transform_edt(lab < 0, return_distances=False,
+                                             return_indices=True)
+        lab = lab[tuple(idx)]
+
+    out = []
+    for i in range(k):
+        m = np.zeros_like(mask)
+        m[y0:y1 + 1, x0:x1 + 1] = (lab == i) & local
+        out.append(m)
+    return fix_connectivity(out, mask)
+
+
 def fix_connectivity(parts, whole):
     """保证每块连通。
 
@@ -624,13 +938,28 @@ def main():
 
         parts_spec = entry["parts"]
         k = len(parts_spec)
-        # wobble 可逐条覆盖：窄省切多块时，默认 6 px 的摆动会让边界越过省界，
-        # 连通性修复把两块并回一块，结果少切出一块（2164 南宁、683 南昌都撞过）。
-        # 设小或设 0 就退化成直切线。默认值仍是 6.0，不影响没写这一项的条目。
-        pieces = split_mask(mask, k, rng, wobble=float(entry.get("wobble", 6.0)),
-                            axis=entry.get("axis"), cuts_at=entry.get("cuts"),
-                            min_pixels=int(plan.get("min_pixels", 90)),
-                            harmonics=int(entry.get("harmonics", plan.get("harmonics", 1))))
+        shares = [float(parts_spec[i].get("share", 1.0)) for i in range(k)]
+        # mode = "terrain" 走「按地形分区」：界线沿山脚、沿河，而不是沿切线。
+        # 不写这一项就仍是原来的切分，行为与之前逐像素相同。
+        if entry.get("mode") == "terrain":
+            # 用「源省 id」派生的独立种子，不用主随机流：
+            # 地形分区内部要做参考分段 + 噪声，消耗的随机数随块数/形状变化，
+            # 挂在主随机流上会让前后条目互相牵连。按 id 派生则每条可单独复现。
+            trng = np.random.default_rng(20260901 + src)
+            pieces = split_terrain(mask, k, trng, axis=entry.get("axis"),
+                                   cuts_at=entry.get("cuts"), seeds=entry.get("seeds"),
+                                   weights=shares,
+                                   elev_w=float(entry.get("elev_w", 6.0)),
+                                   river_w=float(entry.get("river_w", 1.6)),
+                                   min_pixels=int(plan.get("min_pixels", 90)))
+        else:
+            # wobble 可逐条覆盖：窄省切多块时，默认 6 px 的摆动会让边界越过省界，
+            # 连通性修复把两块并回一块，结果少切出一块（2164 南宁、683 南昌都撞过）。
+            # 设小或设 0 就退化成直切线。默认值仍是 6.0，不影响没写这一项的条目。
+            pieces = split_mask(mask, k, rng, wobble=float(entry.get("wobble", 6.0)),
+                                axis=entry.get("axis"), cuts_at=entry.get("cuts"),
+                                min_pixels=int(plan.get("min_pixels", 90)),
+                                harmonics=int(entry.get("harmonics", plan.get("harmonics", 1))))
         pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
         if len(pieces) != k:
             print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))
@@ -638,8 +967,8 @@ def main():
         # plan 里 names 的顺序必须与之一致。
 
         src_dev = source_dev(src)
-        shares = [float((parts_spec[i] if i < len(parts_spec) else parts_spec[-1]).get("share", 1.0))
-                  for i in range(len(pieces))]
+        if len(pieces) != k:      # 少切出块时截断/补齐份额，别让 dev 分配错位
+            shares = [shares[i] if i < len(shares) else shares[-1] for i in range(len(pieces))]
         devs = distribute_dev(src_dev, shares)
 
         for idx, pmask in enumerate(pieces):
