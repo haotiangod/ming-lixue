@@ -222,3 +222,102 @@ lixue_tick_fuse = {
 		}
 	}
 }
+
+# ===========================================================================
+# 2026-11-11 01:51 新增：意识形态容量上下限 + 虔诚涨落（供月度事件调用）
+#
+# 用户原话：「现在看看能不能加意识形态两个容量 max 和 min，必须做任务才能增加去两端，
+# 否则永久不推荐增加。」
+#
+# 做法：默认容量 ±40，靠任务/决议调 lixue_widen_yishi 一级一级放宽到 ±60 / ±80 / ±100。
+#   引擎没有 clamp_variable，也没有「变量和变量比大小」的写法（原版 0 例，exe 里也没有
+#   clamp_variable 这个令牌），所以用 flag 分档 + 固定数字夹。
+#   显示用的数值放在 lixue_yishi_cap（40/60/80/100），只给 tooltip 读。
+# ===========================================================================
+
+lixue_yishi_cap_init = {
+	if = {
+		limit = { NOT = { has_country_flag = lixue_yishi_cap_inited } }
+		set_variable = { which = lixue_yishi_cap value = 40 }
+		set_country_flag = lixue_yishi_cap_inited
+	}
+}
+
+# 放宽一级：40 -> 60 -> 80 -> 100。任务完成时调一次即可。
+lixue_widen_yishi = {
+	lixue_yishi_cap_init = yes
+	if = {
+		limit = { NOT = { has_country_flag = lixue_yishi_cap2 } }
+		set_country_flag = lixue_yishi_cap2
+		set_variable = { which = lixue_yishi_cap value = 60 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = lixue_yishi_cap3 } }
+		set_country_flag = lixue_yishi_cap3
+		set_variable = { which = lixue_yishi_cap value = 80 }
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = lixue_yishi_cap4 } }
+		set_country_flag = lixue_yishi_cap4
+		set_variable = { which = lixue_yishi_cap value = 100 }
+	}
+}
+
+# 把 lixue_yishi 夹在容量内。容量变大时不用另做处理：每月再夹一次就会自然放开。
+lixue_clamp_yishi = {
+	if = {
+		limit = { has_country_flag = lixue_yishi_cap4 }
+		if = { limit = { check_variable = { which = lixue_yishi value = 100 } } set_variable = { which = lixue_yishi value = 100 } }
+		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -100 } } } set_variable = { which = lixue_yishi value = -100 } }
+	}
+	else_if = {
+		limit = { has_country_flag = lixue_yishi_cap3 }
+		if = { limit = { check_variable = { which = lixue_yishi value = 80 } } set_variable = { which = lixue_yishi value = 80 } }
+		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -80 } } } set_variable = { which = lixue_yishi value = -80 } }
+	}
+	else_if = {
+		limit = { has_country_flag = lixue_yishi_cap2 }
+		if = { limit = { check_variable = { which = lixue_yishi value = 60 } } set_variable = { which = lixue_yishi value = 60 } }
+		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } } set_variable = { which = lixue_yishi value = -60 } }
+	}
+	else = {
+		if = { limit = { check_variable = { which = lixue_yishi value = 40 } } set_variable = { which = lixue_yishi value = 40 } }
+		if = { limit = { NOT = { check_variable = { which = lixue_yishi value = -40 } } } set_variable = { which = lixue_yishi value = -40 } }
+	}
+}
+
+# 虔诚按月涨落一次（原来写在 lixue.1 里，一年才跑一次）。
+# 档位按 lixue_yishi，满档 ±3/月。中庸（lixue_jing_bupian）调两次 = 翻倍，见 lixue.62。
+lixue_drift_qiancheng = {
+	if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+		change_variable = { which = lixue_qiancheng value = -3 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+		change_variable = { which = lixue_qiancheng value = -2 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 0 } } }
+		change_variable = { which = lixue_qiancheng value = -1 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
+		change_variable = { which = lixue_qiancheng value = 1 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+		change_variable = { which = lixue_qiancheng value = 2 }
+	}
+	else = {
+		change_variable = { which = lixue_qiancheng value = 3 }
+	}
+	if = {
+		limit = { check_variable = { which = lixue_qiancheng value = 100 } }
+		set_variable = { which = lixue_qiancheng value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = lixue_qiancheng value = -100 } } }
+		set_variable = { which = lixue_qiancheng value = -100 }
+	}
+}

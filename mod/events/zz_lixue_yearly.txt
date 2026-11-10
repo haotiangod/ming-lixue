@@ -45,6 +45,11 @@ country_event = {
 			set_country_flag = lixue_yishi_init
 		}
 
+		# --- 初始化意识形态容量（用户 2026-11-11 01:51：默认 ±40，任务放宽）---
+		# 放在这里是为了开局第一次看「改革呼声」时 tooltip 就有数，
+		# 不用等第一个月脉冲（未设变量时 [Root.lixue_yishi_cap.GetValue] 会显示异常）。
+		lixue_yishi_cap_init = yes
+
 		# --- 初始化虔诚（用户 2026-11-11 00:51：虔诚改为自定义变量）---
 		if = {
 			limit = { NOT = { has_country_flag = lixue_qiancheng_init } }
@@ -81,32 +86,9 @@ country_event = {
 			set_variable = { which = lixue_rigidity value = 120 }
 		}
 
-		# --- 意识形态漂移：遵春秋者逐年向华夷大防（用户 20:18）---
-		# 加的是意识形态值，不是虔诚。虔诚是行动层，只由融合/转教扣。
-		if = {
-			limit = {
-				has_personal_deity = lixue_jing_chunqiu
-			}
-			log = "LIXUE school_chunqiu MATCHED, yishi will +2"
-			change_variable = { which = lixue_yishi value = 2 }
-		}
-		# [临时诊断 2026-11-11] 没匹配上时也留一行，用来区分「事件没跑」和「学派条件不成立」。
-		if = {
-			limit = {
-				NOT = { has_personal_deity = lixue_jing_chunqiu }
-			}
-			log = "LIXUE school_chunqiu NOT matched (no +2)"
-		}
-
-		# 上下限 -100..100
-		if = {
-			limit = { check_variable = { which = lixue_yishi value = 100 } }
-			set_variable = { which = lixue_yishi value = 100 }
-		}
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -100 } } }
-			set_variable = { which = lixue_yishi value = -100 }
-		}
+		# --- 意识形态漂移已移到月度事件（用户 2026-11-11 01:51：春秋「意识形态每月 +1」）---
+		# 年度事件只负责僵化 / 融合倒计时 / 格物计数，不再碰 lixue_yishi。
+		# 月度：events/zz_lixue_qiancheng.txt 的 lixue.62（每月 +1，并夹在容量上下限内）。
 
 		lixue_update_huayi = yes
 

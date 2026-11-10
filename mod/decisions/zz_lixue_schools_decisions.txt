@@ -8,6 +8,7 @@ country_decisions = {
 		effect = {
 			custom_tooltip = lixue_state_value
 			custom_tooltip = lixue_state_yishi
+			custom_tooltip = lixue_state_yishi_cap
 			custom_tooltip = lixue_state_qiancheng
 			# [用户 2026-11-11 01:02]「目前没提示四书重要性……四书应该是理学基本效果」
 			# 四书不是六经里的一项，而是理学本身的基本功，所以做成一条常驻说明。
@@ -91,9 +92,10 @@ country_decisions = {
 			}
 		}
 		effect = {
-			# 用户 2026-11-11 00:51：「失去 25 虔诚」。成本扣在这里（点决议时即扣），
-			# 事件 lixue.4 里不再扣，选项放弃也不会白扣第二次。
-			change_variable = { which = lixue_qiancheng value = -25 }
+			# [用户 2026-11-11 01:51] 更正：「-75 虔诚用决议是 +50 虔诚，+75 虔诚用决议是 -50 虔诚」。
+			# 即两端各有一张卡：低端（夷夏归一，融合）花 +50 把虔诚拉回中间，
+			# 高端（华夷大防，转教）花 -50。上一版写 -25，按这次口径改成 -50。
+			change_variable = { which = lixue_qiancheng value = -50 }
 			country_event = { id = lixue.4 days = 0 }
 		}
 		ai_will_do = { factor = 0 }

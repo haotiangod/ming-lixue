@@ -13,22 +13,35 @@
 # → 本次正式启用：给 confucianism / xinxue / jingxue 三个宗教块加 personal_deity = yes，
 #   本文件从「死文件」变成生效（之前三个宗教块都没有 personal_deity，所以它一直被忽略）。
 #
-# 数值：全部沿用原来 religious_schools 里的六条（不新增、不改平衡），换机制不顺手改数值。
+# [用户 2026-11-11 01:51] 重定六条 buff（原话摘要）：
+#   春秋：省份花费 -5%，意识形态每月 +1
+#   诗　：外交声誉 +1，外交吞并 -5%
+#   书　：生产 / 税收效率 +10%
+#   易　：稳定花费 -10%，雇用顾问 -10%
+#   中庸：理念花费 -5%，虔诚所得翻倍
+#   礼　：全国叛乱 -2
+#   「诗和礼不动意识形态和虔诚（中性）」——按这句执行，所以礼只留叛乱，不带意识形态。
+#   （那一条与前面草稿里「礼：意识形态每年 -1」冲突，以最后这句为准，见汇报。）
 #
 # sprite = 12..17，对应 gfx/interface/lixue_deities_strip.tga 的第 13–18 格
 #   （前 12 格是从原版 hindu_deities_strip.dds 搬过来的，所以印度教/诺斯的主神图不变）。
 #   图标是楷体的六个字：春 / 易 / 书 / 诗 / 礼 / 中。
 #
-# effect 只做一件事：记下「本朝所尊」，供换皇帝后自动恢复
+# 两处「不是修正、是脚本」的效果用 custom_tooltip 说明：
+#   春秋：意识形态每月 +1（在 events/zz_lixue_qiancheng.txt 的月度事件里执行）
+#   中庸：虔诚涨落翻倍（同上）
+#
+# effect 记下「本朝所尊」，供换皇帝后自动恢复
 #   （主神选择在引擎里随君主更替清空，见 common/on_actions/zz_lixue_on_actions.txt 的 on_new_monarch）。
 
 lixue_jing_chunqiu = {
 	sprite = 12
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	diplomatic_reputation = 1.0
+	province_warscore_cost = -0.05
 
 	effect = {
+		custom_tooltip = lixue_jing_chunqiu_tt
 		set_country_flag = lixue_jing_chunqiu_flag
 		clr_country_flag = lixue_jing_bupian_flag
 		clr_country_flag = lixue_jing_yi_flag
@@ -47,10 +60,10 @@ lixue_jing_bupian = {
 	sprite = 17
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	legitimacy = 0.5
-	idea_cost = -0.02
+	idea_cost = -0.05
 
 	effect = {
+		custom_tooltip = lixue_jing_bupian_tt
 		set_country_flag = lixue_jing_bupian_flag
 		clr_country_flag = lixue_jing_chunqiu_flag
 		clr_country_flag = lixue_jing_yi_flag
@@ -69,7 +82,8 @@ lixue_jing_yi = {
 	sprite = 13
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	stability_cost_modifier = -0.05
+	stability_cost_modifier = -0.1
+	advisor_cost = -0.1
 
 	effect = {
 		set_country_flag = lixue_jing_yi_flag
@@ -90,7 +104,8 @@ lixue_jing_shu = {
 	sprite = 14
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	governing_capacity = 50
+	production_efficiency = 0.1
+	global_tax_modifier = 0.1
 
 	effect = {
 		set_country_flag = lixue_jing_shu_flag
@@ -111,7 +126,8 @@ lixue_jing_shi = {
 	sprite = 15
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	prestige = 0.5
+	diplomatic_reputation = 1.0
+	diplomatic_annexation_cost = -0.05
 
 	effect = {
 		set_country_flag = lixue_jing_shi_flag
@@ -132,7 +148,7 @@ lixue_jing_li = {
 	sprite = 16
 	potential = { religion_group = lixue_group }
 	trigger = { }
-	legitimacy = 1.0
+	global_unrest = -2
 
 	effect = {
 		set_country_flag = lixue_jing_li_flag

@@ -159,13 +159,14 @@
  lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T 33 t^0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20‡T¦^ 50%0T†Ú‹ +3/g0"
  lixue.41.a:0 "åwS†N"
  lixue_convert_now_title:0 "(uYØS7Y"
- lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0T†Ú‹‰˜(W +75 åNNÿLˆKNwT†Ú‹ŒNAS”NÿlAS*N¥cäXwýN0"
+ lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0T†Ú‹‰˜(W +75 åNNÿLˆKNwT†Ú‹”NASÿlAS*N¥cäXwýN0"
 
  # ---------- ideology layer ----------
  lixue.50.t:0 "TAmâeb"
  lixue.50.d:0 ",ggNKNøvYâeENÿvQYenTŽNtfRÿNY:NV0"
  lixue.50.a:0 "u„U"
- lixue_state_yishi:0 ",ggaÆ‹bV`ÿ[Root.lixue_yishi.GetValue]ÿ100 7YYRVNÿ+100 NS7Y'Y2–	ÿ"
+ lixue_state_yishi:0 ",ggaÆ‹bV`ÿ[Root.lixue_yishi.GetValue]ÿT=f7YYRVNÿckT=fNS7Y'Y2–	ÿ"
+ lixue_state_yishi_cap:0 "aÆ‹bV`¹RÏ‘ÿ±[Root.lixue_yishi_cap.GetValue]00RÙ*Npe1SjPOOÿ‰`—ŒRbûN¡RMbýwçuíuŽV2Nïzp0"
  lixue_state_sishu:0 "ÛVfNÿ0'YfR00-N¸^00º‹í‹00mRPR0	ÿ:N,ggÖSëX„vúW,gÏuxQÿvQHeòT¡‹eQtfR,g«ŽÿmQÏuRébN:NNÏuÿqVÍTNS7YOPT0"
  lixue_state_qiancheng:0 "T†Ú‹ÿ[Root.lixue_qiancheng.GetValue]ÿ100 ~ +100ÿêS1uaÆ‹bV`Ïkg¨mK„ÿ0R +75 ïS(u0(uYØS7Y0	ÿ"
 
@@ -198,3 +199,7 @@
  # ---------- event lixue.62ÿÏkg·T†Ú‹Fd¨Rÿhidden	ÿ----------
  lixue.62.t:0 "T†Ú‹"
  lixue.62.d:0 "gòTôfÿgÎ‘TÌw–ÏufRNbSwûy0"
+
+ # ---------- mQÏufRô‹ÿ2NagN=fîOck„vHeœgÿ‰(u tooltip ô‹f ----------
+ lixue_jing_chunqiu_tt:0 "ÏkgaÆ‹bV` +1ÿgNS7Y'Y2–¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
+ lixue_jing_bupian_tt:0 "T†Ú‹„vg¨mK„ûP0"
