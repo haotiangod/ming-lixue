@@ -822,10 +822,15 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
     pos = open(os.path.join(SRC_MAP, "positions.txt"), encoding="utf-8-sig",
                errors="ignore").read()
     miss = 0
+    # positions.txt 的 Y 轴与 provinces.bmp 相反：y_pos = 地图高 - y_像素。
+    # 2026-11-11 用户报「兵种漂到海上」就是这里直接写了像素 y，整体垂直翻了一圈
+    # （顺天府 725 被当成 1323，落到北纬 13° 的南海）。原版可验证：
+    # 1816 是 1319、1821 是 1180、684 是 1151，与「2048 - 像素 y」逐一吻合。
+    MAP_H = float(arr.shape[0])
     for i in range(1, K + 1):
         m = lab == i
         ys, xs = np.nonzero(m)
-        cx, cy = float(xs.mean()), float(ys.mean())
+        cx, cy = float(xs.mean()), MAP_H - float(ys.mean())
         pos, ok = set_position(pos, id_of[i], cx, cy)
         if not ok:
             miss += 1
