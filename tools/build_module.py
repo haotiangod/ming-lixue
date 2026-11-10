@@ -94,17 +94,12 @@ def _same_bytes(a, b):
 
 def cmd_check(modules):
     bad = 0
-    pending = 0
     for name, mod in modules.items():
         for f in mod["files"]:
             s, m = src_path(name, f), mod_path(f)
             if not os.path.exists(s):
-                if os.path.exists(m):
-                    # 模块还没搬到 src/，是「待迁移」不是错误
-                    pending += 1
-                else:
-                    print(f"!! 两边都没有: {f}")
-                    bad += 1
+                print(f"缺少源码: src/{name}/{f}")
+                bad += 1
                 continue
             if not os.path.exists(m):
                 print(f"缺少产物: mod/{f}（跑 --module={name}）")
@@ -113,10 +108,8 @@ def cmd_check(modules):
             if not _same_bytes(s, m):
                 print(f"不一致: {f}（跑 --module={name}）")
                 bad += 1
-    if pending:
-        print(f"另有 {pending} 个文件仍只在 mod/，所属模块尚未迁移到 src/（正常，尚未搬）")
     if bad == 0:
-        print("已迁移的模块全部一致。")
+        print("全部一致。")
         return 0
     print(f"\n{bad} 处需要处理。")
     return 1

@@ -12,30 +12,46 @@ _local/
 mod/map/
 
 # ===========================================================================
-# 模块产物（2026-11-11 起）
+# 模块产物（2026-11-11 起，5 个模块全部迁移完成）
 #
-# 源码在 src/<模块>/，见 data/modules.json 与 tools/build_module.py。
-# 下面这些路径是构建产物，**不要手改**——改了会被下次 build 覆盖，
-# 而且因为被 ignore，git status 也看不到你的改动。
-# 改法：改 src/religion/... 对应文件，然后
-#       python tools/build_module.py --module=religion
+# 源码在 src/<模块>/，清单见 data/modules.json（共 30 个文件）。
+# 下面是构建产物，**不要手改**：改了 git 看不到，下次 build 还会覆盖。
 #
-# 地图同理：源码 tools/rebuild_han.py + data/*.json，产物 mod/map 与 mod/history。
+#   python tools/build_module.py --module=religion   # 单模块同步
+#   python tools/build_module.py --all               # 全部同步
+#   python tools/build_module.py --check             # 逐字节比对
+#
+# 新增手写文件时：先加进 data/modules.json，再把对应 mod/ 路径加到下面。
+# map / history / localisation 同理：源码分别是 tools/rebuild_han.py、
+# _local/*_plain.yml，产物是 mod/map、mod/history、mod/localisation。
 # ===========================================================================
-mod/common/religions/
-mod/common/personal_deities/
-mod/common/static_modifiers/
-mod/common/religious_conversions/
-mod/common/disasters/
-mod/common/scripted_effects/
-mod/gfx/interface/
+mod/common/ages/00_default.txt
+mod/common/defines/zz_lixue_defines.lua
+mod/common/disasters/zz_lixue_disasters.txt
+mod/common/event_modifiers/zz_lixue_balance.txt
 mod/common/event_modifiers/zz_lixue_guoshi.txt
 mod/common/event_modifiers/zz_lixue_jing.txt
 mod/common/event_modifiers/zz_lixue_jing_upgrades.txt
 mod/common/event_modifiers/zz_lixue_paths.txt
+mod/common/government_reforms/01_government_reforms_monarchies.txt
+mod/common/on_actions/zz_lixue_exp_fullstate.txt
 mod/common/on_actions/zz_lixue_on_actions.txt
-mod/events/zz_lixue_qiancheng.txt
-mod/events/zz_lixue_yearly.txt
+mod/common/personal_deities/zz_lixue_jing.txt
+mod/common/religions/00_religion.txt
+mod/common/religious_conversions/zz_lixue_conversions.txt
+mod/common/scripted_effects/zz_lixue_effects.txt
+mod/common/static_modifiers/zzz_lixue_static_modifiers.txt
+mod/common/tradenodes/00_tradenodes.txt
+mod/decisions/zz_lixue_balance_decisions.txt
 mod/decisions/zz_lixue_schools_decisions.txt
+mod/events/zz_lixue_heir.txt
+mod/events/zz_lixue_qiancheng.txt
+mod/events/zz_lixue_test.txt
+mod/events/zz_lixue_yearly.txt
+mod/gfx/interface/lixue_deities_strip.tga
 mod/interface/countryreligionview.gui
+mod/interface/countryview.gfx
+mod/interface/ledger.gfx
 mod/interface/zz_lixue_religion.gfx
+mod/missions/Chinese_Missions.txt
+mod/missions/DOM_Chinese_Missions.txt

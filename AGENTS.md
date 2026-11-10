@@ -215,10 +215,14 @@ EU4 是扩张游戏，150 年统一世界很常见，高手 100 年；玩家的�
 ## 7 目录与命名
 
 ```
-src/                        # 源码树（2026-11-11 起）。路径与 mod/ 恒等映射：
-  religion/                 #   src/religion/events/x.txt → mod/events/x.txt
-    common/ events/ decisions/ interface/ gfx/
-mod/                        # 产物 + 尚未迁移的源码；游戏直接读这里（.mod 的 path 指向它）
+src/                        # 源码树（2026-11-11 起，5 个模块全部迁入，共 30 文件）
+  religion/                 #   17 文件：三派、六学说、华夷五档、虔诚、融合、灾难
+  missions/                 #    2 文件：任务树（现为空树，待重写）
+  state/                    #    6 文件：容量、时代、贸易节点、defines、国家面板
+  court/                    #    4 文件：继承人、自治度平衡、测试事件
+  experiment/               #    1 文件：make_state 试验
+                            #   路径恒等映射：src/<模块>/<相对路径> → mod/<相对路径>
+mod/                        # 构建产物；游戏直接读这里（.mod 的 path 指向它）
   descriptor.mod            # 唯一描述文件；install.sh 用它 + 一行 path 生成启动器读的 .mod
   common/
     ages/                   # 时代 can_start
@@ -226,8 +230,8 @@ mod/                        # 产物 + 尚未迁移的源码；游戏直接读�
     disasters/              # 灾难
     event_modifiers/        # 永久修正，一档一个
     on_actions/             # 只挂原版预留的空槽
-    personal_deities/       # 六学说主神（产物，源码 src/religion/）
-    religions/              # 整份覆盖（产物，源码 src/religion/）
+    personal_deities/       # 六学说主神（源码 src/religion/）
+    religions/              # 整份覆盖（源码 src/religion/）
     scripted_effects/       # 所有状态切换都走这里
     static_modifiers/       # 覆盖原版同名修正
   decisions/                # 玩家可见的按钮
@@ -272,23 +276,28 @@ experiments/                # 试过但没采用的路，先看 log.md
 **前缀统一 `lixue_`**，不许出现 `ming_`、`neo_`、`conf_` 之类变体。
 文件名一律 `zz_` 开头：Paradox 按文件名字典序合并，`zz_` 保证排在其他 mod 之后。
 
-### 7.1 源码与产物（2026-11-11 起，宗教模块已执行）
+### 7.1 源码与产物（2026-11-11 起，5 个模块全部执行）
 
-EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/`、`missions/` …），没法按功能分目录。
-所以沿用地图那一套：**源码进 `src/`，`mod/` 是产物**。
+EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/`、`missions/` …），
+没法按功能分目录。所以沿用地图那一套：**源码进 `src/`，`mod/` 是产物**。
 
 | 模块 | 源码 | 产物 |
 |---|---|---|
-| 宗教 | `src/religion/**`（17 个文件） | `mod/**` 同路径，已 gitignore |
+| 宗教 / 任务 / 国家 / 宫廷 / 实验 | `src/<模块>/**`（30 文件） | `mod/**` 同路径，已 gitignore |
 | 地图 | `tools/rebuild_han.py` + `data/*.json` | `mod/map`、`mod/history` |
 | 本地化 | `_local/*_plain.yml` | `mod/localisation`（`tools/eu4_loc.py` 编码后） |
-| 任务/国家/宫廷 | 仍在 `mod/`（未迁） | — |
 
-**改宗教一律改 `src/religion/…`，然后 `python tools/build_module.py --module=religion`。**
-不要手改 `mod/` 下那 17 个路径：它们被 `.gitignore` 挡住，改了 git 看不到，下次 build 还会覆盖。
+**改代码一律改 `src/<模块>/…`，然后 `python tools/build_module.py --all`。**
+不要手改 `mod/` 下这 30 个路径：它们被 `.gitignore` 挡住，改了 git 看不到，
+下次 build 还会覆盖。`mod/descriptor.mod` 不迁移，仍是手改。
 
-模块清单在 `data/modules.json`（`religion` / `missions` / `state` / `court` / `experiment`）。
-`--plan` 看划分，`--check` 逐字节比对，`--migrate=<模块>` 把 mod 下的文件搬进 src。
+模块清单在 `data/modules.json`；`--plan` 看划分，`--check` 逐字节比对，
+`--migrate=<模块>` 只在首次建立源码树时用（已全部执行完，别再跑）。
+
+**任务树特殊**：引擎一棵树一个文件，同一国家的树不能拆成多个文件
+（`potential` 同时为真时由加载顺序决定，不可控）。将来任务多了，在
+`src/missions/ming/` 下按章节写片段，构建时拼接成一份完整的
+`mod/missions/DOM_Chinese_Missions.txt`；产物仍是单棵树。
 
 ---
 
@@ -346,10 +355,9 @@ bash tools/install.sh     # 挂到游戏 mod 目录（只写 .mod，不动游戏
 
 ### 8.6 已知死文件
 
-**当前没有。**（2026-11-11 更正：这一节原先写「`common/personal_deities/zz_lixue_jing.txt`
-是空壳，引擎不读」——那句话已不成立。它曾是空壳，因为三个宗教块都没写
-`personal_deity = yes`；2026-11-11 补上后六学说就是靠它承载的，
-现在文件在 `src/religion/common/personal_deities/`。）
+**当前没有。** `common/personal_deities/zz_lixue_jing.txt` 曾经是空壳（三个宗教块都没写
+`personal_deity = yes`，引擎不读），2026-11-11 补上之后六学说就是靠它承载的。
+现在源码在 `src/religion/common/personal_deities/`，别再当成死文件删掉。
 
 ---
 

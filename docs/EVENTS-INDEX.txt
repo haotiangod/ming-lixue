@@ -15,6 +15,38 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 
 
 --------------------------------------------------------------------------------
+【A】事件分类索引（两级）
+--------------------------------------------------------------------------------
+为什么要两级：一个 .txt 里装的是若干条 country_event，不是一整块；
+按文件名看不出里面写了什么。所以：
+
+  文件级 → 决定代码放哪（data/modules.json，src/<模块>/...）
+  事件级 → 只服务阅读，按主题把 id 排在一起，不改代码
+
+文件 → 模块（与 data/modules.json 对齐）
+  mod/events/zz_lixue_yearly.txt       religion   21 条
+  mod/events/zz_lixue_qiancheng.txt    religion    1 条
+  mod/events/zz_lixue_heir.txt         court       1 条
+  mod/events/zz_lixue_test.txt         court       1 条
+
+事件 → 主题分组（[AI 分组，只是阅读顺序，未给这些组命名]）
+  结算 / hidden          lixue.1  lixue.2  lixue.62
+  择经 / 学说            lixue.5  lixue.6
+  华夷与融合             lixue.3  lixue.4  lixue.41  lixue.50  lixue.51
+                         lixue.52  lixue.53  lixue.54  lixue.55
+  三教竞争 / 灾难 / 实学 lixue.10 lixue.11 lixue.12 lixue.19 lixue.20
+                         lixue.21 lixue.30 lixue.31
+  宫廷                   lixue_heir.1
+  测试                   lixue_test.1
+
+统计：yearly 21（2+2+9+8）+ qiancheng 1 + heir 1 + test 1 = 24 条。
+事件 id 与所属文件可用 tools 复核：
+  grep -rn "^\s*id = " mod/events/
+
+【0】以下的编号节写的是「谁触发、点了会怎样、怎么验」，本表只管分类。
+
+
+--------------------------------------------------------------------------------
 【0】三分钟上手：怎么验
 --------------------------------------------------------------------------------
 1. 装：bash tools/install.sh  （写 Documents/Paradox Interactive/EU4/mod/ming_lixue.mod，
