@@ -219,11 +219,11 @@ def surrounding_ids(pid):
 # --------------------------------------------------------------------------
 # 切块
 # --------------------------------------------------------------------------
-def split_mask(mask, k, rng, wobble=6.0, axis=None):
+def split_mask(mask, k, rng, wobble=6.0, axis=None, cuts_at=None):
     """把一个二维布尔掩膜沿长轴切成 k 块，边界带平滑扰动。
 
-    先按像素数求分位得到 k-1 条切线，再给每条切线叠加一条「沿垂直方向平滑变化」
-    的偏移曲线（±wobble 像素），这样边界是缓弯而不是锯齿。
+    先定 k-1 条切线，再给每条切线叠加一条「沿垂直方向平滑变化」的偏移曲线
+    （±wobble 像素），这样边界是缓弯而不是锯齿。
 
     axis 可强制切分方向（plan 里的 "axis"）：
       None  按长轴自动（原行为）
@@ -232,6 +232,13 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None):
     需要它是因为「地名沿哪条线排」由地理决定，不由外接矩形决定：
     北京是 44×44 的正方形，自动判成南北切，可通州在城东；真定府也是方形，
     可顺德府在南。这类必须人工指定。
+
+    cuts_at 可按「沿轴相对位置」指定切线（plan 里的 "cuts"，0–1 的升序列表）。
+    不写则按像素数等分，也就是每块面积相等。
+    需要它的理由：地名之间的间距和面积无关。通州 116.66E 与蓟州 117.40E 只差
+    10 像素，等面积切出来的那条线正好落在两者中间偏西，于是通州被切进顺天府、
+    蓟州被切进通州，两个名字都错位一格；宁武关 112.28E 与代州 112.85E 同理。
+    指定切线位置后按位置切，不看面积。
     """
     ys, xs = np.nonzero(mask)
     if len(xs) < k:
@@ -250,18 +257,29 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None):
     lo, hi = int(coord.min()), int(coord.max())
     span = hi - lo + 1
 
-    # 按像素数分位求切线
-    counts = np.bincount(coord - lo, minlength=span)
-    csum = np.cumsum(counts)
-    total = int(csum[-1])
-    cuts = []
-    for i in range(1, k):
-        target = total * i / k
-        c = int(np.searchsorted(csum, target)) + lo
-        c = min(max(c, lo + 1), hi - 1)
-        if cuts and c <= cuts[-1]:
-            c = cuts[-1] + 1
-        cuts.append(c)
+    # 切线：默认按像素数分位（等面积），plan 给了 cuts 就按相对位置
+    if cuts_at:
+        coords = sorted(int(round(lo + float(f) * (span - 1))) for f in cuts_at)
+        cut_list = []
+        for c in coords:
+            c = min(max(c, lo + 1), hi - 1)
+            if cut_list and c <= cut_list[-1]:
+                c = cut_list[-1] + 1
+            cut_list.append(c)
+        if len(cut_list) != k - 1:
+            raise ValueError("cuts 需要 %d 个位置，给了 %d 个" % (k - 1, len(cut_list)))
+    else:
+        counts = np.bincount(coord - lo, minlength=span)
+        csum = np.cumsum(counts)
+        total = int(csum[-1])
+        cut_list = []
+        for i in range(1, k):
+            target = total * i / k
+            c = int(np.searchsorted(csum, target)) + lo
+            c = min(max(c, lo + 1), hi - 1)
+            if cut_list and c <= cut_list[-1]:
+                c = cut_list[-1] + 1
+            cut_list.append(c)
 
     # 每条切线一条平滑偏移曲线
     plo, phi = int(perp.min()), int(perp.max())
@@ -271,7 +289,7 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None):
     n_ctrl = max(2, plen // 8 + 1)
     ctrl_x = np.linspace(0, plen - 1, n_ctrl)
     offsets = []
-    for _ in cuts:
+    for _ in cut_list:
         # 用少量控制点线性插值，而不是「白噪声 + 滑动平均再归一化」。
         # 旧做法把幅度拉回 ±wobble 的同时也把相邻列的差放大到 2–4 px，
         # 于是切出来的边界是一排 1 px 宽的梳齿（2026-11-10 在蒲州/平阳府
@@ -281,7 +299,7 @@ def split_mask(mask, k, rng, wobble=6.0, axis=None):
 
     part_idx = np.zeros(len(xs), dtype=np.int16)
     ppos = (perp - plo).astype(np.int32)
-    for j, c in enumerate(cuts):
+    for j, c in enumerate(cut_list):
         thresh = c + offsets[j][ppos]
         part_idx += (coord >= thresh).astype(np.int16)
 
@@ -544,7 +562,7 @@ def main():
         # 连通性修复把两块并回一块，结果少切出一块（2164 南宁、683 南昌都撞过）。
         # 设小或设 0 就退化成直切线。默认值仍是 6.0，不影响没写这一项的条目。
         pieces = split_mask(mask, k, rng, wobble=float(entry.get("wobble", 6.0)),
-                            axis=entry.get("axis"))
+                            axis=entry.get("axis"), cuts_at=entry.get("cuts"))
         pieces = rebalance_parts(pieces, int(plan.get("min_pixels", 90)))
         if len(pieces) != k:
             print("警告：%d 只切出 %d 块（要求 %d），按实际块数继续" % (src, len(pieces), k))

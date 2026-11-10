@@ -900,15 +900,29 @@
         {
           "name_zh": "顺天府",
           "name_en": "Shuntian",
-          "share": 0.62,
-          "keep": true
+          "share": 0.5,
+          "keep": true,
+          "area": "hebei_area"
         },
         {
           "name_zh": "通州",
           "name_en": "Tongzhou",
-          "share": 0.38
+          "share": 0.2,
+          "area": "hebei_area"
+        },
+        {
+          "name_zh": "蓟州",
+          "name_en": "Jizhou",
+          "share": 0.3,
+          "area": "hebei_area"
         }
-      ]
+      ],
+      "_note": "第十二批 北直：通州以东切出蓟州（九边蓟州镇）",
+      "cuts": [
+        0.5,
+        0.72
+      ],
+      "wobble": 2.0
     },
     {
       "source": 695,
@@ -997,15 +1011,30 @@
         {
           "name_zh": "莱州府",
           "name_en": "Laizhou",
-          "share": 0.55,
-          "keep": true
+          "share": 0.47,
+          "keep": true,
+          "area": "jiaodong_area"
         },
         {
           "name_zh": "登州府",
           "name_en": "Dengzhou",
-          "share": 0.45
+          "share": 0.3,
+          "area": "jiaodong_area"
+        },
+        {
+          "name_zh": "威海卫",
+          "name_en": "Weihai",
+          "share": 0.23,
+          "area": "jiaodong_area"
         }
-      ]
+      ],
+      "_note": "第十二批 山东：登州府东端切出威海卫",
+      "axis": "ew",
+      "cuts": [
+        0.47,
+        0.77
+      ],
+      "wobble": 2.0
     },
     {
       "source": 697,
@@ -1031,15 +1060,30 @@
         {
           "name_zh": "偏头关",
           "name_en": "Pianguan",
-          "share": 0.45
+          "share": 0.38,
+          "area": "datong_area"
         },
         {
           "name_zh": "宁武关",
           "name_en": "Ningwu",
-          "share": 0.55,
-          "keep": true
+          "share": 0.24,
+          "keep": true,
+          "area": "datong_area"
+        },
+        {
+          "name_zh": "代州",
+          "name_en": "Daizhou",
+          "share": 0.38,
+          "area": "datong_area"
         }
-      ]
+      ],
+      "_note": "第十二批 山西：宁武关以东切出代州（雁门）",
+      "axis": "ew",
+      "cuts": [
+        0.38,
+        0.62
+      ],
+      "wobble": 2.0
     },
     {
       "source": 693,
@@ -1430,7 +1474,8 @@
           "share": 0.38,
           "keep": true
         }
-      ]
+      ],
+      "wobble": 0.0
     },
     {
       "source": 670,
@@ -1748,7 +1793,8 @@
           "share": 0.32,
           "area": "xuanfu_area"
         }
-      ]
+      ],
+      "wobble": 0.0
     },
     {
       "_note": "第十一批 南直隶：庐州切出滁州、和州两个直隶州",
@@ -1775,7 +1821,8 @@
           "share": 0.3,
           "area": "anhui_area"
         }
-      ]
+      ],
+      "wobble": 0.0
     },
     {
       "_note": "第十一批 广东：韶州切出南雄府",
@@ -1816,6 +1863,31 @@
           "share": 0.52,
           "keep": true,
           "area": "west_guangdong_area"
+        }
+      ]
+    },
+    {
+      "_note": "第十二批 北直：永平府东端切出山海卫（山海关）",
+      "source": 4194,
+      "area": "hebei_area",
+      "axis": "ew",
+      "cuts": [
+        0.7
+      ],
+      "wobble": 0.0,
+      "parts": [
+        {
+          "name_zh": "永平府",
+          "name_en": "Yongping",
+          "share": 0.74,
+          "keep": true,
+          "area": "hebei_area"
+        },
+        {
+          "name_zh": "山海卫",
+          "name_en": "Shanhai",
+          "share": 0.26,
+          "area": "hebei_area"
         }
       ]
     }
