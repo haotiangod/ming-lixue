@@ -1,4 +1,4 @@
-#688 - Kaifeng (can't change file name)
+# 688 - Kaifeng
 
 owner = MNG
 controller = MNG
@@ -8,9 +8,9 @@ religion = confucianism
 capital = "Kaifeng"
 trade_goods = chinaware
 hre = no
-base_tax = 18
-base_production = 17
-base_manpower = 9
+base_tax = 8 
+base_production = 7
+base_manpower = 4
 is_city = yes
 add_core = LNG
 

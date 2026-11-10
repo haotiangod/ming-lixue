@@ -109,11 +109,11 @@ mod/                    # mod 本体。descriptor.mod 是唯一描述文件，in
   interface/                宗教面板 + 两份 gfx 覆盖（只为 noOfFrames = 32，必须无 BOM）
   localisation/             普通层
   localisation/replace/     覆盖层（盖汉化的宗教名、虔诚名、新省名）
-  history/provinces/        汉地 107 省整份覆盖 + 云贵 13 个新省
-  map/                      地图全套，不进 git，由 tools/gen_province_map.py 生成
+  history/provinces/        汉地 212 省（按 CHGIS 1820 府界重建，一府一省）
+  map/                      地图全套，不进 git，由 tools/rebuild_han.py 生成
   missions/                 清空原版中国任务树
-data/                   # 生成脚本的输入与快照（province_plan.json / dev_targets.json）
-tools/                  # install.sh / lint.py / gen_province_map.py / gen_dev_rebalance.py / eu4_loc.py …
+data/                   # 生成脚本的输入（ming_units.json 明代府州清单 / dev_targets.json）
+tools/                  # install.sh / lint.py / rebuild_han.py / eu4_loc.py …（gen_province_map.py 已停用）
 docs/                   # 规则、现状、验证、决策、事件表、归档
 ref/                    # 参考资料层（只引用不拷贝）
 experiments/            # 试过但没采用的东西，先看 log.md 再动手

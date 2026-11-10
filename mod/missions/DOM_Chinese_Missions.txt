@@ -3853,7 +3853,7 @@ ming_missions_3_b = {
 		provinces_to_highlight = { 
 			OR = {
 				province_id = 2142
-				province_id = 4196
+				# 原版 4196（海州）在明代是淮安府属州，已并入 2142 淮安府
 				province_id = 2141
 				province_id = 688
 				province_id = 1836

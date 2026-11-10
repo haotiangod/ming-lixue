@@ -1,0 +1,2221 @@
+{
+  "_comment": "明代府/直隶州/卫所清单，用于按 CHGIS 1820 府界重建汉地省界。[AI 整理，待核] 口径：嘉靖—万历（见 docs/DECISIONS.md D-0012）。chgis 数组 = 该明代单元由哪些 1820 单元合并而成；清雍正以后升的直隶州/府/厅按《明史·地理志》并回原属府。carves = 从母单元切出的边镇卫所/直隶州，按治所坐标取半径内的像素。",
+  "meta": {
+    "source": "ref/sources/chgis-1820.md",
+    "chgis_year": 1820,
+    "ming_reign": "嘉靖—万历",
+    "id_start": 4942,
+    "dev_total": 2366
+  },
+  "carves": [
+    {
+      "name": "蓟州",
+      "en": "Jizhou",
+      "type": "州",
+      "prov": "北直隶",
+      "area": "jingshi_area",
+      "parent": "顺天府",
+      "seat": [
+        117.4,
+        40.03
+      ],
+      "radius": 9
+    },
+    {
+      "name": "天津卫",
+      "en": "Tianjin",
+      "type": "卫",
+      "prov": "北直隶",
+      "area": "jingshi_area",
+      "parent": "河间府",
+      "seat": [
+        117.2,
+        39.13
+      ],
+      "radius": 8
+    },
+    {
+      "name": "山海卫",
+      "en": "Shanhai",
+      "type": "卫",
+      "prov": "北直隶",
+      "area": "xuanfu_area",
+      "parent": "永平府",
+      "seat": [
+        119.68,
+        40.03
+      ],
+      "radius": 12
+    },
+    {
+      "name": "延庆州",
+      "en": "Yanqing",
+      "type": "州",
+      "prov": "北直隶",
+      "area": "xuanfu_area",
+      "parent": "宣府",
+      "seat": [
+        115.98,
+        40.45
+      ],
+      "radius": 8
+    },
+    {
+      "name": "威海卫",
+      "en": "Weihai",
+      "type": "卫",
+      "prov": "山东",
+      "area": "dengzhou_area",
+      "parent": "登州府",
+      "seat": [
+        122.1,
+        37.51
+      ],
+      "radius": 7
+    }
+  ],
+  "units": [
+    {
+      "name": "顺天府",
+      "en": "Shuntian",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "jingshi_area",
+      "chgis": [
+        "顺天府",
+        "遵化州"
+      ]
+    },
+    {
+      "name": "保定府",
+      "en": "Baoding",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "jingshi_area",
+      "chgis": [
+        "保定府",
+        "易州"
+      ]
+    },
+    {
+      "name": "河间府",
+      "en": "Hejian",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "jingshi_area",
+      "chgis": [
+        "河间府",
+        "天津府"
+      ]
+    },
+    {
+      "name": "真定府",
+      "en": "Zhending",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "zhending_area",
+      "chgis": [
+        "正定府",
+        "定州",
+        "冀州",
+        "赵州",
+        "深州"
+      ]
+    },
+    {
+      "name": "顺德府",
+      "en": "Shunde",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "zhending_area",
+      "chgis": [
+        "顺德府"
+      ]
+    },
+    {
+      "name": "广平府",
+      "en": "Guangping",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "zhending_area",
+      "chgis": [
+        "广平府"
+      ]
+    },
+    {
+      "name": "大名府",
+      "en": "Daming",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "zhending_area",
+      "chgis": [
+        "大名府"
+      ]
+    },
+    {
+      "name": "永平府",
+      "en": "Yongping",
+      "type": "府",
+      "prov": "北直隶",
+      "area": "xuanfu_area",
+      "chgis": [
+        "永平府"
+      ]
+    },
+    {
+      "name": "宣府",
+      "en": "Xuanfu",
+      "type": "镇",
+      "prov": "北直隶",
+      "area": "xuanfu_area",
+      "chgis": [
+        "宣化府",
+        "口北三厅"
+      ]
+    },
+    {
+      "name": "济南府",
+      "en": "Jinan",
+      "type": "府",
+      "prov": "山东",
+      "area": "jinan_area",
+      "chgis": [
+        "济南府",
+        "泰安府"
+      ]
+    },
+    {
+      "name": "武定州",
+      "en": "Wuding",
+      "type": "州",
+      "prov": "山东",
+      "area": "jinan_area",
+      "chgis": [
+        "武定府"
+      ]
+    },
+    {
+      "name": "东昌府",
+      "en": "Dongchang",
+      "type": "府",
+      "prov": "山东",
+      "area": "jinan_area",
+      "chgis": [
+        "东昌府",
+        "临清州"
+      ]
+    },
+    {
+      "name": "兖州府",
+      "en": "Yanzhou",
+      "type": "府",
+      "prov": "山东",
+      "area": "jinan_area",
+      "chgis": [
+        "兖州府",
+        "济宁州"
+      ]
+    },
+    {
+      "name": "曹州",
+      "en": "Caozhou",
+      "type": "州",
+      "prov": "山东",
+      "area": "yizhou_area",
+      "chgis": [
+        "曹州府"
+      ]
+    },
+    {
+      "name": "沂州",
+      "en": "Yizhou",
+      "type": "州",
+      "prov": "山东",
+      "area": "yizhou_area",
+      "chgis": [
+        "沂州府"
+      ]
+    },
+    {
+      "name": "青州府",
+      "en": "Qingzhou",
+      "type": "府",
+      "prov": "山东",
+      "area": "yizhou_area",
+      "chgis": [
+        "青州府"
+      ]
+    },
+    {
+      "name": "登州府",
+      "en": "Dengzhou",
+      "type": "府",
+      "prov": "山东",
+      "area": "dengzhou_area",
+      "chgis": [
+        "登州府"
+      ]
+    },
+    {
+      "name": "莱州府",
+      "en": "Laizhou",
+      "type": "府",
+      "prov": "山东",
+      "area": "dengzhou_area",
+      "chgis": [
+        "莱州府"
+      ]
+    },
+    {
+      "name": "太原府",
+      "en": "Taiyuan",
+      "type": "府",
+      "prov": "山西",
+      "area": "taiyuan_area",
+      "chgis": [
+        "太原府",
+        "忻州",
+        "平定州",
+        "保德州"
+      ]
+    },
+    {
+      "name": "代州",
+      "en": "Daizhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "taiyuan_area",
+      "chgis": [
+        "代州"
+      ]
+    },
+    {
+      "name": "汾州府",
+      "en": "Fenzhou",
+      "type": "府",
+      "prov": "山西",
+      "area": "taiyuan_area",
+      "chgis": [
+        "汾州府"
+      ]
+    },
+    {
+      "name": "宁武所",
+      "en": "Ningwu",
+      "type": "所",
+      "prov": "山西",
+      "area": "taiyuan_area",
+      "chgis": [
+        "宁武府"
+      ]
+    },
+    {
+      "name": "平阳府",
+      "en": "Pingyang",
+      "type": "府",
+      "prov": "山西",
+      "area": "pingyang_area",
+      "chgis": [
+        "平阳府",
+        "霍州",
+        "隰州"
+      ]
+    },
+    {
+      "name": "蒲州",
+      "en": "Puzhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "pingyang_area",
+      "chgis": [
+        "蒲州府"
+      ]
+    },
+    {
+      "name": "解州",
+      "en": "Xiezhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "pingyang_area",
+      "chgis": [
+        "解州"
+      ]
+    },
+    {
+      "name": "绛州",
+      "en": "Jiangzhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "pingyang_area",
+      "chgis": [
+        "绛州"
+      ]
+    },
+    {
+      "name": "潞安府",
+      "en": "Luan",
+      "type": "府",
+      "prov": "山西",
+      "area": "luzhe_area",
+      "chgis": [
+        "潞安府"
+      ]
+    },
+    {
+      "name": "泽州",
+      "en": "Zezhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "luzhe_area",
+      "chgis": [
+        "泽州府"
+      ]
+    },
+    {
+      "name": "沁州",
+      "en": "Qinzhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "luzhe_area",
+      "chgis": [
+        "沁州"
+      ]
+    },
+    {
+      "name": "辽州",
+      "en": "Liaozhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "luzhe_area",
+      "chgis": [
+        "辽州"
+      ]
+    },
+    {
+      "name": "大同府",
+      "en": "Datong",
+      "type": "府",
+      "prov": "山西",
+      "area": "datong_area",
+      "chgis": [
+        "大同府"
+      ]
+    },
+    {
+      "name": "朔州",
+      "en": "Shuozhou",
+      "type": "州",
+      "prov": "山西",
+      "area": "datong_area",
+      "chgis": [
+        "朔平府"
+      ]
+    },
+    {
+      "name": "开封府",
+      "en": "Kaifeng",
+      "type": "府",
+      "prov": "河南",
+      "area": "kaifeng_area",
+      "chgis": [
+        "开封府",
+        "许州",
+        "陈州府"
+      ]
+    },
+    {
+      "name": "归德府",
+      "en": "Guide",
+      "type": "府",
+      "prov": "河南",
+      "area": "kaifeng_area",
+      "chgis": [
+        "归德府"
+      ]
+    },
+    {
+      "name": "河南府",
+      "en": "Henanfu",
+      "type": "府",
+      "prov": "河南",
+      "area": "kaifeng_area",
+      "chgis": [
+        "河南府",
+        "陕州"
+      ]
+    },
+    {
+      "name": "汝州",
+      "en": "Ruzhou",
+      "type": "州",
+      "prov": "河南",
+      "area": "kaifeng_area",
+      "chgis": [
+        "汝州"
+      ]
+    },
+    {
+      "name": "彰德府",
+      "en": "Zhangde",
+      "type": "府",
+      "prov": "河南",
+      "area": "zhangwei_area",
+      "chgis": [
+        "彰德府"
+      ]
+    },
+    {
+      "name": "卫辉府",
+      "en": "Weihui",
+      "type": "府",
+      "prov": "河南",
+      "area": "zhangwei_area",
+      "chgis": [
+        "卫辉府"
+      ]
+    },
+    {
+      "name": "怀庆府",
+      "en": "Huaiqing",
+      "type": "府",
+      "prov": "河南",
+      "area": "zhangwei_area",
+      "chgis": [
+        "怀庆府"
+      ]
+    },
+    {
+      "name": "南阳府",
+      "en": "Nanyang",
+      "type": "府",
+      "prov": "河南",
+      "area": "nanyang_area",
+      "chgis": [
+        "南阳府"
+      ]
+    },
+    {
+      "name": "汝宁府",
+      "en": "Runing",
+      "type": "府",
+      "prov": "河南",
+      "area": "nanyang_area",
+      "chgis": [
+        "汝宁府",
+        "光州"
+      ]
+    },
+    {
+      "name": "西安府",
+      "en": "Xian",
+      "type": "府",
+      "prov": "陕西",
+      "area": "guanzhong_area",
+      "chgis": [
+        "西安府",
+        "邠州",
+        "乾州"
+      ]
+    },
+    {
+      "name": "商州",
+      "en": "Shangzhou",
+      "type": "州",
+      "prov": "陕西",
+      "area": "guanzhong_area",
+      "chgis": [
+        "商州"
+      ]
+    },
+    {
+      "name": "凤翔府",
+      "en": "Fengxiang",
+      "type": "府",
+      "prov": "陕西",
+      "area": "guanzhong_area",
+      "chgis": [
+        "凤翔府"
+      ]
+    },
+    {
+      "name": "延安府",
+      "en": "Yanan",
+      "type": "府",
+      "prov": "陕西",
+      "area": "shanbei_area",
+      "chgis": [
+        "延安府"
+      ]
+    },
+    {
+      "name": "鄜州",
+      "en": "FuzhouShaanxi",
+      "type": "州",
+      "prov": "陕西",
+      "area": "shanbei_area",
+      "chgis": [
+        "鄜州"
+      ]
+    },
+    {
+      "name": "绥德州",
+      "en": "Suide",
+      "type": "州",
+      "prov": "陕西",
+      "area": "shanbei_area",
+      "chgis": [
+        "绥德州"
+      ]
+    },
+    {
+      "name": "榆林卫",
+      "en": "Yulin",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "shanbei_area",
+      "chgis": [
+        "榆林府"
+      ]
+    },
+    {
+      "name": "庆阳府",
+      "en": "Qingyang",
+      "type": "府",
+      "prov": "陕西",
+      "area": "shanbei_area",
+      "chgis": [
+        "庆阳府"
+      ]
+    },
+    {
+      "name": "汉中府",
+      "en": "Hanzhong",
+      "type": "府",
+      "prov": "陕西",
+      "area": "hanzhong_area",
+      "chgis": [
+        "汉中府"
+      ]
+    },
+    {
+      "name": "兴安州",
+      "en": "Xingan",
+      "type": "州",
+      "prov": "陕西",
+      "area": "hanzhong_area",
+      "chgis": [
+        "兴安府"
+      ]
+    },
+    {
+      "name": "平凉府",
+      "en": "Pingliang",
+      "type": "府",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "chgis": [
+        "平凉府",
+        "泾州"
+      ]
+    },
+    {
+      "name": "巩昌府",
+      "en": "Gongchang",
+      "type": "府",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "chgis": [
+        "巩昌府"
+      ]
+    },
+    {
+      "name": "秦州",
+      "en": "QinzhouGansu",
+      "type": "州",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "chgis": [
+        "秦州"
+      ]
+    },
+    {
+      "name": "阶州",
+      "en": "Jiezhou",
+      "type": "州",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "chgis": [
+        "阶州"
+      ]
+    },
+    {
+      "name": "临洮府",
+      "en": "Lintao",
+      "type": "府",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "chgis": [
+        "兰州府"
+      ]
+    },
+    {
+      "name": "甘州卫",
+      "en": "Ganzhou",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "gansu_area",
+      "chgis": [
+        "甘州府"
+      ]
+    },
+    {
+      "name": "肃州卫",
+      "en": "SuzhouGansu",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "gansu_area",
+      "chgis": [
+        "肃州"
+      ]
+    },
+    {
+      "name": "凉州卫",
+      "en": "Liangzhou",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "gansu_area",
+      "chgis": [
+        "凉州府"
+      ]
+    },
+    {
+      "name": "西宁卫",
+      "en": "Xining",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "gansu_area",
+      "chgis": [
+        "西宁府"
+      ]
+    },
+    {
+      "name": "宁夏卫",
+      "en": "Ningxia",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "gansu_area",
+      "chgis": [
+        "宁夏府"
+      ]
+    },
+    {
+      "name": "应天府",
+      "en": "Yingtian",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "yingtian_area",
+      "chgis": [
+        "江宁府"
+      ]
+    },
+    {
+      "name": "苏州府",
+      "en": "Suzhou",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "suzhou_area",
+      "chgis": [
+        "苏州府",
+        "太仓州"
+      ]
+    },
+    {
+      "name": "松江府",
+      "en": "Songjiang",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "suzhou_area",
+      "chgis": [
+        "松江府"
+      ]
+    },
+    {
+      "name": "常州府",
+      "en": "Changzhou",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "suzhou_area",
+      "chgis": [
+        "常州府"
+      ]
+    },
+    {
+      "name": "镇江府",
+      "en": "Zhenjiang",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "suzhou_area",
+      "chgis": [
+        "镇江府"
+      ]
+    },
+    {
+      "name": "扬州府",
+      "en": "Yangzhou",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "huaiyang_area",
+      "chgis": [
+        "扬州府",
+        "通州",
+        "海门厅"
+      ]
+    },
+    {
+      "name": "淮安府",
+      "en": "Huaian",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "huaiyang_area",
+      "chgis": [
+        "淮安府",
+        "海州"
+      ]
+    },
+    {
+      "name": "徐州",
+      "en": "Xuzhou",
+      "type": "州",
+      "prov": "南直隶",
+      "area": "huaiyang_area",
+      "chgis": [
+        "徐州府"
+      ]
+    },
+    {
+      "name": "庐州府",
+      "en": "Luzhou",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "fengyang_area",
+      "chgis": [
+        "庐州府",
+        "六安州"
+      ]
+    },
+    {
+      "name": "安庆府",
+      "en": "Anqing",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "fengyang_area",
+      "chgis": [
+        "安庆府"
+      ]
+    },
+    {
+      "name": "太平府",
+      "en": "Taiping",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "yingtian_area",
+      "chgis": [
+        "太平府"
+      ],
+      "lon_range": [
+        117,
+        120
+      ]
+    },
+    {
+      "name": "池州府",
+      "en": "Chizhou",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "yingtian_area",
+      "chgis": [
+        "池州府"
+      ]
+    },
+    {
+      "name": "宁国府",
+      "en": "Ningguo",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "yingtian_area",
+      "chgis": [
+        "宁国府"
+      ]
+    },
+    {
+      "name": "徽州府",
+      "en": "Huizhou",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "yingtian_area",
+      "chgis": [
+        "徽州府"
+      ]
+    },
+    {
+      "name": "凤阳府",
+      "en": "Fengyang",
+      "type": "府",
+      "prov": "南直隶",
+      "area": "fengyang_area",
+      "chgis": [
+        "凤阳府",
+        "泗州"
+      ]
+    },
+    {
+      "name": "颍州",
+      "en": "Yingzhou",
+      "type": "州",
+      "prov": "南直隶",
+      "area": "fengyang_area",
+      "chgis": [
+        "颍州府"
+      ]
+    },
+    {
+      "name": "滁州",
+      "en": "Chuzhou",
+      "type": "州",
+      "prov": "南直隶",
+      "area": "fengyang_area",
+      "chgis": [
+        "滁州"
+      ]
+    },
+    {
+      "name": "和州",
+      "en": "Hezhou",
+      "type": "州",
+      "prov": "南直隶",
+      "area": "fengyang_area",
+      "chgis": [
+        "和州"
+      ]
+    },
+    {
+      "name": "广德州",
+      "en": "Guangde",
+      "type": "州",
+      "prov": "南直隶",
+      "area": "yingtian_area",
+      "chgis": [
+        "广德州"
+      ]
+    },
+    {
+      "name": "杭州府",
+      "en": "Hangzhou",
+      "type": "府",
+      "prov": "浙江",
+      "area": "hangjiahu_area",
+      "chgis": [
+        "杭州府"
+      ]
+    },
+    {
+      "name": "嘉兴府",
+      "en": "Jiaxing",
+      "type": "府",
+      "prov": "浙江",
+      "area": "hangjiahu_area",
+      "chgis": [
+        "嘉兴府"
+      ]
+    },
+    {
+      "name": "湖州府",
+      "en": "Huzhou",
+      "type": "府",
+      "prov": "浙江",
+      "area": "hangjiahu_area",
+      "chgis": [
+        "湖州府"
+      ]
+    },
+    {
+      "name": "绍兴府",
+      "en": "Shaoxing",
+      "type": "府",
+      "prov": "浙江",
+      "area": "ningxingtai_area",
+      "chgis": [
+        "绍兴府"
+      ]
+    },
+    {
+      "name": "宁波府",
+      "en": "Ningbo",
+      "type": "府",
+      "prov": "浙江",
+      "area": "ningxingtai_area",
+      "chgis": [
+        "宁波府"
+      ]
+    },
+    {
+      "name": "台州府",
+      "en": "Taizhou",
+      "type": "府",
+      "prov": "浙江",
+      "area": "ningxingtai_area",
+      "chgis": [
+        "台州府"
+      ]
+    },
+    {
+      "name": "温州府",
+      "en": "Wenzhou",
+      "type": "府",
+      "prov": "浙江",
+      "area": "ningxingtai_area",
+      "chgis": [
+        "温州府"
+      ]
+    },
+    {
+      "name": "金华府",
+      "en": "Jinhua",
+      "type": "府",
+      "prov": "浙江",
+      "area": "jinquyan_area",
+      "chgis": [
+        "金华府"
+      ]
+    },
+    {
+      "name": "衢州府",
+      "en": "Quzhou",
+      "type": "府",
+      "prov": "浙江",
+      "area": "jinquyan_area",
+      "chgis": [
+        "衢州府"
+      ]
+    },
+    {
+      "name": "严州府",
+      "en": "YanzhouZhejiang",
+      "type": "府",
+      "prov": "浙江",
+      "area": "jinquyan_area",
+      "chgis": [
+        "严州府"
+      ]
+    },
+    {
+      "name": "处州府",
+      "en": "ChuzhouZhejiang",
+      "type": "府",
+      "prov": "浙江",
+      "area": "jinquyan_area",
+      "chgis": [
+        "处州府"
+      ]
+    },
+    {
+      "name": "南昌府",
+      "en": "Nanchang",
+      "type": "府",
+      "prov": "江西",
+      "area": "nanchang_area",
+      "chgis": [
+        "南昌府"
+      ]
+    },
+    {
+      "name": "瑞州府",
+      "en": "Ruizhou",
+      "type": "府",
+      "prov": "江西",
+      "area": "nanchang_area",
+      "chgis": [
+        "瑞州府"
+      ]
+    },
+    {
+      "name": "临江府",
+      "en": "Linjiang",
+      "type": "府",
+      "prov": "江西",
+      "area": "nanchang_area",
+      "chgis": [
+        "临江府"
+      ]
+    },
+    {
+      "name": "袁州府",
+      "en": "Yuanzhou",
+      "type": "府",
+      "prov": "江西",
+      "area": "nanchang_area",
+      "chgis": [
+        "袁州府"
+      ]
+    },
+    {
+      "name": "九江府",
+      "en": "Jiujiang",
+      "type": "府",
+      "prov": "江西",
+      "area": "jiujiang_area",
+      "chgis": [
+        "九江府"
+      ]
+    },
+    {
+      "name": "南康府",
+      "en": "Nankang",
+      "type": "府",
+      "prov": "江西",
+      "area": "jiujiang_area",
+      "chgis": [
+        "南康府"
+      ]
+    },
+    {
+      "name": "饶州府",
+      "en": "Raozhou",
+      "type": "府",
+      "prov": "江西",
+      "area": "jiujiang_area",
+      "chgis": [
+        "饶州府"
+      ]
+    },
+    {
+      "name": "广信府",
+      "en": "Guangxin",
+      "type": "府",
+      "prov": "江西",
+      "area": "jiujiang_area",
+      "chgis": [
+        "广信府"
+      ]
+    },
+    {
+      "name": "吉安府",
+      "en": "Jian",
+      "type": "府",
+      "prov": "江西",
+      "area": "jian_area",
+      "chgis": [
+        "吉安府"
+      ]
+    },
+    {
+      "name": "抚州府",
+      "en": "FuzhouJiangxi",
+      "type": "府",
+      "prov": "江西",
+      "area": "jian_area",
+      "chgis": [
+        "抚州府"
+      ]
+    },
+    {
+      "name": "建昌府",
+      "en": "Jianchang",
+      "type": "府",
+      "prov": "江西",
+      "area": "jian_area",
+      "chgis": [
+        "建昌府"
+      ]
+    },
+    {
+      "name": "赣州府",
+      "en": "GanzhouJiangxi",
+      "type": "府",
+      "prov": "江西",
+      "area": "ganzhou_area",
+      "chgis": [
+        "赣州府",
+        "宁都州"
+      ]
+    },
+    {
+      "name": "南安府",
+      "en": "Nanan",
+      "type": "府",
+      "prov": "江西",
+      "area": "ganzhou_area",
+      "chgis": [
+        "南安府"
+      ]
+    },
+    {
+      "name": "武昌府",
+      "en": "Wuchang",
+      "type": "府",
+      "prov": "湖广",
+      "area": "wuchang_area",
+      "chgis": [
+        "武昌府"
+      ]
+    },
+    {
+      "name": "汉阳府",
+      "en": "Hanyang",
+      "type": "府",
+      "prov": "湖广",
+      "area": "wuchang_area",
+      "chgis": [
+        "汉阳府"
+      ]
+    },
+    {
+      "name": "黄州府",
+      "en": "Huangzhou",
+      "type": "府",
+      "prov": "湖广",
+      "area": "wuchang_area",
+      "chgis": [
+        "黄州府"
+      ]
+    },
+    {
+      "name": "承天府",
+      "en": "Chengtian",
+      "type": "府",
+      "prov": "湖广",
+      "area": "wuchang_area",
+      "chgis": [
+        "安陆府",
+        "荆门州"
+      ]
+    },
+    {
+      "name": "德安府",
+      "en": "Dean",
+      "type": "府",
+      "prov": "湖广",
+      "area": "wuchang_area",
+      "chgis": [
+        "德安府"
+      ]
+    },
+    {
+      "name": "荆州府",
+      "en": "Jingzhou",
+      "type": "府",
+      "prov": "湖广",
+      "area": "jingzhou_area",
+      "chgis": [
+        "荆州府"
+      ]
+    },
+    {
+      "name": "夷陵州",
+      "en": "Yiling",
+      "type": "州",
+      "prov": "湖广",
+      "area": "jingzhou_area",
+      "chgis": [
+        "宜昌府"
+      ]
+    },
+    {
+      "name": "襄阳府",
+      "en": "Xiangyang",
+      "type": "府",
+      "prov": "湖广",
+      "area": "jingzhou_area",
+      "chgis": [
+        "襄阳府"
+      ]
+    },
+    {
+      "name": "郧阳府",
+      "en": "Yunyang",
+      "type": "府",
+      "prov": "湖广",
+      "area": "jingzhou_area",
+      "chgis": [
+        "郧阳府"
+      ]
+    },
+    {
+      "name": "长沙府",
+      "en": "Changsha",
+      "type": "府",
+      "prov": "湖广",
+      "area": "changsha_area",
+      "chgis": [
+        "长沙府"
+      ]
+    },
+    {
+      "name": "常德府",
+      "en": "Changde",
+      "type": "府",
+      "prov": "湖广",
+      "area": "changsha_area",
+      "chgis": [
+        "常德府"
+      ]
+    },
+    {
+      "name": "岳州府",
+      "en": "Yuezhou",
+      "type": "府",
+      "prov": "湖广",
+      "area": "changsha_area",
+      "chgis": [
+        "岳州府",
+        "澧州"
+      ]
+    },
+    {
+      "name": "宝庆府",
+      "en": "Baoqing",
+      "type": "府",
+      "prov": "湖广",
+      "area": "hengyong_area",
+      "chgis": [
+        "宝庆府"
+      ]
+    },
+    {
+      "name": "衡州府",
+      "en": "Hengzhou",
+      "type": "府",
+      "prov": "湖广",
+      "area": "hengyong_area",
+      "chgis": [
+        "衡州府",
+        "桂阳州"
+      ]
+    },
+    {
+      "name": "永州府",
+      "en": "Yongzhou",
+      "type": "府",
+      "prov": "湖广",
+      "area": "hengyong_area",
+      "chgis": [
+        "永州府"
+      ]
+    },
+    {
+      "name": "郴州",
+      "en": "Chenzhou",
+      "type": "州",
+      "prov": "湖广",
+      "area": "hengyong_area",
+      "chgis": [
+        "郴州"
+      ]
+    },
+    {
+      "name": "靖州",
+      "en": "JingzhouHunan",
+      "type": "州",
+      "prov": "湖广",
+      "area": "hengyong_area",
+      "chgis": [
+        "靖州"
+      ]
+    },
+    {
+      "name": "辰州府",
+      "en": "ChenzhouYuanling",
+      "type": "府",
+      "prov": "湖广",
+      "area": "shinan_area",
+      "chgis": [
+        "辰州府",
+        "沅州府",
+        "凤凰厅",
+        "乾州厅",
+        "永绥厅",
+        "晃州厅"
+      ]
+    },
+    {
+      "name": "永顺司",
+      "en": "Yongshun",
+      "type": "司",
+      "prov": "湖广",
+      "area": "shinan_area",
+      "chgis": [
+        "永顺府"
+      ]
+    },
+    {
+      "name": "施州卫",
+      "en": "Shizhou",
+      "type": "卫",
+      "prov": "湖广",
+      "area": "shinan_area",
+      "chgis": [
+        "施南府"
+      ]
+    },
+    {
+      "name": "成都府",
+      "en": "Chengdu",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuanxi_area",
+      "chgis": [
+        "成都府",
+        "绵州",
+        "资州"
+      ]
+    },
+    {
+      "name": "嘉定州",
+      "en": "Jiading",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuanxi_area",
+      "chgis": [
+        "嘉定府"
+      ]
+    },
+    {
+      "name": "眉州",
+      "en": "Meizhou",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuanxi_area",
+      "chgis": [
+        "眉州"
+      ]
+    },
+    {
+      "name": "邛州",
+      "en": "Qiongzhou",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuanxi_area",
+      "chgis": [
+        "邛州"
+      ]
+    },
+    {
+      "name": "保宁府",
+      "en": "Baoning",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuanbei_area",
+      "chgis": [
+        "保宁府"
+      ]
+    },
+    {
+      "name": "顺庆府",
+      "en": "Shunqing",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuanbei_area",
+      "chgis": [
+        "顺庆府"
+      ]
+    },
+    {
+      "name": "潼川州",
+      "en": "Tongchuan",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuanbei_area",
+      "chgis": [
+        "潼川府"
+      ]
+    },
+    {
+      "name": "龙安府",
+      "en": "Longan",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuanbei_area",
+      "chgis": [
+        "龙安府"
+      ]
+    },
+    {
+      "name": "重庆府",
+      "en": "Chongqing",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuandong_area",
+      "chgis": [
+        "重庆府",
+        "忠州"
+      ]
+    },
+    {
+      "name": "夔州府",
+      "en": "Kuizhou",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuandong_area",
+      "chgis": [
+        "夔州府"
+      ]
+    },
+    {
+      "name": "达州",
+      "en": "Dazhou",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuandong_area",
+      "chgis": [
+        "绥定府",
+        "太平厅"
+      ]
+    },
+    {
+      "name": "石砫司",
+      "en": "Shizhu",
+      "type": "司",
+      "prov": "四川",
+      "area": "chuandong_area",
+      "chgis": [
+        "石砫厅"
+      ]
+    },
+    {
+      "name": "酉阳司",
+      "en": "Youyang",
+      "type": "司",
+      "prov": "四川",
+      "area": "chuandong_area",
+      "chgis": [
+        "酉阳州"
+      ]
+    },
+    {
+      "name": "叙州府",
+      "en": "XuzhouSichuan",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "叙州府"
+      ]
+    },
+    {
+      "name": "泸州",
+      "en": "LuzhouSichuan",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "泸州"
+      ]
+    },
+    {
+      "name": "永宁司",
+      "en": "Yongning",
+      "type": "司",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "叙永厅"
+      ]
+    },
+    {
+      "name": "建昌卫",
+      "en": "JianchangWei",
+      "type": "卫",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "宁远府"
+      ]
+    },
+    {
+      "name": "遵义府",
+      "en": "Zunyi",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "遵义府",
+        "仁怀厅"
+      ]
+    },
+    {
+      "name": "乌蒙府",
+      "en": "Wumeng",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "昭通府"
+      ]
+    },
+    {
+      "name": "东川府",
+      "en": "Dongchuan",
+      "type": "府",
+      "prov": "四川",
+      "area": "chuannan_area",
+      "chgis": [
+        "东川府"
+      ]
+    },
+    {
+      "name": "松潘卫",
+      "en": "Songpan",
+      "type": "卫",
+      "prov": "四川",
+      "area": "chuanxibei_area",
+      "chgis": [
+        "松潘厅"
+      ]
+    },
+    {
+      "name": "茂州",
+      "en": "Maozhou",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuanxibei_area",
+      "chgis": [
+        "茂州",
+        "杂谷厅"
+      ]
+    },
+    {
+      "name": "小金川司",
+      "en": "Xiaojinchuan",
+      "type": "司",
+      "prov": "四川",
+      "area": "chuanxibei_area",
+      "chgis": [
+        "懋功厅"
+      ]
+    },
+    {
+      "name": "云南府",
+      "en": "Yunnan",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianzhong_area",
+      "chgis": [
+        "云南府"
+      ]
+    },
+    {
+      "name": "楚雄府",
+      "en": "Chuxiong",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianzhong_area",
+      "chgis": [
+        "楚雄府"
+      ]
+    },
+    {
+      "name": "澂江府",
+      "en": "Chengjiang",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianzhong_area",
+      "chgis": [
+        "澂江府"
+      ]
+    },
+    {
+      "name": "武定府",
+      "en": "WudingYunnan",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianzhong_area",
+      "chgis": [
+        "武定州"
+      ]
+    },
+    {
+      "name": "大理府",
+      "en": "Dali",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianxi_area",
+      "chgis": [
+        "大理府"
+      ]
+    },
+    {
+      "name": "蒙化府",
+      "en": "Menghua",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianxi_area",
+      "chgis": [
+        "蒙化厅"
+      ]
+    },
+    {
+      "name": "永昌府",
+      "en": "Yongchang",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianxi_area",
+      "chgis": [
+        "永昌府"
+      ]
+    },
+    {
+      "name": "北胜州",
+      "en": "Beisheng",
+      "type": "州",
+      "prov": "云南",
+      "area": "dianxi_area",
+      "chgis": [
+        "永北厅"
+      ]
+    },
+    {
+      "name": "丽江府",
+      "en": "Lijiang",
+      "type": "府",
+      "prov": "云南",
+      "area": "dianxi_area",
+      "chgis": [
+        "丽江府"
+      ]
+    },
+    {
+      "name": "临安府",
+      "en": "Linan",
+      "type": "府",
+      "prov": "云南",
+      "area": "diannan_area",
+      "chgis": [
+        "临安府",
+        "开化府"
+      ]
+    },
+    {
+      "name": "元江府",
+      "en": "Yuanjiang",
+      "type": "府",
+      "prov": "云南",
+      "area": "diannan_area",
+      "chgis": [
+        "元江州"
+      ]
+    },
+    {
+      "name": "车里司",
+      "en": "Cheli",
+      "type": "司",
+      "prov": "云南",
+      "area": "diannan_area",
+      "chgis": [
+        "普洱府"
+      ]
+    },
+    {
+      "name": "顺宁府",
+      "en": "Shunning",
+      "type": "府",
+      "prov": "云南",
+      "area": "diannan_area",
+      "chgis": [
+        "顺宁府"
+      ]
+    },
+    {
+      "name": "景东府",
+      "en": "Jingdong",
+      "type": "府",
+      "prov": "云南",
+      "area": "diannan_area",
+      "chgis": [
+        "景东厅"
+      ]
+    },
+    {
+      "name": "镇沅府",
+      "en": "Zhenyuan",
+      "type": "府",
+      "prov": "云南",
+      "area": "diannan_area",
+      "chgis": [
+        "镇沅州"
+      ]
+    },
+    {
+      "name": "曲靖府",
+      "en": "Qujing",
+      "type": "府",
+      "prov": "云南",
+      "area": "diandong_area",
+      "chgis": [
+        "曲靖府"
+      ]
+    },
+    {
+      "name": "广西府",
+      "en": "GuangxiFu",
+      "type": "府",
+      "prov": "云南",
+      "area": "diandong_area",
+      "chgis": [
+        "广西州"
+      ]
+    },
+    {
+      "name": "广南府",
+      "en": "Guangnan",
+      "type": "府",
+      "prov": "云南",
+      "area": "diandong_area",
+      "chgis": [
+        "广南府"
+      ]
+    },
+    {
+      "name": "贵阳府",
+      "en": "Guiyang",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qianzhong_area",
+      "chgis": [
+        "贵阳府"
+      ]
+    },
+    {
+      "name": "平越府",
+      "en": "Pingyue",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qianzhong_area",
+      "chgis": [
+        "平越州"
+      ]
+    },
+    {
+      "name": "都匀府",
+      "en": "Duyun",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qianzhong_area",
+      "chgis": [
+        "都匀府"
+      ]
+    },
+    {
+      "name": "安顺府",
+      "en": "Anshun",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qianzhong_area",
+      "chgis": [
+        "安顺府",
+        "普安厅"
+      ]
+    },
+    {
+      "name": "镇远府",
+      "en": "ZhenyuanGuizhou",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qiandong_area",
+      "chgis": [
+        "镇远府"
+      ]
+    },
+    {
+      "name": "思州府",
+      "en": "Sizhou",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qiandong_area",
+      "chgis": [
+        "思州府"
+      ]
+    },
+    {
+      "name": "黎平府",
+      "en": "Liping",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qiandong_area",
+      "chgis": [
+        "黎平府"
+      ]
+    },
+    {
+      "name": "思南府",
+      "en": "Sinan",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qiandong_area",
+      "chgis": [
+        "思南府"
+      ]
+    },
+    {
+      "name": "石阡府",
+      "en": "Shiqian",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qiandong_area",
+      "chgis": [
+        "石阡府"
+      ]
+    },
+    {
+      "name": "铜仁府",
+      "en": "Tongren",
+      "type": "府",
+      "prov": "贵州",
+      "area": "qiandong_area",
+      "chgis": [
+        "铜仁府",
+        "松桃厅"
+      ]
+    },
+    {
+      "name": "水西司",
+      "en": "Shuixi",
+      "type": "司",
+      "prov": "贵州",
+      "area": "qianxi_area",
+      "chgis": [
+        "大定府"
+      ]
+    },
+    {
+      "name": "安南卫",
+      "en": "AnnanWei",
+      "type": "卫",
+      "prov": "贵州",
+      "area": "qianxi_area",
+      "chgis": [
+        "兴义府"
+      ]
+    },
+    {
+      "name": "广州府",
+      "en": "Guangzhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "guangzhou_area",
+      "chgis": [
+        "广州府",
+        "连州",
+        "连山厅",
+        "佛冈厅"
+      ]
+    },
+    {
+      "name": "韶州府",
+      "en": "Shaozhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "guangzhou_area",
+      "chgis": [
+        "韶州府"
+      ]
+    },
+    {
+      "name": "南雄府",
+      "en": "Nanxiong",
+      "type": "府",
+      "prov": "广东",
+      "area": "guangzhou_area",
+      "chgis": [
+        "南雄州"
+      ]
+    },
+    {
+      "name": "惠州府",
+      "en": "Huizhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "huichao_area",
+      "chgis": [
+        "惠州府"
+      ]
+    },
+    {
+      "name": "潮州府",
+      "en": "Chaozhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "huichao_area",
+      "chgis": [
+        "潮州府",
+        "嘉应州"
+      ]
+    },
+    {
+      "name": "肇庆府",
+      "en": "Zhaoqing",
+      "type": "府",
+      "prov": "广东",
+      "area": "zhaoqing_area",
+      "chgis": [
+        "肇庆府"
+      ]
+    },
+    {
+      "name": "罗定州",
+      "en": "Luoding",
+      "type": "州",
+      "prov": "广东",
+      "area": "zhaoqing_area",
+      "chgis": [
+        "罗定州"
+      ]
+    },
+    {
+      "name": "高州府",
+      "en": "Gaozhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "zhaoqing_area",
+      "chgis": [
+        "高州府"
+      ]
+    },
+    {
+      "name": "雷州府",
+      "en": "Leizhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "leiqiong_area",
+      "chgis": [
+        "雷州府"
+      ]
+    },
+    {
+      "name": "廉州府",
+      "en": "Lianzhou",
+      "type": "府",
+      "prov": "广东",
+      "area": "leiqiong_area",
+      "chgis": [
+        "廉州府"
+      ]
+    },
+    {
+      "name": "琼州府",
+      "en": "QiongzhouHainan",
+      "type": "府",
+      "prov": "广东",
+      "area": "leiqiong_area",
+      "chgis": [
+        "琼州府"
+      ]
+    },
+    {
+      "name": "桂林府",
+      "en": "Guilin",
+      "type": "府",
+      "prov": "广西",
+      "area": "guilin_area",
+      "chgis": [
+        "桂林府"
+      ]
+    },
+    {
+      "name": "平乐府",
+      "en": "Pingle",
+      "type": "府",
+      "prov": "广西",
+      "area": "guilin_area",
+      "chgis": [
+        "平乐府"
+      ]
+    },
+    {
+      "name": "柳州府",
+      "en": "Liuzhou",
+      "type": "府",
+      "prov": "广西",
+      "area": "guilin_area",
+      "chgis": [
+        "柳州府"
+      ]
+    },
+    {
+      "name": "梧州府",
+      "en": "Wuzhou",
+      "type": "府",
+      "prov": "广西",
+      "area": "wuzhou_area",
+      "chgis": [
+        "梧州府",
+        "郁林州"
+      ]
+    },
+    {
+      "name": "浔州府",
+      "en": "Xunzhou",
+      "type": "府",
+      "prov": "广西",
+      "area": "wuzhou_area",
+      "chgis": [
+        "浔州府"
+      ]
+    },
+    {
+      "name": "庆远府",
+      "en": "Qingyuan",
+      "type": "府",
+      "prov": "广西",
+      "area": "wuzhou_area",
+      "chgis": [
+        "庆远府"
+      ]
+    },
+    {
+      "name": "南宁府",
+      "en": "Nanning",
+      "type": "府",
+      "prov": "广西",
+      "area": "yongnan_area",
+      "chgis": [
+        "南宁府"
+      ]
+    },
+    {
+      "name": "太平府",
+      "en": "TaipingGuangxi",
+      "type": "府",
+      "prov": "广西",
+      "area": "yongnan_area",
+      "chgis": [
+        "太平府"
+      ],
+      "lon_range": [
+        106,
+        109
+      ]
+    },
+    {
+      "name": "思恩府",
+      "en": "Sien",
+      "type": "府",
+      "prov": "广西",
+      "area": "yongnan_area",
+      "chgis": [
+        "思恩府"
+      ]
+    },
+    {
+      "name": "镇安府",
+      "en": "Zhenan",
+      "type": "府",
+      "prov": "广西",
+      "area": "yongnan_area",
+      "chgis": [
+        "镇安府"
+      ]
+    },
+    {
+      "name": "泗城州",
+      "en": "Sicheng",
+      "type": "州",
+      "prov": "广西",
+      "area": "yongnan_area",
+      "chgis": [
+        "泗城府"
+      ]
+    },
+    {
+      "name": "福州府",
+      "en": "Fuzhou",
+      "type": "府",
+      "prov": "福建",
+      "area": "mindong_area",
+      "chgis": [
+        "福州府"
+      ]
+    },
+    {
+      "name": "福宁州",
+      "en": "Funing",
+      "type": "州",
+      "prov": "福建",
+      "area": "mindong_area",
+      "chgis": [
+        "福宁府"
+      ]
+    },
+    {
+      "name": "兴化府",
+      "en": "Xinghua",
+      "type": "府",
+      "prov": "福建",
+      "area": "mindong_area",
+      "chgis": [
+        "兴化府"
+      ]
+    },
+    {
+      "name": "建宁府",
+      "en": "Jianning",
+      "type": "府",
+      "prov": "福建",
+      "area": "minbei_area",
+      "chgis": [
+        "建宁府"
+      ]
+    },
+    {
+      "name": "邵武府",
+      "en": "Shaowu",
+      "type": "府",
+      "prov": "福建",
+      "area": "minbei_area",
+      "chgis": [
+        "邵武府"
+      ]
+    },
+    {
+      "name": "延平府",
+      "en": "Yanping",
+      "type": "府",
+      "prov": "福建",
+      "area": "minbei_area",
+      "chgis": [
+        "延平府"
+      ]
+    },
+    {
+      "name": "汀州府",
+      "en": "Tingzhou",
+      "type": "府",
+      "prov": "福建",
+      "area": "minbei_area",
+      "chgis": [
+        "汀州府"
+      ]
+    },
+    {
+      "name": "泉州府",
+      "en": "Quanzhou",
+      "type": "府",
+      "prov": "福建",
+      "area": "minnan_area",
+      "chgis": [
+        "泉州府",
+        "永春州"
+      ]
+    },
+    {
+      "name": "漳州府",
+      "en": "Zhangzhou",
+      "type": "府",
+      "prov": "福建",
+      "area": "minnan_area",
+      "chgis": [
+        "漳州府",
+        "龙岩州"
+      ]
+    }
+  ]
+}

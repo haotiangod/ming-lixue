@@ -1,4 +1,4 @@
-#1822 - Suzhou
+# 1822 - Suzhou
 
 owner = MNG
 controller = MNG
@@ -8,9 +8,9 @@ religion = confucianism
 capital = "Suzhou"
 trade_goods = silk
 hre = no
-base_tax = 12
-base_production = 11
-base_manpower = 3
+base_tax = 11 
+base_production = 10
+base_manpower = 2
 is_city = yes
 
 

@@ -1,4 +1,4 @@
-#686 - Anqing (can't change file name)
+# 686 - Anqing
 
 owner = MNG
 controller = MNG
@@ -8,9 +8,9 @@ religion = confucianism
 capital = "Anqing"
 trade_goods = cloth
 hre = no
-base_tax = 7
-base_production = 7
-base_manpower = 3
+base_tax = 6 
+base_production = 6
+base_manpower = 2
 is_city = yes
 
 
