@@ -1,0 +1,28 @@
+# 融合（harmonize）后各宗教给的奖励 —— harmonized_modifier
+#
+# [AI 2026-11-11] 用户要求：先把所有可融合宗教的「相融后奖励」批量生成、跑通优先；
+# 数值照抄原版对应项。
+#
+# 注意：buddhism/mahayana/shinto 原版已有单宗教 harmonized_modifier
+# （在 vanilla common/event_modifiers/00_event_modifiers.txt），这里**不重复定义**，
+# 直接复用原版。本文件只新增原版是「宗教组级」、需要拆成单宗教的 3 个。
+#
+# 理学宗教组（理学 confucianism / 心学 xinxue / 经学 jingxue）之间**不搞融合**，
+# 只做「容忍」；融合对象仅限异教。
+#
+# harmonized_modifier 必须带 religion = yes（原版格式）。
+
+harmonized_animism = {	# 泛灵信仰（原版 harmonized_pagan 组级，拆单）
+	global_unrest = -1
+	religion = yes
+}
+
+harmonized_hinduism = {	# 印度教（原版 harmonized_dharmic 组级，拆单）
+	diplomatic_reputation = 1
+	religion = yes
+}
+
+harmonized_sunni = {	# 天方教/伊斯兰逊尼（原版 harmonized_muslim 组级，拆单）
+	trade_efficiency = 0.1
+	religion = yes
+}

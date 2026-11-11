@@ -1396,6 +1396,8 @@ muslim = {
 		
 		heretic = { BEKTASHI AHMADI ZIKRI YAZIDI }
 		
+		harmonized_modifier = harmonized_sunni	# 拆分：逊尼单宗教（原版是 muslim 组级）
+		
 		uses_piety = yes				# Uses piety mechanics
 	}
 
@@ -1447,8 +1449,7 @@ muslim = {
 		uses_piety = yes				# Uses piety mechanics
 	}
 	
-	harmonized_modifier = harmonized_muslim
-	
+	# 原版这里是 harmonized_modifier = harmonized_muslim（组级），已拆到 sunni/shiite/ibadi 单宗教
 	crusade_name = JIHAD
 }
 
@@ -1609,6 +1610,8 @@ dharmic = {
 		}
 		
 		heretic = { BHAKTI }
+		
+		harmonized_modifier = harmonized_hinduism	# 拆分：印度教单宗教（原版是 dharmic 组级）
 	}
 
 	sikhism = {
@@ -2223,8 +2226,7 @@ dharmic = {
 		}
 	}
 	
-	harmonized_modifier = harmonized_dharmic
-	
+	# 原版这里是 harmonized_modifier = harmonized_dharmic（组级），已拆到 hinduism 单宗教
 	crusade_name = CRUSADE
 }
 
@@ -2249,6 +2251,8 @@ pagan = {
 		}
 		
 		heretic = { SNAKE_CLAN }
+		
+		harmonized_modifier = harmonized_animism	# 拆分：泛灵单宗教（原版是 pagan 组级）
 	}
 	shamanism = { #Fetishism, tag kept to avoid breaking saves.
 		color = { 127 76 76 }
@@ -2406,7 +2410,7 @@ pagan = {
 	}
 	
 	crusade_name = CRUSADE
-	harmonized_modifier = harmonized_pagan
+	# 原版这里是 harmonized_modifier = harmonized_pagan（组级），已拆到 animism 单宗教
 }
 
 jewish_group = {
