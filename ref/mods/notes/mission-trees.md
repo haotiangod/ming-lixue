@@ -194,3 +194,78 @@ python tools/mission_stats.py DOM_Ottoman_Missions.txt
 | 终局方向 | 同上 | 数目与结构均未定 |
 | 宗教主线 | 任务奖励可用 `add_government_reform` / `unlock_issue` 表达"制度化" | 未定 |
 | 1540 / 1560 窗口 | `completed_by` 可做硬时限 | 未定 |
+
+## 11 任务树工作流：工坊画图 → 仓库写条件（2026-11-11 西南任务链沉淀，MPL-2.0 公开，任何人/任何 AI 可照做）
+
+> 这一节回答「怎么从一张任务树草图，走到游戏里能跑的任务」。前面的 §1–§10 是「读别人任务树的笔记」，这一节是「自己写任务树的固定流程」，两者配合看。
+
+### 11.1 两套东西，职责严格分开
+
+| | 工坊包（用户草稿） | 仓库源码（真正生效） |
+|---|---|---|
+| 在哪 | 用户桌面，如 `Desktop/mission/` 里的 `EU4_新的任务树.zip` | 本仓库 `src/missions/` |
+| 是什么 | Mission Forge（任务工坊）导出的包 | `mod/missions/DOM_Chinese_Missions.txt` 的唯一源码 |
+| 用途 | **只当拓扑草稿**：用户用它拖出「哪些任务、谁依赖谁」 | 逐条写 `trigger`/`effect`/本地化，真正进游戏 |
+| 命名 | `forge_task_xxx`、`forge_branch_x`（工坊自动生成） | `lixue_<拼音>`（AGENTS §7 铁律） |
+| 进不进 git | **不进** | 进 |
+
+**铁律：工坊包本身不上传、不直接当 mod 用。** 它有价值的部分只有一件事——**任务拓扑**（节点 + 依赖箭头）。代码一律在仓库里用 `lixue_` 规范重写。这一条是 2026-11-11 踩出来的：我一度把代码直接写进解压后的工坊包（`Desktop/mission/_extracted/...`），命名、目录、依赖全错位，后来整个迁回仓库返工。**记住：工坊包只读，不写；仓库只写，不碰工坊包。**
+
+### 11.2 从工坊包拿到「拓扑 + id 映射」
+
+工坊包解压后长这样（以 `eu4_forge_forge_mng_missions` 为例）：
+
+```
+missions/forge_mng_missions.txt     # 工坊生成的占位任务（trigger/effect 都是空的）
+project.eu4tree.json                # 可重新编辑的工程文件 ← 拓扑和 id 映射都在这里
+events/forge_branch_*.txt           # 分支二选一事件（工坊生成）
+localisation/replace/               # 标题/描述（三字节转码，乱码是正常的）
+interface/                          # 加宽任务界面
+```
+
+**关键：`project.eu4tree.json` 里 `trees[0].missions[]` 每项的 `id` 就是任务 id，`name` 就是中文名，`groupId`/`position`/`required_missions` 是依赖关系。** 用一段 Python 就能把 id↔中文名↔依赖全部导出来（西南那轮 15 个任务就是这么对上的，如 `forge_task_1phtnty` = 四讨麓川）。拿到这个映射后，工坊包的历史使命就结束了，剩下的全靠它。
+
+### 11.3 用户给条件的方式（约定好了，不用再问）
+
+用户用**「缩进 = 嵌套层级」的纯文本自然语言**给条件，不是 Python、不是代码。固定几个词：
+
+| 用户写法 | 含义 |
+|---|---|
+| 以下条件**至少满足一个** | `OR = { ... }` |
+| 以下条件**全部满足** / **必须满足** | 默认 AND（可省） |
+| **所有** X 地区国家 / **每个** | `every_country` + `capital_scope region` |
+| **任一** | `any_country` |
+
+例（用户原话风格）：
+```
+以下条件至少满足一个：
+    所有缅甸地区国家：
+        以下条件至少满足一个：
+            对大明好感度至少 +150
+            是大明的属国
+    所有缅甸地区属于明
+```
+翻译成 `trigger = { OR = { every_country = { limit = { capital_scope = { region = burma_region } } OR = { has_opinion = { who = ROOT value = 150 } is_subject_of = ROOT } } every_province = { limit = { region = burma_region } owned_by = ROOT } } }`。
+
+**这已经是够用、最直观的写法，不需要任何软件。** 别让用户去学 Python/JSON。
+
+### 11.4 落地一条任务/事件的固定顺序
+
+拿到拓扑 + 用户条件后，**每一条任务/事件**按这个顺序走，别再逐条重新查证：
+
+1. **定 id 与命名**：任务键 `lixue_<拼音>`，事件 `lixue_sw.N`（看 EVENTS-INDEX 现用最大号），本地化 `_title`/`_desc`。名字 2–6 字文言（AGENTS §9）。
+2. **查引擎事实**：先翻 `ref/notes/ENGINE-FACTS.md`「任务树/西南」节。常用 effect/trigger 已收录：
+   - 吞并 CB `cb_annex` · 统治者属性 `change_ruler_stat{type=dip}` · 分离主义 `add_nationalism`/`nationalism` · 自治度 `local_autonomy_above_min` · 朝贡 `create_subject{tributary_state}` · 割地 province scope `cede_province` · 改土归流 `empire_of_china_reform_passed=establish_gaituguiliu_decision` · 汉化 `change_culture=$culture$_new`
+   - 没收录的，当场 `grep` 原版 + 参考 mod（莫卧儿 WoC_Mughal、马六甲、天朝日不落、萬方景明），查到文件+行号再写，**不许说「做不到」**。
+3. **写任务块**：任务放 `src/missions/missions/DOM_Chinese_Missions.txt` 末尾的 series；状态切换只走 `scripted_effects`；变量夹范围。
+4. **写事件块**：任务触发的事件放 `src/court/events/zz_lixue_southwest.txt`（或按主题新文件）；`is_triggered_only = yes`。
+5. **写本地化**：中文走 `_local/*.yml` 明文 → `python tools/eu4_loc.py encode`；新文化/变量名也配本地化键（`burmese_new:0 "缅甸"`）。
+6. **登记 + build + lint**：`data/modules.json` 加新文件 → `python tools/build_module.py --all` → `python tools/lint.py`（0 错 0 警告）。
+7. **回填文档**：EVENTS-INDEX 加事件明细 + `#@ EVENTS` 列表；DECISIONS 记决策；没进游戏写「未实跑」。
+
+### 11.5 关键坑（2026-11-11 踩过，别重犯）
+
+- **工坊包 ≠ 仓库**（§11.1）：把代码写进解压的工坊包是错的，命名/目录/依赖全错位。工坊包只当拓扑草稿，代码只进 `src/`。
+- **新文化归入已有文化组 = 整份重定义该组**（同名组覆盖不合并）。要加 `burmese_new` 到 `east_asian`，必须整份复制原版 east_asian 组 + 追加，用 latin-1 读+写（原版 cultures 是 CP1252+转码混合，非 UTF-8）。
+- **「割地/河流为界/文化名」这类没定死的**，标 `[AI 数值]`/`[AI 命名]` 先落地再等用户调，别无限追问。
+- **任务名「三征/四讨」、文化名、具体地块**这类名字/数量，是用户的地盘（AGENTS §7.3、§9.4），查了史料给候选，但最终名由用户拍板，不许自己定死。

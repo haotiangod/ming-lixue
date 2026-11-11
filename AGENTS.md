@@ -299,6 +299,12 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 `src/missions/ming/` 下按章节写片段，构建时拼接成一份完整的
 `mod/missions/DOM_Chinese_Missions.txt`；产物仍是单棵树。
 
+**任务树工作流（2026-11-11 起，做任何任务树先读）**：用户用 Mission Forge
+工坊在桌面画拓扑草稿（`Desktop/mission/` 的 zip），`project.eu4tree.json` 里有
+任务 id↔中文名↔依赖映射；代码只在 `src/` 用 `lixue_` 命名重写，工坊包**只读不写、不进 git**。
+完整固定流程 + 用户给条件的约定（缩进=层级）+ 踩过的坑，见
+`ref/mods/notes/mission-trees.md` §11。
+
 ---
 
 ## 8 工程规范
