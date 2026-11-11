@@ -804,29 +804,27 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         keep = [x for x in orig_areas.get(k, []) if x not in han]
         final[k] = keep + ids
 
-    # 空块必须删，否则是「有 area 没省」的脏数据
-    # 只删「因为这次重建才变空」的 area。原版本来就有几个空块（netherlands_area 等），
-    # 它们仍被 region.txt 引用，删掉会让 region 指向不存在的 area。
+    # 【2026-11-11 改】不再删空 area，改成保留成空块。
+    #
+    # 原因：原版 missions / events 里大量用「区域作用域」写法 `XXX_area = { ... }`
+    # （Japanese / Korean / DH_Mughal / MND_Vietnamese / MND_Khmer / 99_EMP_Austrian
+    #  + disaster_ming_crisis / flavorMNG）。area 一旦从 area.txt 消失，引擎会报
+    # `Unknown trigger type` / `Unknown effect type`，然后**解析器失步**：
+    #   1. 该文件后面的 mission / event 被当成垃圾丢掉；
+    #   2. 整个 mission 系统的 series 互相重叠（实测 11641 条
+    #      `Non-generic mission series } overlapping`），大明任务面板会显示成
+    #      原版/别国的任务。
+    #
+    # 空块本身是合法的：原版就有 netherlands_area 等空块并仍被 region.txt 引用。
+    # 保留后作用域能正常解析，代价是里面的 trigger 恒真、effect 空转。
+    # 逐处改成新 area / region 是后续任务，见 docs/AI-ERRORS.md P27。
     empty = [n for n, v in final.items() if not v and orig_areas.get(n)]
-    for n in empty:
-        a = b = None
-        for nm, aa, bb in spans(area_text):
-            if nm == n:
-                a, b = aa, bb
-                break
-        if a is None:
-            continue
-        # 连同 `name = {` 一起删
-        head = area_text.rfind(n, 0, a)
-        line_start = area_text.rfind("\n", 0, head) + 1
-        end = area_text.find("\n", b)
-        end = len(area_text) if end < 0 else end + 1
-        area_text = area_text[:line_start] + area_text[end:]
     if empty:
-        print("删除空 area %d 个：%s" % (len(empty), " ".join(sorted(empty))))
+        print("保留空 area %d 个（供原版脚本的区域作用域解析）：%s"
+              % (len(empty), " ".join(sorted(empty))))
 
     for name in sorted(final):
-        if not final[name]:
+        if not final[name] and name not in orig_areas:
             continue
         if name in orig_areas and orig_areas[name] == final[name]:
             continue

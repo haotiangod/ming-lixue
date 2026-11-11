@@ -63,8 +63,6 @@ mod/events/zz_lixue_test.txt
 mod/events/zz_lixue_yearly.txt
 mod/gfx/interface/lixue_deities_strip.tga
 mod/interface/countryreligionview.gui
-mod/interface/countrymissionsview.gfx
-mod/interface/countrymissionsview.gui
 mod/interface/countryview.gfx
 mod/interface/ledger.gfx
 mod/interface/zz_lixue_religion.gfx
