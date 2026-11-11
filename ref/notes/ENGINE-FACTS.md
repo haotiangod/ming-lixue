@@ -54,6 +54,9 @@
 | 麓川（孟卯）= 原版 `MMA`（MongMao），**原版**开局拥德宏 2166 + 西双版纳 660，1449.1.1 转归 MNG；开局君主已是思任发（`name=Renfa dynasty=Si`） | `common/countries/MongMao.txt`、`history/countries/MMA - Mong Mao.txt`、`history/provinces/2166 - Dehong.txt` | 不用新建国家，原版已有；monarch_names 随机池是缅甸人名（Thadominbya 等），要改思氏。**本仓库已改**：660 归明（`tools/split_luchuan.py`），2166 切成干崖司/陇川司/孟卯 |
 | `check_variable` 的 value 只能字面常量，**不能引用另一个变量**（全原版 0 例 `value = @var`） | 全原版 `common/` grep `check_variable`，value 均为字面数字 | 引擎无「变量对变量 clamp」，容量夹取只能用写死的档位 if 链 |
 
+| **`position` 是「层号」，不是序号**：同一层的任务必须写**相同** position，引擎才会横向并排；层内顺序由定义先后决定 | 原版 `DOM_Chinese_Missions.txt` 84 个任务：`chi_independence` 的三个后继 `conquer_xinan/conquer_north_china/conquer_south_china` 全是 `position = 2`；`qng_ten_grand_campaigns` 的三个后继全是 14；`mng_censorate` 的两个后继全是 8 | 写成 1/2/3/4 会把本该并排的同层任务拆成两行，面板上表现为「全挤在最左一列纵向堆成一串」（2026-11-11 实测截图） |
+| **`trigger` 里没有 `every_country` / `every_province` / `every_owned_province`**，这三个是 effect 作用域；trigger 对应的是 `all_country` / `any_country`、`all_province` / `any_province`、`all_owned_province` / `any_owned_province` | 2026-11-11 实测 error.log：`Unknown trigger type. Key: every_country, near line: 7574` → `Failed to create trigger` → 后面整个 `lixue_sanxuanliuwei` 被丢弃 | 「所有都满足」用 `all_`，「存在一个满足」用 `any_`。effect 里的 `if = { limit = { … } }` 的 limit 同样是 trigger 上下文，也受这条约束 |
+
 ## 已核（2026-11-11，on_action 覆盖语义）
 
 | 事实 | 出处 | 备注 |

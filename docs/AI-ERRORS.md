@@ -484,3 +484,23 @@ loc 里 `PROV660` 和 `PROV2165` 都叫「车里司」，两个省重名。
 3. 用户 2026-11-11 定调：不可能为了兼容保留旧省份，只能改原版任务。所以处理方式是
    **先写忽略层止血**（`tools/make_area_stubs.py`），再逐处把引用改成新 area/region——
    两步都要做，忽略层不是终态。
+
+## P28 任务不显示：trigger 里写了 effect 专用的作用域 + position 当序号用（2026-11-11 22:xx）
+
+**现象**：游戏里大明任务面板只有「四讨麓川 / 渡河立碑 / 安抚缅甸」，第四个「三宣六慰」不出现；
+且三个任务挤在最左一列纵向排成一串，右侧大片空白。
+
+**根因（两个，都在我们自己的文件里）**：
+1. `lixue_anfumian` 和 `lixue_sanxuanliuwei` 的 `trigger` 里写了 `every_country` / `every_province`
+   / `every_owned_province` —— 这三个是 **effect 作用域**，trigger 里不存在。error.log：
+   `Unknown trigger type. Key: every_country, near line: 7574`，解析器失步后把 `lixue_sanxuanliuwei`
+   整块丢弃。**不是「语句没写」，是写错了作用域。**
+2. `position` 当成 1/2/3/4 的序号写。它其实是**层号**：同层任务必须写相同值才会横向并排
+   （原版 84 个任务的分支后继全部同值）。所以渡河(2)/安抚(3) 被拆成两行，看上去像纵向一列。
+
+**规则**：
+1. trigger 里只用 `all_*` / `any_*`；`every_*` 只出现在 effect 里。`if = { limit = { … } }` 的 limit
+   也是 trigger 上下文。
+2. `position` 按「第几层」填，同层同值。
+3. 判断任务面板「显示不全」的正确顺序：先看 error.log 有没有我们文件的 Parsing Error，
+   再看 position 分层，最后才怀疑 UI。这次前两条都中了，UI 那条只是附带（面板本来就够宽）。

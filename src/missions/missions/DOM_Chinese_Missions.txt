@@ -7531,6 +7531,8 @@ lixue_southwest_missions = {
 	# 渡河立碑：战争分数≥99 且控制麓川首都
 	lixue_duhelibei = {
 		icon = mission_assemble_an_army
+		# position = 层号：同层任务横向并排（原版 84 个任务全部如此，
+		# 例 chi_independence 的三个后继同为 position 2）
 		position = 2
 		required_missions = { lixue_siwailuchuan }
 		trigger = {
@@ -7567,18 +7569,18 @@ lixue_southwest_missions = {
 	# 安抚缅甸：三选一 OR（朝贡/好感 或 直辖）
 	lixue_anfumian = {
 		icon = mission_kowtow
-		position = 3
+		position = 2	# 与渡河立碑同层，横向并排
 		required_missions = { lixue_siwailuchuan }
 		trigger = {
 			OR = {
-				every_country = {
+				all_country = {
 					limit = { capital_scope = { region = burma_region } }
 					OR = {
 						has_opinion = { who = ROOT  value = 150 }
 						is_subject_of = ROOT
 					}
 				}
-				every_province = {
+				all_province = {
 					limit = { region = burma_region }
 					owned_by = ROOT
 				}
@@ -7587,7 +7589,7 @@ lixue_southwest_missions = {
 		effect = {
 			if = {
 				limit = {
-					every_province = {
+					all_province = {
 						limit = { region = burma_region }
 						owned_by = ROOT
 					}
@@ -7623,18 +7625,18 @@ lixue_southwest_missions = {
 	# 三宣六慰：终局，改土归流 + 缅甸尽入囊中
 	lixue_sanxuanliuwei = {
 		icon = mission_scholar_officials
-		position = 4
+		position = 3
 		required_missions = { lixue_duhelibei lixue_anfumian }
 		trigger = {
 			# 已实施天命改革「改土归流」
 			empire_of_china_reform_passed = establish_gaituguiliu_decision
 			# 所有缅甸地区属于明或其属国
-			every_province = {
+			all_province = {
 				limit = { region = burma_region }
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 			# 所有缅甸地区国家：属国 + 信任≥80 + 好感≥150
-			every_country = {
+			all_country = {
 				limit = { capital_scope = { region = burma_region } }
 				is_subject_of = ROOT
 				trust = { who = ROOT  value = 80 }
@@ -7642,7 +7644,7 @@ lixue_southwest_missions = {
 			}
 			# 所有属于明的缅甸地区：无分离主义 + 不高于最低自治度
 			# 写法照 WoC_Mughal_Missions.txt:2482-2503（nationalism / local_autonomy_above_min）
-			every_owned_province = {
+			all_owned_province = {
 				limit = { region = burma_region }
 				NOT = { nationalism = 5 }
 				NOT = { local_autonomy_above_min = 25 }
