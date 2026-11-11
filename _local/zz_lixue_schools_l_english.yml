@@ -166,8 +166,6 @@
  lixue.50.d:0 "本朝与之相处既久，其教渐合于理学，不复为异。"
  lixue.50.a:0 "甚善"
  lixue_state_yishi:0 "本朝意识形态：[Root.lixue_yishi.GetValue]（负向是夷夏归一，正向是华夷大防）"
- lixue_state_yishi_cap:0 "意识形态容量：±[Root.lixue_yishi_cap.GetValue]。到这个数就停住，要靠完成任务才能继续往两端走。"
- lixue_state_sishu:0 "四书（《大学》《中庸》《论语》《孟子》）为本朝取士的基本经典，其效已计入理学本身；六经则择一为专经，影响华夷偏向。"
  lixue_state_qiancheng:0 "虔诚：[Root.lixue_qiancheng.GetValue]（−100 ~ +100，只由意识形态每月涨落；到 +75 可用「用夏变夷」）"
 
  # ---------- 5 tiers ----------

@@ -874,12 +874,10 @@ country_event = {
 
 	option = {
 		name = lixue.63.a
-		# 查看改革呼声：理学僵化数值 + 意识形态 + 虔诚 + 容量 + 四书
+		# 查看改革呼声：理学僵化数值 + 意识形态 + 虔诚（容量、四书等介绍性内容移入 mod 介绍）
 		custom_tooltip = lixue_state_value
 		custom_tooltip = lixue_state_yishi
-		custom_tooltip = lixue_state_yishi_cap
 		custom_tooltip = lixue_state_qiancheng
-		custom_tooltip = lixue_state_sishu
 	}
 
 	option = {
