@@ -285,7 +285,7 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 |---|---|---|
 | 宗教 / 任务 / 国家 / 宫廷 / 实验 | `src/<模块>/**`（30 文件） | `mod/**` 同路径，已 gitignore |
 | 地图 | `tools/rebuild_han.py` + `data/*.json` | `mod/map`、`mod/history` |
-| 本地化 | `_local/*_plain.yml` | `mod/localisation`（`tools/eu4_loc.py` 编码后） |
+| 本地化 | `_local/*.yml`（明文源，UTF-8 带 BOM，可直接改中文） | `mod/localisation`（`tools/eu4_loc.py encode` 后） |
 
 **改代码一律改 `src/<模块>/…`，然后 `python tools/build_module.py --all`。**
 不要手改 `mod/` 下这 30 个路径：它们被 `.gitignore` 挡住，改了 git 看不到，
@@ -308,6 +308,9 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 - 必须 **UTF-8 带 BOM**，否则整份失效。
 - 中文**不是 UTF-8**：汉化 mod 用自制位图字体，文本是「`0x10` + Unicode 低字节 + 高字节」三字节编码。
   写中文必须过脚本，不能用编辑器直接打字。编解码工具：`tools/eu4_loc.py`（`encode` / `decode` / `verify` / `check`）。
+- 中文文案的**明文源在 `_local/*.yml`**（UTF-8 带 BOM，可直接看/改中文），
+  `mod/localisation/` 下是 encode 后的产物。改文案改 `_local/`，再 `python tools/eu4_loc.py encode _local/<文件> mod/localisation/<同路径>`。
+  已测：decode→encode 逐字节无损（2026-11-11）。
 - 覆盖别人的文本必须放 `localisation/replace/`，文件名 `zzzz_` 开头。普通 `localisation/` 盖不住汉化 mod 的键。
 - `.gfx` 不许带 BOM（带过一次，UI 全崩）。
 
@@ -493,7 +496,8 @@ lint 查不了文风。两条：① 提交前念一遍，这句话明代人说�
 | 层 | 文件 | 什么时候读 |
 |---|---|---|
 | L0 依据 | `AGENTS.md`、`docs/AUTHORITY.md` | 每次 |
-| L1 导航 | `docs/PROGRESS.md`、`docs/DECISIONS.md` | 每次 |
+| L1 导航 | `docs/PROGRESS.md` | 每次 |
+| L1 决策 | `docs/DECISIONS.md` | 按需读（先看文件头部索引表定位，只读相关条，不整份读） |
 | L2 现状与验证 | `docs/TEST-01.md`、`docs/EVENTS-INDEX.txt` | 要动机制时 |
 | L3 细节 | `ref/**`、代码注释 | 只读要动的那一段 |
 | L4 存档 | `docs/archive/`、`experiments/` | 基本不读 |
@@ -541,7 +545,8 @@ lint 查不了文风。两条：① 提交前念一遍，这句话明代人说�
 
 | 规则 | 原因 |
 |---|---|
-| 每轮开始读 L0 + L1，不读全库 | 上下文会被长文档吃掉 |
+| 每轮开始读 L0 + `PROGRESS.md`，不读全库 | 上下文会被长文档吃掉 |
+| `DECISIONS.md` 按需读：先看索引表定位，只读相关条 | 决策记录只增不减，整份读会越来越贵 |
 | 只读要动的那一段 | 同上 |
 | 改动前说清四件事（§4.1） | 越界的成本是返工加信任 |
 | 不确定的写「待定」，不写「已定」 | 上一轮的错误就是这样固化的 |

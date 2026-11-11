@@ -6,8 +6,9 @@ desktop.ini
 __pycache__/
 *.zip
 .vscode/
-# 本地镜像（原版与参考 mod 的相关文件，由 tools/mirror_ref.py 生成）
-_local/
+# 本地镜像（原版与参考 mod 的相关文件，由 tools/mirror_ref.py 生成到 _local/ref/）
+_local/ref/
+# 本地化明文源（_local/*.yml）2026-11-11 起入 git，见 docs/DECISIONS.md D3
 # 生成物：地图文件由 tools/build.sh 现算（provinces.bmp 35MB，不进 git）
 mod/map/
 
@@ -23,7 +24,7 @@ mod/map/
 #
 # 新增手写文件时：先加进 data/modules.json，再把对应 mod/ 路径加到下面。
 # map / history / localisation 同理：源码分别是 tools/rebuild_han.py、
-# _local/*_plain.yml，产物是 mod/map、mod/history、mod/localisation。
+# _local/*.yml，产物是 mod/map、mod/history、mod/localisation。
 # ===========================================================================
 mod/common/ages/00_default.txt
 mod/common/defines/zz_lixue_defines.lua

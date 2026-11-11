@@ -1,0 +1,7 @@
+# ming-lixue 构建/对账脚本的 Python 依赖
+# 装：pip install -r requirements.txt
+numpy
+scipy
+Pillow
+pyshp
+pyproj

@@ -1,0 +1,240 @@
+﻿l_english:
+ # [AI 2026-11-07] EU4 double-byte patch encoding (EU4dll / EU4SpecialEscape).
+ # File layer = UTF-8 with BOM; each BMP char >= U+0100 is stored as
+ # [0x10..0x13][low byte][high byte] with the escape rule, see tools/eu4_loc.py.
+ # Never write raw UTF-8 Chinese here: the engine reports
+ # "Couldn't find Latin1 character" and the value shows as question marks.
+ # Contents: six schools, three decisions, events lixue.1/3/4/5/6.
+ # No Yue-jing (Book of Music): keep six options only.
+
+ # religion group name (shown under the religion name in the panel)
+ lixue_group:0 "理学"
+
+ # ---------- schools (names shown in the religion panel) ----------
+ lixue_school_bupian:0 "不偏不移"
+ lixue_school_chunqiu:0 "遵从春秋"
+ lixue_school_yi:0 "遵从易"
+ lixue_school_shu:0 "遵从书"
+ lixue_school_shi:0 "遵从诗"
+ lixue_school_li:0 "遵从礼"
+
+ # ---------- decision 1: reform pressure ----------
+ lixue_state_title:0 "改革呼声"
+ lixue_state_desc:0 "察本朝理学僵化之数。呼声愈高，理在何方愈近。"
+ lixue_state_value:0 "理学僵化：[Root.lixue_rigidity.GetValue]"
+
+ # ---------- decision 2: Hua-Yi alignment ----------
+ lixue_huayi_title:0 "华夷偏向"
+ lixue_huayi_desc:0 "察本朝意识形态所在：夷夏归一、蛮夷有礼、华夷有别、华夷大防。"
+ lixue_current_school_bupian:0 "本朝所尊：不偏不移"
+ lixue_current_school_chunqiu:0 "本朝所尊：遵从春秋"
+ lixue_current_school_yi:0 "本朝所尊：遵从易"
+ lixue_current_school_shu:0 "本朝所尊：遵从书"
+ lixue_current_school_shi:0 "本朝所尊：遵从诗"
+ lixue_current_school_li:0 "本朝所尊：遵从礼"
+ lixue_huayi_state_yixia:0 "意识形态：夷夏归一"
+ lixue_huayi_state_manyi:0 "意识形态：蛮夷有礼"
+ lixue_huayi_state_youbie:0 "意识形态：华夷有别"
+ lixue_huayi_state_dafang:0 "意识形态：华夷大防"
+ lixue_fused_buddhism:0 "已相融：小乘佛教"
+ lixue_fused_mahayana:0 "已相融：大乘佛教"
+ lixue_fused_shinto:0 "已相融：神道教"
+ lixue_fused_animism:0 "已相融：泛灵信仰"
+ lixue_fused_hinduism:0 "已相融：印度教"
+ lixue_fused_sunni:0 "已相融：天方教"
+
+ # ---------- four ideology modifiers (shown in modifier list) ----------
+ lixue_huayi_yixia:0 "华夷意识形态：夷夏归一"
+ lixue_huayi_manyi:0 "华夷意识形态：蛮夷有礼"
+ lixue_huayi_youbie:0 "华夷意识形态：华夷有别"
+ lixue_huayi_dafang:0 "华夷意识形态：华夷大防"
+
+ # ---------- decision 3: re-establish the venerated classic ----------
+ lixue_change_jing_title:0 "重尊经学"
+ lixue_change_jing_desc:0 "重议本朝所尊之经，于五经中择一。行之十年，可再议。"
+
+ # ---------- event lixue.1: yearly bookkeeping (hidden) ----------
+ lixue.1.t:0 "岁计"
+ lixue.1.d:0 "岁计。"
+
+ # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
+ lixue.3.t:0 "夷夏归一"
+ lixue.3.d:0 "向化已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
+ lixue.3.a:0 "融小乘佛教"
+ lixue.3.b:0 "融大乘佛教"
+ lixue.3.c:0 "融神道教"
+ lixue.3.dd:0 "融泛灵信仰"
+ lixue.3.e:0 "融印度教"
+ lixue.3.f:0 "融天方教"
+ lixue.3.g:0 "暂缓"
+
+ # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
+ lixue.4.t:0 "用夏变夷"
+ lixue.4.d:0 "向化已至极高，可推夏礼于接壤之地。"
+ lixue.4.a:0 "行之于接壤诸省，耗虔诚五十"
+ lixue.4.b:0 "暂缓"
+
+ # ---------- event lixue.5: choose the classic at start ----------
+ lixue.5.t:0 "本朝经学"
+ lixue.5.d:0 "经各有其用。本朝取士，当先定所尊，以正学术。"
+ lixue.5.a:0 "不偏不移"
+ lixue.5.b:0 "遵从春秋"
+ lixue.5.c:0 "遵从易"
+ lixue.5.dd:0 "遵从书"
+ lixue.5.e:0 "遵从诗"
+ lixue.5.f:0 "遵从礼"
+
+ # ---------- event lixue.6: re-establish the classic ----------
+ lixue.6.t:0 "重尊经学"
+ lixue.6.d:0 "朝廷重议经学所尊。择一而定，以正学术。"
+ lixue.6.a:0 "不偏不移"
+ lixue.6.b:0 "遵从春秋"
+ lixue.6.c:0 "遵从易"
+ lixue.6.dd:0 "遵从书"
+ lixue.6.e:0 "遵从诗"
+ lixue.6.f:0 "遵从礼"
+
+ # ---------- disaster: li zai he fang ----------
+ lixue_li_zai_hefang:0 "理在何方"
+ lixue_li_zai_hefang_disaster:0 "理在何方"
+ lixue_li_zai_hefang_desc:0 "心学既行，士林惟言心性，不复问外物。或守心即理，或返注疏，或谓理在事物、当实测以求之。朝廷不能无所从，而天下学术将由是而定。"
+ lixue.10.t:0 "心学"
+ lixue.10.d:0 "本朝理学行之已久，士林惟求诸内，不复措意外物。积久遂有倡「心即宇宙」者，谓天下之理皆备于吾心，不待外求。其说简捷，学者翕然从之。今讲学之所已立，士人争赴其门。"
+ lixue.10.a:0 "其说可行"
+ lixue.10.b:0 "返于注疏"
+ lixue.10.c:0 "格物致知"
+ lixue.11.t:0 "士林之争"
+ lixue.11.d:0 "讲学之士与守经者相攻不已，朝廷不可不察。"
+ lixue.11.a:0 "禁其讲学"
+ lixue.11.b:0 "听其自论"
+ lixue.19.t:0 "学术既定"
+ lixue.19.d:0 "本朝学术既定，境内无他学派，士心得一。"
+ lixue.19.a:0 "甚善"
+ lixue.20.t:0 "经学复起"
+ lixue.20.d:0 "心学既行十年，士有返而治经者。其说以训诂为先，谓不读书则理无由明。"
+ lixue.20.a:0 "从经学"
+ lixue.20.b:0 "仍主心学"
+ lixue.21.t:0 "实学"
+ lixue.21.d:0 "本朝既命人实测事物，积岁有得。士有专以格物为学者，谓理在事物，可验而知。朝廷既许其说，实学遂立，然仍附于理学，不别为宗。"
+ lixue.21.a:0 "甚善"
+ lixue.30.t:0 "格物之议"
+ lixue.30.d:0 "有言：理在事物，当实测以求之。亦有言：理在心，求诸外者非是。"
+ lixue.30.a:0 "命人实测"
+ lixue.30.b:0 "仍以经义为先"
+
+ # ---------- li zai he fang rewrite ----------
+ lixue.2.t:0 "岁计"
+ lixue.2.d:0 "岁计。"
+ lixue.12.t:0 "理在何方"
+ lixue.12.d:0 "心学既行，士林分立。有言心即是理，不必求诸外者；有言当返注疏，以经为断者；亦有言理在事物，当实测以求之者。朝廷将安所从？"
+ lixue.12.a:0 "言之有理"
+ lixue.12.b:0 "返于注疏"
+ lixue.12.c:0 "异端学说"
+ lixue.31.t:0 "尝试"
+ lixue.31.d:0 "有进言者：某物之理，可试而验之。"
+ lixue.31.a:0 "试之"
+ lixue.31.b:0 "不必"
+ lixue_gewu_expand_title:0 "加强向外探索"
+ lixue_gewu_expand_desc:0 "命人实测事物，以求其理。耗行政点数五十，得格物之积。心学既起，士始肯从事于此。"
+
+ # ---------- three religions ----------
+ xinxue:0 "心学"
+ jingxue:0 "经学"
+ lixue_path_yiduan:0 "心学为异端"
+ lixue_path_lixue:0 "理学正道"
+ lixue_shixue:0 "实学"
+
+ # ---------- test event (piety) ----------
+ lixue_test.1.t:0 " "
+ lixue_test.1.d:0 " "
+ lixue_test.1.a:0 "虔诚 +100"
+ lixue_test.1.b:0 "虔诚 -100"
+
+ # ---------- huayi panel ----------
+ lixue.41.t:0 "华夷偏向"
+ lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合 3 年、禁传教、传教 −1、融合速度 +50%、异教容忍 +6、外交声望 +2、虔诚 −3/月。"
+ lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合 10 年、转教 2 省、异教容忍 +3、顾问费 −10%、融合速度 +25%、虔诚 −2/月。"
+ lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合 20 年、转教 4 省、外交声望 +1、顾问费 −5%、虔诚 −1/月。"
+ lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合 20 年、转教 4 省、外交声望 +1、顾问费 −5%、虔诚 +1/月。"
+ lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合 33 年、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、融合速度 −50%、虔诚 +3/月。"
+ lixue.41.a:0 "知道了"
+ lixue_convert_now_title:0 "用夏变夷"
+ lixue_convert_now_desc:0 "命边地改奉本朝之教。虔诚须在 +75 以上，行之耗虔诚五十，转十个接壤省份。"
+
+ # ---------- ideology layer ----------
+ lixue.50.t:0 "合流既成"
+ lixue.50.d:0 "本朝与之相处既久，其教渐合于理学，不复为异。"
+ lixue.50.a:0 "甚善"
+ lixue_state_yishi:0 "本朝意识形态：[Root.lixue_yishi.GetValue]（负向是夷夏归一，正向是华夷大防）"
+ lixue_state_yishi_cap:0 "意识形态容量：±[Root.lixue_yishi_cap.GetValue]。到这个数就停住，要靠完成任务才能继续往两端走。"
+ lixue_state_sishu:0 "四书（《大学》《中庸》《论语》《孟子》）为本朝取士的基本经典，其效已计入理学本身；六经则择一为专经，影响华夷偏向。"
+ lixue_state_qiancheng:0 "虔诚：[Root.lixue_qiancheng.GetValue]（−100 ~ +100，只由意识形态每月涨落；到 +75 可用「用夏变夷」）"
+
+ # ---------- 5 tiers ----------
+ lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合 27 年、转教 6 省、异端容忍 −2、异教容忍 −1、融合速度 −25%、外交声望 −1、虔诚 +2/月。"
+ lixue_huayi_tier4:0 "华夷意识形态：华夷应防"
+
+ # ---------- fuse countdown ----------
+ lixue_state_fuse_buddhism:0 "正在合流：佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
+ lixue_state_fuse_mahayana:0 "正在合流：大乘佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
+ lixue_state_fuse_shinto:0 "正在合流：神道教，还需 [Root.lixue_fuse_left.GetValue] 年"
+ lixue_state_fuse_animism:0 "正在合流：泛灵论，还需 [Root.lixue_fuse_left.GetValue] 年"
+ lixue_state_fuse_hinduism:0 "正在合流：印度教，还需 [Root.lixue_fuse_left.GetValue] 年"
+ lixue_state_fuse_sunni:0 "正在合流：逊尼派，还需 [Root.lixue_fuse_left.GetValue] 年"
+
+ # ---------- 已合流完成（决议里查，对应 has_harmonized_with）----------
+ lixue_fused_done_buddhism:0 "已相融：佛教"
+ lixue_fused_done_mahayana:0 "已相融：大乘佛教"
+ lixue_fused_done_shinto:0 "已相融：神道"
+ lixue_fused_done_animism:0 "已相融：泛灵论"
+ lixue_fused_done_hinduism:0 "已相融：印度教"
+ lixue_fused_done_sunni:0 "已相融：逊尼派"
+
+ # ---------- heir event（1447 补皇嗣）----------
+ lixue_heir.1.t:0 "皇嗣"
+ lixue_heir.1.d:0 "上即位已久，中宫未有所出，国本悬而未定。礼部具疏，请早建东宫，以系天下之心。"
+ lixue_heir.1.a:0 "立皇子见深为皇太子"
+
+ # ---------- 六经「学说」：个人主神（personal_deity）----------
+ # 键名必须等于 common/personal_deities 里的 deity 标签，否则面板上显示原始键名。
+ lixue_jing_chunqiu:0 "春秋"
+ lixue_jing_bupian:0 "不偏不移"
+ lixue_jing_yi:0 "易"
+ lixue_jing_shu:0 "书"
+ lixue_jing_shi:0 "诗"
+ lixue_jing_li:0 "礼"
+
+ # deity 选中后图标下方显示的一段话。原版每个 deity 都有 <name>_desc
+ # （localisation/religion_l_english.yml 的 shiva_desc），缺了就直接显示键名。
+ #
+ # [用户 2026-11-11 03:16] 文本要点明「用的哪部传」+「为什么是这个效果」。
+ # 明朝科举定本（永乐《五经大全》，1415 年成书、1417 颁行）：
+ #   春秋→胡安国《春秋传》；书→蔡沈《书集传》；诗→朱熹《诗集传》；
+ #   礼记→陈澔《礼记集说》；易→程颐《易传》+朱熹《本义》；四书→朱熹《章句集注》。
+ # 引文出处：胡传僖公二十三年「中国所以为中国，以礼义也，一失则为夷狄」；
+ # 《礼记·王制》「修其教，不易其俗」；蔡沈《书集传》之《禹贡》《洪范》篇；
+ # 《论语·子路》「使于四方，能专对」；《易·系辞》「穷则变，变则通」。
+ lixue_jing_chunqiu_desc:0 "本朝《春秋》用胡安国传。胡氏曰：中国所以为中国，以礼义也，一失则为夷狄。尊王攘夷，征伐有名、取地有据，故造核割地皆省；华夷之辨亦日严。"
+ lixue_jing_bupian_desc:0 "五经各补一偏，不专尊一经，则惟守四书之常。学有定本，故理念省；不偏不倚，两端皆可往，虔诚之月涨落倍之。"
+ lixue_jing_yi_desc:0 "本朝《易》用程传朱义。穷则变，变则通；设卦观象以决疑，故临大事不惑，谋士亦易致。"
+ lixue_jing_shu_desc:0 "本朝《尚书》用蔡沈集传。《禹贡》随山浚川以别九州，《洪范》陈九畴以叙彝伦。治水即治土，治土即治民，故所治愈广，兴作愈省。"
+ lixue_jing_shi_desc:0 "本朝《诗》用朱熹集传。诗以道志，温柔敦厚；诵之者使于四方，能专对。故声誉日起，邻邦易附。"
+ lixue_jing_li_desc:0 "本朝《礼记》用陈澔集说。其解《王制》：修其教，不易其俗。导之以礼而不迫，故民不乱、异端异教可容，夷夏之辨亦缓。"
+
+ # ---------- event lixue.62（每月·虔诚摆动，hidden）----------
+ lixue.62.t:0 "虔诚"
+ lixue.62.d:0 "月已更，朝野向背随经学所尊而移。"
+
+ # ---------- 六经学说：两条不是修正的效果，要用 tooltip 说明 ----------
+ lixue_jing_chunqiu_tt:0 "每月意识形态 +1（朝华夷大防方向）；到容量上限即止。"
+ lixue_jing_bupian_tt:0 "虔诚的月涨落翻倍。"
+ lixue_jing_li_tt:0 "每月意识形态 -1（往夷夏归一方向）；到容量下限即止。"
+
+ # ---------- 六经学说：任务升级档（country_modifier 显示名）----------
+ # 名字是纯标记（「进阶一」），不含世界观命名；等用户给正式名再换。
+ lixue_jing_up_chunqiu_1:0 "春秋（进阶一）"
+ lixue_jing_up_li_1:0 "礼（进阶一）"
+ lixue_jing_up_shu_1:0 "书（进阶一）"
+ lixue_jing_up_shi_1:0 "诗（进阶一）"
+ lixue_jing_up_yi_1:0 "易（进阶一）"
+ lixue_jing_up_bupian_1:0 "不偏不移（进阶一）"
