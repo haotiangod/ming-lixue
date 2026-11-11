@@ -1,0 +1,117 @@
+namespace = lixue_sw
+
+# =====================================================================
+# 西南任务链事件：开局二选一 + 经营云南
+# =====================================================================
+
+# 开局：大明面对孟卯（麓川）—— 开战 或 安抚
+country_event = {
+	id = lixue_sw.1
+	title = lixue_sw_start_title
+	desc = lixue_sw_start_desc
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_sw_start_war
+		# 开战：以吞并之名讨伐麓川
+		set_country_flag = lixue_luchuan_war
+		declare_war_with_cb = {
+			who = ROOT
+			casus_belli = cb_annex
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = lixue_sw_start_peace
+		# 安抚：以河流（怒江）为界，割怒江以西的边地给麓川，麓川成为朝贡国
+		set_country_flag = lixue_luchuan_tributary
+		add_prestige = -20
+		# 怒江以西的云南边地割给麓川（思氏）。[AI 数值] 具体地块待定，先割永昌 5017。
+		5017 = {
+			cede_province = MMA
+		}
+		create_subject = {
+			subject_type = tributary_state
+			subject = MMA
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 经营云南（渡河立碑完成后触发）
+country_event = {
+	id = lixue_sw.2
+	title = lixue_sw_yunnan_title
+	desc = lixue_sw_yunnan_desc
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_sw_yunnan_1
+		# 遣使四方，建立秩序
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+			}
+			add_opinion = { who = ROOT  modifier = opinion_favorable }
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = lixue_sw_yunnan_2
+		# 此地于我，利益无多
+		add_prestige = -10
+		add_estate_loyalty = {
+			estate = estate_scholars
+			loyalty = 10
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = lixue_sw_yunnan_3
+		# 蛮夷之邦，不配有其土
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+			}
+			add_opinion = { who = ROOT  modifier = opinion_hostile }
+		}
+		# 缅甸国家两两结盟，共御大明（不占外交关系）
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+			}
+			country_event = { id = lixue_sw.3 }
+		}
+		# 明获所有缅甸土地宣称
+		every_province = {
+			limit = { region = burma_region }
+			add_claim = ROOT
+		}
+		# 华夷观 +5：只放宽上限（范围 [-30,30] → [-30,35]）[AI 数值] 待定
+		change_variable = { which = lixue_yishi_max value = 5 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# 缅甸诸土司面对大明（两两结盟，不耗外交关系）
+country_event = {
+	id = lixue_sw.3
+	title = lixue_sw_burma_title
+	desc = lixue_sw_burma_desc
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_sw_burma_1
+		# 歃血为盟，共御大明
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+				NOT = { tag = ROOT }
+			}
+			create_alliance = ROOT
+		}
+	}
+}

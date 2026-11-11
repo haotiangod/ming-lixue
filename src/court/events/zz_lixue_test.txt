@@ -22,8 +22,8 @@ country_event = {
 }
 
 # ---------------------------------------------------------------------------
-# 意识形态「容量」测试（用户 2026-11-11）：加容量，正负两端
-# 容量变量 lixue_yishi_cap（默认 30，任务放宽到 60/80/100）。
+# 意识形态「容量」测试（用户 2026-11-11）：上下限各自独立放宽
+# 上限 lixue_yishi_max（默认 30，华夷观1 只加上限）、下限 lixue_yishi_min（默认 -30，华夷观2 只减下限）。
 # 控制台：event lixue_test.2
 # ---------------------------------------------------------------------------
 country_event = {
@@ -33,12 +33,14 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = lixue_test.2.a
-		set_variable = { which = lixue_yishi_cap value = 100 }
+		# 上限放宽到 60（华夷观1 方向）
+		change_variable = { which = lixue_yishi_max value = 30 }
 	}
 
 	option = {
 		name = lixue_test.2.b
-		set_variable = { which = lixue_yishi_cap value = 30 }
+		# 下限放宽到 -60（华夷观2 方向）
+		change_variable = { which = lixue_yishi_min value = -30 }
 	}
 }
 

@@ -1,0 +1,4 @@
+# 三宣六慰：缅甸文化相容 + 生产加成
+lixue_sw_burma_production = {
+	production_efficiency = 0.10
+}

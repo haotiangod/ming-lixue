@@ -33,13 +33,16 @@ mod/history/
 # _local/*.yml，产物是 mod/map、mod/history、mod/localisation。
 # ===========================================================================
 mod/common/ages/00_default.txt
+mod/common/cultures/zz_lixue_cultures.txt
 mod/common/defines/zz_lixue_defines.lua
 mod/common/disasters/zz_lixue_disasters.txt
 mod/common/event_modifiers/zz_lixue_balance.txt
 mod/common/event_modifiers/zz_lixue_guoshi.txt
+mod/common/event_modifiers/zz_lixue_harmonized.txt
 mod/common/event_modifiers/zz_lixue_jing.txt
 mod/common/event_modifiers/zz_lixue_jing_upgrades.txt
 mod/common/event_modifiers/zz_lixue_paths.txt
+mod/common/event_modifiers/zz_lixue_southwest.txt
 mod/common/government_reforms/01_government_reforms_monarchies.txt
 mod/common/on_actions/zz_lixue_exp_fullstate.txt
 mod/common/on_actions/zz_lixue_on_actions.txt
@@ -53,6 +56,7 @@ mod/decisions/zz_lixue_balance_decisions.txt
 mod/decisions/zz_lixue_schools_decisions.txt
 mod/events/zz_lixue_heir.txt
 mod/events/zz_lixue_qiancheng.txt
+mod/events/zz_lixue_southwest.txt
 mod/events/zz_lixue_test.txt
 mod/events/zz_lixue_yearly.txt
 mod/gfx/interface/lixue_deities_strip.tga

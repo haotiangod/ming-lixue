@@ -11,11 +11,14 @@
       "desc": "宗教：三派（理学/心学/经学）、六学说主神、华夷五档、虔诚与融合、灾难「理在何方」",
       "files": [
         "common/religions/00_religion.txt",
+        "common/cultures/zz_lixue_cultures.txt",
         "common/personal_deities/zz_lixue_jing.txt",
         "common/event_modifiers/zz_lixue_guoshi.txt",
         "common/event_modifiers/zz_lixue_jing.txt",
         "common/event_modifiers/zz_lixue_jing_upgrades.txt",
         "common/event_modifiers/zz_lixue_paths.txt",
+        "common/event_modifiers/zz_lixue_harmonized.txt",
+        "common/event_modifiers/zz_lixue_southwest.txt",
         "common/static_modifiers/zzz_lixue_static_modifiers.txt",
         "common/religious_conversions/zz_lixue_conversions.txt",
         "common/disasters/zz_lixue_disasters.txt",
@@ -48,10 +51,11 @@
       ]
     },
     "court": {
-      "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件",
+      "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件、西南任务链事件",
       "files": [
         "events/zz_lixue_heir.txt",
         "events/zz_lixue_test.txt",
+        "events/zz_lixue_southwest.txt",
         "decisions/zz_lixue_balance_decisions.txt",
         "common/event_modifiers/zz_lixue_balance.txt"
       ]

@@ -769,6 +769,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = buddhism
+		add_country_modifier = { name = harmonized_buddhism duration = -1 }
 	}
 }
 
@@ -787,6 +788,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = mahayana
+		add_country_modifier = { name = harmonized_mahayana duration = -1 }
 	}
 }
 
@@ -805,6 +807,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = shinto
+		add_country_modifier = { name = harmonized_shinto duration = -1 }
 	}
 }
 
@@ -823,6 +826,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = animism
+		add_country_modifier = { name = harmonized_animism duration = -1 }
 	}
 }
 
@@ -841,6 +845,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = hinduism
+		add_country_modifier = { name = harmonized_hinduism duration = -1 }
 	}
 }
 
@@ -859,6 +864,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		add_harmonized_religion = sunni
+		add_country_modifier = { name = harmonized_sunni duration = -1 }
 	}
 }
 

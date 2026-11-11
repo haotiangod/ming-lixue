@@ -7498,3 +7498,171 @@ DOM_Qing_Missions_5_b = {
 		}
 	}
 }
+# =====================================================================
+# 理学 mod 西南任务链：四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰
+# [AI 结构] 单 series，slot 1，靠 position 错开。
+# =====================================================================
+lixue_southwest_missions = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+	}
+	has_country_shield = yes
+
+	# 四讨麓川：与麓川（孟卯 MMA）交战
+	lixue_siwailuchuan = {
+		icon = mission_chinese_general_riding
+		position = 1
+		required_missions = { }
+		trigger = {
+			war_with = MMA
+		}
+		effect = {
+			add_treasury = -100
+			add_manpower = 5
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+
+	# 渡河立碑：战争分数≥99 且控制麓川首都
+	lixue_duhelibei = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { lixue_siwailuchuan }
+		trigger = {
+			war_with = MMA
+			any_war = {
+				war_score = 99
+			}
+			MMA = {
+				capital_scope = {
+					controlled_by = ROOT
+				}
+			}
+		}
+		effect = {
+			country_event = { id = lixue_sw.2 }
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+
+	# 安抚缅甸：三选一 OR（朝贡/好感 或 直辖）
+	lixue_anfumian = {
+		icon = mission_kowtow
+		position = 3
+		required_missions = { lixue_siwailuchuan }
+		trigger = {
+			OR = {
+				every_country = {
+					limit = { capital_scope = { region = burma_region } }
+					OR = {
+						has_opinion = { who = ROOT  value = 150 }
+						is_subject_of = ROOT
+					}
+				}
+				every_province = {
+					limit = { region = burma_region }
+					owned_by = ROOT
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					every_province = {
+						limit = { region = burma_region }
+						owned_by = ROOT
+					}
+				}
+				# 征服完成：+100 行政点，减分离主义
+				add_adm_power = 100
+				every_owned_province = {
+					limit = { region = burma_region }
+					add_nationalism = -5
+				}
+			}
+			else = {
+				# 外交完成：统治者外交+2，+100 外交点，缅甸独立国变朝贡
+				change_ruler_stat = { type = dip  amount = 2 }
+				add_dip_power = 100
+				every_country = {
+					limit = {
+						capital_scope = { region = burma_region }
+						is_subject = no
+					}
+					create_subject = {
+						subject_type = tributary_state
+						subject = PREV
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+
+	# 三宣六慰：终局，改土归流 + 缅甸尽入囊中
+	lixue_sanxuanliuwei = {
+		icon = mission_scholar_officials
+		position = 4
+		required_missions = { lixue_duhelibei lixue_anfumian }
+		trigger = {
+			# 已实施天命改革「改土归流」
+			empire_of_china_reform_passed = establish_gaituguiliu_decision
+			# 所有缅甸地区属于明或其属国
+			every_province = {
+				limit = { region = burma_region }
+				country_or_non_sovereign_subject_holds = ROOT
+			}
+			# 所有缅甸地区国家：属国 + 信任≥80 + 好感≥150
+			every_country = {
+				limit = { capital_scope = { region = burma_region } }
+				is_subject_of = ROOT
+				trust = { who = ROOT  value = 80 }
+				has_opinion = { who = ROOT  value = 150 }
+			}
+			# 所有属于明的缅甸地区：无分离主义 + 不高于最低自治度
+			# 写法照 WoC_Mughal_Missions.txt:2482-2503（nationalism / local_autonomy_above_min）
+			every_owned_province = {
+				limit = { region = burma_region }
+				NOT = { nationalism = 5 }
+				NOT = { local_autonomy_above_min = 25 }
+			}
+		}
+		effect = {
+			# 缅甸国变朝贡（不占外交关系）
+			every_country = {
+				limit = {
+					capital_scope = { region = burma_region }
+					is_subject = no
+				}
+				create_subject = {
+					subject_type = tributary_state
+					subject = PREV
+				}
+			}
+			# 天命 +20
+			add_mandate = 20
+			# 缅甸文化汉化为「缅甸」（burmese_new，归中华文化组 east_asian，见 src/religion/common/cultures/zz_lixue_cultures.txt）
+			every_owned_province = {
+				limit = { region = burma_region }
+				change_culture = burmese_new
+			}
+			# 生产 +10% [AI 数值] 待定
+			add_country_modifier = {
+				name = lixue_sw_burma_production
+				duration = -1
+			}
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+}

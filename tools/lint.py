@@ -192,11 +192,16 @@ def main():
 
     for p in txt_files:
         raw = read(p)
-        try:
-            text = raw.decode("utf-8")
-        except UnicodeDecodeError:
-            errors.append(f"{p} 不是 UTF-8 编码")
-            continue
+        # cultures 是原版 CP1252/Latin-1 编码（人名含 ê/ö/ü 单字节），不是 UTF-8。
+        # 花括号是 ASCII，用 latin-1 读足以做括号配平检查，不必报「非 UTF-8」。
+        if os.sep + "cultures" + os.sep in p:
+            text = raw.decode("latin-1")
+        else:
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                errors.append(f"{p} 不是 UTF-8 编码")
+                continue
         check_braces(os.path.relpath(p, ROOT), text)
 
     keys = {}
@@ -254,6 +259,8 @@ def main():
                 except OSError:
                     pass
     for p in txt_files:
+        if os.sep + "cultures" + os.sep in p:
+            continue
         text = read(p).decode("utf-8")
         for ref in re.findall(r"(?:add_country_modifier|remove_country_modifier)\s*=?\s*\{?\s*name\s*=\s*([a-z0-9_]+)", text):
             if ref not in defined:
