@@ -61,6 +61,12 @@
 | EU4 从 **1.36 起**，同名 on_action 跨文件**合并执行**（不再互相覆盖） | EU4 wiki On_Actions 页：「As of version 1.36, On Actions will combine like in CK2. In versions before 1.36, the latest On Action will override the previous ones」 | 本 mod `supported_version="1.37.*"`，所以 `zz_lixue_on_actions.txt` 与 `zz_lixue_exp_fullstate.txt` 各自定义的 `on_startup` 会一起跑，也会和原版的一起跑，谁也不盖谁。修复任务单 B3 的「覆盖风险」在 1.37 上不存在 |
 | 事件 trigger 用 `is_year = N`（「≥ N」），不是 `year = N` | EU4 wiki Triggers 页：`is_year`「Returns true if the current year is at least X」；原版 `common/religions/00_religion.txt` 里 `is_year = 1539` 等用例 | 中文语法表把 `year` 记为 `is_year` 的别名。本项目 `lixue_heir.1` 原写 `year = 1447`，2026-11-11 按用户拍板改为 `is_year = 1447` |
 
+## 已核（2026-11-11，任务面板）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| 原版通用任务占 **slot 2/3/4**（`military_missions` / `diplomatic_missions` / `administrative_missions`），`generic = yes` 的 series 只要 potential 为真就显示；原版注释原文「if a mission without generic = yes wants this slot then it overrides this」 | `missions/00_Generic_missions.txt:5-8`、`:193`、`:430` | 只给自己 series 写 `slot = 1` **不会**关掉通用任务，面板上照样出现军事/外交/内政三条。要关掉必须整份复制原版文件、给三条 series 的 potential 各加排除（`tools/make_generic_missions_blank.py`）；`generic = no` 只说明「本系列不是通用任务」，不具排他作用 |
+
 ## 已核（2026-11-11，地图流水线）
 
 | 事实 | 出处 | 备注 |

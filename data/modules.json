@@ -35,6 +35,7 @@
     "missions": {
       "desc": "任务树。MNG 现为空树（原版树已按 product.md 清空），全部要重写；未来按章节拆片段",
       "files": [
+        "missions/00_Generic_missions.txt",
         "missions/Chinese_Missions.txt",
         "missions/DOM_Chinese_Missions.txt"
       ]
