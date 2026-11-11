@@ -32,9 +32,16 @@
 | `add_harmonized_religion = <religion>` 用法 | `events/ChineseEmpire.txt:108` 起（108/114/120/126/132） | 原版直接置为已融合 |
 | 新教出现事件不含改时代语句 | `events/Protestant.txt:145` | 只有 `enable_religion = protestant` + 转省份 + `add_reform_center`；时代由 `can_start` 自己起 |
 | 印度教 `personal_deity = yes`，**无** `uses_karma` | `common/religions/00_religion.txt:1614` | karma 在佛教诸派，如 `theravada` 的 `uses_karma` `:1488` |
-| `confucianism` / `xinxue` / `jingxue` 三个宗教块都没有 `personal_deity` | `mod/common/religions/00_religion.txt`（本仓库） | 所以 `personal_deities/zz_lixue_jing.txt` 目前不生效 |
+| `confucianism` / `xinxue` / `jingxue` 三个宗教块都没有 `personal_deity` | ~~`mod/common/religions/00_religion.txt`（本仓库）~~ **已过时，2026-11-11 作废** | 2026-11-11 已核实 `00_religion.txt` 尾部 `lixue`/`xinxue`/`jingxue` 三宗教均 `personal_deity = yes`，六 `lixue_jing_*` 由 `zz_lixue_on_actions.txt` 的 `change_personal_deity` 引用，`personal_deities/zz_lixue_jing.txt` **已生效**，不是死文件 |
 | 原版**没有**任何宗教同时写 `uses_harmony` 与 `uses_piety` | `common/religions/00_religion.txt`：`uses_harmony` 全文 1 处（`confucianism`），`uses_piety` 3 处（伊斯兰三派），无交集 | 我们三个教都同时写了两个 |
 | 同时写两者时，宗教面板显示的是 **piety 界面**（「宣告信仰」「向神秘主义倾斜」），harmony 的融合入口不出现 | 实证：用户 2026-11-08 03:27 游戏截图（理学、虔诚 95%、tooltip 为「宣告信仰」） | 观察到的是「piety 在、融合不在」。是否两者天然互斥，未做对照实验（去掉 `uses_piety` 后融合是否回来，未验） |
+
+## 已核（2026-11-11，on_action 覆盖语义）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| EU4 从 **1.36 起**，同名 on_action 跨文件**合并执行**（不再互相覆盖） | EU4 wiki On_Actions 页：「As of version 1.36, On Actions will combine like in CK2. In versions before 1.36, the latest On Action will override the previous ones」 | 本 mod `supported_version="1.37.*"`，所以 `zz_lixue_on_actions.txt` 与 `zz_lixue_exp_fullstate.txt` 各自定义的 `on_startup` 会一起跑，也会和原版的一起跑，谁也不盖谁。修复任务单 B3 的「覆盖风险」在 1.37 上不存在 |
+| 事件 trigger 用 `is_year = N`（「≥ N」），不是 `year = N` | EU4 wiki Triggers 页：`is_year`「Returns true if the current year is at least X」；原版 `common/religions/00_religion.txt` 里 `is_year = 1539` 等用例 | 中文语法表把 `year` 记为 `is_year` 的别名。本项目 `lixue_heir.1` 原写 `year = 1447`，2026-11-11 按用户拍板改为 `is_year = 1447` |
 
 ## 未核（不许当依据）
 

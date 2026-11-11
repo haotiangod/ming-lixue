@@ -22,7 +22,7 @@ EU4 大明 mod：**重做一个王朝**——1444 年的明朝。理学是它的
 ## Ⅳ 里已经写进代码的部分
 
 - **轴 A｜华夷（五档国是）**：< −60 夷夏归一／−60~−20 蛮夷有礼／−20~20 华夷有别（基准）／
-  20~60 华夷之防／≥60 华夷大防。档位名称里「华夷之防」「华夷有别」是 `[用户]` 定的词。
+  20~60 华夷应防／≥60 华夷大防。档位名称里「华夷应防」「华夷有别」是 `[用户]` 定的词。
 - **两层分离**：意识形态层 `lixue_yishi`（−100~100，只决定档位、融合年数、转教省数）与
   行动层 `piety`（只在融合/转教时扣）。两者不混用。
 - **合流**：按意识形态算 3/10/20/27/33 年（`[AI 数值]`，33 对齐原版 3%/年），
@@ -38,9 +38,9 @@ EU4 大明 mod：**重做一个王朝**——1444 年的明朝。理学是它的
 ## 当前状态
 
 **2026-11-09**：宗教三派、灾难、华夷五档、合流倒计时、实学 buff 全部写进代码；
-云贵完成第一批切省（10 → 23 省，新增 id 4942–4954）；事件 21 个 + 1 个测试事件。
+云贵完成第一批切省（10 → 23 省，新增 id 4942–4954）；事件共 24 个（其中 1 个测试事件）。
 **验证只到加载期**（读过一次 `logs/error.log`，无解析错误；4 类待修项见 `docs/PROGRESS.md` §3.2）。
-**玩法从未实跑。**
+**玩法从未实跑。** 地图、事件数、dev 等会变的数字以 `docs/PROGRESS.md` 为准，本表不再重复。
 
 | 块 | 状态 |
 |---|---|
@@ -50,17 +50,20 @@ EU4 大明 mod：**重做一个王朝**——1444 年的明朝。理学是它的
 | 第二时代 `can_start` 加心学 | 已写，未实跑 |
 | 实学 buff / 三条路线修正 | 已写，未实跑 |
 | 华夷五档、合流倒计时、转教按档位、经学七项、五条决议 | 已写，未实跑 |
-| 云贵/四川/湖广/江南/北方+江西 188 省 + area 两次重划 / 汉地 dev 2350 | 地图生成通过，游戏内未核新省形容词（81 条）与 state 划分 |
+| 云贵/四川/湖广/江南/北方+江西 188 省 + area 两次重划 / 汉地 dev 见 `docs/PROGRESS.md` | 地图生成通过，游戏内未核新省形容词（81 条）与 state 划分 |
 | 任务树、开局争议、边疆战役、宗室、终局 | 一行代码都没有 |
 
-**已知死代码**：`mod/common/personal_deities/zz_lixue_jing.txt`（儒教已无 `personal_deity`，不生效）。
+**已知死代码**：无。`mod/common/personal_deities/zz_lixue_jing.txt` 2026-11-11 起已生效（三宗教块均补 `personal_deity = yes`，六学说由它承载）。
 
 ## 安装与测试
 
 ```bash
-bash tools/install.sh   # 挂到游戏 mod 目录（只写一个 .mod，不动游戏目录）
-python tools/lint.py    # 静态检查：花括号、BOM、重复键、缺 _title/_desc
+python tools/build_module.py --all   # 第一步：从 src/ 生成 mod/ 下的构建产物（先做，否则 lint 会报缺文件）
+bash tools/install.sh                # 挂到游戏 mod 目录（只写一个 .mod，不动游戏目录）
+python tools/lint.py                 # 静态检查：花括号、BOM、重复键、缺 _title/_desc
 ```
+
+`mod/map` 由 `bash tools/build.sh` 生成，依赖原版地图文件与 CHGIS 数据，本仓库不含。
 
 `install.sh` 只做一件事：在 `~/Documents/Paradox Interactive/Europa Universalis IV/mod/`
 下写 `ming_lixue.mod`，`path` 指向**本仓库**的 `mod/`。
@@ -102,9 +105,9 @@ mod/                    # mod 本体。descriptor.mod 是唯一描述文件，in
   common/on_actions/        年度（on_yearly_pulse_2）、月度（on_monthly_pulse）、开局
   common/scripted_effects/  华夷/B 轴刷新、转教、融合倒计时
   common/static_modifiers/  覆盖原版 low/high_harmony
-  common/personal_deities/  死文件，不生效
+  common/personal_deities/  六经学说（2026-11-11 起生效）
   decisions/                五条：查僵化、华夷面板、重定经学、加强向外探索、用夏变夷
-  events/                   21 个：年度结算、心学/经学出现、灾难四选一、实学、合流
+  events/                   24 个（1 个测试）：年度结算、心学/经学出现、灾难四选一、实学、合流、朱见深
   gfx/interface/            宗教图标图集 32 帧（理/心/经，其余原版）
   interface/                宗教面板 + 两份 gfx 覆盖（只为 noOfFrames = 32，必须无 BOM）
   localisation/             普通层
