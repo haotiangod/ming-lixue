@@ -20,6 +20,11 @@ country_event = {
 	desc = lixue_heir.1.d
 	picture = NEW_HEIR_eventPicture
 
+	# 2026-11-11 用户拍板加防重（修复任务单 B2）：year = 1447 语义是「≥ 1447」，
+	# 不加这条的话，1447 年后大明任何一次失去继承人都会再触发、再 define_heir。
+	# 也是 AGENTS §8.2-4 的默认（一次性事件一律 fire_only_once）。
+	fire_only_once = yes
+
 	trigger = {
 		tag = MNG
 		year = 1447
