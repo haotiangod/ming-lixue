@@ -27,7 +27,7 @@ country_event = {
 
 	trigger = {
 		tag = MNG
-		year = 1447
+		is_year = 1447
 		NOT = { has_heir = yes }
 	}
 
