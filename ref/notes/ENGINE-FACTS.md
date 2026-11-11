@@ -71,6 +71,9 @@
 | **没有 `any_war` 这个触发器**；「战争分数」要用 `is_in_war = { attacker_leader/defender_leader = TAG  war_score = N }` | `missions/DOM_Chinese_Missions.txt:2549-2554`（四参数写法）、`missions/AFR_Kongo_Missions.txt:827-832`（攻守各写一个 is_in_war 再 OR）；反证：2026-11-11 实测 error.log「Unknown trigger type. Key: any_war, near line: 7538」 | 解析错误会**级联**：一个坏触发器让解析器失步，后面整段任务被丢弃（本次丢掉了安抚缅甸/三宣六慰），表现为「任务面板只显示了一部分」。查任务问题第一站是 `Documents/Paradox Interactive/EU4/logs/error.log` |
 | 原版通用任务占 **slot 2/3/4**（`military_missions` / `diplomatic_missions` / `administrative_missions`），`generic = yes` 的 series 只要 potential 为真就显示；原版注释原文「if a mission without generic = yes wants this slot then it overrides this」 | `missions/00_Generic_missions.txt:5-8`、`:193`、`:430` | 只给自己 series 写 `slot = 1` **不会**关掉通用任务，面板上照样出现军事/外交/内政三条。要关掉必须整份复制原版文件、给三条 series 的 potential 各加排除（`tools/make_generic_missions_blank.py`）；`generic = no` 只说明「本系列不是通用任务」，不具排他作用。另有一条 `Asian_Missions.txt`（`asian_missions`，slot 5，`generic = yes`，potential 只要求首都在亚洲）——大明会看到「香料贸易 / 丝绸之路」，同样要单独关 |
 
+| **任务面板的「列」= series 的 `slot`，不是 `position`**。一个 series 内部无论 position 怎么给，都只排一列；要横向多列，必须按列拆成多个 series 并分别给 slot | 原版自己的注释：`00_Generic_missions.txt` "slot = 2 #ie, second upper left column"；Mission Forge 导出也是把 json 的 `col` 直接映射成 `slot` | 面板宽度还要配套改 `interface/countrymissionsview.gui`：`countrymissionsview_missions_gridbox_listbox` 的 `size.x`（518）、`maxWidth`（512）、`max_slots_horizontal`（5）三处，否则窗口变宽但任务仍挤在一列 |
+| **trigger 里的 `all_country` / `all_province` 不带 `limit`**：条件直接写在块内。`limit` 是 effect 版才有的参数，写进 trigger 会报 `Unknown trigger type. Key: limit` 并把后面整段任务解析废掉 | 2026-11-11 实测 error.log:「Key: limit, near line: 7577 / 7584」→ 三宣六慰整块丢失 | 对比：effect 里的 `every_country = { limit = { … } … }` 是合法的 |
+
 ## 已核（2026-11-11，地图流水线）
 
 | 事实 | 出处 | 备注 |

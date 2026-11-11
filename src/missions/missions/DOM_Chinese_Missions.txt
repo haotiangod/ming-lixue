@@ -7499,10 +7499,26 @@ DOM_Qing_Missions_5_b = {
 	}
 }
 # =====================================================================
-# 理学 mod 西南任务链：四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰
-# [AI 结构] 单 series，slot 1，靠 position 错开。
+# 西南战役任务链（M2 排期）
+#
+# 结构照 Desktop/mission 的 project.eu4tree.json，逐项对应：
+#   四讨麓川  col=2 row=1 requires []
+#   渡河立碑  col=1 row=2 requires [四讨麓川]
+#   安抚缅甸  col=2 row=2 requires [四讨麓川]
+#   三宣六慰  col=2 row=3 requires [渡河立碑, 安抚缅甸]
+#
+# EU4 的「列」= series 的 slot，不是 position。证据是原版自己的注释：
+#   00_Generic_missions.txt: "slot = 2 #ie, second upper left column"
+# 系列内 position 才是行。所以按 json 的 col 拆成两个 series：
+#   col 1 → slot 1（渡河立碑）
+#   col 2 → slot 2（四讨麓川 / 安抚缅甸 / 三宣六慰）
+# slot 2 原本是军事通用任务的位置，我们已给 military_missions 加了
+# NOT = { tag = MNG }（src/missions/missions/00_Generic_missions.txt），
+# 所以 slot 2 对大明是空的，可以放自己的系列。
 # =====================================================================
-lixue_southwest_missions = {
+
+# json col = 1
+lixue_sw_col1 = {
 	slot = 1
 	generic = no
 	ai = yes
@@ -7511,37 +7527,17 @@ lixue_southwest_missions = {
 	}
 	has_country_shield = yes
 
-	# 四讨麓川：与麓川（孟卯 MMA）交战
-	lixue_siwailuchuan = {
-		icon = mission_chinese_general_riding
-		position = 1
-		required_missions = { }
-		trigger = {
-			war_with = MMA
-		}
-		effect = {
-			add_treasury = -100
-			add_manpower = 5
-		}
-		ai_weight = {
-			factor = 50
-		}
-	}
-
-	# 渡河立碑：战争分数≥99 且控制麓川首都
+	# 渡河立碑（json row = 2）
 	lixue_duhelibei = {
 		icon = mission_assemble_an_army
-		# position = 层号：同层任务横向并排（原版 84 个任务全部如此，
-		# 例 chi_independence 的三个后继同为 position 2）
 		position = 2
 		required_missions = { lixue_siwailuchuan }
 		trigger = {
 			war_with = MMA
-			# 战争分数 ≥99：引擎没有 any_war 这个触发器（2026-11-11 实测 error.log 报
-			# "Unknown trigger type. Key: any_war"，并且把后面两个任务一起解析废掉）。
-			# 正确写法是 is_in_war，参数照原版：DOM_Chinese_Missions.txt:2549-2554 用
-			# attacker_leader + defender_leader + casus_belli + war_score；
-			# AFR_Kongo_Missions.txt:827-832 用「两个 is_in_war 分别判断攻守方」。
+			# 战争分数 ≥99：引擎没有 any_war 这个触发器（error.log 实测报
+			# "Unknown trigger type. Key: any_war" 并把后面整段解析废掉）。
+			# 正确写法照原版：DOM_Chinese_Missions.txt:2549-2554（四参数）、
+			# AFR_Kongo_Missions.txt:827-832（攻守各写一条再 OR）。
 			OR = {
 				is_in_war = {
 					attacker_leader = MMA
@@ -7565,23 +7561,54 @@ lixue_southwest_missions = {
 			factor = 50
 		}
 	}
+}
 
-	# 安抚缅甸：三选一 OR（朝贡/好感 或 直辖）
+# json col = 2
+lixue_sw_col2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+	}
+	has_country_shield = yes
+
+	# 四讨麓川（json row = 1）
+	lixue_siwailuchuan = {
+		icon = mission_chinese_general_riding
+		position = 1
+		required_missions = { }
+		trigger = {
+			war_with = MMA
+		}
+		effect = {
+			add_treasury = -100
+			add_manpower = 5
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+
+	# 安抚缅甸（json row = 2）
 	lixue_anfumian = {
 		icon = mission_kowtow
-		position = 2	# 与渡河立碑同层，横向并排
+		position = 2
 		required_missions = { lixue_siwailuchuan }
 		trigger = {
 			OR = {
+				# trigger 里的 all_country / all_province 不带 limit，
+				# 条件直接写在块内（limit 是 effect 版本才有的参数，
+				# 写了会报 Unknown trigger type. Key: limit）。
 				all_country = {
-					limit = { capital_scope = { region = burma_region } }
+					capital_scope = { region = burma_region }
 					OR = {
 						has_opinion = { who = ROOT  value = 150 }
 						is_subject_of = ROOT
 					}
 				}
 				all_province = {
-					limit = { region = burma_region }
+					region = burma_region
 					owned_by = ROOT
 				}
 			}
@@ -7590,7 +7617,7 @@ lixue_southwest_missions = {
 			if = {
 				limit = {
 					all_province = {
-						limit = { region = burma_region }
+						region = burma_region
 						owned_by = ROOT
 					}
 				}
@@ -7622,7 +7649,7 @@ lixue_southwest_missions = {
 		}
 	}
 
-	# 三宣六慰：终局，改土归流 + 缅甸尽入囊中
+	# 三宣六慰（json row = 3）
 	lixue_sanxuanliuwei = {
 		icon = mission_scholar_officials
 		position = 3
@@ -7632,20 +7659,20 @@ lixue_southwest_missions = {
 			empire_of_china_reform_passed = establish_gaituguiliu_decision
 			# 所有缅甸地区属于明或其属国
 			all_province = {
-				limit = { region = burma_region }
+				region = burma_region
 				country_or_non_sovereign_subject_holds = ROOT
 			}
 			# 所有缅甸地区国家：属国 + 信任≥80 + 好感≥150
 			all_country = {
-				limit = { capital_scope = { region = burma_region } }
+				capital_scope = { region = burma_region }
 				is_subject_of = ROOT
 				trust = { who = ROOT  value = 80 }
 				has_opinion = { who = ROOT  value = 150 }
 			}
 			# 所有属于明的缅甸地区：无分离主义 + 不高于最低自治度
-			# 写法照 WoC_Mughal_Missions.txt:2482-2503（nationalism / local_autonomy_above_min）
+			# 写法照 WoC_Mughal_Missions.txt:2482-2503
 			all_owned_province = {
-				limit = { region = burma_region }
+				region = burma_region
 				NOT = { nationalism = 5 }
 				NOT = { local_autonomy_above_min = 25 }
 			}
@@ -7664,7 +7691,7 @@ lixue_southwest_missions = {
 			}
 			# 天命 +20
 			add_mandate = 20
-			# 缅甸文化汉化为「缅甸」（burmese_new，归中华文化组 east_asian，见 src/religion/common/cultures/zz_lixue_cultures.txt）
+			# 缅甸文化汉化为「缅甸」（burmese_new，归中华文化组 east_asian）
 			every_owned_province = {
 				limit = { region = burma_region }
 				change_culture = burmese_new
@@ -7680,3 +7707,4 @@ lixue_southwest_missions = {
 		}
 	}
 }
+
