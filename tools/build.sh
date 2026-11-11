@@ -40,4 +40,8 @@ echo "使用 Python：$PY"
 "$PY" tools/rebuild_han.py
 echo "—— 汉地重建完成，接着切麓川本土 ——"
 "$PY" tools/split_luchuan.py
+# 最后一步必须补：rebuild_han.py 会把 mod/common/tradenodes 按原版重算一遍，
+# 而真正的源码是 src/state/.../00_tradenodes.txt（新省 5100/5101 在那里）——
+# 不跑 build_module，mod 下那份就缺新省，build_module --check 会报不一致。
+"$PY" tools/build_module.py --all
 echo "完成。进游戏前确认 mod/map/provinces.bmp 存在。"

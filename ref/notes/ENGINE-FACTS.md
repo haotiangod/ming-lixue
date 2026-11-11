@@ -72,7 +72,7 @@
 | 事实 | 出处 | 备注 |
 |---|---|---|
 | `tools/rebuild_han.py` 只重建**原版 owner=MNG 的 103 个汉地省**，范围外四省（承德 703 / 德宏 2166 / 西双版纳 660 / 玉门 707）原样留给原版 | `rebuild_han.py:han_ids()` 按 `owner == "MNG"` 过滤 | 所以麓川本土（MMA 的 2166）不在重建范围，只能另起一支 `tools/split_luchuan.py` |
-| `tools/build.sh` 现在两步，顺序不能换：`rebuild_han.py` → `split_luchuan.py` | `tools/build.sh` | 前者拿原版 `provinces.bmp` **整张重画**，先跑后者会被抹掉。`split_luchuan.py` 起步检查 definition.csv 有没有 id_start 以上的 id，有就报错退出 |
+| `tools/build.sh` 现在三步，顺序不能换：`rebuild_han.py` → `split_luchuan.py` → `build_module.py --all` | `tools/build.sh` | 前者拿原版 `provinces.bmp` **整张重画**，先跑后者会被抹掉。`split_luchuan.py` 起步检查 definition.csv 有没有 id_start 以上的 id，有就报错退出。第三步不能省：rebuild 会按原版重算 `mod/common/tradenodes`，而源码在 `src/state/`，不补 build_module 就会缺新省 |
 | 同一个省 id 存在两份 `history/provinces/<id> - *.txt` 时，游戏按文件名顺序读，两份都生效/后者覆盖，没有一个确定的"只读一份"保证 | 实测踩坑：`660 - Sibsongbanna.txt`（旧，owner=MMA）与 `660 - Xishuan Banna.txt`（新，owner=MNG）并存 | 改名/改属必须把旧文件名那份挪走（`_local/trash_stale`），否则省份归属看着随机 |
 | `mod/common/tradenodes/00_tradenodes.txt` 是 **state 模块产物**，`build.sh` 现算之后还会被 `build_module.py` 用 `src/state/...` 覆盖 | `data/modules.json` + `build_module.py --check` | 新省要手工加进 `src/state/common/tradenodes/00_tradenodes.txt` 的 `members`，只加 mod 下那份会被下次 build 冲掉 |
 | 新省必须同时进 area / region / climate / continent / terrain / positions / definition / default.map(`max_provinces`) / history / loc，缺一项就表现为"死省"或"兵种漂到海上" | `split_luchuan.py` 逐项写入 | `max_provinces` 小于最大 id 时，超出部分直接不加载 |

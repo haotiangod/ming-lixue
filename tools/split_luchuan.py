@@ -12,7 +12,8 @@
 做什么（全部写进 mod/，不碰原版）
     1. 按 data/luchuan_units.json 把源省（2166）自北向南切成若干块；
        干崖司 / 陇川司 / 孟卯（南块保留原 id —— history/countries/MMA 里 capital = 2166）
-    2. owner_moves：把 660 西双版纳改属大明（车里宣慰司本在明册封体系内）
+    2. owner_moves：660 西双版纳改属大明（车里宣慰司本在明册封体系内）；
+       4405 Katha 改属麓川、改名「孟养」（1438「思任发略取孟养地」），原主阿瓦留核心
     3. 补齐 definition / default.map / area / positions / climate / continent /
        terrain / history / localisation
 
@@ -256,7 +257,7 @@ def main():
             shutil.move(os.path.join(PROV_DIR, f), os.path.join(R.TRASH, f))
             print("旧历史文件 %s → _local/trash_stale" % f)
 
-    # ---- owner_moves（西双版纳归明）----
+    # ---- owner_moves（西双版纳归明 / 孟养归麓川）----
     for mv in spec.get("owner_moves", []):
         pid = int(mv["province"])
         owner = mv["owner"]
@@ -266,14 +267,22 @@ def main():
         h = open(sf, encoding="utf-8-sig").read()
         h = re.sub(r"(?m)^owner\s*=.*$", "owner = %s" % owner, h, count=1)
         h = re.sub(r"(?m)^controller\s*=.*$", "controller = %s" % owner, h, count=1)
-        h = re.sub(r"(?m)^add_core\s*=.*$", "add_core = %s" % mv.get("add_core", owner),
-                   h, count=1)
+        core_tag = mv.get("add_core", owner)
+        if mv.get("keep_old_core") and re.search(r"(?m)^add_core\s*=\s*\w+", h):
+            # 原主留核心：在第一条 add_core 后面插一行，不覆盖 —— 原主会记仇、日后争这块地
+            h = re.sub(r"(?m)^(add_core\s*=\s*\w+)$",
+                       lambda m: "%s\nadd_core = %s" % (m.group(1), core_tag), h, count=1)
+        else:
+            h = re.sub(r"(?m)^add_core\s*=.*$", "add_core = %s" % core_tag, h, count=1)
         h = re.sub(r"(?m)^#\s*\d+\s*-\s*.*$",
                    "# %d - %s（%s）" % (pid, by_id[pid][1], mv.get("note", "")),
                    h, count=1)
         R.emit(os.path.join(PROV_DIR, "%d - %s.txt" % (pid, by_id[pid][1])), h,
                group="history")
-        print("%d %s → %s" % (pid, by_id[pid][1], owner))
+        print("%d %s → %s" % (pid, mv.get("name_zh") or by_id[pid][1], owner))
+        if mv.get("name_zh"):
+            # 进 loc 的管辖名单：replace 层覆盖汉化 mod 的名字（4405 原版叫 Katha）
+            new_ids[pid] = mv["name_zh"]
         # 同一个 id 有两份 history 时，游戏按文件名顺序读，谁后读谁生效 —— 必须只留一份。
         # 旧名字的残留（如 660 - Sibsongbanna.txt）不能手删，走 trash_stale。
         keep = "%d - %s.txt" % (pid, by_id[pid][1])

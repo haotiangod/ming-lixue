@@ -92,7 +92,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 川黔补遗（第九批） | 同上 | 四川 23→26 省（补叙州、夔州、潼川州；新拆 minjiang_area 岷江三府）；贵州 7→10 省（补思州、石阡、安顺；新拆 qiandong_area 黔东 6 省，guizhou_area 收到 4 省）。松潘/龙安/马湖落在横断山—岷山（不可通行省）与康区，未动 |
 | 闽赣浙切省（第八批） | 同上 | 福建 4→9 省（补福宁、兴化、漳州、延平、邵武，拆闽北 fujian_area / 闽南 minnan_area）；江西 10→13 省（补南康、建昌、临江、九江，建昌从建宁府西段切出、九江从黄州南段切出，新拆 gan_dong_area）；浙江 11→12 省（补嘉兴，从绍兴北段切出，台州改挂 nan_zhejiang_area） |
 | 关掉大明的通用任务 | `tools/make_generic_missions_blank.py` → `src/missions/missions/00_Generic_missions.txt` | 原版通用任务占 slot 2/3/4，`generic = yes` 有 potential 为真就显示；大明只写 `slot = 1` 的西南链，其余槽位被军事/外交/内政三条通用任务占满，看着像「我们的任务书没显示全」。整份复制原版 `00_Generic_missions.txt`，三条 series 的 potential 各加 `NOT = { tag = MNG }` |
-| 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5100 干崖司 / 5101 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166），麓川 dev 3 → 16。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成两步（rebuild_han → split_luchuan），顺序不能换 |
+| 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5100 干崖司 / 5101 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 改名「孟养」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心）——**注意孟养与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
 
 **id 是位置号，不是固定编号**（2026-11-10 发现）：脚本按 `id_start` 起、按 plan 里 `splits` 的
 顺序逐块发号。**前面任何一条 plan 增删一块，后面所有新省 id 全部顺移**——第六批跑完后
