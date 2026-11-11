@@ -66,3 +66,5 @@ mod/interface/ledger.gfx
 mod/interface/zz_lixue_religion.gfx
 mod/missions/Chinese_Missions.txt
 mod/missions/DOM_Chinese_Missions.txt
+# 内测整合包产物（tools/package_release.ps1 生成，二进制，不进 git；模板 install_instructions.txt 保留）
+release/*.zip
