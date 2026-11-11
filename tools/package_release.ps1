@@ -23,7 +23,9 @@ $StageDir = Join-Path $Repo "release\.stage"
 $ReleaseDir = Join-Path $Repo "release"
 
 # 1. Read version from descriptor.mod (single source of truth).
-$descriptor = Get-Content (Join-Path $ModDir "descriptor.mod") -Raw
+# Read as UTF8 explicitly: PS 5.1 Get-Content defaults to ANSI, which garbles
+# the CJK comment lines in descriptor.mod (harmless for the game, ugly for humans).
+$descriptor = Get-Content (Join-Path $ModDir "descriptor.mod") -Raw -Encoding UTF8
 if ($descriptor -notmatch 'version="([^"]+)"') {
     Write-Error "Cannot read version= from mod/descriptor.mod. Aborting."
 }
@@ -37,14 +39,23 @@ if (-not (Test-Path $ProvincesBmp)) {
     exit 1
 }
 
-# 3. Rebuild staging dir.
+# 3. Rebuild staging dir. Layout is fixed: mod/<name>/ + mod/<name>.mod
+#    so testers unzip straight into the GAME ROOT and never edit "path".
+#    path uses a relative form "mod/ming_lixue" (official wiki style:
+#    eu4.paradoxwikis.com/Mod_structure shows path = "mod/mymod_v3"),
+#    resolved against the game root, so it works on any Steam library.
+#    NOTE: keep this file ASCII-only. PowerShell 5.1 reads .ps1 as ANSI when
+#    there is no BOM, and CJK comments garble the following lines.
+$ModName = "ming_lixue"
 if (Test-Path $StageDir) { Remove-Item $StageDir -Recurse -Force }
-New-Item -ItemType Directory -Path $StageDir -Force | Out-Null
-Copy-Item $ModDir (Join-Path $StageDir "Ming Lixue") -Recurse
+$StageModDir = Join-Path $StageDir "mod"
+New-Item -ItemType Directory -Path $StageModDir -Force | Out-Null
+Copy-Item $ModDir (Join-Path $StageModDir ${ModName}) -Recurse
 
-# 4. Generate the tester-facing .mod (path is a placeholder they must edit).
-$modFile = Join-Path $StageDir "ming_lixue.mod"
-$modContent = $descriptor.TrimEnd() + "`r`n" + 'path="<replace with your path, e.g. C:/Games/Ming Lixue>"'
+# 4. Generate the tester-facing .mod (path fixed, testers never edit it).
+#    ${ModName} needs braces: "$ModName.mod" is parsed as a property access.
+$modFile = Join-Path $StageModDir "${ModName}.mod"
+$modContent = $descriptor.TrimEnd() + "`r`n" + "path=`"mod/${ModName}`""
 Set-Content -Path $modFile -Value $modContent -Encoding UTF8
 
 # 5. Copy the install-instructions template (UTF-8 with BOM, kept in repo).

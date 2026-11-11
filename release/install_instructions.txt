@@ -5,25 +5,34 @@
   2. 必须已订阅创意工坊的「Chinese Language Mod for 1.37」（汉化本体），
      否则本 mod 的中文会乱码/不显示（本 mod 用了汉化 mod 的位图字体）。
 
-二、安装（4 步）
-  1. 把本 zip 里的「Ming Lixue」文件夹解压到任意位置，
-     例如  D:\Games\mods\Ming Lixue
-     （路径别带中文、别带空格，省得启动器读不到。）
-  2. 用记事本打开同目录的 ming_lixue.mod，找到最后一行
-        path="<replace with your path, e.g. C:/Games/Ming Lixue>"
-     把引号里换成第 1 步的真实路径，注意：
-       · 用正斜杠 / ，不是反斜杠 \ ；
-       · 盘符格式是 C:/ 不是 C:\ ；
-       · 例：path="D:/Games/mods/Ming Lixue"
-  3. 把改好的 ming_lixue.mod 复制到
-     文档\Paradox Interactive\Europa Universalis IV\mod\
-  4. 打开 EU4 启动器 → 播放集 → 添加 mod → 勾选「Ming Lixue」→ 进游戏。
+二、安装（3 步，不需要改任何文件）
+  1. 解压到**游戏根目录**（eu4.exe 所在的那个文件夹）。默认位置：
+       C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV\
+     如果 Steam 库在别的盘：库 → 右键「Europa Universalis IV」→
+     管理 → 浏览本地文件，打开的就是这个目录。
+
+     解压正确的话，目录里会多出这两样：
+       Europa Universalis IV\mod\ming_lixue\        ← mod 本体
+       Europa Universalis IV\mod\ming_lixue.mod     ← 描述文件
+     （原本没有 mod 文件夹的话，解压会自动建出来。）
+
+  2. 把 Europa Universalis IV\mod\ming_lixue.mod 复制一份到：
+       文档\Paradox Interactive\Europa Universalis IV\mod\
+     只复制这一个 .mod 文件，不要复制整个文件夹。
+
+  3. 打开 EU4 启动器 → 播放集 → 添加 mod → 勾选「Ming Lixue」→ 进游戏。
+
+  说明：.mod 里的路径已固定写成 path="mod/ming_lixue"，它相对游戏根目录
+  解析，所以**不用改**，换电脑、换盘都不用动。
 
 三、卸载
-  删掉 文档\...\mod\ming_lixue.mod 即可（游戏目录不受影响）。
+  删掉这两个即可：
+    · 游戏根目录\mod\ming_lixue\（整个文件夹）
+    · 文档\Paradox Interactive\Europa Universalis IV\mod\ming_lixue.mod
+  游戏本体不受影响。
 
 四、反馈
   遇到问题，请把以下信息一起发回来：
-   · logs/error.log（游戏目录下的日志，只截含 lixue / Ming Lixue 的行）
-   · 你改了之后的 ming_lixue.mod 内容
+   · 游戏根目录下的 logs\error.log（只截含 lixue / Ming Lixue 的行）
    · 游戏版本、是否装了汉化 mod
+   · 出问题的截图（任务面板、事件弹窗优先）
