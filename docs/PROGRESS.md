@@ -63,7 +63,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 三宗教：理学 / 心学 / 经学 | `common/religions/00_religion.txt`（整份覆盖，`lixue_group` 内） | 各自有国家修正、`uses_harmony`、`uses_piety`、互转 |
 | 宗教图标「理」「心」「经」 | `gfx/interface/icon_religion*.dds` + `interface/countryview.gfx`、`ledger.gfx` | 图集 29 → 32 帧；两份 gfx 覆盖只为把 `noOfFrames` 改 32，**必须无 BOM**（`AI-ERRORS.md` E07） |
 | 两层分离 | `scripted_effects/zz_lixue_effects.txt` 头注释 | 意识形态层 `lixue_yishi`（−100~100，只算时间/档位）／行动层 `piety`（只在融合/转教时扣） |
-| 华夷五档 | 同上 + `event_modifiers/zz_lixue_guoshi.txt` | ≤−60 夷夏归一／−60~−20 蛮夷有礼／−20~20 华夷有别／20~60 华夷应防／≥60 华夷大防 |
+| 华夷五档 | 同上 + `event_modifiers/zz_lixue_guoshi.txt` | < −60 夷夏归一／−60~−20 蛮夷有礼／−20~20 华夷有别／20~60 华夷应防／≥60 华夷大防 |
 | 融合年数 | `lixue_set_fuse_years` | 3 / 10 / 20 / 27 / 33 年（`[AI 数值]`，33 对齐原版 3%/年） |
 | 合流倒计时 | `lixue_tick_fuse` + `lixue.50–55` | 选目标 → 每年 −1 → 归零才真正 `add_harmonized_religion`；进度在决议 tooltip 可见 |
 | 转教按档位 | `lixue_convert_tier` | 0 / 2 / 4 / 6 / 10 个接壤省份 |
@@ -346,6 +346,10 @@ lint 246 txt + 5 yml **0 错 0 警告**。
    西南战役（麓川）与黔国公要等省份与开局战争设计。
 
 次要（随时可做）：
+
+- 修复任务单（2026-11-11 静态审阅）执行状态：B1 文档口径、B2 朱见深防重（D-0021/D-0022）已改，**未实跑**；
+  B3 双 `on_startup` 查证结果（EU4 wiki On_Actions：1.36 起同名 on_action 跨文件合并执行，
+  本 mod `supported_version="1.37.*"`，覆盖风险不存在）等用户拍板；其余 B/C 类条目等拍板或进游戏。
 
 - 验 `ref/game/plang-notes.md` §2①：任务书能否只用小文件覆盖 1 个 series（省掉 153 KB 副本）
 - 跑一次 `python tools/mirror_ref.py`，确认新会话能复原上下文

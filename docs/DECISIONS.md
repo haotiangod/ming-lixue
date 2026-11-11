@@ -938,6 +938,39 @@ immediate = { define_heir = { name = "Jianshen" dynasty = "Zhu" claim = 100 age 
 ### 5 没做
 
 - **任务挂载点没做**：治黄河要挂哪个任务、给几阶，用户未指定。只留了 `lixue_upgrade_jing` 通道。
+
+---
+
+## D-0021 华夷下界档位口径：代码不动，文档写「< −60」
+
+**状态**：已定　**日期**：2026-11-11　**决定人**：用户
+**起因**：2026-11-11 修复任务单 B1。`zz_lixue_effects.txt` 用 `NOT = { check_variable = -60 }`
+（即 `< −60`）判一档，文档却写「≤ −60 夷夏归一」；上端 `≥ 60` 含边界、文档无误，只有下界说法不一致。
+**决定**：`[用户 2026-11-11 14:23]`「B1(b) 代码不动，文档改成『< −60』。」
+**理由（用户原话）**：同上。
+**后果**：`README.md`（轴 A 行）与 `docs/PROGRESS.md`（§3 华夷五档行）的「≤−60」改为「< −60」。
+代码、`zz_lixue_effects.txt` 注释、DECISIONS 历史条目（如 D-0008 的 2350、D-0018/D-0019 旧数值）不动。
+`docs/EVENTS-INDEX.txt` [15] 的「-100 ~ -60」是转述游戏内面板文本，按「代码不动」原则本轮未改。
+**已否的替代方案**：(a) 代码 5 处改 −59（须同时审 `lixue_set_fuse_years`、`lixue_convert_tier`、
+`lixue_drift_qiancheng`）——未选。
+
+---
+
+## D-0022 lixue_heir.1（朱见深立太子）加 fire_only_once 防重
+
+**状态**：已定　**日期**：2026-11-11　**决定人**：用户
+**起因**：2026-11-11 修复任务单 B2。`src/court/events/zz_lixue_heir.txt` 的 trigger 是
+`year = 1447`（引擎语义「≥ 1447」，wiki Triggers：is_year「Returns true if the current year
+is at least X」），无 `fire_only_once`、无 flag：1447 年后大明任何一次失去继承人都会再触发、
+再 `define_heir`。
+**决定**：`[用户 2026-11-11 14:23]`「B2需要防重，目前代码有Bug，没有写1447年及以后」——
+按 AGENTS §8.2-4 默认加 `fire_only_once = yes`。
+**理由（用户原话）**：同上。
+**后果**：`src/court/events/zz_lixue_heir.txt` 加 `fire_only_once = yes`。**未实跑**，C2 验法
+（1447 年后设法让大明无继承人，看是否再次触发）在修复任务单里。附带发现（未动、待另行拍板）：
+trigger 写的是 `year =`，原版与 wiki 均用 `is_year =`；中文语法表把 `year` 记为 `is_year` 的
+别名，是否换写法进游戏验 C2 时一并看。
+**已否的替代方案**：设 country_flag 防重——未选（`fire_only_once` 是仓库规则 §8.2-4 的默认）。
 - **升级修正不随学说切换清除**：现在挂上就是永久的。要「跟着学说走」得在 deity 的
   `removed_effect` 里 `remove_country_modifier`，本轮没动，等用户定。
 - **意识形态容量的任务入口还是没有**：`lixue_widen_yishi` 至今无调用点。
