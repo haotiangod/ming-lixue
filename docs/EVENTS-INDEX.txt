@@ -351,10 +351,14 @@ lixue_test.1  events/zz_lixue_test.txt:8   空文本，两选项，add_piety +1.
 --------------------------------------------------------------------------------
 【10.5】西南任务链事件（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）
 --------------------------------------------------------------------------------
-lixue_sw.1  events/zz_lixue_southwest.txt:8   开局二选一（孟卯之患）
-    选项a   兴师讨伐：declare_war_with_cb cb_annex 对 MMA（麓川）
-    选项b   抚谕羁縻：add_prestige -20 + create_subject tributary MMA（割地 [AI 数值] 待定）
-    验证    event lixue_sw.1，看是否弹出二选一、选项 b 是否让 MMA 变朝贡
+lixue_sw.1  events/zz_lixue_southwest.txt:8   开局二选一（讨伐麓川）
+    选项a   平定麓川，以安西南：declare_war_with_cb cb_annex 对 MMA（麓川），给 lixue_luchuan_war 旗
+    选项b   安抚即可：add_prestige -20 + 割六省给 MMA + create_subject tributary
+            割地（2026-11-11 用户定，怒江以西以南整片）：
+              5017 永昌府 / 5020 顺宁府 / 5021 景东府 / 5022 镇沅府 / 2165 普洱府 / 660 车里司
+            依据：思任法 1438-1440 东渡怒江后攻景东、孟定、大侯，孟琏长官司降——
+                  这是「认账」不是「赏赐」，所以代价是威望 -20 + 一个朝贡国换来的
+    验证    event lixue_sw.1，看二选一是否弹出；选 b 后六省应转 MMA 且其为朝贡
 lixue_sw.2  events/zz_lixue_southwest.txt:50  经营云南（渡河立碑完成后触发）
     选项a   遣使四方：缅甸地区国家好感 +（opinion_favorable）
     选项b   利益无多：威望 -10 + 士人忠诚 +10

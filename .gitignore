@@ -68,3 +68,8 @@ mod/missions/Chinese_Missions.txt
 mod/missions/DOM_Chinese_Missions.txt
 # 内测整合包产物（tools/package_release.ps1 生成，二进制，不进 git；模板 install_instructions.txt 保留）
 release/*.zip
+
+# 地图核对用的临时图，与切省时挪走的旧历史文件（工具产物，不进 git）
+_local/trash_stale/
+_local/preview*.png
+_local/crop_*.png

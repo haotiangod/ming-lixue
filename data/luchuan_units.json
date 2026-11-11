@@ -1,0 +1,37 @@
+{
+  "_comment": [
+    "麓川（孟卯 MMA）本土切分 + 西双版纳归明。由 tools/split_luchuan.py 读取。",
+    "为什么单独一支：tools/rebuild_han.py 只重建「原版 owner=MNG 的 103 个汉地省」，",
+    "2166 德宏是 MMA 的，一直在重建范围外，所以开局是一整块 1/1/1 —— 撑不起三征麓川的对手量级。",
+    "1444 年思任发手上的德宏不是一个县，是干崖/陇川/南甸/芒市一串土司（见 ref/ 史料笔记）。",
+    "",
+    "parts 的顺序 = 自北向南（split_mask 的 axis=ns 顺序）。",
+    "cuts = 南北切线在纬度方向的相对位置（0-1），不写则按像素等分。",
+    "dev 直接给绝对值 [tax, prod, manpower]：省界按土司治所切，不该再按面积摊发展度。",
+    "keep=true 的那块保留源省 id（MMA 首都 2166 不能丢，history/countries/MMA 里 capital = 2166）。",
+    "「孟卯」= 麓川王城者阑所在（今瑞丽），所以放最南、dev 最高。"
+  ],
+  "id_start": 5100,
+  "splits": [
+    {
+      "source": 2166,
+      "area": "dianxi_area",
+      "axis": "ns",
+      "wobble": 2.0,
+      "cuts": [0.30, 0.62],
+      "parts": [
+        {"name_zh": "干崖司", "name_en": "Ganya", "dev": [2, 1, 1]},
+        {"name_zh": "陇川司", "name_en": "Longchuan", "dev": [2, 2, 1]},
+        {"name_zh": "孟卯", "name_en": "MongMao", "dev": [3, 2, 2], "keep": true}
+      ]
+    }
+  ],
+  "owner_moves": [
+    {
+      "province": 660,
+      "owner": "MNG",
+      "add_core": "MNG",
+      "note": "西双版纳（车里宣慰司）本在明册封体系内，开局归明；lixue_sw.1「安抚」再割给麓川"
+    }
+  ]
+}

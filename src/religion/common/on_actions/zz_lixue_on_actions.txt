@@ -41,5 +41,6 @@ on_new_monarch = {
 on_startup = {
 	events = {
 		lixue.1
+		lixue_sw.1
 	}
 }

@@ -51,7 +51,7 @@
 | 汉化转化 = `update_entire_culture_group`（整组 `change_culture = $culture$_new`）或 `create_new_culture_group` | `common/scripted_effects/00_scripted_effects.txt:4547`、`:4686` | 越南/朝鲜汉化 = `vietnamese_new`/`korean_new`，均在 `east_asian` 组（`00_cultures.txt:6425`） |
 | **同名文化组是「覆盖」不是「合并」** | 天朝日不落 `CE_cultures.txt`、萬方景明 `hf_china.txt:1` 均**整份重定义** `east_asian`/`tibetan_group`（列全所有原成员+新成员） | 往 east_asian 加新文化必须整份重定义该组，否则原成员丢失 |
 | 原版 `00_cultures.txt` 是 **CP1252/Latin-1 + 特殊转码中文**混合，非 UTF-8（人名 ê/ö/ü 是单字节 0xEA/0xF6/0xFC） | 原版 `00_cultures.txt` 整体 UTF-8 解码失败（position 1252 `0xed`） | 生成 cultures 覆盖文件要用 latin-1 读+写（字节无损），lint 需对 cultures 目录用 latin-1 |
-| 麓川（孟卯）= 原版 `MMA`（MongMao），开局拥德宏 2166 + 西双版纳 660，1449.1.1 转归 MNG；开局君主已是思任发（`name=Renfa dynasty=Si`） | `common/countries/MongMao.txt`、`history/countries/MMA - Mong Mao.txt`、`history/provinces/2166 - Dehong.txt` | 不用新建国家，原版已有；monarch_names 随机池是缅甸人名（Thadominbya 等），要改思氏 |
+| 麓川（孟卯）= 原版 `MMA`（MongMao），**原版**开局拥德宏 2166 + 西双版纳 660，1449.1.1 转归 MNG；开局君主已是思任发（`name=Renfa dynasty=Si`） | `common/countries/MongMao.txt`、`history/countries/MMA - Mong Mao.txt`、`history/provinces/2166 - Dehong.txt` | 不用新建国家，原版已有；monarch_names 随机池是缅甸人名（Thadominbya 等），要改思氏。**本仓库已改**：660 归明（`tools/split_luchuan.py`），2166 切成干崖司/陇川司/孟卯 |
 | `check_variable` 的 value 只能字面常量，**不能引用另一个变量**（全原版 0 例 `value = @var`） | 全原版 `common/` grep `check_variable`，value 均为字面数字 | 引擎无「变量对变量 clamp」，容量夹取只能用写死的档位 if 链 |
 
 ## 已核（2026-11-11，on_action 覆盖语义）
@@ -60,6 +60,16 @@
 |---|---|---|
 | EU4 从 **1.36 起**，同名 on_action 跨文件**合并执行**（不再互相覆盖） | EU4 wiki On_Actions 页：「As of version 1.36, On Actions will combine like in CK2. In versions before 1.36, the latest On Action will override the previous ones」 | 本 mod `supported_version="1.37.*"`，所以 `zz_lixue_on_actions.txt` 与 `zz_lixue_exp_fullstate.txt` 各自定义的 `on_startup` 会一起跑，也会和原版的一起跑，谁也不盖谁。修复任务单 B3 的「覆盖风险」在 1.37 上不存在 |
 | 事件 trigger 用 `is_year = N`（「≥ N」），不是 `year = N` | EU4 wiki Triggers 页：`is_year`「Returns true if the current year is at least X」；原版 `common/religions/00_religion.txt` 里 `is_year = 1539` 等用例 | 中文语法表把 `year` 记为 `is_year` 的别名。本项目 `lixue_heir.1` 原写 `year = 1447`，2026-11-11 按用户拍板改为 `is_year = 1447` |
+
+## 已核（2026-11-11，地图流水线）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| `tools/rebuild_han.py` 只重建**原版 owner=MNG 的 103 个汉地省**，范围外四省（承德 703 / 德宏 2166 / 西双版纳 660 / 玉门 707）原样留给原版 | `rebuild_han.py:han_ids()` 按 `owner == "MNG"` 过滤 | 所以麓川本土（MMA 的 2166）不在重建范围，只能另起一支 `tools/split_luchuan.py` |
+| `tools/build.sh` 现在两步，顺序不能换：`rebuild_han.py` → `split_luchuan.py` | `tools/build.sh` | 前者拿原版 `provinces.bmp` **整张重画**，先跑后者会被抹掉。`split_luchuan.py` 起步检查 definition.csv 有没有 id_start 以上的 id，有就报错退出 |
+| 同一个省 id 存在两份 `history/provinces/<id> - *.txt` 时，游戏按文件名顺序读，两份都生效/后者覆盖，没有一个确定的"只读一份"保证 | 实测踩坑：`660 - Sibsongbanna.txt`（旧，owner=MMA）与 `660 - Xishuan Banna.txt`（新，owner=MNG）并存 | 改名/改属必须把旧文件名那份挪走（`_local/trash_stale`），否则省份归属看着随机 |
+| `mod/common/tradenodes/00_tradenodes.txt` 是 **state 模块产物**，`build.sh` 现算之后还会被 `build_module.py` 用 `src/state/...` 覆盖 | `data/modules.json` + `build_module.py --check` | 新省要手工加进 `src/state/common/tradenodes/00_tradenodes.txt` 的 `members`，只加 mod 下那份会被下次 build 冲掉 |
+| 新省必须同时进 area / region / climate / continent / terrain / positions / definition / default.map(`max_provinces`) / history / loc，缺一项就表现为"死省"或"兵种漂到海上" | `split_luchuan.py` 逐项写入 | `max_provinces` 小于最大 id 时，超出部分直接不加载 |
 
 ## 未核（不许当依据）
 

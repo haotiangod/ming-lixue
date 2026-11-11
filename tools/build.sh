@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 # 生成 mod/map 下的地图文件（provinces.bmp 等），这些文件体积大、可重算，
-# 不进 git。改了 data/ming_units.json 之后重跑本脚本。
+# 不进 git。改了 data/ming_units.json 或 data/luchuan_units.json 之后重跑本脚本。
 #
-# 只跑一步：按 CHGIS 1820 府界重建汉地省界（tools/rebuild_han.py）。
+# 两步，顺序不能换：
+#   1. tools/rebuild_han.py     按 CHGIS 1820 府界重建汉地省界（原版 owner=MNG 的 103 省）
+#   2. tools/split_luchuan.py   麓川（孟卯 MMA）本土切分 + 西双版纳归明
+# 第 1 步会拿原版 provinces.bmp 整张重画，所以第 2 步的产物必须先被它清掉再重做；
+# 反过来先跑第 2 步再跑第 1 步，切分会被抹掉。
 # 2026-11-10 起取代原来的「逐块切分」（tools/gen_province_map.py，保留但不再调用）。
 #
 # data/dev_targets.json 是「原版 103 个汉地省各自该有多少 dev」的中间产物，
@@ -34,4 +38,6 @@ PY="$(pick_python)" || {
 
 echo "使用 Python：$PY"
 "$PY" tools/rebuild_han.py
+echo "—— 汉地重建完成，接着切麓川本土 ——"
+"$PY" tools/split_luchuan.py
 echo "完成。进游戏前确认 mod/map/provinces.bmp 存在。"

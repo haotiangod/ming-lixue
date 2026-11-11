@@ -241,7 +241,7 @@ mod/                        # 构建产物；游戏直接读这里（.mod 的 pa
   interface/                # gui
   localisation/             # 普通层
     replace/                # 覆盖层，优先级最高，用来盖汉化 mod
-  map/                      # 地图全套（不进 git，由 tools/gen_province_map.py 生成）
+  map/                      # 地图全套（不进 git，由 tools/build.sh 生成）
   missions/                 # 原版副本（生成脚本维护）
 tools/                      # 可重复执行的脚本，全部要能重跑
 data/                       # 生成脚本的输入与快照（province_plan.json / dev_targets.json）
@@ -284,7 +284,7 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 | 模块 | 源码 | 产物 |
 |---|---|---|
 | 宗教 / 任务 / 国家 / 宫廷 / 实验 | `src/<模块>/**`（30 文件） | `mod/**` 同路径，已 gitignore |
-| 地图 | `tools/rebuild_han.py` + `data/*.json` | `mod/map`、`mod/history` |
+| 地图 | `tools/rebuild_han.py` + `tools/split_luchuan.py` + `data/*.json` | `mod/map`、`mod/history` |
 | 本地化 | `_local/*.yml`（明文源，UTF-8 带 BOM，可直接改中文） | `mod/localisation`（`tools/eu4_loc.py encode` 后） |
 
 **改代码一律改 `src/<模块>/…`，然后 `python tools/build_module.py --all`。**

@@ -10,13 +10,18 @@ country_event = {
 	title = lixue_sw_start_title
 	desc = lixue_sw_start_desc
 	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		tag = MNG
+	}
 
 	option = {
 		name = lixue_sw_start_war
-		# 开战：以吞并之名讨伐麓川
+		# 开战：以吞并之名讨伐麓川（ROOT=大明，对 MMA 宣战）
 		set_country_flag = lixue_luchuan_war
 		declare_war_with_cb = {
-			who = ROOT
+			who = MMA
 			casus_belli = cb_annex
 		}
 		ai_chance = { factor = 50 }
@@ -24,13 +29,18 @@ country_event = {
 
 	option = {
 		name = lixue_sw_start_peace
-		# 安抚：以河流（怒江）为界，割怒江以西的边地给麓川，麓川成为朝贡国
+		# 安抚：以怒江为界，把怒江以西、以南的滇西南边地整片让给麓川（思氏），麓川成为朝贡国。
+		# 地块按用户 2026-11-11 在游戏地图上圈的「永昌一线以南」：永昌府、顺宁府、景东府、
+		# 镇沅府、车里司、西双版纳。这是相当于思任法 1438-1440 东渡怒江后实际伸手到的范围
+		# （攻景东、孟定、大侯，孟琏长官司降），所以是「认账」而不是「赏赐」。
 		set_country_flag = lixue_luchuan_tributary
 		add_prestige = -20
-		# 怒江以西的云南边地割给麓川（思氏）。[AI 数值] 具体地块待定，先割永昌 5017。
-		5017 = {
-			cede_province = MMA
-		}
+		5017 = { cede_province = MMA  add_core = MMA }	# 永昌府
+		5020 = { cede_province = MMA  add_core = MMA }	# 顺宁府
+		5021 = { cede_province = MMA  add_core = MMA }	# 景东府
+		5022 = { cede_province = MMA  add_core = MMA }	# 镇沅府
+		2165 = { cede_province = MMA  add_core = MMA }	# 普洱府（原车里宣慰司北境）
+		660 = { cede_province = MMA  add_core = MMA }	# 车里司（西双版纳）
 		create_subject = {
 			subject_type = tributary_state
 			subject = MMA

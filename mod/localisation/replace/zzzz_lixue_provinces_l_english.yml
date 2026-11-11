@@ -5,7 +5,6 @@
  # °ewýNÿtools/gen_province_map.py ub	ÿ
 
  # °ewýNÿtools/gen_province_map.py ub	ÿ
- PROV2166:0 "r^TøS"
  PROV660:0 "fÌ‘øS"
  PROV703:0 "'YRkS"
  PROV707:0 "‰sè•"
@@ -20,6 +19,12 @@
  # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
  # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
  # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
+ # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
+ # “žÝT,gWÿtools/split_luchuan.py ub	ÿ
+ # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
+ # “žÝT,gWÿtools/split_luchuan.py ub	ÿ
+ # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
+ # “žÝT,gWÿtools/split_luchuan.py ub	ÿ
  # fãNœ^ÞTÿtools/rebuild_han.py ub	ÿ
  PROV1816:0 "z˜)Yœ^"
  PROV668:0 "ÝOšRœ^"
@@ -178,7 +183,7 @@
  PROV2167:0 "KNmlœ^"
  PROV663:0 "4N‰Rœ^"
  PROV5019:0 "CQmlœ^"
- PROV2165:0 "fÌ‘øS"
+ PROV2165:0 "nf1mœ^"
  PROV5020:0 "z˜Rœ^"
  PROV5021:0 "ofNœ^"
  PROV5022:0 "G•…lœ^"
@@ -233,3 +238,7 @@
  PROV5049:0 "qSwmkS"
  PROV2136:0 "ö^†^ÞT"
  PROV5050:0 "ZwmkS"
+ # “žÝT,gWÿtools/split_luchuan.py ub	ÿ
+ PROV5100:0 "r^TøS"
+ PROV5101:0 "G–ÝTøS"
+ PROV2166:0 "mRoS"

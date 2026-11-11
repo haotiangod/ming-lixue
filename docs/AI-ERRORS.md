@@ -424,3 +424,20 @@ religious_school\s*=\s*\{\s*group\s*=\s*lixue_group\s*school\s*=\s*lixue_school_
 **根因**：引擎没有 `clamp_variable`，`check_variable` 的 value 只能是字面常量（全原版 0 例 `value = @var`），所以「把 yishi 夹进 [min,max]」不能变量对变量，只能写死 5 倍数档位链。档位链方向：上限「从大到小找 max 档」，下限「从最宽（-100）往上找 min 档」，两者方向相反，容易写反。
 
 **规则**：写档位夹取时，上限/下限的 else_if 链方向必须相反（上限 100→30 递减、下限 -100→-30 递增），写完用「假设 max=35/min=-50、yishi 越界」两个例子脑内跑一遍验证。
+
+## P25 切新省只写了新文件，忘了旧文件与重名（2026-11-11 20:xx）
+
+**现象**：切麓川本土（2166 → 干崖司/陇川司/孟卯）后，第一版 `mod/history/provinces` 里同时存在
+`660 - Sibsongbanna.txt`（旧，owner=MMA）和 `660 - Xishuan Banna.txt`（新，owner=MNG）；
+loc 里 `PROV660` 和 `PROV2165` 都叫「车里司」，两个省重名。
+
+**根因**：两条都跟「地图上多出一个省」有关，但都不在脚本报错范围里：
+1. 同 id 两份 history，游戏按文件名顺序读，谁最后读谁生效，不报错、只是归属看着随机；
+2. 省份中文名取自 loc，与 CHGIS 单元名/旧 plan 名并存时没人查重——`660` 的旧名是上一版
+   `gen_province_map.py` 留下的（那版把 660 切成孟连司+车里司），而 `2165` 的单元名也叫车里司。
+
+**规则**：切/改省份后必须做两件事，做完再看地图：
+1. `ls mod/history/provinces/ | grep "^<id> "` 只能有一条；旧名字那份挪 `_local/trash_stale`，
+   不许手删（`split_luchuan.py` 已自动做）；
+2. 把新 loc 的 `PROV*` 全量取出来查重名（`python -c` 十行），重名要么改名要么确认是史实同名的两个府。
+   本轮的处理：`2165` 单元改名「普洱府」、`660` 留「车里司」（`data/ming_units.json` + `dev_table.json` 同步改键）。
