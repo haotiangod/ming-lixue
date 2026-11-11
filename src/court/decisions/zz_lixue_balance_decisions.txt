@@ -27,10 +27,7 @@ country_decisions = {
 			NOT = { has_country_flag = lixue_balance_chosen }
 			NOT = { has_country_modifier = mng_starting_malus_5_modifier }
 		}
-		allow = {
-			# 用户 2026-11-11：加条件「不是 AI」，防止 AI 乱点平衡。
-			is_ai = no
-		}
+		allow = { always = yes }
 		effect = {
 			set_country_flag = lixue_balance_chosen
 			add_country_modifier = {
@@ -53,10 +50,7 @@ country_decisions = {
 			NOT = { has_country_modifier = mng_starting_malus_5_modifier }
 			NOT = { has_country_modifier = lixue_balance_min_autonomy_40 }
 		}
-		allow = {
-			# 用户 2026-11-11：加条件「不是 AI」，防止 AI 乱点平衡。
-			is_ai = no
-		}
+		allow = { always = yes }
 		effect = {
 			set_country_flag = lixue_balance_chosen
 			add_country_modifier = {

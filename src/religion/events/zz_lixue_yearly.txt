@@ -874,15 +874,15 @@ country_event = {
 
 	option = {
 		name = lixue.63.a
-		# 查看改革呼声：理学僵化数值 + 意识形态 + 虔诚（容量、四书等介绍性内容移入 mod 介绍）
+		# 查看改革呼声：只留理学僵化数值（意识形态、虔诚归「查看华夷状态」；介绍性内容归 mod 介绍）
 		custom_tooltip = lixue_state_value
-		custom_tooltip = lixue_state_yishi
-		custom_tooltip = lixue_state_qiancheng
 	}
 
 	option = {
 		name = lixue.63.b
-		# 查看华夷状态：弹 lixue.41（所尊之经 + 华夷档位 + 已合流之教）
+		# 查看华夷状态：本朝意识形态 + 虔诚 + 弹 lixue.41（华夷档位 + 所尊之经 + 已合流之教）
+		custom_tooltip = lixue_state_yishi
+		custom_tooltip = lixue_state_qiancheng
 		country_event = { id = lixue.41 days = 0 }
 	}
 
