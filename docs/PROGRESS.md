@@ -39,6 +39,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 知道某个决定为什么这么定 | `DECISIONS.md`（D-0001 起，一条一节） |
 | 查原版代码 / 别的 mod 怎么做的 / 史料 | `../ref/`（只读，不当设计依据） |
 | 查引擎／原版事实（带文件行号） | `../ref/notes/ENGINE-FACTS.md` |
+| **写任务 / 改任务面板** | `../src/missions/README.md`（结构映射、已验证的坑、三步验证） |
 | 查原版数值/公式 | `../ref/notes/eu4-numbers.md` |
 | 查能改哪些原版文件 | `../ref/notes/eu4-interfaces.md` |
 | 查某条设计的史实依据 | `../ref/notes/history.md` |
