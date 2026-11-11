@@ -1,0 +1,23 @@
+# =====================================================================
+# 自定义属国类型：lixue_vassal（附庸，但不占外交关系）
+#
+# 起因（用户 2026-11-11）：三宣六慰把缅甸诸国变附庸后，不应占用明的
+# 外交关系槽。原版就有先例——hereditary_pronoia_subject_type
+# （common/subject_types/00_subject_types.txt:1296-1330）是
+#   copy_from = vassal
+#   count = vassal
+#   takes_diplo_slot = no
+# 即「属性全部沿用附庸、唯独不占槽」。daimyo_vassal（:357 起）同型。
+#
+# 引擎依据见 ref/notes/ENGINE-FACTS.md「属国与军力比较」节。
+# 只覆盖两项：copy_from 继承 vassal 的全部属性（可吞并、可独立战争、
+# sprite、modifier 等），这里只把 takes_diplo_slot 关掉。
+# count = vassal 让它在外交界面/和约统计里仍归入附庸。
+# =====================================================================
+
+lixue_vassal = {
+	copy_from = vassal
+	count = vassal
+
+	takes_diplo_slot = no
+}

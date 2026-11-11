@@ -326,5 +326,22 @@ lixue_rigidity:0 "理学僵化"
  lixue_sw_burma_1:0 "歃血为盟，共御大明"
  lixue_sw_burma_production:0 "三宣六慰之制"
 
+ # 任务条件 tooltip（2026-11-11）
+ # 内核是蕴含式（all_country 无法限定范围），但文字一律写成正面的限定表述，
+ # 不把「首都不在缅甸区域」这种否定从句暴露给玩家：
+ # 条件写成「所有 X 的国家（明除外）：以下条件至少满足一个：…」
+ # 换行用 \n；§Y…§! 是金色高亮，与原版 tooltip 一致。
+ lixue_sw_burma_states_friendly:0 "所有首都在缅甸区域的国家（明除外）：\n    以下条件至少满足一个：\n        对明好感至少 §Y150§!\n        是明的属国"
+ lixue_sw_burma_states_loyal:0 "所有首都在缅甸区域的国家（明除外）：\n    皆为明的属国，且信任至少 §Y80§!、对明好感至少 §Y150§!"
+ lixue_sw_burma_provinces_calm:0 "明所领的缅甸区域省份：\n    皆无分离主义，且自治度不高于最低值"
+ lixue_sw_tt_ming_army_dominant:0 "明之陆军：\n    不少于十万，且多于缅甸区域任何一国"
+
  # ---------- 西南文化（汉化）----------
  burmese_new:0 "缅甸"
+
+ # 自定义属国类型 lixue_vassal（附庸，不占外交关系槽）。
+ # 键名格式照天朝日不落的自定义 subject_type：<类型>、_title、_title_plural、_overlord_title。
+ lixue_vassal:0 "附庸"
+ lixue_vassal_title:0 "附庸"
+ lixue_vassal_title_plural:0 "附庸"
+ lixue_vassal_overlord_title:0 "宗主"
