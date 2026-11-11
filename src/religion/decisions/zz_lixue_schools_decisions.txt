@@ -1,59 +1,26 @@
 country_decisions = {
 
-	# ===== 1. 改革呼声：查看理学僵化数值（1-100）=====
-	# 用户 20:18：改革呼声用数值，不允许四档，不允许和天主弄混。
+	# ===== 1. 理学状态（总览入口，点开弹 lixue.63，事件里三个选项）=====
+	# 用户 2026-11-11：把原来的「改革呼声」（lixue_state）与「华夷偏向」（lixue_huayi）
+	# 两个决议收成一个「理学状态」入口，点进去再看三个选项，类似女仆之国的做法。
+	# 未来若要调 UI，也只动这一个入口。
 	lixue_state = {
+		major = yes
 		potential = { religion_group = lixue_group }
 		allow = { always = yes }
 		effect = {
-			custom_tooltip = lixue_state_value
-			custom_tooltip = lixue_state_yishi
-			custom_tooltip = lixue_state_yishi_cap
-			custom_tooltip = lixue_state_qiancheng
-			# [用户 2026-11-11 01:02]「目前没提示四书重要性……四书应该是理学基本效果」
-			# 四书不是六经里的一项，而是理学本身的基本功，所以做成一条常驻说明。
-			custom_tooltip = lixue_state_sishu
-			# 用户 03:29：融合改成倒计时后，要能看见「正在合流哪一个、还剩几年」。
-			if = { limit = { has_country_flag = lixue_fuse_buddhism } custom_tooltip = lixue_state_fuse_buddhism }
-			if = { limit = { has_country_flag = lixue_fuse_mahayana } custom_tooltip = lixue_state_fuse_mahayana }
-			if = { limit = { has_country_flag = lixue_fuse_shinto } custom_tooltip = lixue_state_fuse_shinto }
-			if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
-			if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
-			if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
-			# [用户 2026-11-11 02:45]「把融合的宗教从决议里看」
-			# 上面六条只看得到「正在合流」；已经合流完的也要能查，否则面板上又没有和谐条，
-			# 玩家就完全看不到自己融过哪些。引擎原生记录在 has_harmonized_with 里
-			# （由 add_harmonized_religion 写入，见 events/zz_lixue_yearly.txt:161），不需要另存 flag。
-			if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_done_buddhism }
-			if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_done_mahayana }
-			if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_done_shinto }
-			if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_done_animism }
-			if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_done_hinduism }
-			if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_done_sunni }
+			country_event = { id = lixue.63 days = 0 }
 		}
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 2. 华夷偏向：查看当前所尊之经、意识形态段、已相融之教 =====
-	# 虔诚值即华夷拉条：<= -0.75 夷夏归一 / -0.75..-0.25 蛮夷有礼 /
-	#                    -0.25..0.25 华夷有别 / >= 0.25 华夷大防
-	lixue_huayi = {
-		potential = { religion_group = lixue_group }
-		allow = { always = yes }
-		effect = {
-			# 用户 02:45：点开后要能看到当前数值与档位，不要只在 tooltip 里。
-			country_event = { id = lixue.41 days = 0 }
-		}
-		ai_will_do = { factor = 0 }
-	}
-
-	# ===== 3. 重定经学：重新从六经（含无所偏私，共七项）择一所尊 =====
-	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却冷却。
+	# ===== 2. 重尊经学：重新从六经（含无所偏私，共七项）择一所尊 =====
+	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却。
 	lixue_change_jing = {
 		potential = { religion_group = lixue_group }
 		# [AI 2026-11-08] had_country_flag 的语义是「这个 flag 已存在至少 N 天」。
-		# 上一版写成 NOT = { had_country_flag ... }，等于「未满 10 年才能点」，正好反了，
-		# 满 10 年后反而不能点。改成：没这个 flag（开局）或已满 3650 天才允许。
+		# 上一版写成 NOT = { had_country_flag ... }，等于「未满 10 年才能点」，正好反了。
+		# 改成：没这个 flag（开局）或已满 3650 天才允许。
 		allow = {
 			OR = {
 				NOT = { has_country_flag = lixue_jing_cd }
@@ -67,7 +34,7 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 4. 加强向外探索 =====
+	# ===== 3. 加强向外探索 =====
 	# 用户 22:18：心学出现正因为「不向外」，所以此时才做得了这个决议，
 	# 也是格物学（先向外探索到域值才出现）的唯一稳定来源。
 	# [AI 数值] 每次 +5 格物、耗 50 行政点，待调。
@@ -107,6 +74,47 @@ country_decisions = {
 			# 高端（华夷大防，转教）花 -50。上一版写 -25，按这次口径改成 -50。
 			change_variable = { which = lixue_qiancheng value = -50 }
 			country_event = { id = lixue.4 days = 0 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# ===== 5. 夷夏归一（手动融合）=====
+	# 用户 2026-11-11：把「夷夏归一（融合）」也写成直接决议，与「用夏变夷」对称。
+	# 虔诚 <= -75（夷夏归一）才出现；点了弹 lixue.3，选要合流的宗教。
+	# 与年度自动弹（zz_lixue_yearly.txt 里 lixue.3 的自动触发）并存：自动弹仍会来，
+	# 这里给一个主动入口，条件与自动弹一致（虔诚 ≤ -75 + 冷却期满）。
+	lixue_fuse_now = {
+		potential = {
+			religion_group = lixue_group
+			# 虔诚 <= -75（夷夏归一端）
+			NOT = { check_variable = { which = lixue_qiancheng value = -75 } }
+		}
+		allow = {
+			OR = {
+				NOT = { has_country_flag = lixue_fuse_cd }
+				had_country_flag = { flag = lixue_fuse_cd days = 1825 }
+			}
+		}
+		effect = {
+			# 与用夏变夷对称：花 +50 虔诚把拉条拉回中间（用户 2026-11-11 01:51 口径）。
+			change_variable = { which = lixue_qiancheng value = 50 }
+			country_event = { id = lixue.3 days = 0 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# ===== 6. mod 介绍（只读说明）=====
+	# 用户 2026-11-11：新开一张只读卡，把理学世界观（六经、华夷、四书、融合）写清楚。
+	lixue_mod_intro = {
+		major = yes
+		potential = { religion_group = lixue_group }
+		allow = { always = yes }
+		effect = {
+			custom_tooltip = lixue_mod_intro_core
+			custom_tooltip = lixue_mod_intro_sishu
+			custom_tooltip = lixue_mod_intro_huayi
+			custom_tooltip = lixue_mod_intro_fuse
+			custom_tooltip = lixue_mod_intro_xinxue
 		}
 		ai_will_do = { factor = 0 }
 	}

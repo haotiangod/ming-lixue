@@ -861,3 +861,47 @@ country_event = {
 		add_harmonized_religion = sunni
 	}
 }
+
+# ===========================================================================
+# 理学状态总览（决议 lixue_state 弹，三个选项分别看僵化 / 华夷 / 合流）
+# 用户 2026-11-11：收成一张卡，点进去三个选项，类似女仆之国。
+# ===========================================================================
+country_event = {
+	id = lixue.63
+	title = lixue.63.t
+	desc = lixue.63.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.63.a
+		# 查看改革呼声：理学僵化数值 + 意识形态 + 虔诚 + 容量 + 四书
+		custom_tooltip = lixue_state_value
+		custom_tooltip = lixue_state_yishi
+		custom_tooltip = lixue_state_yishi_cap
+		custom_tooltip = lixue_state_qiancheng
+		custom_tooltip = lixue_state_sishu
+	}
+
+	option = {
+		name = lixue.63.b
+		# 查看华夷状态：弹 lixue.41（所尊之经 + 华夷档位 + 已合流之教）
+		country_event = { id = lixue.41 days = 0 }
+	}
+
+	option = {
+		name = lixue.63.c
+		# 查看合流状态：正在合流哪一个、还剩几年；已合流的有哪些
+		if = { limit = { has_country_flag = lixue_fuse_buddhism } custom_tooltip = lixue_state_fuse_buddhism }
+		if = { limit = { has_country_flag = lixue_fuse_mahayana } custom_tooltip = lixue_state_fuse_mahayana }
+		if = { limit = { has_country_flag = lixue_fuse_shinto } custom_tooltip = lixue_state_fuse_shinto }
+		if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
+		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
+		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
+		if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
+		if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
+		if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }
+		if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
+		if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
+		if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
+	}
+}

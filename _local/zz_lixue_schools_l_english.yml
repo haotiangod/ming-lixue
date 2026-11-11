@@ -19,8 +19,8 @@
  lixue_school_li:0 "遵从礼"
 
  # ---------- decision 1: reform pressure ----------
- lixue_state_title:0 "改革呼声"
- lixue_state_desc:0 "察本朝理学僵化之数。呼声愈高，理在何方愈近。"
+ lixue_state_title:0 "理学状态"
+ lixue_state_desc:0 "总览本朝理学：僵化之声、华夷之向、合流之教，点开分项查看。"
  lixue_state_value:0 "理学僵化：[Root.lixue_rigidity.GetValue]"
 
  # ---------- decision 2: Hua-Yi alignment ----------
@@ -238,3 +238,23 @@
  lixue_jing_up_shi_1:0 "诗（进阶一）"
  lixue_jing_up_yi_1:0 "易（进阶一）"
  lixue_jing_up_bupian_1:0 "不偏不移（进阶一）"
+
+ # ---------- event lixue.63（理学状态总览，三个选项）----------
+ lixue.63.t:0 "理学状态"
+ lixue.63.d:0 "本朝理学，纲目有三：一曰僵化之声，二曰华夷之向，三曰合流之教。择一观之。"
+ lixue.63.a:0 "查看改革呼声"
+ lixue.63.b:0 "查看华夷状态"
+ lixue.63.c:0 "查看合流状态"
+
+ # ---------- 决议：夷夏归一（手动融合）----------
+ lixue_fuse_now_title:0 "夷夏归一"
+ lixue_fuse_now_desc:0 "以德怀远，择一异教相融之。虔诚须在 -75 以下（夷夏归一端），行之得虔诚五十，之后逐年倒计时，归零方成。"
+
+ # ---------- 决议：mod 介绍（只读）----------
+ lixue_mod_intro_title:0 "理学诸端（mod 介绍）"
+ lixue_mod_intro_desc:0 "本 mod 以理学重做明朝的宗教与世界观。点开看诸端梗概。"
+ lixue_mod_intro_core:0 "§G核心§!：理学僵化逐年上涨，过百每月掷骰、一百二十必发「心学」（真宗教）；心学传播后爆灾难「理在何方」，灾难里四选一。"
+ lixue_mod_intro_sishu:0 "§G四书与六经§!：四书（大学·中庸·论语·孟子）为本朝基本经典，其效计入理学；六经择一为专经，影响华夷偏向与诸项修正。"
+ lixue_mod_intro_huayi:0 "§G华夷拉条§!：意识形态（-100~+100）分五档——夷夏归一、蛮夷有礼、华夷有别、华夷应防、华夷大防。虔诚只由意识形态被动积累，到两端可发行动。"
+ lixue_mod_intro_fuse:0 "§G合流§!：夷夏归一端可择异教相融（佛教、大乘、神道、泛灵、印度教、天方教），逐年倒计时，归零而成；已相融之教不再视为异端。"
+ lixue_mod_intro_xinxue:0 "§G心学与格物§!：僵化极则生心学；心学成，可「加强向外探索」以积格物，格物满则格物学立。"
