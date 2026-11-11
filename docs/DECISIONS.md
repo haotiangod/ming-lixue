@@ -38,6 +38,7 @@
 | D-0023 | lixue_heir.1 加 fire_only_once 防重 | 已定 | 11-11 |
 | D-0024 | dev 口径统一 2415（游戏内大明总 dev 2444）；事件数 24 | 已定 | 11-11 |
 | D-0025 | 本地化明文源入 git（_local/*.yml） | 已定 | 11-11 |
+| D-0026 | 隐去和谐度背景图+数值条；虔诚改自定义变量（piety 痕迹清除归档） | 已定 | 11-11 |
 
 ---
 
@@ -1047,3 +1048,33 @@ PROVINCE-DEV 2415），事件数两个数（README「21+1」、EVENTS-INDEX 24�
 `AGENTS.md` §7 目录表、§8.1 本地化说明同步改为「明文源在 `_local/*.yml`」。
 **已验证**：decode→encode 逐字节无损（5 个文件 `cmp` 全部一致），`eu4_loc.py verify` 报「OK 无损」。
 **已否的替代方案**：保持 `_local/` 不入库、只把结论写文档——否（用户要入库）。
+
+---
+
+## D-0026 隐去和谐度背景图与数值条；虔诚已改用自定义变量（归档结论）
+
+**状态**：已定　**日期**：2026-11-11　**决定人**：用户
+**起因**：宗教面板（confucianism 窗口）仍显示原版「宗教和谐 40/+50」背景图与和谐数值条，
+但本 mod 的融合已改为「文本 + 倒计时」路线；且 gui 里残留一套引擎 piety（虔诚）拉条，
+是旧版改自定义变量前留下的痕迹，误导玩家。
+**决定**：
+1. **隐去和谐度背景图 + 数值条**：`interface/countryreligionview.gui` 的
+   `confucianism_specific_window` 里，注释掉背景图 `religion_overlay_confucianism_bg`，
+   删掉整套和谐数值条（`current_harmony`/`low_harmony`/`high_harmony` 的对应物）。
+   参考天朝日不落（workshop 1728520255）：它只注释背景图、保留数值条；
+   本 mod 更进一步，数值条也不要（融合走 zz_lixue_yearly.txt 的 lixue.3→lixue.50~55 倒计时，
+   用文本展示，不用数字）。
+2. **保留融合功能 widget**：`harmonizing_with_button` / `harmonizing_with_icon` /
+   `harmonization_progress(_frame)` / `harmonized_listbox` / `select_harmonize_religion_window`。
+   这些是引擎按名字绑定的，删了融合就没了；`uses_harmony = yes` 也不能删
+   （`add_harmonized_religion` 依赖它，删了 lixue.50~55 六个融合事件全失效）。
+3. **虔诚（piety）痕迹清除**：虔诚已改用自定义变量 `lixue_qiancheng`
+   （`events/zz_lixue_qiancheng.txt` 按意识形态每月涨落，决议「用夏变夷」−50 /
+   「夷夏归一」+50 消耗）。引擎 piety 面板拉条**废弃**，gui 里不再放任何
+   `current_piety_*` / `low_piety` / `high_piety` 拉条。
+   **注意**：muslim 窗口的 `current_piety_*` 是伊斯兰教原版功能，不是本 mod 残留，**不要动**。
+**理由（用户原话）**：「把和谐度背景图隐去，或者移动到别处（天朝日不落怎么干的）」+
+「虔诚我们需要用，但是已经改成决议」+「piety 痕迹删去归档处理，我们已经用自变量了」。
+**后果**：gui 的 confucianism 窗口只留融合按钮与列表；虔诚数值由决议/tooltip 展示，
+面板不再显示和谐数字条。宗教功能（融合）不变。
+**已否的替代方案**：只隐背景图、保留和谐数值条（照天朝日不落原样）——否，用户要数值条也隐去。
