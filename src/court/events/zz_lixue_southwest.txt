@@ -29,18 +29,21 @@ country_event = {
 
 	option = {
 		name = lixue_sw_start_peace
-		# 安抚：以怒江为界，把怒江以西、以南的滇西南边地整片让给麓川（思氏），麓川成为朝贡国。
-		# 地块按用户 2026-11-11 在游戏地图上圈的「永昌一线以南」：永昌府、顺宁府、景东府、
-		# 镇沅府、车里司、西双版纳。这是相当于思任法 1438-1440 东渡怒江后实际伸手到的范围
-		# （攻景东、孟定、大侯，孟琏长官司降），所以是「认账」而不是「赏赐」。
+		# 安抚：以怒江为界，明承认麓川既成事实，割边地、羁縻之，麓川成朝贡国。
+		# 割地按用户 2026-11-11 拍板的方案 B（原话「用B吧」）：
+		#   割 → 5022 镇沅（1440「进占镇沅者章硬寨」）、5020 顺宁、5021 景东
+		#   不割、只给麓川永久宣称 → 5017 永昌、2165 普洱、660 车里
+		# 依据《明史·卷314》：永昌（金齿）是明军大本营，1439 沐晟「仓卒奔还永昌」、
+		# 1441 王骥「将抵金齿」，从未失守；1441 车里还出兵助明（「率车里及大侯蛮兵五万」）。
+		# 所以这三省割不得——只给宣称，明留核心，日后还能打回来。
 		set_country_flag = lixue_luchuan_tributary
 		add_prestige = -20
-		5017 = { cede_province = MMA  add_core = MMA }	# 永昌府
+		5022 = { cede_province = MMA  add_core = MMA }	# 镇沅府
 		5020 = { cede_province = MMA  add_core = MMA }	# 顺宁府
 		5021 = { cede_province = MMA  add_core = MMA }	# 景东府
-		5022 = { cede_province = MMA  add_core = MMA }	# 镇沅府
-		2165 = { cede_province = MMA  add_core = MMA }	# 普洱府（原车里宣慰司北境）
-		660 = { cede_province = MMA  add_core = MMA }	# 车里司（西双版纳）
+		5017 = { add_claim = MMA }				# 永昌府（明军根本，只让宣称）
+		2165 = { add_claim = MMA }				# 普洱府（明—车里体系内）
+		660 = { add_claim = MMA }				# 车里司（1441 助明作战）
 		create_subject = {
 			subject_type = tributary_state
 			subject = MMA
