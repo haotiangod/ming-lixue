@@ -78,6 +78,15 @@
 | `mod/common/tradenodes/00_tradenodes.txt` 是 **state 模块产物**，`build.sh` 现算之后还会被 `build_module.py` 用 `src/state/...` 覆盖 | `data/modules.json` + `build_module.py --check` | 新省要手工加进 `src/state/common/tradenodes/00_tradenodes.txt` 的 `members`，只加 mod 下那份会被下次 build 冲掉 |
 | 新省必须同时进 area / region / climate / continent / terrain / positions / definition / default.map(`max_provinces`) / history / loc，缺一项就表现为"死省"或"兵种漂到海上" | `split_luchuan.py` 逐项写入 | `max_provinces` 小于最大 id 时，超出部分直接不加载 |
 
+| **删掉一个 area，会把整份引用它的脚本文件解析废掉**：原版用作用域形式 `NAME_area = { type = all … }` / `NAME_area = { add_permanent_claim = ROOT }`，area 不存在时报 `Unknown trigger type` / `Unknown effect type`，解析器**失步**，紧接着把该文件后面所有 mission / event 当垃圾丢弃（`DH_Mughal_missions.txt` 因此丢了 10+ 条，日志里一串 `Unexpected token: mug_*`） | 2026-11-11 实测 `logs/error.log:744-800` | **这与 lint 无关**：本项目 lint 只查括号与编码，查不出「名字不存在」。删 area 后必须看 error.log，或跑 `tools/make_area_stubs.py` 对差集自查 |
+| 同一个不存在的 area，**参数形式不报错**：`OR = { area = yun_gui_area }`、`give_claims = { area = yun_gui_area }` 静默失效，日志 0 条 `Unknown area` | 同上，`events/disaster_ming_crisis.txt:340`、`missions/WoC_Mughal_Missions.txt:2723` | 静默失效比报错更危险——大明「明末危机」灾难的触发条件里就有 `area = yun_gui_area`，漏了这一支不报错、只是范围变小 |
+
+## 待验证
+
+| 说法 | 怎么验 |
+|---|---|
+| 给被删 area 写**同名 scripted effect / scripted trigger** 可以让作用域形式被解析器认出（调用块内容当未声明参数忽略），从而止住级联报错 | 方案实现见 `tools/make_area_stubs.py` → `src/missions/common/scripted_{effects,triggers}/zz_lixue_removed_areas.txt` | **待验证**：还没进游戏实测。不生效的退路是整份覆盖原版任务文件、把引用行改成新 area/region 写法 |
+
 ## 未核（不许当依据）
 
 | 说法 | 状态 |

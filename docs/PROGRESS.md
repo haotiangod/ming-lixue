@@ -3,7 +3,7 @@
 > 每次会话结束更新这一页。它是**唯一的「现状」文件**：进展、卡点、下一步、文档地图、排期都在这。
 > 历史细节看 `DECISIONS.md`、`AI-ERRORS.md` 和 git log；不要再往这里堆。
 
-**最后更新**：2026-11-11 20:55
+**最后更新**：2026-11-11 22:10
 **版本**：v0.1.3 之后未打 tag（三宗教 + 灾难「理在何方」+ 按府界重建省界）
 **阶段**：M2 的「地图细化」已切七批（含广西、云南）+ 麓川本土切分；宗教层只到「加载期无致命报错」，**玩法从未实跑**
 **工程结构**：5 个模块共 30 个手写源已全部迁入 `src/<模块>/`，`mod/` 下的同路径文件是构建产物（已 gitignore）。
@@ -91,6 +91,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 南直广东陕西（第十一批） | 同上 | 南直隶 +滁州、和州（庐州切三段）；广东 +南雄、高州（韶州、廉州各切二段）；陕西 +临洮（兰州切三段）。汉地 234→239 |
 | 川黔补遗（第九批） | 同上 | 四川 23→26 省（补叙州、夔州、潼川州；新拆 minjiang_area 岷江三府）；贵州 7→10 省（补思州、石阡、安顺；新拆 qiandong_area 黔东 6 省，guizhou_area 收到 4 省）。松潘/龙安/马湖落在横断山—岷山（不可通行省）与康区，未动 |
 | 闽赣浙切省（第八批） | 同上 | 福建 4→9 省（补福宁、兴化、漳州、延平、邵武，拆闽北 fujian_area / 闽南 minnan_area）；江西 10→13 省（补南康、建昌、临江、九江，建昌从建宁府西段切出、九江从黄州南段切出，新拆 gan_dong_area）；浙江 11→12 省（补嘉兴，从绍兴北段切出，台州改挂 nan_zhejiang_area） |
+| 被删 area 的忽略层（止血） | `tools/make_area_stubs.py` → `src/missions/common/scripted_{effects,triggers}/zz_lixue_removed_areas.txt` | 地图重建删了 20 个旧大区名，原版脚本仍以作用域形式引用（`NAME_area = { … }`），报 `Unknown effect/trigger type` 后解析器失步、**整份文件后续内容被丢弃**。脚本按「原版 area.txt − mod area.txt」求差集，给其中真被作用域引用过的 12 个写同名空 scripted effect / 恒假 scripted trigger。**这是止血不是修复**：原版任务条件恒假、效果空转，要真生效得逐处改成新 area/region |
 | 关掉大明的通用任务 | `tools/make_generic_missions_blank.py` → `src/missions/missions/00_Generic_missions.txt` | 原版通用任务占 slot 2/3/4，`generic = yes` 有 potential 为真就显示；大明只写 `slot = 1` 的西南链，其余槽位被军事/外交/内政三条通用任务占满，看着像「我们的任务书没显示全」。整份复制原版 `00_Generic_missions.txt`，三条 series 的 potential 各加 `NOT = { tag = MNG }` |
 | 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5100 干崖司 / 5101 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 改名「孟养」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心）——**注意孟养与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
 

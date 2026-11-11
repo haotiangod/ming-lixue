@@ -463,3 +463,24 @@ loc 里 `PROV660` 和 `PROV2165` 都叫「车里司」，两个省重名。
    （原版 `DOM_Chinese_Missions.txt:2549`、`AFR_Kongo_Missions.txt:827`）。
 3. 关通用任务不能只关 `00_Generic_missions.txt`：凡是 `generic = yes` 且 potential 能被大明满足的
    series 都要查一遍（用 `grep -rn "generic = yes" missions/` 起手）。
+
+## P27 删 area 不知道会毁掉原版脚本的解析（2026-11-11 22:xx）
+
+**现象**：地图重建后 error.log 里 33 条 `Unknown effect/trigger type`，`missions/DH_Mughal_missions.txt`
+后面跟 9 条 `Unexpected token: mug_*`；`MND_Vietnamese_Missions.txt` 报 `guangdong_area` 为未知 effect。
+
+**根因**：`tools/rebuild_han.py` 按 CHGIS 府界重画后，20 个旧大区名从 `map/area.txt` 消失，而原版
+脚本里有两类引用，行为完全不同：
+1. **作用域形式** `NAME_area = { type = all … }` / `NAME_area = { add_permanent_claim = ROOT }`
+   → 报 Unknown 类型，**解析器失步，同文件后续内容全丢**（一个坏名字毁一整份文件）；
+2. **参数形式** `area = NAME_area`、`give_claims = { area = NAME_area }` → **不报错、静默失效**。
+   大明「明末危机」灾难的触发条件就是第 2 类（`events/disaster_ming_crisis.txt:340`），漏了不报警。
+
+**规则**：
+1. 本项目 `lint.py` 只查括号和编码，**查不出「名字不存在」**。动过地图/area/region 之后必须看
+   `Documents/Paradox Interactive/EU4/logs/error.log`，并且只认「根因行」——
+   `Unexpected token` 是级联噪音，真正的根因是同一文件里第一条 `Unknown … type`。
+2. 别用「跑通了 lint」当验证。lint 通过 ≠ 引擎解析通过。
+3. 用户 2026-11-11 定调：不可能为了兼容保留旧省份，只能改原版任务。所以处理方式是
+   **先写忽略层止血**（`tools/make_area_stubs.py`），再逐处把引用改成新 area/region——
+   两步都要做，忽略层不是终态。

@@ -1,0 +1,77 @@
+# =====================================================================
+# 被地图重建删掉的旧 area —— 同名空实现（stub）
+#
+# 由 tools/make_area_stubs.py 生成，**不要手改**。原版换版本后重跑脚本即可。
+#
+# 为什么需要这个文件：rebuild_han.py 按 CHGIS 1820 府界重画了汉地省界，
+# 旧的 20 个大区名（fujian_area / zhejiang_area / yun_gui_area …）已不存在，
+# 而原版 missions / events 仍以作用域形式引用它们（`NAME_area = { ... }`），
+# 引擎查不到 → 报 Unknown trigger type → 解析器失步 → 整份文件后续内容被丢弃。
+#
+# 这里同名注册成 scripted trigger，解析器就能认出名字，调用块里的内容
+# 被当作未声明参数忽略，不再报错。
+#
+# 注意：这是止血，不是修复。原版任务里对应的条件会恒假、效果会空转，
+# 要真正生效得逐处改成新 area / region 写法。
+# =====================================================================
+
+# fujian_area —— 被引用 2 处（missions/99_EMP_Austrian_Missions.txt、missions/Japanese_Missions.txt）
+fujian_area = {
+	always = no
+}
+
+# guangdong_area —— 被引用 4 处（missions/99_EMP_Austrian_Missions.txt、missions/DH_Mughal_missions.txt、missions/MND_Vietnamese_Missions.txt）
+guangdong_area = {
+	always = no
+}
+
+# guangxi_area —— 被引用 4 处（missions/DH_Mughal_missions.txt、missions/MND_Khmer_Missions.txt、missions/MND_Vietnamese_Missions.txt）
+guangxi_area = {
+	always = no
+}
+
+# shaanxi_area —— 被引用 1 处（events/flavorMNG.txt）
+shaanxi_area = {
+	always = no
+}
+
+# shandong_area —— 被引用 1 处（missions/Korean_Missions.txt）
+shandong_area = {
+	always = no
+}
+
+# shanxi_area —— 被引用 1 处（events/disaster_ming_crisis.txt）
+shanxi_area = {
+	always = no
+}
+
+# south_anhui_area —— 被引用 1 处（missions/Korean_Missions.txt）
+south_anhui_area = {
+	always = no
+}
+
+# south_hebei_area —— 被引用 2 处（events/disaster_ming_crisis.txt、missions/Korean_Missions.txt）
+south_hebei_area = {
+	always = no
+}
+
+# south_jiangsu_area —— 被引用 1 处（missions/Korean_Missions.txt）
+south_jiangsu_area = {
+	always = no
+}
+
+# west_guangdong_area —— 被引用 5 处（missions/99_EMP_Austrian_Missions.txt、missions/DH_Mughal_missions.txt、missions/MND_Khmer_Missions.txt、missions/MND_Vietnamese_Missions.txt）
+west_guangdong_area = {
+	always = no
+}
+
+# yun_gui_area —— 被引用 3 处（missions/DH_Mughal_missions.txt、missions/MND_Khmer_Missions.txt）
+yun_gui_area = {
+	always = no
+}
+
+# zhejiang_area —— 被引用 3 处（missions/99_EMP_Austrian_Missions.txt、missions/Japanese_Missions.txt、missions/Korean_Missions.txt）
+zhejiang_area = {
+	always = no
+}
+
