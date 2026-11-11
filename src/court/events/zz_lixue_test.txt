@@ -20,3 +20,45 @@ country_event = {
 		set_variable = { which = lixue_qiancheng value = -100 }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# 意识形态「容量」测试（用户 2026-11-11）：加容量，正负两端
+# 容量变量 lixue_yishi_cap（默认 30，任务放宽到 60/80/100）。
+# 控制台：event lixue_test.2
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue_test.2
+	title = lixue_test.2.t
+	desc = lixue_test.2.d
+	is_triggered_only = yes
+	option = {
+		name = lixue_test.2.a
+		set_variable = { which = lixue_yishi_cap value = 100 }
+	}
+
+	option = {
+		name = lixue_test.2.b
+		set_variable = { which = lixue_yishi_cap value = 30 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 意识形态「倾向」测试（用户 2026-11-11）：加倾向，正负两端
+# 倾向变量 lixue_yishi（-100 ~ +100，负=夷夏归一，正=华夷大防）。
+# 控制台：event lixue_test.3
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue_test.3
+	title = lixue_test.3.t
+	desc = lixue_test.3.d
+	is_triggered_only = yes
+	option = {
+		name = lixue_test.3.a
+		set_variable = { which = lixue_yishi value = 100 }
+	}
+
+	option = {
+		name = lixue_test.3.b
+		set_variable = { which = lixue_yishi value = -100 }
+	}
+}

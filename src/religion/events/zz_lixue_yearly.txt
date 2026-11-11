@@ -888,13 +888,62 @@ country_event = {
 
 	option = {
 		name = lixue.63.c
-		# 查看合流状态：正在合流哪一个、还剩几年；已合流的有哪些
+		# 悬停保留「正在合流 xxx 还需 N 年」；点进去弹 lixue.65 看详情（已合流哪些 + 还需多久）
 		if = { limit = { has_country_flag = lixue_fuse_buddhism } custom_tooltip = lixue_state_fuse_buddhism }
 		if = { limit = { has_country_flag = lixue_fuse_mahayana } custom_tooltip = lixue_state_fuse_mahayana }
 		if = { limit = { has_country_flag = lixue_fuse_shinto } custom_tooltip = lixue_state_fuse_shinto }
 		if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
 		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
 		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
+		country_event = { id = lixue.65 }
+	}
+}
+
+# ===========================================================================
+# mod 介绍（决议 lixue_mod_intro 弹，点决议看介绍，分「设计理由/游戏机制」）
+# 用户 2026-11-11：不要悬停堆 tooltip，点决议弹事件看介绍。
+# ===========================================================================
+country_event = {
+	id = lixue.64
+	title = lixue.64.t
+	desc = lixue.64.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.64.a
+		custom_tooltip = lixue_mod_intro_reason
+	}
+
+	option = {
+		name = lixue.64.b
+		custom_tooltip = lixue_mod_intro_mech_core
+		custom_tooltip = lixue_mod_intro_mech_huayi
+		custom_tooltip = lixue_mod_intro_mech_fuse
+		custom_tooltip = lixue_mod_intro_mech_xinxue
+	}
+}
+
+# ===========================================================================
+# 合流详情（决议 lixue_state 的「查看合流状态」选项弹，点进去看具体）
+# 悬停只保留「正在合流 xxx 还需 N 年」；点进去看：已合流哪些 + 还需多久
+# 用户 2026-11-11：合流状态点进去触发事件看详情（和谐后奖励暂缺，内核未定义）
+# ===========================================================================
+country_event = {
+	id = lixue.65
+	title = lixue.65.t
+	desc = lixue.65.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.65.a
+		# 正在合流（悬停那行也保留在这里）
+		if = { limit = { has_country_flag = lixue_fuse_buddhism } custom_tooltip = lixue_state_fuse_buddhism }
+		if = { limit = { has_country_flag = lixue_fuse_mahayana } custom_tooltip = lixue_state_fuse_mahayana }
+		if = { limit = { has_country_flag = lixue_fuse_shinto } custom_tooltip = lixue_state_fuse_shinto }
+		if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
+		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
+		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
+		# 已合流
 		if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
 		if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
 		if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }

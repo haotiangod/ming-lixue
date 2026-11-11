@@ -105,16 +105,13 @@ country_decisions = {
 
 	# ===== 6. mod 介绍（只读说明）=====
 	# 用户 2026-11-11：新开一张只读卡，把理学世界观（六经、华夷、四书、融合）写清楚。
+	# 2026-11-11 改：不再悬停堆 tooltip，点决议弹 lixue.64 事件看介绍（分「设计理由/游戏机制」）。
 	lixue_mod_intro = {
 		major = yes
 		potential = { religion_group = lixue_group }
 		allow = { always = yes }
 		effect = {
-			custom_tooltip = lixue_mod_intro_core
-			custom_tooltip = lixue_mod_intro_sishu
-			custom_tooltip = lixue_mod_intro_huayi
-			custom_tooltip = lixue_mod_intro_fuse
-			custom_tooltip = lixue_mod_intro_xinxue
+			country_event = { id = lixue.64 }
 		}
 		ai_will_do = { factor = 0 }
 	}

@@ -59,7 +59,7 @@
 
  # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
  lixue.3.t:0 "夷夏归一"
- lixue.3.d:0 "向化已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
+ lixue.3.d:0 "虔诚已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
  lixue.3.a:0 "融小乘佛教"
  lixue.3.b:0 "融大乘佛教"
  lixue.3.c:0 "融神道教"
@@ -70,7 +70,7 @@
 
  # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
  lixue.4.t:0 "用夏变夷"
- lixue.4.d:0 "向化已至极高，可推夏礼于接壤之地。"
+ lixue.4.d:0 "虔诚已至极高，可推夏礼于接壤之地。"
  lixue.4.a:0 "行之于接壤诸省，耗虔诚五十"
  lixue.4.b:0 "暂缓"
 
@@ -144,11 +144,23 @@
  lixue_path_lixue:0 "理学正道"
  lixue_shixue:0 "实学"
 
- # ---------- test event (piety) ----------
+ # ---------- test event (piety / 虔诚) ----------
  lixue_test.1.t:0 " "
  lixue_test.1.d:0 " "
  lixue_test.1.a:0 "虔诚 +100"
  lixue_test.1.b:0 "虔诚 -100"
+
+ # ---------- test event (ideology capacity / 意识形态容量) ----------
+ lixue_test.2.t:0 " "
+ lixue_test.2.d:0 " "
+ lixue_test.2.a:0 "意识形态容量 +100"
+ lixue_test.2.b:0 "意识形态容量 +30（默认）"
+
+ # ---------- test event (ideology lean / 意识形态倾向) ----------
+ lixue_test.3.t:0 " "
+ lixue_test.3.d:0 " "
+ lixue_test.3.a:0 "意识形态倾向 +100"
+ lixue_test.3.b:0 "意识形态倾向 -100"
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "华夷偏向"
@@ -248,11 +260,41 @@
  lixue_fuse_now_title:0 "夷夏归一"
  lixue_fuse_now_desc:0 "以德怀远，择一异教相融之。虔诚须在 -75 以下（夷夏归一端），行之得虔诚五十，之后逐年倒计时，归零方成。"
 
- # ---------- 决议：mod 介绍（只读）----------
+ # ---------- 决议：mod 介绍（只读，点决议弹 lixue.64）----------
  lixue_mod_intro_title:0 "理学诸端（mod 介绍）"
  lixue_mod_intro_desc:0 "本 mod 以理学重做明朝的宗教与世界观。点开看诸端梗概。"
+
+ # --- lixue.64（mod 介绍事件，分「设计理由 / 游戏机制」）---
+ lixue.64.t:0 "理学诸端"
+ lixue.64.d:0 "本 mod 以理学重做明朝的宗教与世界观。诸端分两处：一曰设计理由，二曰游戏机制。择一观之。"
+ lixue.64.a:0 "设计理由"
+ lixue.64.b:0 "游戏机制"
+ lixue_mod_intro_reason:0 "§G设计理由§!：明朝本以儒立国，然程朱「格物穷理」愈走愈内向——注疏愈繁，实学愈疏，是谓「理学僵化」。本 mod 把这份内向量化：僵化越深，越易爆发「心学」这一向内求心的反叛，终酿灾难。四书为取士常科（故其效已并入理学本身），五经择一为专经，各补一块短板，是明朝科举「五经取一、四书齐全」的旧制。"
+
+ # --- 游戏机制：沿用原五段，重新归入「游戏机制」一组 ---
+ lixue_mod_intro_mech_core:0 "§G核心机制§!：理学僵化逐年上涨，过百每月掷骰、一百二十必发「心学」（真宗教）；心学传播后爆灾难「理在何方」，灾难里四选一。"
+ lixue_mod_intro_mech_huayi:0 "§G华夷拉条§!：意识形态（-100~+100）分五档——夷夏归一、蛮夷有礼、华夷有别、华夷应防、华夷大防。虔诚只由意识形态被动积累，到两端可发行动。"
+ lixue_mod_intro_mech_fuse:0 "§G合流§!：夷夏归一端可择异教相融（佛教、大乘、神道、泛灵、印度教、天方教），逐年倒计时，归零而成；已相融之教不再视为异端。"
+ lixue_mod_intro_mech_xinxue:0 "§G心学与格物§!：僵化极则生心学；心学成，可「加强向外探索」以积格物，格物满则格物学立。"
+
+ # ---------- 决议：mod 介绍（旧键，已弃，保留防引用）----------
  lixue_mod_intro_core:0 "§G核心§!：理学僵化逐年上涨，过百每月掷骰、一百二十必发「心学」（真宗教）；心学传播后爆灾难「理在何方」，灾难里四选一。"
  lixue_mod_intro_sishu:0 "§G四书与六经§!：四书（大学·中庸·论语·孟子）为本朝基本经典，其效计入理学；六经择一为专经，影响华夷偏向与诸项修正。"
  lixue_mod_intro_huayi:0 "§G华夷拉条§!：意识形态（-100~+100）分五档——夷夏归一、蛮夷有礼、华夷有别、华夷应防、华夷大防。虔诚只由意识形态被动积累，到两端可发行动。"
  lixue_mod_intro_fuse:0 "§G合流§!：夷夏归一端可择异教相融（佛教、大乘、神道、泛灵、印度教、天方教），逐年倒计时，归零而成；已相融之教不再视为异端。"
  lixue_mod_intro_xinxue:0 "§G心学与格物§!：僵化极则生心学；心学成，可「加强向外探索」以积格物，格物满则格物学立。"
+
+ # ---------- 变量显示名（让 set_variable 等效果的 tooltip 显示中文而非变量名）----------
+ # 官方 wiki Variables 条目：给变量名配 localisation key，即可在 tooltip 显示中文。
+ lixue_qiancheng:0 "虔诚"
+ lixue_yishi:0 "意识形态"
+ lixue_yishi_cap:0 "意识形态容量"
+ lixue_rigidity:0 "理学僵化"
+ lixue_fuse_left:0 "合流剩余年数"
+ lixue_gewu_count:0 "格物"
+ lixue_yongxia:0 "用夏"
+
+ # ---------- lixue.65（合流详情，点进去看）----------
+ lixue.65.t:0 "合流诸端"
+ lixue.65.d:0 "本朝合流之数，列于下。"
+ lixue.65.a:0 "知道了"
