@@ -15,6 +15,8 @@ _local/*.tsv
 # 本地化明文源（_local/*.yml）2026-11-11 起入 git，见 docs/DECISIONS.md D3
 # 生成物：地图文件由 tools/build.sh 现算（provinces.bmp 35MB，不进 git）
 mod/map/
+# 生成物：省份/国家历史文件由 tools/rebuild_han.py 现算（212 省 + 4 非汉地省，不进 git）
+mod/history/
 
 # ===========================================================================
 # 模块产物（2026-11-11 起，5 个模块全部迁移完成）
