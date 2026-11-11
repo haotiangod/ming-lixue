@@ -7535,8 +7535,20 @@ lixue_southwest_missions = {
 		required_missions = { lixue_siwailuchuan }
 		trigger = {
 			war_with = MMA
-			any_war = {
-				war_score = 99
+			# 战争分数 ≥99：引擎没有 any_war 这个触发器（2026-11-11 实测 error.log 报
+			# "Unknown trigger type. Key: any_war"，并且把后面两个任务一起解析废掉）。
+			# 正确写法是 is_in_war，参数照原版：DOM_Chinese_Missions.txt:2549-2554 用
+			# attacker_leader + defender_leader + casus_belli + war_score；
+			# AFR_Kongo_Missions.txt:827-832 用「两个 is_in_war 分别判断攻守方」。
+			OR = {
+				is_in_war = {
+					attacker_leader = MMA
+					war_score = 99
+				}
+				is_in_war = {
+					defender_leader = MMA
+					war_score = 99
+				}
 			}
 			MMA = {
 				capital_scope = {

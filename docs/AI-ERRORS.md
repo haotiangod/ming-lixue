@@ -441,3 +441,25 @@ loc 里 `PROV660` 和 `PROV2165` 都叫「车里司」，两个省重名。
    不许手删（`split_luchuan.py` 已自动做）；
 2. 把新 loc 的 `PROV*` 全量取出来查重名（`python -c` 十行），重名要么改名要么确认是史实同名的两个府。
    本轮的处理：`2165` 单元改名「普洱府」、`660` 留「车里司」（`data/ming_units.json` + `dev_table.json` 同步改键）。
+
+## P26 写了不存在的触发器 `any_war`，还把「面板只显示两个任务」当成地图问题（2026-11-11 21:xx）
+
+**现象**：游戏里大明任务面板只显示「四讨麓川」「渡河立碑」两个，另外两个（安抚缅甸、三宣六慰）不出现；
+右侧还挂着原版「香料贸易 / 丝绸之路」。
+
+**根因**：两件事，都不是 UI 问题。
+1. `lixue_duhelibei` 的 trigger 写了 `any_war = { war_score = 99 }` —— **引擎没有这个触发器**。
+   error.log 明确报 `Unknown trigger type. Key: any_war, near line: 7538`，然后解析器失步，
+   紧跟着把 `lixue_anfumian` / `lixue_sanxuanliuwei` 整块当垃圾丢了（报 `Key: lixue_anfumian` 为未知 trigger）。
+   一个坏触发器毁掉后面整段任务，这就是「只显示两个」的原因。
+2. 右侧两条是原版 `missions/Asian_Missions.txt`（`asian_missions`，slot 5，`generic = yes`，
+   potential 只要求「首都在亚洲」）。上一轮只关了 slot 2/3/4 的通用任务，漏了这一条。
+
+**规则**：
+1. 任务/事件写完后**必须看 `Documents/Paradox Interactive/EU4/logs/error.log`**，只看 lint 不算验证——
+   本项目 lint 只查括号与编码，查不出「触发器名不存在」。日志里 `Parsing Errors. File: <我们的文件>`
+   一律当失败处理。
+2. 引擎没有的触发器不要凭印象写：`any_war` 不存在，战争分数用 `is_in_war = { attacker_leader/defender_leader = TAG  war_score = N }`
+   （原版 `DOM_Chinese_Missions.txt:2549`、`AFR_Kongo_Missions.txt:827`）。
+3. 关通用任务不能只关 `00_Generic_missions.txt`：凡是 `generic = yes` 且 potential 能被大明满足的
+   series 都要查一遍（用 `grep -rn "generic = yes" missions/` 起手）。

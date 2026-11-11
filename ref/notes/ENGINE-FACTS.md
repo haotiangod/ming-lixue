@@ -65,7 +65,8 @@
 
 | 事实 | 出处 | 备注 |
 |---|---|---|
-| 原版通用任务占 **slot 2/3/4**（`military_missions` / `diplomatic_missions` / `administrative_missions`），`generic = yes` 的 series 只要 potential 为真就显示；原版注释原文「if a mission without generic = yes wants this slot then it overrides this」 | `missions/00_Generic_missions.txt:5-8`、`:193`、`:430` | 只给自己 series 写 `slot = 1` **不会**关掉通用任务，面板上照样出现军事/外交/内政三条。要关掉必须整份复制原版文件、给三条 series 的 potential 各加排除（`tools/make_generic_missions_blank.py`）；`generic = no` 只说明「本系列不是通用任务」，不具排他作用 |
+| **没有 `any_war` 这个触发器**；「战争分数」要用 `is_in_war = { attacker_leader/defender_leader = TAG  war_score = N }` | `missions/DOM_Chinese_Missions.txt:2549-2554`（四参数写法）、`missions/AFR_Kongo_Missions.txt:827-832`（攻守各写一个 is_in_war 再 OR）；反证：2026-11-11 实测 error.log「Unknown trigger type. Key: any_war, near line: 7538」 | 解析错误会**级联**：一个坏触发器让解析器失步，后面整段任务被丢弃（本次丢掉了安抚缅甸/三宣六慰），表现为「任务面板只显示了一部分」。查任务问题第一站是 `Documents/Paradox Interactive/EU4/logs/error.log` |
+| 原版通用任务占 **slot 2/3/4**（`military_missions` / `diplomatic_missions` / `administrative_missions`），`generic = yes` 的 series 只要 potential 为真就显示；原版注释原文「if a mission without generic = yes wants this slot then it overrides this」 | `missions/00_Generic_missions.txt:5-8`、`:193`、`:430` | 只给自己 series 写 `slot = 1` **不会**关掉通用任务，面板上照样出现军事/外交/内政三条。要关掉必须整份复制原版文件、给三条 series 的 potential 各加排除（`tools/make_generic_missions_blank.py`）；`generic = no` 只说明「本系列不是通用任务」，不具排他作用。另有一条 `Asian_Missions.txt`（`asian_missions`，slot 5，`generic = yes`，potential 只要求首都在亚洲）——大明会看到「香料贸易 / 丝绸之路」，同样要单独关 |
 
 ## 已核（2026-11-11，地图流水线）
 

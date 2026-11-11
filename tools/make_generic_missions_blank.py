@@ -41,6 +41,12 @@ REL = "missions/00_Generic_missions.txt"
 # 原版三条通用系列，slot 分别是 2 / 3 / 4（见 00_Generic_missions.txt 行 5/193/430 附近）
 TARGETS = ("military_missions", "diplomatic_missions", "administrative_missions")
 
+# 亚洲通用任务：slot 5、generic = yes、potential 只有「首都位于亚洲」——
+# 大明照样会看到「香料贸易 / 丝绸之路」（实测 2026-11-11 游戏截图）。
+# 全原版只有这一个文件既是 generic 又以亚洲为条件，所以单独再关一次。
+REL_ASIA = "missions/Asian_Missions.txt"
+TARGETS_ASIA = ("asian_missions",)
+
 HEADER = """# =====================================================================
 # 原版通用任务（military / diplomatic / administrative，slot 2/3/4）
 # 已对大明（MNG）关闭：potential 里各加一条 NOT = { tag = MNG }。
@@ -49,31 +55,46 @@ HEADER = """# ==================================================================
 # =====================================================================
 """
 
+HEADER_ASIA = """# =====================================================================
+# 原版亚洲通用任务（asian_missions，slot 5）
+# 已对大明（MNG）关闭：potential 里加一条 NOT = { tag = MNG }。
+# 不关的话大明面板右侧会一直挂着「香料贸易 / 丝绸之路」两条与理学无关的任务。
+# 本文件由 tools/make_generic_missions_blank.py 从原版整份复制生成 —— **不要手改**。
+# =====================================================================
+"""
+
+FILES = ((REL, TARGETS, HEADER), (REL_ASIA, TARGETS_ASIA, HEADER_ASIA))
+
 
 def main():
     gd = mb.game_dir()
-    src = os.path.join(gd, REL)
+    for rel, targets, header in FILES:
+        make_one(gd, rel, targets, header)
+    print("        接着跑 python tools/build_module.py --module=missions 同步到 mod/。")
+
+
+def make_one(gd, rel, targets, header):
+    src = os.path.join(gd, rel)
     if not os.path.isfile(src):
         sys.exit(f"找不到原版文件：{src}\n可用 EU4_DIR 环境变量指定游戏目录。")
 
     with io.open(src, encoding="utf-8", errors="replace") as f:
         lines = f.read().split("\n")
     if any(mb.MARK in ln for ln in lines):
-        sys.exit(f"原版 {REL} 里已经含 {mb.MARK}，先确认是不是被别的 mod 动过。")
+        sys.exit(f"原版 {rel} 里已经含 {mb.MARK}，先确认是不是被别的 mod 动过。")
 
-    out, hits = mb.inject(lines, TARGETS)
-    missing = [t for t in TARGETS if t not in hits]
+    out, hits = mb.inject(lines, targets)
+    missing = [t for t in targets if t not in hits]
     if missing:
         sys.exit("这些 series 没命中（原版改名了？）：%s" % "、".join(missing))
 
-    dst = os.path.join(HERE, "src", "missions", REL)
+    dst = os.path.join(HERE, "src", "missions", rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with io.open(dst, "w", encoding="utf-8", newline="\n") as f:
-        f.write(HEADER + "\n".join(out))
+        f.write(header + "\n".join(out))
 
     print(f"[写出] {dst}")
-    print(f"        共 {len(out)} 行，关闭 {len(hits)} 条通用系列：{'、'.join(hits)}")
-    print("        接着跑 python tools/build_module.py --module=missions 同步到 mod/。")
+    print(f"        {len(out)} 行，关闭 {len(hits)} 条通用系列：{'、'.join(hits)}")
 
 
 if __name__ == "__main__":
