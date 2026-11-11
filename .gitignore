@@ -8,6 +8,10 @@ __pycache__/
 .vscode/
 # 本地镜像（原版与参考 mod 的相关文件，由 tools/mirror_ref.py 生成到 _local/ref/）
 _local/ref/
+# CHGIS 1820 府界数据（第三方公开数据，CC0，可重新下载；见 ref/sources/chgis-1820.md）
+_local/chgis/
+# build 的核对表中间产物（rebuild_han.py 每次重跑重新生成，注释已写「不进 git」）
+_local/*.tsv
 # 本地化明文源（_local/*.yml）2026-11-11 起入 git，见 docs/DECISIONS.md D3
 # 生成物：地图文件由 tools/build.sh 现算（provinces.bmp 35MB，不进 git）
 mod/map/
