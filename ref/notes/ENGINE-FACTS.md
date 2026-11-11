@@ -36,6 +36,24 @@
 | 原版**没有**任何宗教同时写 `uses_harmony` 与 `uses_piety` | `common/religions/00_religion.txt`：`uses_harmony` 全文 1 处（`confucianism`），`uses_piety` 3 处（伊斯兰三派），无交集 | 我们三个教都同时写了两个 |
 | 同时写两者时，宗教面板显示的是 **piety 界面**（「宣告信仰」「向神秘主义倾斜」），harmony 的融合入口不出现 | 实证：用户 2026-11-08 03:27 游戏截图（理学、虔诚 95%、tooltip 为「宣告信仰」） | 观察到的是「piety 在、融合不在」。是否两者天然互斥，未做对照实验（去掉 `uses_piety` 后融合是否回来，未验） |
 
+## 已核（2026-11-11，任务树 / 西南）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| 吞并战争 CB = `cb_annex`（`war_goal = annex_country`，`is_triggered_only = yes`，只能事件给） | `common/cb_types/00_cb_types.txt:301` | 中国统一是 `cb_chinese_unification`（限中国三 region，不适用麓川）。日本系 `cb_shogun_annex`/`cb_daimyo_annex` 限幕府/大名 |
+| 统治者属性 +N = `change_ruler_stat = { type = dip/adm/mil  amount = N }` | `missions/DOM_Chinese_Missions.txt:598-606` | 「统治者外交+2」= `type = dip amount = 2` |
+| 分离主义 effect = `add_nationalism = -N`；trigger = `NOT = { nationalism = N }` | `common/scripted_effects/03_scripted_effects_for_mission_rewards.txt:1255`（effect）；`missions/WoC_Mughal_Missions.txt:2482`（trigger） | 分离主义在引擎里叫「nationalism」，不是 separatism；`years_of_nationalism` 是 modifier 字段 |
+| 自治度 trigger = `local_autonomy_above_min = N` / `NOT = { local_autonomy_above_min = N }` | `missions/WoC_Mughal_Missions.txt:2483` | 不是 `local_autonomy = 0`，是「高于最低自治度」 |
+| 朝贡 effect = `create_subject = { subject_type = tributary_state  subject = X }` | `events/flavorMNG.txt:1883` | 需 Mandate of Heaven DLC |
+| 直接宣战 = `declare_war_with_cb = { who = ROOT  casus_belli = cb_x }` | `events/FlavorBUR.txt:218` | |
+| 割地 = province scope 里 `cede_province = <tag>`（不能 country scope） | `events/FlavorFRA.txt:1836` | 例 `202 = { cede_province = PRO }` |
+| 「改土归流」是天命改革，检测 = `empire_of_china_reform_passed = establish_gaituguiliu_decision`（**不是** `has_reform`） | `common/imperial_reforms/01_china.txt:1`；用法 `missions/zz_WoC_Yuan_Flavor_Missions.txt:541` | 天命改革走 imperial_reforms 系统，改革名是 `establish_gaituguiliu_decision` |
+| 汉化转化 = `update_entire_culture_group`（整组 `change_culture = $culture$_new`）或 `create_new_culture_group` | `common/scripted_effects/00_scripted_effects.txt:4547`、`:4686` | 越南/朝鲜汉化 = `vietnamese_new`/`korean_new`，均在 `east_asian` 组（`00_cultures.txt:6425`） |
+| **同名文化组是「覆盖」不是「合并」** | 天朝日不落 `CE_cultures.txt`、萬方景明 `hf_china.txt:1` 均**整份重定义** `east_asian`/`tibetan_group`（列全所有原成员+新成员） | 往 east_asian 加新文化必须整份重定义该组，否则原成员丢失 |
+| 原版 `00_cultures.txt` 是 **CP1252/Latin-1 + 特殊转码中文**混合，非 UTF-8（人名 ê/ö/ü 是单字节 0xEA/0xF6/0xFC） | 原版 `00_cultures.txt` 整体 UTF-8 解码失败（position 1252 `0xed`） | 生成 cultures 覆盖文件要用 latin-1 读+写（字节无损），lint 需对 cultures 目录用 latin-1 |
+| 麓川（孟卯）= 原版 `MMA`（MongMao），开局拥德宏 2166 + 西双版纳 660，1449.1.1 转归 MNG；开局君主已是思任发（`name=Renfa dynasty=Si`） | `common/countries/MongMao.txt`、`history/countries/MMA - Mong Mao.txt`、`history/provinces/2166 - Dehong.txt` | 不用新建国家，原版已有；monarch_names 随机池是缅甸人名（Thadominbya 等），要改思氏 |
+| `check_variable` 的 value 只能字面常量，**不能引用另一个变量**（全原版 0 例 `value = @var`） | 全原版 `common/` grep `check_variable`，value 均为字面数字 | 引擎无「变量对变量 clamp」，容量夹取只能用写死的档位 if 链 |
+
 ## 已核（2026-11-11，on_action 覆盖语义）
 
 | 事实 | 出处 | 备注 |

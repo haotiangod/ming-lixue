@@ -349,6 +349,23 @@ lixue_test.1  events/zz_lixue_test.txt:8   空文本，两选项，add_piety +1.
 
 
 --------------------------------------------------------------------------------
+【10.5】西南任务链事件（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）
+--------------------------------------------------------------------------------
+lixue_sw.1  events/zz_lixue_southwest.txt:8   开局二选一（孟卯之患）
+    选项a   兴师讨伐：declare_war_with_cb cb_annex 对 MMA（麓川）
+    选项b   抚谕羁縻：add_prestige -20 + create_subject tributary MMA（割地 [AI 数值] 待定）
+    验证    event lixue_sw.1，看是否弹出二选一、选项 b 是否让 MMA 变朝贡
+lixue_sw.2  events/zz_lixue_southwest.txt:50  经营云南（渡河立碑完成后触发）
+    选项a   遣使四方：缅甸地区国家好感 +（opinion_favorable）
+    选项b   利益无多：威望 -10 + 士人忠诚 +10
+    选项c   蛮夷不配有土：缅甸国家好感 -、触发 lixue_sw.3、明获缅甸宣称、华夷上限 +5
+    验证    任务 lixue_duhelibei 完成后应自动弹；或 event lixue_sw.2 手动
+lixue_sw.3  events/zz_lixue_southwest.txt:98  缅甸诸土司共御大明（lixue_sw.2 选项c 触发）
+    选项a   歃血为盟：缅甸地区国家两两 create_alliance（不耗外交关系）
+    验证    经营云南选 c 后，缅甸国家应两两结盟
+
+
+--------------------------------------------------------------------------------
 【11】决议（不是事件，但入口在这）
 --------------------------------------------------------------------------------
 decisions/zz_lixue_schools_decisions.txt，全部 potential 限 religion_group = lixue_group（2026-11-09 从单教改过来）
@@ -520,7 +537,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_sw.1, lixue_sw.2, lixue_sw.3
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue
