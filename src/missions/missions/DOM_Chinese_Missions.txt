@@ -7531,10 +7531,7 @@ lixue_sw_col1 = {
 	lixue_duhelibei = {
 		icon = mission_assemble_an_army
 		position = 2
-		# 直接显示：工坊导出把 json 的 requires 变成了 required_missions，
-		# EU4 里这意味着「前置未完成就不显示」，四项任务会一项项挤出来。
-		# 用户 2026-11-11 定：全部直接显示，先后由 trigger 条件自然约束。
-		required_missions = { }
+		required_missions = { lixue_siwailuchuan }
 		trigger = {
 			war_with = MMA
 			# 战争分数 ≥99：引擎没有 any_war 这个触发器（error.log 实测报
@@ -7597,7 +7594,7 @@ lixue_sw_col2 = {
 	lixue_anfumian = {
 		icon = mission_kowtow
 		position = 2
-		required_missions = { }
+		required_missions = { lixue_siwailuchuan }
 		trigger = {
 			OR = {
 				# trigger 里的 all_country / all_province 不带 limit，
@@ -7656,7 +7653,7 @@ lixue_sw_col2 = {
 	lixue_sanxuanliuwei = {
 		icon = mission_scholar_officials
 		position = 3
-		required_missions = { }
+		required_missions = { lixue_duhelibei lixue_anfumian }
 		trigger = {
 			# 已实施天命改革「改土归流」
 			empire_of_china_reform_passed = establish_gaituguiliu_decision
