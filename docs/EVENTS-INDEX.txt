@@ -116,7 +116,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   lixue.2    yearly.txt:602  hidden   on_monthly_pulse（每月）
   lixue.5    yearly.txt:296  弹窗     由 lixue.1 在未择经时调用
   lixue.6    yearly.txt:356  弹窗     决议 lixue_change_jing
-  lixue.3    yearly.txt:168  弹窗     lixue.1：虔诚 < -0.74 且冷却满 1825 天
+  lixue.3    yearly.txt:168  弹窗     lixue.1：虔诚 < -0.74 且冷却满 1825 天；或决议 lixue_fuse_now
   lixue.4    yearly.txt:272  弹窗     lixue.1 / 决议 lixue_convert_now：虔诚 >= 0.74
   lixue.10   yearly.txt:417  弹窗     lixue.2（僵化 100 起每月 2%，120 必发）
   lixue.20   yearly.txt:498  弹窗     MTTH 120 月（心学已出现后）
@@ -126,7 +126,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   lixue.19   yearly.txt:473  弹窗     灾难 on_end
   lixue.30   yearly.txt:565  弹窗     MTTH 60 月
   lixue.31   yearly.txt:741  弹窗     MTTH 60 月（心学出现前）
-  lixue.41   yearly.txt:775  弹窗     决议 lixue_huayi
+  lixue.41   yearly.txt:775  弹窗     决议 lixue_state → lixue.63 选项 b
   lixue.50   yearly.txt:833  弹窗     lixue_tick_fuse：小乘倒计时归零
   lixue.51   yearly.txt:851  弹窗     同上，大乘
   lixue.52   yearly.txt:869  弹窗     同上，神道
@@ -209,7 +209,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             置 lixue_fusing + lixue_fuse_<教名>
             add_piety +0.5（把拉条推回中间）
     然后    每年 lixue_tick_fuse 减 1，归零触发 lixue.50–55 真正 add_harmonized_religion
-    验证    event lixue.3 选佛教 → 决议「改革呼声」应出现「正在合流：佛教，还需 N 年」
+    验证    event lixue.3 选佛教 → 决议「理学状态」→「查看合流状态」应出现「正在合流：佛教，还需 N 年」
             N 年后再看应该消失、宗教面板多了合流条目
 
 [6] lixue.4「用夏变夷」           events/zz_lixue_yearly.txt:272
@@ -313,7 +313,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 【8】G 档 · 面板
 --------------------------------------------------------------------------------
 [15] lixue.41「华夷偏向」          events/zz_lixue_yearly.txt:775
-    触发    决议 lixue_huayi（decisions:25）
+    触发    决议 lixue_state → lixue.63 选项 b；或 lixue.63 直接查看华夷
     界面    六段文本按 yishi 档位择一显示 + 一个「知道了」
             描述里带 [Root.lixue_yishi.GetValue] 实际数值
             五档与对应年数（写在 loc 里，和 lixue_set_fuse_years 一致）：
@@ -353,15 +353,19 @@ lixue_test.1  events/zz_lixue_test.txt:8   空文本，两选项，add_piety +1.
 --------------------------------------------------------------------------------
 decisions/zz_lixue_schools_decisions.txt，全部 potential 限 religion_group = lixue_group（2026-11-09 从单教改过来）
 
-  :5   lixue_state「改革呼声」      always 可点，只打 tooltip：
-                                    理学僵化 / 本朝意识形态 / 正在合流：X，还需 N 年
-  :25  lixue_huayi「华夷偏向」      always 可点 → 弹 lixue.41
+  :5   lixue_state「理学状态」      always 可点 → 弹 lixue.63，三个选项：
+                                    查看改革呼声（僵化/意识形态/虔诚/四书 tooltip）
+                                    查看华夷状态（→ 弹 lixue.41）
+                                    查看合流状态（正在合流/已合流 tooltip）
   :37  lixue_change_jing「重尊经学」10 年冷却（lixue_jing_cd 满 3650 天）→ 弹 lixue.6
   :59  lixue_gewu_expand「加强向外探索」
                                   需 lixue_xinxue_active 且无 lixue_gewuxue
                                   -50 行政点，格物 +5
   :76  lixue_convert_now「用夏变夷」需虔诚 >= 0.74，5 年冷却（lixue_convert_cd 满 1825 天）
-                                  → 弹 lixue.4
+                                  → 花虔诚 -50，弹 lixue.4
+  :90  lixue_fuse_now「夷夏归一」  需虔诚 <= -0.75，5 年冷却（lixue_fuse_cd 满 1825 天）
+                                  → 花虔诚 +50，弹 lixue.3（与年度自动弹并存）
+  :112 lixue_mod_intro「理学诸端」  always 可点，只打 mod 介绍 tooltip（核心/四书六经/华夷/合流/心学）
 
 
 --------------------------------------------------------------------------------
@@ -516,7 +520,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue_heir.1, lixue_test.1
-#@ DECISIONS: lixue_state, lixue_huayi, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_balance, lixue_balance_40
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue_heir.1, lixue_test.1
+#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

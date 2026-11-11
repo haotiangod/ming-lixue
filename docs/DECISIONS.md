@@ -1027,7 +1027,10 @@ PROVINCE-DEV 2415），事件数两个数（README「21+1」、EVENTS-INDEX 24�
 **后果**：README、PROGRESS 的 dev/事件数按上改；`data/ming_units.json` 的 `meta.dev_total`、
 `tools/rebuild_han.py`、`tools/report_provinces.py` 里的旧值 2366 按任务单 A1 要求**不动**（它们是「原版 103 省 dev」旧不变量，已弃用但属代码/数据，非文档）。
 **待查（未决）**：`data/dev_table.json` 212 项合计 **2414**，与 history 实测 **2415** 差 1；
-哪一处多/少了 1 点尚未定位（需 id↔府名映射，mod/map 不在仓库），留给后续对账，不是本轮结论。
+**2026-11-11 15:09 已查明**：不是数据错。`tools/rebuild_han.py:614` 把 dev 值拆成税/产/兵时用
+`tax=max(1,round(v*0.45))`、`prod=max(1,round(v*0.40))`、`man=max(1,v-tax-prod)`，小 dev 省四舍五入 +
+`max(1,)` 兜底会让三项和比原值多 1，全表累计 +1。所以**写进 history 的 dev 是 2415**，dev_table.json 的
+2414 只是「原始 dev 值表」。游戏内汉地 dev 以 2415 为准。
 **已否的替代方案**：dev 按 2444 统一——否（2444 含非汉地省，不是「汉地」口径）。
 
 ---
