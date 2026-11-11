@@ -182,7 +182,7 @@
 
  # ---------- 5 tiers ----------
  lixue.41.d.tier4:0 ",ggNS7Y”^2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T 27 t^0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10‡T¦^ 25%0Y²NðXg 10T†Ú‹ +2/g0"
- lixue_huayi_tier4:0 "NS7YaÆ‹bV`ÿNS7Y”^2–"
+ lixue_huayi_yingfang:0 "NS7YaÆ‹bV`ÿNS7Y”^2–"
 
  # ---------- fuse countdown ----------
  lixue_state_fuse_buddhism:0 "ck(WTAmÿiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
@@ -345,3 +345,16 @@ lixue_rigidity:0 "tfRõPS"
  lixue_vassal_title:0 "D–¸^"
  lixue_vassal_title_plural:0 "D–¸^"
  lixue_vassal_overlord_title:0 "—RIN"
+
+ # ‰WS‹NöN„v‹YaîOckÿŸSeg™Q„v opinion_favorable / opinion_hostile ŸSHrNXR(W	ÿ
+ lixue_sw_opinion_favor:0 "cOÛV¹e"
+ lixue_sw_opinion_hostile:0 "î†7YKN¦"
+ lixue_sw_opinion_burma:0 "CkNˆ:Nßv"
+ # Tßv`S(uY²NsQû|„veˆPîOck
+ lixue_sw_burma_relations:0 "8uø‹èRVD–"
+ desc_lixue_sw_burma_relations:0 "8uø‹èOuZ`·Vÿ?aN'Yf)YPRqQˆR‰WS0vQßv¦uNgXwKN9ÿ1ug÷^Nv^=e”^0"
+ # NS7YÂ‰NP– +5ÿÿfbc change_variable „vŸSËY.•T>f:y	ÿ
+ lixue_sw_tt_yishi_max:0 "NS7YÂ‰NP– §G+5§!"
+ # 	N±RmQpaÿÿfbc create_subject ê¨Rub„v0Šb$WHO$ØSbD–¸^0ÿêSÖSgTNýVÿû‹N	ÿ
+ lixue_sw_tt_burma_all_subject:0 "8u:SßWø‹ýVÿ+TŸSg!ýV	ÿN‹V9e:Nf„vD–¸^0"
+ lixue_sw_tt_burma_no_slot:0 "Nb	g8u:SßWýV¶RSNO`S(uY²NsQû|0"

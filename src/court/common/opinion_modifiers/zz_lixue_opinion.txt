@@ -1,0 +1,23 @@
+# =====================================================================
+# 西南事件用的好感修正
+#
+# 为什么自己定义：原来事件里写的 opinion_favorable / opinion_hostile
+# 在原版不存在（全库 grep 0 处），引擎取不到值，面板显示成 -50。
+# 原版字段是 `opinion = N`（不是 value），见 common/opinion_modifiers/00_opinion_modifiers.txt:13-15。
+# 自定义名字可以精确控数值，也避免和原版同名修正互相覆盖。
+# =====================================================================
+
+# 遣使四方：缅甸诸国对明好感 +50
+lixue_sw_opinion_favor = {
+	opinion = 50
+}
+
+# 蛮夷之邦：缅甸诸国对明好感 -100
+lixue_sw_opinion_hostile = {
+	opinion = -100
+}
+
+# 歃血为盟：缅甸诸国彼此好感 +100
+lixue_sw_opinion_burma = {
+	opinion = 100
+}

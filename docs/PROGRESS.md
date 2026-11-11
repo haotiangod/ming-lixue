@@ -461,3 +461,10 @@ M1 做实验，M2 做契合（含经学），它是宗教层的一部分。
 | `common/on_actions/zz_lixue_exp_fullstate.txt` 里 `make_state` 未知 effect | experiment 模块，加载期报 1 条 | 不崩：实验文件 | 该模块已标「验证完就删」，直接删即可（待批准） |
 | 三宣六慰的 `trust = { who = ROOT value = 80 }` 是裸写；原版一律套 `if = { limit = { has_dlc = "Leviathan" } }` | 未装 Leviathan 时该条行为未测 | **不修**：用户 2026-11-11 定论「不维护 DLC 不全玩家」（D-0027） | 结案，不排期 |
 | 西南土司细分（把云南边地的宣慰司/宣抚司/长官司切成独立省份与属国） | 目前云南边地只有「府」，213 个单元里 `type=司` 的仅 6 个（永顺/石砫/酉阳/永宁/小金川/水西），且都不在滇西南 | **可做**：`tools/split_luchuan.py` 已切出干崖司/陇川司，新省全套流程（area/climate/continent/terrain/positions/history/loc/trade node）已有；瓶颈是边界——CHGIS 1820 只到府级，土司界要手工按山河划 | M3（做完才谈得上「经营西南」细化；做不出来就把西南改成按府经营） |
+
+### 13.1 已完成（临时）
+
+| 日期 | 做什么 | 用户原话 | 落点 |
+|---|---|---|---|
+| 2026-11-12 | 三宣六慰奖励提示改成可读文本：把引擎自动生成的「（13 国）：把卑谬变成附庸」换成两句人话（诸国改附庸 / 不占外交关系）；华夷第四档键名 `lixue_huayi_tier4` → `lixue_huayi_yingfang`（定名「应防」） | 「tier4叫应防，关于缅甸区域就是全部变为属国…提示我们能不能想办法改成能读的语言：把[xxx,xxx]变为属国。同时任务奖励加一条描述，所有缅甸区域国家将不会占用外交关系。」 | `src/missions/missions/DOM_Chinese_Missions.txt`（三宣 effect）、`src/religion/common/event_modifiers/zz_lixue_guoshi.txt`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`_local/zz_lixue_schools_l_english.yml` |
+

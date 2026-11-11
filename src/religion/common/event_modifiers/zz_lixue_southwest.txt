@@ -2,3 +2,11 @@
 lixue_sw_burma_production = {
 	production_efficiency = 0.10
 }
+
+# 缅甸诸国结盟共御大明：同盟必占外交关系槽（引擎硬编码，HINT_DIPUPKEEP_TEXT 原文
+# "Each Alliance costs Diplomatic Relations to maintain"），无法豁免。
+# 按原版汉萨的做法补槽位——它用 diplomatic_upkeep = N 抵消新附庸的占用
+# （common/event_modifiers/01_mission_modifiers.txt:8154-8167）。
+lixue_sw_burma_relations = {
+	diplomatic_upkeep = 3
+}

@@ -18,7 +18,7 @@ lixue_update_huayi = {
 	remove_country_modifier = lixue_huayi_yixia
 	remove_country_modifier = lixue_huayi_manyi
 	remove_country_modifier = lixue_huayi_youbie
-	remove_country_modifier = lixue_huayi_tier4
+	remove_country_modifier = lixue_huayi_yingfang
 	remove_country_modifier = lixue_huayi_dafang
 
 	# 用户 03:00：五档，每 40 点一档。
@@ -41,7 +41,7 @@ lixue_update_huayi = {
 	}
 	else_if = {
 		limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-		add_country_modifier = { name = lixue_huayi_tier4 duration = -1 }
+		add_country_modifier = { name = lixue_huayi_yingfang duration = -1 }
 	}
 	else = {
 		add_country_modifier = { name = lixue_huayi_dafang duration = -1 }

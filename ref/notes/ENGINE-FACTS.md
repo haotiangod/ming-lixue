@@ -67,6 +67,17 @@
 |---|---|---|
 | `\n` 之后的**前导空格会保留**，但要以 4 个为一级才有缩进效果；1 个空格在游戏里与顶格无差别 | 原版 `localisation/*_l_english.yml` 共 350 条 `\n` + 空格写法，如 `royal_council_interaction_tooltip`：`\n§YCouncil of Finance§!:\n    Possible Advisors: §G+1§!` | 自定义 tooltip 要做「子项」层级，用 4 / 8 空格；`\t` 在原版 0 例 |
 
+## 已核（2026-11-12，好感 / 外交关系 / tooltip 替换）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| `add_opinion` 的 `modifier` 必须是 `common/opinion_modifiers/` 里定义过的名字；**名称不存在时不报错**，tooltip 会显示成一个莫名其妙的数值 | 全库 grep `opinion_favorable` / `opinion_hostile` **0 处**；原版用的是 `opinion_angry` / `opinion_irritated` / `opinion_upset_pope` 等（`events/*.txt`） | 自定义时字段是 **`opinion = N`**（不是 `value`），见 `common/opinion_modifiers/00_opinion_modifiers.txt:13-15` 的 `rival = { opinion = -100 }` |
+| 外交关系上限的 modifier 是 **`diplomatic_upkeep`**（加法），不是 `diplomatic_relations` | 原版汉萨：`common/event_modifiers/01_mission_modifiers.txt:8154-8167` 的 `hsa_northern_alliance_of_trade_cities6_modifier = { diplomatic_upkeep = 6 }`，用于抵消新附庸占用的槽（`missions/99_Hansa_Missions.txt:1299-1306`）；`localisation` 键 `hsa_diplomatic_upkeep_boost_tt` 原文「boost to our Diplomatic Relations to cover part of the cost of maintaining our new vassals」 | `diplomatic_relations` 在原版脚本里**没有任何 modifier 用法**（只作 UI 文案与 `num_of_free_diplomatic_relations` trigger） |
+| **同盟一定占外交关系槽，无法豁免**：没有「免费同盟」的属国类型或修正，只能事后补 `diplomatic_upkeep` | 游戏内提示原文 `HINT_DIPUPKEEP_TEXT`：「Alliances, Royal Marriages, Subjects, Guarantees and Military Access all require Diplomatic Relations to maintain… Each Alliance costs Diplomatic Relations to maintain」 | 属国可以通过 `takes_diplo_slot = no` 不占槽（见「属国与军力比较」节），同盟没有对应开关 |
+| effect 里想让面板显示人话而不是原始键名，用 **`custom_tooltip = <键>` 紧跟 `hidden_effect`**：`custom_tooltip` 只负责显示一行文本，真正改值放 `hidden_effect` 里 | 原版 `missions/99_Hansa_Missions.txt:1299-1303`：`custom_tooltip = hsa_diplomatic_upkeep_boost_tt` 后接 `hidden_effect = { … add_country_modifier … }` | 这样 `change_variable` 的「将 X 的值改变 N」就不会露出来。`custom_tooltip = { text = … }` 的块形式在原版 events/missions 里 **0 例**，别用 |
+| 自定义 event_modifier 需要两个本地化键：`<name>` 与 `desc_<name>` | 原版 `hsa_northern_alliance_of_trade_cities6_modifier` / `desc_hsa_northern_alliance_of_trade_cities6_modifier`（`localisation/*_l_english.yml:4851-4852`） | opinion_modifier 只需要 `<name>:0 "…"`（`rival:0 "Rival"`） |
+| `create_subject` 的效果 tooltip 是 `CREATE_SUBJECT`「把`$WHO$`变成`$TYPE$`」；放在 `every_country` 里 `$WHO$` **只取最后遍历到的那一国**，面板把「13 国全变」写成「把卑谬变成附庸」 | 中文补丁 `3813976975/localisation/mandate_of_heaven_l_english.yml:41`：`CREATE_SUBJECT:0 "把§Y$WHO$§!变成$TYPE$。"`；2026-11-11 用户截图实证 | 这是**渲染**，不是只处理了一国。规避：效果整块包 `hidden_effect`，同层挂 `custom_tooltip`（原版 `missions/LVT_Powhatan_Missions.txt:146` 在 `every_province` 里挂 custom_tooltip，但那个块里另有可见效果）。⚠️「body 全隐后括号国家列表还渲不渲染」未实测，见《待验证》 |
+
 ## 已核（2026-11-11，地图结构）
 
 | 事实 | 出处 | 备注 |
@@ -134,6 +145,7 @@
 | 未装 Leviathan 时裸写 `trust = { … }` 的具体行为（忽略？报错？恒假？） | 需要无该 DLC 的环境，或在日志里确认无警告。本项目目前无条件写，未测 |
 | 同时写 `uses_harmony` 与 `uses_piety` 是否天然互斥（去掉 `uses_piety` 后融合入口是否回来） | 做一次对照实验：注释掉 `uses_piety` 重进游戏看宗教面板 |
 | `provinces_to_highlight` 在 1.37 的实际高亮效果 | 进游戏点开任务看地图是否点亮（本项目已写，未实测） |
+| `every_country` 的 body 里只有 `hidden_effect` + `custom_tooltip` 时，tooltip 里的「（A，B，C）：」国家列表还渲不渲染 | 进游戏看三宣六慰奖励：若没有括号列表，就把 `custom_tooltip` 移出循环并改写文案 |
 
 ## 未核（不许当依据）
 
@@ -161,6 +173,9 @@
 | `vassalize` 可不判独立一键附庸 | 三宣六慰写 `every_country = { limit = { capital_scope = { region = burma_region } }  ROOT = { vassalize = PREV } }` | 同上（lixue_sanxuanliuwei） |
 | 朝贡不在 `non_sovereign_subject` 里 | 「明或其属国持有」写 `OR = { owned_by = ROOT  owner = { is_subject_of = ROOT } }` | 同上 |
 | `army_size` 只能一对一、无倍数 | 三宣写「明 ≥ 缅甸任何一国」的蕴含式 + `ROOT = { army_size = 100 }` 绝对下限（100k，D-0029），套一个 `custom_trigger_tooltip` | `src/missions/missions/DOM_Chinese_Missions.txt`（三宣六慰） |
+| 同盟必占外交槽、`diplomatic_upkeep` 可补 | 缅甸结盟事件给 `lixue_sw_burma_relations`（`diplomatic_upkeep = 3`），并在 tooltip 里说明 | `src/religion/common/event_modifiers/zz_lixue_southwest.txt` |
+| 未知 opinion modifier 名不报错、显示乱值 | 自定义 `lixue_sw_opinion_{favor,hostile,burma}` = +50 / -100 / +100 | `src/court/common/opinion_modifiers/zz_lixue_opinion.txt` |
+| `custom_tooltip` + `hidden_effect` 可换显示文本 | 华夷观上限改成「华夷观上限 +5」，真正的 `change_variable` 藏进 `hidden_effect` | `src/court/events/zz_lixue_southwest.txt` |
 
 ## 怎么用
 

@@ -7743,20 +7743,31 @@ lixue_sw_col2 = {
 			}
 		}
 		effect = {
-			# 缅甸诸国一律变为明的**附庸**，不判是否独立，且**不占外交关系槽**。
+			# 缅甸诸国一律变为明的**附庸**（不判是否独立、不排除已是明属国者——
+			# 用户 2026-11-12：「关于缅甸区域就是全部变为属国」，因为前面
+			# 三宣六慰的 trigger 本就要求缅甸全境归明或其属国），且**不占外交关系槽**。
 			# - scope：create_subject 的当前 scope 是宗主，subject 才是变的那个
 			#   （原版 EMP_Hansa_Missions.txt:1222-1224 / Malacca_Missions.txt:433-438）
 			# - 不占槽：用自定义属国 lixue_vassal（copy_from = vassal + takes_diplo_slot = no，
 			#   照原版 hereditary_pronoia_subject_type:1296-1330 的写法）
-			# - 不写 is_subject = no：已是明属国（含安抚后的朝贡）也强制转为附庸
+			# - 提示为什么要包 hidden_effect：create_subject 的引擎 tooltip 是
+			#   CREATE_SUBJECT「把$WHO$变成$TYPE$」（中文补丁 3813976975
+			#   mandate_of_heaven_l_english.yml:41），放在 every_country 里 $WHO$
+			#   只取最后遍历到的一国，面板会显示成「把卑谬变成附庸」——13 国的
+			#   效果被写成 1 国。所以效果藏进 hidden_effect，另挂 custom_tooltip
+			#   写人话。原版同写法：LVT_Powhatan_Missions.txt:146（遍历 + custom_tooltip）。
 			every_country = {
 				limit = { capital_scope = { region = burma_region } }
-				ROOT = {
-					create_subject = {
-						subject_type = lixue_vassal
-						subject = PREV
+				hidden_effect = {
+					ROOT = {
+						create_subject = {
+							subject_type = lixue_vassal
+							subject = PREV
+						}
 					}
 				}
+				custom_tooltip = lixue_sw_tt_burma_all_subject
+				custom_tooltip = lixue_sw_tt_burma_no_slot
 			}
 			# 天命 +20
 			add_mandate = 20

@@ -36,9 +36,11 @@ lixue_huayi_youbie = {
 	improve_relation_modifier = 0.1		# 原写 improve_relations_power，引擎不认（EU4 wiki: improve_relation_modifier）
 }
 
-### 四档 华夷应防 --------------------------------------------------------------
+### 四、华夷应防 -----------------------------------------------------------------
 # +20..+60，介于华夷有别与华夷大防之间。[AI 数值]
-lixue_huayi_tier4 = {
+# 键名 2026-11-12 由 lixue_huayi_tier4 改为 yingfang：用户定名「应防」，
+# 其余四档都是 lixue_huayi_ + 拼音，只有这档此前是占位名。
+lixue_huayi_yingfang = {
 	tolerance_heretic = -2
 	tolerance_heathen = -1
 	harmonization_speed = -0.25

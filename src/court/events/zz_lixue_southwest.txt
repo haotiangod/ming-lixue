@@ -59,43 +59,54 @@ country_event = {
 	desc = lixue_sw_yunnan_desc
 	is_triggered_only = yes
 
+	# 三个选项都处置思氏（麓川）。若开局选了开战且已吞并麓川，
+	# MMA 可能已不存在，所以每处都套 exists 判断。
 	option = {
 		name = lixue_sw_yunnan_1
-		# 遣使四方，建立秩序
+		# 遣使四方，建立秩序：缅甸诸国对明好感 +50；思氏转为明的附庸（不占外交关系）
 		every_country = {
-			limit = {
-				capital_scope = { region = burma_region }
+			limit = { capital_scope = { region = burma_region } }
+			add_opinion = { who = ROOT  modifier = lixue_sw_opinion_favor }
+		}
+		if = {
+			limit = { MMA = { exists = yes } }
+			create_subject = {
+				subject_type = lixue_vassal
+				subject = MMA
 			}
-			add_opinion = { who = ROOT  modifier = opinion_favorable }
 		}
 		ai_chance = { factor = 50 }
 	}
 
 	option = {
 		name = lixue_sw_yunnan_2
-		# 此地于我，利益无多
+		# 此地于我，利益无多：思氏转为朝贡国
 		add_prestige = -10
 		add_estate_loyalty = {
 			estate = estate_scholars
 			loyalty = 10
+		}
+		if = {
+			limit = { MMA = { exists = yes } }
+			create_subject = {
+				subject_type = tributary_state
+				subject = MMA
+			}
 		}
 		ai_chance = { factor = 30 }
 	}
 
 	option = {
 		name = lixue_sw_yunnan_3
-		# 蛮夷之邦，不配有其土
+		# 蛮夷之邦，不配有其土：缅甸诸国对明好感 -100、缅甸结盟、明获宣称、
+		# 华夷观上限 +5、继承思氏土地
 		every_country = {
-			limit = {
-				capital_scope = { region = burma_region }
-			}
-			add_opinion = { who = ROOT  modifier = opinion_hostile }
+			limit = { capital_scope = { region = burma_region } }
+			add_opinion = { who = ROOT  modifier = lixue_sw_opinion_hostile }
 		}
-		# 缅甸国家两两结盟，共御大明（不占外交关系）
+		# 缅甸国家互结同盟，共御大明（同盟必占外交关系，见 lixue_sw.3）
 		every_country = {
-			limit = {
-				capital_scope = { region = burma_region }
-			}
+			limit = { capital_scope = { region = burma_region } }
 			country_event = { id = lixue_sw.3 }
 		}
 		# 明获所有缅甸土地宣称
@@ -103,13 +114,23 @@ country_event = {
 			limit = { region = burma_region }
 			add_claim = ROOT
 		}
-		# 华夷观 +5：只放宽上限（范围 [-30,30] → [-30,35]）[AI 数值] 待定
-		change_variable = { which = lixue_yishi_max value = 5 }
+		# 华夷观上限 +5：只放宽上限（[-30,30] → [-30,35]）
+		# custom_tooltip 后跟 hidden_effect 是原版写法（99_Hansa_Missions.txt:1299-1300），
+		# 这样面板显示人话，而不是「将 lixue_yishi_max 的值改变 5」。
+		custom_tooltip = lixue_sw_tt_yishi_max
+		hidden_effect = {
+			change_variable = { which = lixue_yishi_max value = 5 }
+		}
+		# 继承思氏土地（吞并麓川全境）
+		if = {
+			limit = { MMA = { exists = yes } }
+			inherit = MMA
+		}
 		ai_chance = { factor = 20 }
 	}
 }
 
-# 缅甸诸土司面对大明（两两结盟，不耗外交关系）
+# 缅甸诸土司面对大明（结盟共御，外加互相好感）
 country_event = {
 	id = lixue_sw.3
 	title = lixue_sw_burma_title
@@ -118,13 +139,18 @@ country_event = {
 
 	option = {
 		name = lixue_sw_burma_1
-		# 歃血为盟，共御大明
+		# 歃血为盟：缅甸诸国彼此好感 +100。
+		# 本事件对每个缅甸国各发一次；每次的 scope 是本国 X，every_country 遍历 Y，
+		# add_opinion = { who = PREV } 即「Y 对 X +100」——两两各方向都会被覆盖，
+		# 合起来就是互相 +100。PREV 跨层指上一级的用法同原版 ROOT = { vassalize = PREV }。
 		every_country = {
-			limit = {
-				capital_scope = { region = burma_region }
-				NOT = { tag = ROOT }
-			}
-			create_alliance = ROOT
+			limit = { capital_scope = { region = burma_region } }
+			add_opinion = { who = PREV  modifier = lixue_sw_opinion_burma }
+		}
+		# 同盟必占外交关系槽（引擎硬编码），无法豁免；按原版汉萨补 3 个槽位
+		add_country_modifier = {
+			name = lixue_sw_burma_relations
+			duration = -1
 		}
 	}
 }

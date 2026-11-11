@@ -182,7 +182,7 @@
 
  # ---------- 5 tiers ----------
  lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合 27 年、转教 6 省、异端容忍 −2、异教容忍 −1、融合速度 −25%、外交声望 −1、虔诚 +2/月。"
- lixue_huayi_tier4:0 "华夷意识形态：华夷应防"
+ lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
 
  # ---------- fuse countdown ----------
  lixue_state_fuse_buddhism:0 "正在合流：佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
@@ -345,3 +345,16 @@ lixue_rigidity:0 "理学僵化"
  lixue_vassal_title:0 "附庸"
  lixue_vassal_title_plural:0 "附庸"
  lixue_vassal_overlord_title:0 "宗主"
+
+ # 西南事件的好感修正（原来写的 opinion_favorable / opinion_hostile 原版不存在）
+ lixue_sw_opinion_favor:0 "遣使四方"
+ lixue_sw_opinion_hostile:0 "蛮夷之邦"
+ lixue_sw_opinion_burma:0 "歃血为盟"
+ # 同盟占用外交关系的补偿修正
+ lixue_sw_burma_relations:0 "缅甸诸部归附"
+ desc_lixue_sw_burma_relations:0 "缅甸诸部畏威怀德，愿与大明天子共守西南。其盟约与朝聘之费，由朝廷一并支应。"
+ # 华夷观上限 +5（替换 change_variable 的原始键名显示）
+ lixue_sw_tt_yishi_max:0 "华夷观上限 §G+5§!"
+ # 三宣六慰：替换 create_subject 自动生成的「把$WHO$变成附庸」（只取最后一国，读不通）
+ lixue_sw_tt_burma_all_subject:0 "缅甸区域诸国（含原朝贡国）一律改为明的附庸。"
+ lixue_sw_tt_burma_no_slot:0 "所有缅甸区域国家将不会占用外交关系。"
