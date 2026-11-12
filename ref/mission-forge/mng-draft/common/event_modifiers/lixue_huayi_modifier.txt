@@ -1,0 +1,5 @@
+# 华夷观（意识形态倾向）—— 蛮夷不配拥有土地后的倾向
+lixue_huayi_modifier = {
+	icon = 7
+	unjustified_demands = -0.1
+}

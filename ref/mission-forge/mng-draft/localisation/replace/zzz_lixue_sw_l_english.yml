@@ -1,0 +1,31 @@
+﻿l_english:
+ # ===== ýV¶RT†‰Öv =====
+ MMA:0 "mRoS"
+ MMA_ADJ:0 "mRoS"
+
+ # ===== ûN¡RÏcð =====
+ forge_task_1phtnty_desc:0 "“žÝTwÿmRoSmNÿNncÇn‰ÿ…–êúV0*YVyšR‘NWSÿ`l÷‹M–ÿˆc“žÝTs^±RpaOÿ6qvQÍSYàe8^ÿaS¯r¹ƒX0ÊNSVtQ^î•jÿ¨‹mpdk`sÿåN‰R‰WS0"
+ forge_task_12m1g9l_desc:0 "‹s^âe!n'YÑ‘™lmlÿôvcc“žÝTâTtz0fwIlºN*gS!ndkmlÿÊNb)YuQódkÿø‹è—mŠ0SVËzówmlTuÿIR“Š:NLuÿOî†7Y8lNbeSŒ˜0"
+ forge_task_1xunsxb_desc:0 "“žÝTâes^ÿ‰WSø‹7Y—P`08u0(g¦0kQŒv'Y8uKN^Sÿ†vbé…ñr0SVi`Zv^ËeÿbšbvQK‘•ÿb³uvQW0WÿOmQpaKN0WKSRV‹sS0"
+ forge_task_1hrxowo_desc:0 "	N±RmQpawÿWS8u0r^T0G–ÝT	N±RšbøSÿNfÌ‘08u0(g¦0kQŒv'Y8u0mR‰Q0wcmQ±RpaøSmN0¾‹˜Rú^6RÿåNWøS»lW›QlÿIuÇn¹ÿ8lúVWS†u0"
+
+ # ===== VNSŒN	N‹NöN =====
+ lixue_sw_start_title:0 "mRoSKN±`"
+ lixue_sw_start_desc:0 "“žÝTs^±RpaO`lÿNncmRoSÿ‹†RVD–g÷^ÿžR`V×V0ÊNvQ¿Rn.VÿµO:Y»ƒXÿbVTÛS0SV‚YUOYnÿ"
+ lixue_sw_start_war:0 "tQ^¨‹OÿåNck)YZ"
+ lixue_sw_start_peace:0 "šbŒIuÿ³u:Ng!"
+
+ # ===== Ïu%„‘NWS‹NöN =====
+ lixue_sw_yunnan_title:0 "Ïu%„‘NWS"
+ lixue_sw_yunnan_desc:0 "“žÝTâempÿÇn‰aƒs^06q8uø‹7Y¯s:OŽNYÿå‚Yn1YSVÿP`uT±`0SV`•VrÿåNúVWS†u0"
+ lixue_sw_yunnan_1:0 "cOÛV¹eÿú^Ëzéy^"
+ lixue_sw_yunnan_2:0 "dk0WŽNbÿ)RÊvàeY"
+ lixue_sw_yunnan_3:0 "î†7YKN¦ÿNM‘	gvQW"
+
+ # ===== 8uqQ¡V'Yf‹NöN =====
+ lixue_sw_burma_title:0 "'Yf‹SƒX"
+ lixue_sw_burma_desc:0 ")Yg'Y›Qâes^“žÝTÿuQ•ôvc8u0ø‹WøSå‚Nv^›RTÃVÿP`†v:N'YfNbv^0"
+ lixue_sw_burma_1:0 "CkNˆ:NßvÿqQ¡V'Yf"
+
+ # ===== NS7YÂ‰ modifier =====
+ lixue_huayi_modifier:0 "NS7YÂ‰"

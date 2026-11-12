@@ -1,6 +1,6 @@
 # 原版代码索引（1.37.5）
 
-> 路径相对 `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV`。
+> 路径相对游戏根目录（Steam 默认 `<Steam 库>/steamapps/common/Europa Universalis IV`，可用 `EU4_DIR` 覆盖）。
 > **这里只记位置，不贴整份文件。** 需要深读时跑 `python tools/mirror_ref.py`，相关文件会镜像到 `_local/ref/game/`。
 
 ## 1 按「我要做什么」查

@@ -1,0 +1,1609 @@
+{
+  "format": "eu4-mission-forge",
+  "version": 1,
+  "currentTreeId": "tree_rsok06g2d9n",
+  "trees": [
+    {
+      "id": "tree_rsok06g2d9n",
+      "name": "新的任务树",
+      "filename": "forge_mng_missions.txt",
+      "source": "自建",
+      "version": "",
+      "language": "l_english",
+      "groups": [
+        {
+          "id": "forge_mng_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_mng_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = { tag = MNG }"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_0_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_1_route_1 }\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_1_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_1\nNOT = { has_country_flag = forge_branch_1_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_1_2_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_1_route_2\nNOT = { has_country_flag = forge_branch_1_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_0_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_2_route_1 }\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_1_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_1\nNOT = { has_country_flag = forge_branch_2_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_2_2_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_2_route_2\nNOT = { has_country_flag = forge_branch_2_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_0_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nNOT = { has_country_flag = forge_branch_3_route_1 }\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_1_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_1\nNOT = { has_country_flag = forge_branch_3_route_2 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_1",
+          "col": 1,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_2",
+          "col": 2,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_3",
+          "col": 3,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_4",
+          "col": 4,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_5",
+          "col": 5,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_6",
+          "col": 6,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_7",
+          "col": 7,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_8",
+          "col": 8,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_9",
+          "col": 9,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        },
+        {
+          "id": "forge_branch_3_2_10",
+          "col": 10,
+          "props": [
+            "generic = no",
+            "ai = yes",
+            "has_country_shield = yes",
+            "potential = {\ntag = MNG\nhas_country_flag = forge_branch_3_route_2\nNOT = { has_country_flag = forge_branch_3_route_1 }\n}"
+          ]
+        }
+      ],
+      "missions": [
+        {
+          "id": "forge_task_1phtnty",
+          "name": "四讨麓川",
+          "description": "平定麓川，以防西南",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 2,
+          "row": 1,
+          "requires": [],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 0,
+          "names": {
+            "l_english": "四讨麓川"
+          },
+          "descriptions": {
+            "l_english": "平定麓川，以防西南"
+          }
+        },
+        {
+          "id": "forge_task_12m1g9l",
+          "name": "渡河立碑",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 1,
+          "row": 2,
+          "requires": [
+            "forge_task_1phtnty"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 1,
+          "names": {
+            "l_english": "渡河立碑"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1xunsxb",
+          "name": "安抚缅甸",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 2,
+          "row": 2,
+          "requires": [
+            "forge_task_1phtnty"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 2,
+          "names": {
+            "l_english": "安抚缅甸"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1hrxowo",
+          "name": "三宣六慰",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 2,
+          "row": 3,
+          "requires": [
+            "forge_task_12m1g9l",
+            "forge_task_1xunsxb"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 3,
+          "names": {
+            "l_english": "三宣六慰"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1w3bsnt",
+          "name": "征伐瓦剌",
+          "description": "",
+          "requirements": "",
+          "rewards": "country_event = { id = forge_branch_1.1 }\ncountry_event = { id = forge_branch_2.1 }",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_branch_2_0_5",
+          "col": 5,
+          "row": 1,
+          "requires": [],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 4,
+          "names": {
+            "l_english": "征伐瓦剌"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1w3bsnt_2",
+          "name": "土木之变",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 7,
+          "row": 2,
+          "requires": [
+            "forge_task_1w3bsnt"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 5,
+          "names": {
+            "l_english": "土木之变"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1yhyt7c",
+          "name": "周公称王",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 7,
+          "row": 3,
+          "requires": [
+            "forge_task_1w3bsnt_2"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 6,
+          "names": {
+            "l_english": "周公称王"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_eo8ziq",
+          "name": "保卫北京",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 6,
+          "row": 4,
+          "requires": [
+            "forge_task_1yhyt7c"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 7,
+          "names": {
+            "l_english": "保卫北京"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_4g96ig",
+          "name": "再议太子",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 8,
+          "row": 4,
+          "requires": [
+            "forge_task_1yhyt7c"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 8,
+          "names": {
+            "l_english": "再议太子"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1itp5jp",
+          "name": "再抵北海",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 4,
+          "row": 2,
+          "requires": [
+            "forge_task_1w3bsnt"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 9,
+          "names": {
+            "l_english": "再抵北海"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_pdrwn4",
+          "name": "罢黜伪元",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 4,
+          "row": 3,
+          "requires": [
+            "forge_task_1itp5jp"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 10,
+          "names": {
+            "l_english": "罢黜伪元"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1botbzc",
+          "name": "元朝之论",
+          "description": "",
+          "requirements": "",
+          "rewards": "country_event = { id = forge_branch_3.1 }",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_branch_3_0_5",
+          "col": 5,
+          "row": 5,
+          "requires": [
+            "forge_task_pdrwn4",
+            "forge_task_eo8ziq",
+            "forge_task_4g96ig"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 11,
+          "names": {
+            "l_english": "元朝之论"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1ktdubu",
+          "name": "西出阳关",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 5,
+          "row": 6,
+          "requires": [
+            "forge_task_1botbzc"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 12,
+          "names": {
+            "l_english": "西出阳关"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        },
+        {
+          "id": "forge_task_1lhx7u3",
+          "name": "借道伐贼",
+          "description": "帖木耳向我朝宣战过，击之",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 5,
+          "row": 7,
+          "requires": [
+            "forge_task_1ktdubu"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 13,
+          "names": {
+            "l_english": "借道伐贼"
+          },
+          "descriptions": {
+            "l_english": "帖木耳向我朝宣战过，击之"
+          }
+        },
+        {
+          "id": "forge_task_rq402t",
+          "name": "前宋之亡",
+          "description": "",
+          "requirements": "",
+          "rewards": "",
+          "icon": "mission_assemble_an_army",
+          "groupId": "forge_mng_1",
+          "col": 7,
+          "row": 6,
+          "requires": [
+            "forge_task_1botbzc"
+          ],
+          "visibility": "inherit",
+          "displayCondition": "",
+          "extra": [],
+          "refreshOnComplete": false,
+          "needsScript": false,
+          "sequence": 14,
+          "names": {
+            "l_english": "前宋之亡"
+          },
+          "descriptions": {
+            "l_english": ""
+          }
+        }
+      ],
+      "extras": [],
+      "hiddenGroups": [],
+      "viewProfile": {
+        "tag": "MNG",
+        "showHidden": true,
+        "flags": {},
+        "dlcs": {},
+        "facts": {},
+        "preferredGroups": []
+      },
+      "branchSets": [
+        {
+          "id": "forge_branch_1",
+          "name": "新的分支",
+          "routes": [
+            {
+              "name": "初始路线",
+              "flag": "",
+              "groups": [
+                "forge_branch_1_0_1",
+                "forge_branch_1_0_2",
+                "forge_branch_1_0_3",
+                "forge_branch_1_0_4",
+                "forge_branch_1_0_5",
+                "forge_branch_1_0_6",
+                "forge_branch_1_0_7",
+                "forge_branch_1_0_8",
+                "forge_branch_1_0_9",
+                "forge_branch_1_0_10"
+              ]
+            },
+            {
+              "name": "路线 A",
+              "flag": "forge_branch_1_route_1",
+              "groups": [
+                "forge_branch_1_1_1",
+                "forge_branch_1_1_2",
+                "forge_branch_1_1_3",
+                "forge_branch_1_1_4",
+                "forge_branch_1_1_5",
+                "forge_branch_1_1_6",
+                "forge_branch_1_1_7",
+                "forge_branch_1_1_8",
+                "forge_branch_1_1_9",
+                "forge_branch_1_1_10"
+              ]
+            },
+            {
+              "name": "路线 B",
+              "flag": "forge_branch_1_route_2",
+              "groups": [
+                "forge_branch_1_2_1",
+                "forge_branch_1_2_2",
+                "forge_branch_1_2_3",
+                "forge_branch_1_2_4",
+                "forge_branch_1_2_5",
+                "forge_branch_1_2_6",
+                "forge_branch_1_2_7",
+                "forge_branch_1_2_8",
+                "forge_branch_1_2_9",
+                "forge_branch_1_2_10"
+              ]
+            }
+          ],
+          "eventId": "forge_branch_1.1"
+        },
+        {
+          "id": "forge_branch_2",
+          "name": "新的分支",
+          "routes": [
+            {
+              "name": "初始路线",
+              "flag": "",
+              "groups": [
+                "forge_branch_2_0_1",
+                "forge_branch_2_0_2",
+                "forge_branch_2_0_3",
+                "forge_branch_2_0_4",
+                "forge_branch_2_0_5",
+                "forge_branch_2_0_6",
+                "forge_branch_2_0_7",
+                "forge_branch_2_0_8",
+                "forge_branch_2_0_9",
+                "forge_branch_2_0_10"
+              ]
+            },
+            {
+              "name": "路线 A",
+              "flag": "forge_branch_2_route_1",
+              "groups": [
+                "forge_branch_2_1_1",
+                "forge_branch_2_1_2",
+                "forge_branch_2_1_3",
+                "forge_branch_2_1_4",
+                "forge_branch_2_1_5",
+                "forge_branch_2_1_6",
+                "forge_branch_2_1_7",
+                "forge_branch_2_1_8",
+                "forge_branch_2_1_9",
+                "forge_branch_2_1_10"
+              ]
+            },
+            {
+              "name": "路线 B",
+              "flag": "forge_branch_2_route_2",
+              "groups": [
+                "forge_branch_2_2_1",
+                "forge_branch_2_2_2",
+                "forge_branch_2_2_3",
+                "forge_branch_2_2_4",
+                "forge_branch_2_2_5",
+                "forge_branch_2_2_6",
+                "forge_branch_2_2_7",
+                "forge_branch_2_2_8",
+                "forge_branch_2_2_9",
+                "forge_branch_2_2_10"
+              ]
+            }
+          ],
+          "eventId": "forge_branch_2.1"
+        },
+        {
+          "id": "forge_branch_3",
+          "name": "新的分支",
+          "routes": [
+            {
+              "name": "初始路线",
+              "flag": "",
+              "groups": [
+                "forge_branch_3_0_1",
+                "forge_branch_3_0_2",
+                "forge_branch_3_0_3",
+                "forge_branch_3_0_4",
+                "forge_branch_3_0_5",
+                "forge_branch_3_0_6",
+                "forge_branch_3_0_7",
+                "forge_branch_3_0_8",
+                "forge_branch_3_0_9",
+                "forge_branch_3_0_10"
+              ]
+            },
+            {
+              "name": "路线 A",
+              "flag": "forge_branch_3_route_1",
+              "groups": [
+                "forge_branch_3_1_1",
+                "forge_branch_3_1_2",
+                "forge_branch_3_1_3",
+                "forge_branch_3_1_4",
+                "forge_branch_3_1_5",
+                "forge_branch_3_1_6",
+                "forge_branch_3_1_7",
+                "forge_branch_3_1_8",
+                "forge_branch_3_1_9",
+                "forge_branch_3_1_10"
+              ]
+            },
+            {
+              "name": "路线 B",
+              "flag": "forge_branch_3_route_2",
+              "groups": [
+                "forge_branch_3_2_1",
+                "forge_branch_3_2_2",
+                "forge_branch_3_2_3",
+                "forge_branch_3_2_4",
+                "forge_branch_3_2_5",
+                "forge_branch_3_2_6",
+                "forge_branch_3_2_7",
+                "forge_branch_3_2_8",
+                "forge_branch_3_2_9",
+                "forge_branch_3_2_10"
+              ]
+            }
+          ],
+          "eventId": "forge_branch_3.1"
+        }
+      ],
+      "localisation": {
+        "l_english": {
+          "forge_branch_1_event_title": "新的分支",
+          "forge_branch_1_event_desc": "新的分支：路线 A / 路线 B",
+          "forge_branch_1_option_1": "路线 A",
+          "forge_branch_1_option_2": "路线 B",
+          "forge_branch_2_event_title": "新的分支",
+          "forge_branch_2_event_desc": "新的分支：路线 A / 路线 B",
+          "forge_branch_2_option_1": "路线 A",
+          "forge_branch_2_option_2": "路线 B",
+          "forge_branch_3_event_title": "新的分支",
+          "forge_branch_3_event_desc": "新的分支：路线 A / 路线 B",
+          "forge_branch_3_option_1": "路线 A",
+          "forge_branch_3_option_2": "路线 B"
+        }
+      },
+      "scriptFiles": {
+        "events/forge_branch_1_choices.txt": "namespace = forge_branch_1\n\ncountry_event = {\n id = forge_branch_1.1\n title = forge_branch_1_event_title\n desc = forge_branch_1_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_1_option_1\n  clr_country_flag = forge_branch_1_route_2\n  set_country_flag = forge_branch_1_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_1_option_2\n  clr_country_flag = forge_branch_1_route_1\n  set_country_flag = forge_branch_1_route_2\n  swap_non_generic_missions = yes\n }\n}\n",
+        "events/forge_branch_2_choices.txt": "namespace = forge_branch_2\n\ncountry_event = {\n id = forge_branch_2.1\n title = forge_branch_2_event_title\n desc = forge_branch_2_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_2_option_1\n  clr_country_flag = forge_branch_2_route_2\n  set_country_flag = forge_branch_2_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_2_option_2\n  clr_country_flag = forge_branch_2_route_1\n  set_country_flag = forge_branch_2_route_2\n  swap_non_generic_missions = yes\n }\n}\n",
+        "events/forge_branch_3_choices.txt": "namespace = forge_branch_3\n\ncountry_event = {\n id = forge_branch_3.1\n title = forge_branch_3_event_title\n desc = forge_branch_3_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_3_option_1\n  clr_country_flag = forge_branch_3_route_2\n  set_country_flag = forge_branch_3_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_3_option_2\n  clr_country_flag = forge_branch_3_route_1\n  set_country_flag = forge_branch_3_route_2\n  swap_non_generic_missions = yes\n }\n}\n"
+      }
+    }
+  ],
+  "iconLibrary": [],
+  "corpus": [],
+  "mapLibrary": []
+}

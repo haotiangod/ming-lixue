@@ -139,18 +139,30 @@ country_event = {
 
 	option = {
 		name = lixue_sw_burma_1
-		# 歃血为盟：缅甸诸国彼此好感 +100。
-		# 本事件对每个缅甸国各发一次；每次的 scope 是本国 X，every_country 遍历 Y，
-		# add_opinion = { who = PREV } 即「Y 对 X +100」——两两各方向都会被覆盖，
-		# 合起来就是互相 +100。PREV 跨层指上一级的用法同原版 ROOT = { vassalize = PREV }。
-		every_country = {
-			limit = { capital_scope = { region = burma_region } }
-			add_opinion = { who = PREV  modifier = lixue_sw_opinion_burma }
-		}
-		# 同盟必占外交关系槽（引擎硬编码），无法豁免；按原版汉萨补 3 个槽位
+		# 先补外交关系槽，再结盟。同盟必占外交关系槽（引擎硬编码，
+		# HINT_DIPUPKEEP_TEXT 原文 "Each Alliance costs Diplomatic Relations to maintain"），
+		# 13 国两两结盟＝每国 12 条同盟，基础上限 4 装不下，所以这个修正给 12。
 		add_country_modifier = {
 			name = lixue_sw_burma_relations
 			duration = -1
+		}
+		# 歃血为盟：本国与**其余每一个**缅甸国各结一条同盟（两两全覆盖），并互相好感 +100。
+		# scope：本事件由 lixue_sw.2 在明的 scope 里发出，所以事件内 ROOT 是「明」、
+		# PREV 才是接收国本国 X；every_country 内的 THIS 是遍历国 Y。
+		# - 排除自己：who = PREV 落在 X 头上就是「自己对自己」，引擎报
+		#   "Trying to set opinion against itself"（error.log 实测 12 条）。
+		# - create_alliance = PREV：在 Y 的 scope 里与 X 结盟。同盟是双向的，
+		#   X→Y 与 Y→X 只会建一条，故用 alliance_with = PREV 挡重复。
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+				NOT = { tag = PREV }
+			}
+			if = {
+				limit = { NOT = { alliance_with = PREV } }
+				create_alliance = PREV
+			}
+			add_opinion = { who = PREV  modifier = lixue_sw_opinion_burma }
 		}
 	}
 }

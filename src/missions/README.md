@@ -59,7 +59,7 @@
 ## 验证怎么做（三步，缺一步就不算验过）
 
 ```bash
-PY=C:/Users/MI/AppData/Local/Python/bin/python.exe
+PY=python                       # 任意 Python 3.10+，不要用沙盒自带的
 "$PY" tools/eu4_loc.py encode _local/zz_lixue_schools_l_english.yml mod/localisation/zz_lixue_schools_l_english.yml
 "$PY" tools/build_module.py --module=missions     # src → mod/
 "$PY" tools/build_module.py --check               # 必须「全部一致」
@@ -67,7 +67,8 @@ PY=C:/Users/MI/AppData/Local/Python/bin/python.exe
 ```
 
 然后**必须进游戏**并读
-`C:/Users/MI/Documents/Paradox Interactive/Europa Universalis IV/logs/error.log`：
+`%USERPROFILE%/Documents/Paradox Interactive/Europa Universalis IV/logs/error.log`
+（macOS/Linux 对应 `~/Documents/Paradox Interactive/Europa Universalis IV/logs/error.log`）：
 
 - 只认**根因行**：同一文件里第一条 `Unknown trigger type` / `Unknown effect type`。
   后面的 `Unexpected token` 是级联噪音。

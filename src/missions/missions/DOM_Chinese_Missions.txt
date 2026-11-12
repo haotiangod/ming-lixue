@@ -7590,8 +7590,7 @@ lixue_sw_col2 = {
 		required_missions = { lixue_siwailuchuan }
 		# 点任务时地图高亮「不达标的缅甸国家领土」。
 		# owner 里的 capital_scope 不能省：首都不在缅甸、但在缅甸有地的国家
-		# （如阿瓦）本来被蕴含式判为「不管它」，少了这句会被误亮。
-		# provinces_to_highlight 的语义见 ENGINE-FACTS「任务 tooltip 与地图高亮」。
+		# 本来被蕴含式判为「不管它」，少了这句会被误亮。
 		provinces_to_highlight = {
 			region = burma_region
 			NOT = { owned_by = ROOT }
@@ -7603,12 +7602,10 @@ lixue_sw_col2 = {
 		}
 		trigger = {
 			OR = {
-				# 外交路线：所有首都在缅甸区域的国家（明除外），皆为明的属国或对明好感 ≥150
-				#
-				# all_country 是「无过滤全称量词」，所以只能写蕴含式；外层包
-				# custom_trigger_tooltip 把否定从句换成正面文案。两条的引擎依据见
-				# ENGINE-FACTS「作用域与量词」与「任务 tooltip 与地图高亮」，此处不抄。
-				# 代价：这三行不再逐条红绿，只有整体红/绿；补偿是 provinces_to_highlight。
+				# 外交路线：所有首都在缅甸区域的国家（明除外）：皆为明的属国（含朝贡国），
+				# 或对明好感 ≥150。判定对象是**国家**。
+				# all_country 是无过滤全称量词，所以只能写蕴含式；外层 custom_trigger_tooltip
+				# 把否定从句换成正面文案。
 				custom_trigger_tooltip = {
 					tooltip = lixue_sw_burma_states_friendly
 					all_country = {
@@ -7621,7 +7618,8 @@ lixue_sw_col2 = {
 						}
 					}
 				}
-				# 征服路线：缅甸区域所有省份归明
+				# 征服路线：缅甸区域所有省份归明。判定对象是**土地**。
+				# 与三宣六慰的省份判定同源（burma_region + type = all + owned_by）。
 				burma_region = {
 					type = all
 					owned_by = ROOT

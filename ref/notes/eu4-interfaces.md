@@ -1,7 +1,8 @@
 # EU4 接口清单（1.37.5 实测）
 
-> 全部路径相对 `C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV`。行号为 1.37.5 实测。
-> 本机 mod 目录：`C:\Users\MI\Documents\Paradox Interactive\Europa Universalis IV\mod`。
+> 全部路径相对游戏根目录（Steam 默认 `<Steam 库>/steamapps/common/Europa Universalis IV`，
+> 可用 `EU4_DIR` 覆盖）。行号为 1.37.5 实测。
+> 本机 mod 目录：`%USERPROFILE%/Documents/Paradox Interactive/Europa Universalis IV/mod`。
 
 ## 1 宗教本体
 

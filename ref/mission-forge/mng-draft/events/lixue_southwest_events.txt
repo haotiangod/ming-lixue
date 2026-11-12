@@ -1,0 +1,113 @@
+namespace = lixue_southwest
+
+# 开局：大明面对孟卯（麓川）——开战或安抚二选一
+country_event = {
+	id = lixue_southwest.1
+	title = lixue_sw_start_title
+	desc = lixue_sw_start_desc
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_sw_start_war
+		# 开战：以吞并之名讨伐麓川
+		set_country_flag = lixue_luchuan_war
+		declare_war_with_cb = {
+			target = MMA
+			type = cb_crush_the_revolution
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = lixue_sw_start_peace
+		# 安抚：孟卯成为朝贡国
+		set_country_flag = lixue_luchuan_tributary
+		MMA = {
+			become_tributary_of = ROOT
+		}
+		add_opinion = {
+			who = MMA
+			modifier = opinion_pacified
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 经营云南（渡河立碑完成后触发）
+country_event = {
+	id = lixue_southwest.2
+	title = lixue_sw_yunnan_title
+	desc = lixue_sw_yunnan_desc
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_sw_yunnan_1
+		# 派出使者建立秩序
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+			}
+			add_opinion = { who = ROOT  modifier = opinion_favorable }
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = lixue_sw_yunnan_2
+		# 我们在缅甸的利益不大
+		add_prestige = -10
+		add_estate_loyalty = {
+			estate = estate_scholars
+			loyalty = 10
+		}
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = lixue_sw_yunnan_3
+		# 蛮夷不配拥有土地
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+			}
+			add_opinion = { who = ROOT  modifier = opinion_hostile }
+		}
+		# 缅甸国家触发「明朝入侵」事件（两两结盟、明获宣称、华夷观+5）
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+			}
+			country_event = { id = lixue_southwest.3 }
+		}
+		every_province = {
+			limit = { region = burma_region }
+			add_claim = ROOT
+		}
+		add_country_modifier = {
+			name = lixue_huayi_modifier
+			duration = -1
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+# 缅甸国家面对明朝入侵（两两结盟，不耗外交关系）
+country_event = {
+	id = lixue_southwest.3
+	title = lixue_sw_burma_title
+	desc = lixue_sw_burma_desc
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_sw_burma_1
+		# 共御大明
+		every_country = {
+			limit = {
+				capital_scope = { region = burma_region }
+				NOT = { tag = ROOT }
+			}
+			create_alliance = ROOT
+			add_opinion = { who = ROOT  modifier = opinion_common_enemy }
+		}
+	}
+}

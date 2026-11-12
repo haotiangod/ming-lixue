@@ -1,7 +1,8 @@
 # 本机已装 mod 清单与相关性
 
-> 来源：`C:\Users\MI\Documents\Paradox Interactive\Europa Universalis IV\mod\*.mod`
-> 实际文件在 `C:\Program Files (x86)\Steam\steamapps\workshop\content\236850\<id>\`。
+> 来源：`%USERPROFILE%\Documents\Paradox Interactive\Europa Universalis IV\mod\*.mod`
+> （macOS/Linux：`~/Documents/Paradox Interactive/Europa Universalis IV/mod/`）
+> 实际文件在 `<Steam 库>\steamapps\workshop\content\236850\<id>\`，路径可用 `EU4_WORKSHOP_DIR` 覆盖。
 >
 > **许可状态：全部「未声明」。** 创意工坊 mod 默认版权归作者，没有 LICENSE 文件不等于可以复制。规则见 `ref/README.md` §4。
 >

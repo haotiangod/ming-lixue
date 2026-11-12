@@ -23,9 +23,19 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "_local" / "ref"
 
-DEFAULT_GAME = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV")
-WORKSHOP = Path(r"C:\Program Files (x86)\Steam\steamapps\workshop\content\236850")
-DEFAULT_MOD = Path(r"C:\Users\MI\Documents\Paradox Interactive\Europa Universalis IV\mod")
+# 路径一律从环境变量取，缺省只用 Steam / Paradox 的**标准安装位**，不写死任何本机用户名。
+#   set EU4_DIR=D:\Games\Europa Universalis IV      （游戏目录）
+#   set EU4_WORKSHOP_DIR=D:\Steam\workshop\content\236850
+#   set EU4_MOD_DIR=...\Documents\Paradox Interactive\Europa Universalis IV\mod
+_STEAM = Path(os.environ.get("STEAM_DIR", r"C:/Program Files (x86)/Steam"))
+DEFAULT_GAME = Path(os.environ.get("EU4_DIR", _STEAM / "steamapps/common/Europa Universalis IV"))
+WORKSHOP = Path(os.environ.get("EU4_WORKSHOP_DIR", _STEAM / "steamapps/workshop/content/236850"))
+DEFAULT_MOD = Path(
+    os.environ.get(
+        "EU4_MOD_DIR",
+        Path.home() / "Documents/Paradox Interactive/Europa Universalis IV/mod",
+    )
+)
 
 
 def read_list(path):
