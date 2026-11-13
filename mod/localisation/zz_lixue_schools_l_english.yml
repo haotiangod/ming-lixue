@@ -162,6 +162,18 @@
  lixue_test.3.a:0 "aÆ‹bV`>PT +100"
  lixue_test.3.b:0 "aÆ‹bV`>PT -100"
 
+ # ---------- test event (ideology capacity +/-100) ----------
+ lixue_test.4.t:0 " "
+ lixue_test.4.d:0 " "
+ lixue_test.4.a:0 "aÆ‹bV`¹RÏ‘NP– +100"
+ lixue_test.4.b:0 "aÆ‹bV`¹RÏ‘NP– -100"
+
+ # ---------- test event (ideology lean +/-200) ----------
+ lixue_test.5.t:0 " "
+ lixue_test.5.d:0 " "
+ lixue_test.5.a:0 "aÆ‹bV` +200"
+ lixue_test.5.b:0 "aÆ‹bV` -200"
+
  # ---------- huayi panel ----------
  lixue.41.t:0 "NS7YOPT"
  lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T—‰ 3 t^0‡T¦^ +566.67%0y.OYe0.OYe 10VYe¹RÍV +60Y²NðXg +20T†Ú‹ 3/g0"
@@ -245,9 +257,9 @@
  lixue.62.d:0 "gòTôfÿgÎ‘TÌw–ÏufRNbSwûy0"
 
  # ---------- mQÏufRô‹ÿ2NagN=fîOck„vHeœgÿ‰(u tooltip ô‹f ----------
- lixue_jing_chunqiu_tt:0 "ÏkgaÆ‹bV` +1ÿgNS7Y'Y2–¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
+ lixue_jing_chunqiu_tt:0 "Ïkt^aÆ‹bV` +1ÿgNS7Y'Y2–¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
  lixue_jing_bupian_tt:0 "T†Ú‹„vg¨mK„ûP0"
- lixue_jing_li_tt:0 "ÏkgaÆ‹bV` -1ÿŽV7YYRVN¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
+ lixue_jing_li_tt:0 "Ïkt^aÆ‹bV` -1ÿŽV7YYRVN¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
 
  # ---------- mQÏufRô‹ÿûN¡RGSµuchÿcountry_modifier >f:yT	ÿ----------
  # TWR=f¯uh°‹ÿ0Û6–N0	ÿÿN+TNLuÂ‰‹TTÿIr(u7bÙuckVTQbc0

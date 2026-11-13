@@ -1,7 +1,7 @@
 namespace = lixue
 
 # ===========================================================================
-# 意识形态 + 虔诚，每月结算一次
+# 虔诚每月结算；意识形态的学说漂移按年在 lixue.1 结算
 #
 # [用户 2026-11-11 01:02]「只能被动积累，有意识形态决定……意识形态决定虔诚摆动，
 # 然后玩家可以查看，然后点决议：如用夏变夷，虔诚至少 +75，失去 25 虔诚」
@@ -10,7 +10,7 @@ namespace = lixue
 #
 # 所以：
 #   意识形态 lixue_yishi
-#     - 尊春秋 +1/月、尊礼 -1/月；诗/易/书/中庸 中性（原来是年度 +2，改成月度）
+#     - 尊春秋 +1/年、尊礼 -1/年（2026-11-13 改），诗/易/书/中庸 中性
 #     - 每月夹在容量 [−cap, +cap] 内；容量默认 30，任务放宽到 60/80/100
 #   虔诚 lixue_qiancheng
 #     - 只由意识形态决定，按档位每月 ±1..±3（见 lixue_drift_qiancheng）
@@ -43,18 +43,11 @@ country_event = {
 		}
 		lixue_yishi_cap_init = yes
 
-		# --- 意识形态：学说各自推一把，春秋 +1、礼 -1，其余（诗/易/书/中庸）中性 ---
-		if = {
-			limit = { has_personal_deity = lixue_jing_chunqiu }
-			change_variable = { which = lixue_yishi value = 1 }
-		}
-		if = {
-			limit = { has_personal_deity = lixue_jing_li }
-			change_variable = { which = lixue_yishi value = -1 }
-		}
-
 		# 夹进容量（默认 ±40；任务放宽后自动跟着放开）
 		lixue_clamp_yishi = yes
+
+		# 五档修正按月刷新，读夹取后的意识形态（用户 2026-11-13）
+		lixue_update_huayi = yes
 
 		# --- 虔诚：按意识形态档位涨落；中庸翻倍 ---
 		lixue_drift_qiancheng = yes

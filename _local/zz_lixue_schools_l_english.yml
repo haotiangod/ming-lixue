@@ -162,6 +162,18 @@
  lixue_test.3.a:0 "意识形态倾向 +100"
  lixue_test.3.b:0 "意识形态倾向 -100"
 
+ # ---------- test event (ideology capacity +/-100) ----------
+ lixue_test.4.t:0 " "
+ lixue_test.4.d:0 " "
+ lixue_test.4.a:0 "意识形态容量上限 +100"
+ lixue_test.4.b:0 "意识形态容量下限 -100"
+
+ # ---------- test event (ideology lean +/-200) ----------
+ lixue_test.5.t:0 " "
+ lixue_test.5.d:0 " "
+ lixue_test.5.a:0 "意识形态 +200"
+ lixue_test.5.b:0 "意识形态 -200"
+
  # ---------- huayi panel ----------
  lixue.41.t:0 "华夷偏向"
  lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合需要 3 年、融合速度 +566.67%、禁传教、传教 −1、异教容忍 +6、外交声望 +2、虔诚 −3/月。"
@@ -245,9 +257,9 @@
  lixue.62.d:0 "月已更，朝野向背随经学所尊而移。"
 
  # ---------- 六经学说：两条不是修正的效果，要用 tooltip 说明 ----------
- lixue_jing_chunqiu_tt:0 "每月意识形态 +1（朝华夷大防方向）；到容量上限即止。"
+ lixue_jing_chunqiu_tt:0 "每年意识形态 +1（朝华夷大防方向）；到容量上限即止。"
  lixue_jing_bupian_tt:0 "虔诚的月涨落翻倍。"
- lixue_jing_li_tt:0 "每月意识形态 -1（往夷夏归一方向）；到容量下限即止。"
+ lixue_jing_li_tt:0 "每年意识形态 -1（往夷夏归一方向）；到容量下限即止。"
 
  # ---------- 六经学说：任务升级档（country_modifier 显示名）----------
  # 名字是纯标记（「进阶一」），不含世界观命名；等用户给正式名再换。

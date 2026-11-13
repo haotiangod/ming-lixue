@@ -64,3 +64,46 @@ country_event = {
 		set_variable = { which = lixue_yishi value = -100 }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# 意识形态「容量」测试 +/-100（用户 2026-11-13）：上限 +100 / 下限 -100，两侧独立。
+# 控制台：event lixue_test.4（可重复点，累加）
+# 注意：lixue.62 每月调 lixue_clamp_yishi，上限查表最高 100、下限最低 -100。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue_test.4
+	title = lixue_test.4.t
+	desc = lixue_test.4.d
+	is_triggered_only = yes
+	option = {
+		name = lixue_test.4.a
+		change_variable = { which = lixue_yishi_max value = 100 }
+	}
+
+	option = {
+		name = lixue_test.4.b
+		change_variable = { which = lixue_yishi_min value = -100 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# 意识形态「倾向」测试 +/-200（用户 2026-11-13）：在当前值上加减，不是直接设值。
+# 控制台：event lixue_test.5
+# 过一个月会被 lixue_clamp_yishi 夹进 [min, max]（查表端点 +-100）；
+# 钳制与五档修正都在月度 lixue.62 结算，过一个月同时更新；不是立即变。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue_test.5
+	title = lixue_test.5.t
+	desc = lixue_test.5.d
+	is_triggered_only = yes
+	option = {
+		name = lixue_test.5.a
+		change_variable = { which = lixue_yishi value = 200 }
+	}
+
+	option = {
+		name = lixue_test.5.b
+		change_variable = { which = lixue_yishi value = -200 }
+	}
+}
