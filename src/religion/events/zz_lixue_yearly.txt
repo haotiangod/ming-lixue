@@ -912,17 +912,40 @@ country_event = {
 	desc = lixue.64.d
 	is_triggered_only = yes
 
+	# 用户 2026-11-13：介绍分「历史史料 / 游戏机制」两处，点了各弹一个事件正文讲清楚，
+	# 不在选项上堆 custom_tooltip 悬停展开。
 	option = {
 		name = lixue.64.a
-		custom_tooltip = lixue_mod_intro_reason
+		country_event = { id = lixue.66 days = 0 }
 	}
 
 	option = {
 		name = lixue.64.b
-		custom_tooltip = lixue_mod_intro_mech_core
-		custom_tooltip = lixue_mod_intro_mech_huayi
-		custom_tooltip = lixue_mod_intro_mech_fuse
-		custom_tooltip = lixue_mod_intro_mech_xinxue
+		country_event = { id = lixue.67 days = 0 }
+	}
+}
+
+# 历史史料：说明机制取法的史料依据
+country_event = {
+	id = lixue.66
+	title = lixue.66.t
+	desc = lixue.66.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.66.a
+	}
+}
+
+# 游戏机制：说明四端怎么运行
+country_event = {
+	id = lixue.67
+	title = lixue.67.t
+	desc = lixue.67.d
+	is_triggered_only = yes
+
+	option = {
+		name = lixue.67.a
 	}
 }
 
