@@ -5,7 +5,10 @@
 ## 0 机制前提（先确认过的）
 
 - 任务树文件放 `missions/*.txt`，顶层一个树 = `{ slot = N, potential = {}, <任务> = {...} }`。
-- `slot` 取值 **1–5**，面板横向最多 5 列（`countrymissionsview.gui:316 max_slots_horizontal = 5`）。
+- `slot` 可取 **1–10**。原版面板横向 5 列（`countrymissionsview.gui:316 max_slots_horizontal = 5`），
+  本项目用 `tools/widen_missions_view.py` 把窗口加宽到 1544、任务网格 1040、`max_slots_horizontal` 改成 10
+  （产物 `mod/interface/countrymissionsview.gui:327`），所以 slot 1–10 都有位置。
+  本文早期写的「最多 5 列」指原版，已不适用。
 - 任务节点字段：`icon` / `required_missions` / `position` / `trigger` / `effect` / `provinces_to_highlight`。
 - 原版两套中国任务树靠 `has_dlc = "Domination"` 互斥，都 `slot = 1`（DOM 版另占 1–5）。
 - **冲突点**：同 slot 只能有一套匹配，否则 UI 错位。见 `blueprint.md` §2，先要和「大明·经纬万邦」定共存方案。
