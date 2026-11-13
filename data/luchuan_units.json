@@ -15,7 +15,7 @@
     "  owner / add_core 必填；name_zh 会写进本地化（replace 层，覆盖汉化 mod 的名字）；",
     "  keep_old_core=true 时保留原主的核心（原主会记仇、想要回来）。"
   ],
-  "id_start": 5100,
+  "id_start": 5051,
   "splits": [
     {
       "source": 2166,
@@ -41,9 +41,9 @@
       "province": 4405,
       "owner": "MMA",
       "add_core": "MMA",
-      "name_zh": "孟养",
+      "name_zh": "杰沙",
       "keep_old_core": true,
-      "note": "孟养（原版 Katha，治所莫宁 96.5E 24.8N）：1438「思任发略取孟养地，刁宾玉奔永昌死」。原主阿瓦（MYA）留核心，日后会来争"
+      "note": "杰沙：原版 Katha，今缅甸实皆省杰沙，伊洛瓦底江西岸，明孟养宣慰司辖境。1438「思任发略取孟养地，刁宾玉奔永昌死」，麓川势力伸至此。原主阿瓦 MYA 留核心，日后会来争。孟养宣慰司治所在莫宁，即 582，不是本省"
     }
   ]
 }
