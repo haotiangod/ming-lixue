@@ -59,6 +59,20 @@ country_event = {
 	desc = lixue_sw_yunnan_desc
 	is_triggered_only = yes
 
+	immediate = {
+		# 石烂江枯的触发条件是「战分 99 + 占麓川首都」，此时战争只剩走程序。
+		# 但三个选项都要处置思氏：交战状态下 create_subject（附庸/朝贡）与
+		# inherit（继承）都会被引擎拒绝——必须先强制白和，把战争状态清掉。
+		# 白和会归还占领地、解除围城，所以这一步必须放在选项之前（immediate）。
+		# 语法依原版 flavorSON.10「white_peace = FROM 后接 vassalize」与
+		# flavorBYZ.3021「TUR = { white_peace = ROOT  vassalize = ROOT }」。
+		# 开局走安抚路线时 MMA 是朝贡国、无战争，war_with 为假，整段跳过。
+		if = {
+			limit = { war_with = MMA }
+			white_peace = MMA
+		}
+	}
+
 	# 三个选项都处置思氏（麓川）。若开局选了开战且已吞并麓川，
 	# MMA 可能已不存在，所以每处都套 exists 判断。
 	option = {

@@ -13,8 +13,9 @@ country_event = {
 	trigger = {
 		# [AI 2026-11-09] 用户 03:07「经学没有实装」：原来写 religion = confucianism，
 		# 一旦国家改宗心学/经学，年度结算就整个停摆（僵化、意识形态、融合倒计时全断）。
-		# 三教同属 lixue_group，这一层本来就该跟着「理学一族」走。
-		religion_group = lixue_group
+		# 三教同属 eastern 组（2026-11-14 起与原 lixue_group 合并），
+		# 这一层本来就该跟着「理学一族」走。
+		is_lixue_religion = yes
 	}
 
 	immediate = {
@@ -326,7 +327,7 @@ country_event = {
 		# 和新教 2001 事件同一个 effect（events/Protestant.txt）：先启用宗教，再落地到省份。
 		enable_religion = xinxue
 		random_owned_province = {
-			limit = { religion_group = lixue_group }
+			limit = { is_lixue_religion = yes }
 			change_religion = xinxue
 			# 照新教 2001 的配套：宗教中心，否则心学不会自己扩散，
 			# 灾难 can_start 里的 religious_unity 也永远降不下来。
@@ -418,7 +419,7 @@ country_event = {
 		# 经学先在地方出现，成为一个真宗教
 		enable_religion = jingxue
 		random_owned_province = {
-			limit = { religion_group = lixue_group }
+			limit = { is_lixue_religion = yes }
 			change_religion = jingxue
 			# [AI 2026-11-09] 用户 03:07「心学没有加传教中心」——经学这边原来根本没写。
 			# 中心挂在改宗的那个省上；没有 common/religious_conversions 的同名块，
@@ -475,7 +476,7 @@ country_event = {
 	# 用户 03:14：格物之议走 MTTH，不再由年度结算掷骰。
 	# [AI 数值] 平均 60 个月一次，待调。
 	trigger = {
-		religion_group = lixue_group
+		is_lixue_religion = yes
 		NOT = { has_country_flag = lixue_gewuxue }
 	}
 
@@ -510,7 +511,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 
-	trigger = { religion_group = lixue_group }
+	trigger = { is_lixue_religion = yes }
 
 	immediate = {
 		if = {
@@ -608,7 +609,7 @@ country_event = {
 	picture = MYSTIC_IN_PRAYER_eventPicture
 
 	trigger = {
-		religion_group = lixue_group
+		is_lixue_religion = yes
 		NOT = { has_country_flag = lixue_xinxue_active }
 		NOT = { has_country_flag = lixue_gewuxue }
 	}

@@ -54,7 +54,8 @@
 | D-0039 | 界面名分两层：条「人心所向」、条内数值「民心」；禁「获得 3 点人心」式写法 | 已定 | 11-14 |
 | D-0040 | 并行开发协议：代码按模块分、loc 按线分、台账只追加、任务树排队；新增 `build_loc.py` | 已定 | 11-14 |
 | D-0041 | 任务链并行：按 series 切、各占一文件、slot 从 6 起；西南链已拆出；宗教 × 任务可同时开 | 已定 | 11-14 |
-| D-0042 | 宗教组重建方案 A：`mahayana` 独立成组；开局融合搬进 `lixue.1`；民心月幅度改变量显示 | 已做 | 11-14 |
+| D-0042 | 宗教组重建方案 A：`mahayana` 独立成组；开局融合搬进 `lixue.1`；民心月幅度改变量显示 | **废弃**（见 D-0043） | 11-14 |
+| D-0043 | 撤销 `lixue_group` 与 `mahayana_group`：理学三教并入原版 `eastern`，走「同组异端→单宗教记账」 | 已做 | 11-14 |
 
 ---
 
@@ -1712,7 +1713,7 @@ grep 任务文件对宗教层的引用，**只有 `lixue_vassal`（属国类型�
 
 ## D-0042 宗教组重建方案 A：大乘独立成组；开局融合搬出 history；民心月幅度改为变量
 
-**状态**：已做　**日期**：2026-11-14　**决定人**：用户
+**状态**：**废弃（见 D-0043）**　**日期**：2026-11-14　**决定人**：用户
 **起因**：`[用户 2026-11-14 01:10]`
 > 「重建宗教组选A吧，3.1的问题是事件上效果对了，但我们去决议里查当前虔诚状态是只加+1(实际应该+2）需要修这个，同时开局融合大乘佛教」
 
@@ -1771,3 +1772,77 @@ if = {
 3. `理学状态 → 查看华夷状态` 的「民心 ±N/月」随主神变（3.1）。
 
 三条已写进 `docs/TEST-01.md`（T2 两条、T8 一条）。
+
+---
+
+## D-0043 撤销 `lixue_group` 与 `mahayana_group`：理学三教并入原版 `eastern`
+
+**状态**：已做　**日期**：2026-11-14　**决定人**：用户
+**起因**：`[用户 2026-11-14 01:26]`
+> 「我记得日不落是严格分开的啊，只是理学和他们同组，我们现在完全是不同宗教组了啊，做不到吗？东方宗教组和普通伊斯兰一样啊，日不落是可以融合天主+东正，而非基督整组啊，我们应该更简单吧，是不是这个事实。」
+
+### 一、机制：记账粒度由「异端 / 异教」决定，不由「是否拆组」决定
+
+原版 harmony（`uses_harmony`）：
+
+| 关系 | 判定 | 记账 | 存档字段 | 融合后锁传教的范围 |
+|---|---|---|---|---|
+| 异端 | **同一 religion_group 内、不同 religion** | 单宗教 | `harmonized_religions = { mahayana }` | 只锁该宗教省份 |
+| 异教 | 跨 religion_group | 整组 | `harmonized_religion_groups = { 3 }` | 锁整组所有宗教省份 |
+
+所以「融一个、锁整组」的根因是**跨组**，不是「没拆组」。
+
+日不落的做法恰好相反：它把 `buddhism / vajrayana / mahayana / shinto / taoism /
+confucianism / yangmingism / jingxueism / jingjiao_cn` **九个宗教全塞进 `eastern` 一组**
+（工坊 `1728520255`，`common/religions/CE_religion.txt`）。理学与大乘同组 → 异端 →
+`add_harmonized_religion = mahayana` 记单宗教 → **只锁大乘**。原版天主教能单融东正教、
+不带动整个 `christian` 组，是同一个机制。
+
+我们的错误：把理学做成独立 `lixue_group`，等于亲手把「理学 × 佛教」推到异教分支，
+于是无论怎么调 `mahayana` 的归属，都会整组记账。
+
+### 二、改动
+
+| 文件 | 改动 |
+|---|---|
+| `src/religion/common/religions/00_religion.txt` | 删除 `lixue_group` 与 `mahayana_group` 两个组；`confucianism / xinxue / jingxue` 整体移入 `eastern`（与 `buddhism / vajrayana / mahayana / shinto` 同组，共 7 教）；宗教块内容一字未改 |
+| `src/religion/common/scripted_triggers/zz_lixue_religion_triggers.txt` | 新建 `is_lixue_religion`（OR 三项 `religion = confucianism / xinxue / jingxue`） |
+| 灾难、决议、事件、主神、on_actions（7 文件 25 处） | `religion_group = lixue_group` → `is_lixue_religion = yes`。**不能**写 `religion_group = eastern`——那会把佛教、神道国家一起捞进来 |
+| `src/religion/common/religious_conversions/zz_lixue_conversions.txt` | 传教白名单删掉 `lixue_group` / `mahayana_group` 两行（`eastern` 已覆盖全部） |
+| `src/state/common/government_reforms/01_government_reforms_monarchies.txt` | 撤销 A 方案给 `mandala_reform` 补的两处 `religion = mahayana`（`eastern` 已覆盖；`nayankara_reform` 的两处是原版自带，**未动**） |
+| `_local/zz_lixue_schools_l_english.yml` | 删除 `lixue_group:0 "理学"`（组已不存在），组名走原版 `eastern` |
+| `tools/lint.py` | 三教归属校验锚点由 `lixue_group` 改为 `eastern` |
+| `data/modules.json` | religion 模块登记新触发器文件 |
+
+### 三、结果
+
+- 组 id 与改造前完全一致（`christian=1, muslim=2, eastern=3, dharmic=4…`），**旧存档的
+  `harmonized_religion_groups` 不会错位**；A 方案会平移 `dharmic` 及以后所有组。
+- 大乘仍有异端（同组的佛教各支 + 理学三教），其 `tolerance_heretic = 2` 不再是无对象的废修正。
+- 开局融合大乘改记 `harmonized_religions = { mahayana }` → 面板「已融合」能显示单宗教（3.2）；
+  只锁大乘，上座部可传教（3.3）。
+- 理学三教与佛教/神道互为异端：明对佛道省份按**异端**容忍（原为异教），更贴合设计。
+
+### 四、副作用（需知悉，不是 bug）
+
+1. 原版 harmony 面板会把 `xinxue` / `jingxue` 列为可融合目标（同组异端）。两者没有
+   `harmonized_modifier`，融了只锁传教、不给奖励。若不想让玩家误点，后续给两者补
+   `harmonized_modifier` 或做面板屏蔽。
+2. 三教之间的 `allowed_conversion` 互转仍在（`xinxue ↔ confucianism ↔ jingxue`），
+   同组异端互转是合法的，不冲突。
+3. `religion_group = eastern` 的第三方判定（原版 CB、圣战、`religious_conversions` 等）
+   现在会**包含理学三教**。已知引用点已逐条看过，暂无需要排除的。
+
+### 五、更正
+
+`docs/diagnosis-2026-11-14.md` §5 的结论「天朝日不落没有解决按组，只是把语义补全」**是错的**。
+它确实解决了，方法就是「理学与佛教同组」，我方当时只看到「9 教同组」这个现象，
+没推出「同组 = 异端 = 单宗教记账」这条因果，据此选了拆组，方向反了。
+
+### 六、进游戏要验的
+
+1. 宗教面板「已融合」出现**大乘**（单宗教条目）。
+2. 上座部省份**可以**派传教士。
+3. 大明对其他佛教省份的容忍按**异端**计算（`tolerance_heretic` 生效）。
+4. 旧存档载入后，`明` 的已融合列表不错位。
+

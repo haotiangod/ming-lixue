@@ -6,7 +6,7 @@ country_decisions = {
 	# 未来若要调 UI，也只动这一个入口。
 	lixue_state = {
 		major = yes
-		potential = { religion_group = lixue_group }
+		potential = { is_lixue_religion = yes }
 		allow = { always = yes }
 		effect = {
 			country_event = { id = lixue.63 days = 0 }
@@ -17,7 +17,7 @@ country_decisions = {
 	# ===== 2. 重尊经学：重新从六项（五经中的春秋/礼/书/诗/易 + 无所偏私）择一所尊 =====
 	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却。
 	lixue_change_jing = {
-		potential = { religion_group = lixue_group }
+		potential = { is_lixue_religion = yes }
 		# [AI 2026-11-08] had_country_flag 的语义是「这个 flag 已存在至少 N 天」。
 		# 上一版写成 NOT = { had_country_flag ... }，等于「未满 10 年才能点」，正好反了。
 		# 改成：没这个 flag（开局）或已满 3650 天才允许。
@@ -40,7 +40,7 @@ country_decisions = {
 	# [AI 数值] 每次 +5 格物、耗 50 行政点，待调。
 	lixue_gewu_expand = {
 		potential = {
-			religion_group = lixue_group
+			is_lixue_religion = yes
 			has_country_flag = lixue_xinxue_active
 			NOT = { has_country_flag = lixue_gewuxue }
 		}
@@ -55,7 +55,7 @@ country_decisions = {
 	# ===== 4. 用夏变夷（手动转教）=====
 	lixue_convert_now = {
 		potential = {
-			religion_group = lixue_group
+			is_lixue_religion = yes
 		}
 		allow = {
 			# 虔诚门槛写在 allow，卡始终可见；当前值与阈值见 desc。
@@ -71,7 +71,7 @@ country_decisions = {
 	# ===== 5. 夷夏归一（手动融合）=====
 	lixue_fuse_now = {
 		potential = {
-			religion_group = lixue_group
+			is_lixue_religion = yes
 		}
 		allow = {
 			NOT = { check_variable = { which = lixue_qiancheng value = -74 } }
@@ -88,7 +88,7 @@ country_decisions = {
 	# 2026-11-11 改：不再悬停堆 tooltip，点决议弹 lixue.64 事件看介绍（分「设计理由/游戏机制」）。
 	lixue_mod_intro = {
 		major = yes
-		potential = { religion_group = lixue_group }
+		potential = { is_lixue_religion = yes }
 		allow = { always = yes }
 		effect = {
 			# 用户 2026-11-13：机制说明不要在决议 tooltip 里悬浮展开，点下去再弹事件看。

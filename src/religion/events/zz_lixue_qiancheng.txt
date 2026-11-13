@@ -31,7 +31,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		religion_group = lixue_group
+		is_lixue_religion = yes
 	}
 
 	immediate = {

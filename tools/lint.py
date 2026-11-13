@@ -11,7 +11,7 @@
    docs/EVENTS-INDEX.txt 末尾有一组 `#@` 声明，代码必须与它一致，否则报错：
      #@ EVENTS:    事件 id 全集          ← 与 mod/events/ 实际 id 比对
      #@ DECISIONS: 决议 id 全集          ← 与 mod/decisions/ 实际 id 比对
-     #@ RELIGIONS: 宗教:图标 的列表      ← 必须在 lixue_group 内，且有 uses_harmony（uses_piety 不挂）
+     #@ RELIGIONS: 宗教:图标 的列表      ← 必须在 eastern 组内，且有 uses_harmony（uses_piety 不挂）
      #@ CENTERS:   该有宗教中心的宗教    ← 必须有 <宗教>_center_of_reformation 块，
                                           且事件里真的 add_reform_center 过
    目的：让「文档过时」变成会红的检查，而不是靠自觉。
@@ -111,19 +111,21 @@ def check_docs_consistency(txt_files):
     else:
         errors.append("EVENTS-INDEX 缺 `#@ DECISIONS:` 声明")
 
-    # ---- 3. 三教字段：必须在 lixue_group 内，带 harmony + piety，图标一致 ----
+    # ---- 3. 三教字段：必须在 eastern 组内，带 harmony + piety，图标一致 ----
+    # 2026-11-14 (D-0043)：lixue_group 已撤销，孔教/心学/经学并入原版 eastern 组。
+    # 校验锚点随之改为 eastern —— 同组才走「异端」的单宗教记账。
     rel_path = None
     for p in txt_files:
         if os.sep + "religions" + os.sep in p:
             t = read(p).decode("utf-8")
-            if "lixue_group" in t:
+            if re.search(r"^\s*eastern\s*=\s*\{", t, re.M):
                 rel_path, rel_text = p, t
                 break
     if rel_path is None:
-        errors.append("找不到含 lixue_group 的宗教文件")
+        errors.append("找不到含 eastern 组的宗教文件")
     else:
         group_body = ""
-        m = re.search(r"^\s*lixue_group\s*=\s*\{", rel_text, re.M)
+        m = re.search(r"^\s*eastern\s*=\s*\{", rel_text, re.M)
         if m:
             group_body, _ = _block_body(rel_text, m.end())
         members = {}
@@ -138,7 +140,7 @@ def check_docs_consistency(txt_files):
             errors.append("EVENTS-INDEX 缺 `#@ RELIGIONS:` 声明")
         for name, icon in want_rel.items():
             if name not in members:
-                errors.append(f"宗教 {name} 不在 lixue_group 内（或文件里没有）")
+                errors.append(f"宗教 {name} 不在 eastern 组内（或文件里没有）")
                 continue
             body = members[name]
             # 2026-11-11：虔诚改为自定义变量 lixue_qiancheng，三教不再挂 uses_piety

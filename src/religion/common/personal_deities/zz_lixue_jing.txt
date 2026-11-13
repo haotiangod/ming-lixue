@@ -99,7 +99,7 @@
 
 lixue_jing_chunqiu = {
 	sprite = 12
-	potential = { religion_group = lixue_group }
+	potential = { is_lixue_religion = yes }
 	trigger = { }
 	# 尊王攘夷：以《春秋》断夷夏，故征伐有名、索地有据；「夷狄猾夏则膺之」，
 	# 故传教亦强——以我之教易彼之俗，仍是排他一路。
@@ -126,7 +126,7 @@ lixue_jing_chunqiu = {
 
 lixue_jing_bupian = {
 	sprite = 17
-	potential = { religion_group = lixue_group }
+	potential = { is_lixue_religion = yes }
 	trigger = { }
 	idea_cost = -0.05
 
@@ -148,7 +148,7 @@ lixue_jing_bupian = {
 
 lixue_jing_yi = {
 	sprite = 13
-	potential = { religion_group = lixue_group }
+	potential = { is_lixue_religion = yes }
 	trigger = { }
 	stability_cost_modifier = -0.1
 	advisor_cost = -0.1
@@ -170,7 +170,7 @@ lixue_jing_yi = {
 
 lixue_jing_shu = {
 	sprite = 14
-	potential = { religion_group = lixue_group }
+	potential = { is_lixue_religion = yes }
 	trigger = { }
 	# 《尚书》之要在大禹治水、洪范九畴：治水即治土，治土即治民。
 	# 所以给的是「治理能力」与「工程花费」，不是上一版的生产/税收。
@@ -194,7 +194,7 @@ lixue_jing_shu = {
 
 lixue_jing_shi = {
 	sprite = 15
-	potential = { religion_group = lixue_group }
+	potential = { is_lixue_religion = yes }
 	trigger = { }
 	diplomatic_reputation = 1.0
 	diplomatic_annexation_cost = -0.05
@@ -216,7 +216,7 @@ lixue_jing_shi = {
 
 lixue_jing_li = {
 	sprite = 16
-	potential = { religion_group = lixue_group }
+	potential = { is_lixue_religion = yes }
 	trigger = { }
 	# 《礼记·王制》「修其教，不易其俗；齐其政，不易其宜」——
 	# 礼的作用是「因俗而制」：先求不乱，再求同。

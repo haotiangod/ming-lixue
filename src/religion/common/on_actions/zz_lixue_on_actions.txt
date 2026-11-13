@@ -22,7 +22,7 @@ on_monthly_pulse = {
 # 选了新的之后 effect 会清掉旧 flag，这里就不会再硬拽回旧的。
 on_new_monarch = {
 	if = {
-		limit = { religion_group = lixue_group }
+		limit = { is_lixue_religion = yes }
 		if = { limit = { has_country_flag = lixue_jing_chunqiu_flag } change_personal_deity = lixue_jing_chunqiu }
 		if = { limit = { has_country_flag = lixue_jing_bupian_flag } change_personal_deity = lixue_jing_bupian }
 		if = { limit = { has_country_flag = lixue_jing_yi_flag } change_personal_deity = lixue_jing_yi }

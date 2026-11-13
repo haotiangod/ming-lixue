@@ -7,8 +7,8 @@
  # Contents: six schools, three decisions, events lixue.1/3/4/5/6.
  # No Yue-jing (Book of Music): keep six options only.
 
- # religion group name (shown under the religion name in the panel)
- lixue_group:0 "tfR"
+ # religion group name: lixue_group was removed on 2026-11-14 (the three
+ # schools now live in the vanilla eastern group), so no lixue_group entry here.
 
  # ---------- schools (names shown in the religion panel) ----------
  lixue_school_bupian:0 "NOPNûy"
