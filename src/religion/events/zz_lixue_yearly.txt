@@ -24,16 +24,6 @@ country_event = {
 			country_event = { id = lixue.5 days = 0 }
 		}
 
-		# --- 初始化 B 轴变量 ---
-		# check_variable = { which = X value = 0 } 的语义是「X >= 0」，变量未设置时也按 0 算，
-		# 所以 limit = { NOT = { check_variable ... } } 永远不成立 —— 这三个变量从来没初始化过，
-		# 面板里 [Root.lixue_yishi.GetValue] 因此显示为空（用户 03:14 截图）。
-		# 改用国家 flag 记「已初始化」。
-		if = {
-			limit = { NOT = { has_country_flag = lixue_yongxia_init } }
-			set_variable = { which = lixue_yongxia value = 0 }
-			set_country_flag = lixue_yongxia_init
-		}
 
 		# --- 初始化意识形态层 ---
 		if = {
@@ -89,27 +79,6 @@ country_event = {
 
 		lixue_update_huayi = yes
 
-		# --- B 轴漂移：按意识形态档位走，不看虔诚 ---
-		# 大防（>=25）+1/年；归一/有礼（<-25）-1/年；中间不动。
-		if = {
-			limit = { check_variable = { which = lixue_yishi value = 25 } }
-			change_variable = { which = lixue_yongxia value = 1 }
-		}
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yishi value = -25 } } }
-			change_variable = { which = lixue_yongxia value = -1 }
-		}
-		if = {
-			limit = { check_variable = { which = lixue_yongxia value = 100 } }
-			set_variable = { which = lixue_yongxia value = 100 }
-		}
-		if = {
-			limit = { NOT = { check_variable = { which = lixue_yongxia value = 0 } } }
-			set_variable = { which = lixue_yongxia value = 0 }
-		}
-
-		# --- 按新数值刷新分档 ---
-		lixue_update_b_tier = yes
 
 		# --- 虔诚到达两端阈值时的行动（用户 20:54：-75 融合、+75 宗教转换）---
 		if = {

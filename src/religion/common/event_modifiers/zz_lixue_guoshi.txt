@@ -59,22 +59,3 @@ lixue_huayi_dafang = {
 	culture_conversion_cost = -0.25
 	harmonization_speed = -0.5		# 融合最慢
 }
-
-### B 轴：用夏变夷（行为值 lixue_yongxia 四档，互斥）------------------------------
-# 沿用上一版数值，[AI 数值] 待调。
-lixue_b1 = {
-	global_unrest = -0.5
-}
-
-lixue_b2 = {
-	global_unrest = -1
-}
-
-lixue_b3 = {
-	stability_cost_modifier = -0.10
-}
-
-lixue_b4 = {
-	stability_cost_modifier = -0.20
-	development_cost = -0.05
-}

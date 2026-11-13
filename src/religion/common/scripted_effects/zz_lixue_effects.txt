@@ -48,30 +48,6 @@ lixue_update_huayi = {
 	}
 }
 
-# 按 B 轴数值刷新分档修正（互斥）
-lixue_update_b_tier = {
-	remove_country_modifier = lixue_b1
-	remove_country_modifier = lixue_b2
-	remove_country_modifier = lixue_b3
-	remove_country_modifier = lixue_b4
-
-	if = {
-		limit = { check_variable = { which = lixue_yongxia value = 80 } }
-		add_country_modifier = { name = lixue_b4 duration = -1 }
-	}
-	else_if = {
-		limit = { check_variable = { which = lixue_yongxia value = 60 } }
-		add_country_modifier = { name = lixue_b3 duration = -1 }
-	}
-	else_if = {
-		limit = { check_variable = { which = lixue_yongxia value = 40 } }
-		add_country_modifier = { name = lixue_b2 duration = -1 }
-	}
-	else_if = {
-		limit = { check_variable = { which = lixue_yongxia value = 20 } }
-		add_country_modifier = { name = lixue_b1 duration = -1 }
-	}
-}
 
 # 用夏变夷：按意识形态档位决定转几个接壤省份（用户 03:00）
 #   一档 <= -60   禁止传教，不转

@@ -300,7 +300,6 @@ lixue_yishi_min:0 "意识形态下限"
 lixue_rigidity:0 "理学僵化"
  lixue_fuse_left:0 "合流剩余年数"
  lixue_gewu_count:0 "格物"
- lixue_yongxia:0 "用夏"
 
  # ---------- lixue.65（合流详情，点进去看）----------
  lixue.65.t:0 "合流诸端"
