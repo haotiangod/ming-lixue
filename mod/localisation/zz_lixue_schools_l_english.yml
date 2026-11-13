@@ -201,9 +201,20 @@
  lixue_fused_done_sunni:0 "òTøv‡ÿ<S>m"
 
  # ---------- heir eventÿ1447 eˆ‡vãU	ÿ----------
+ # 0fòS·wSAS	N0ÿ0RTÁ‰ìo0ÿ1457 t^YËz*YPRöe9eTÁ‰ñm0dk‹NöN(W 1447 t^ÿ(uRT0
  lixue_heir.1.t:0 "‡vãU"
  lixue_heir.1.d:0 "NsSMOòTENÿ-N«R*g	gNbúQÿýV,g¬`w*gšR0<yèwQuÿ÷‹éeú^N«RÿåNû|)YNKNÃV0"
- lixue_heir.1.a:0 "Ëz‡vPRÁ‰ñm:N‡v*YPR"
+ lixue_heir.1.a:0 "Ëz‡vPRÁ‰ìo:N‡v*YPR"
+
+ # ---------- ætLRÇR¹ÿ1449-1453	ÿ----------
+ # ãS„VÿêSjO-N'`ÙSðÿætLRê±R·VåNegv^è0‰6eÈTÆR0NeuNQo‚ÈT0!O’N^	ÿÿ
+ # N™Q0ürPRÎ‘ÃV0ÿmNN™Q0g÷^1YßR00
+ lixue_oir.1.t:0 "ætLRÇR¹"
+ lixue_oir.1.d:0 "ætLRê±R·VåNegÿv^.oSø‹èÿ‰6eÈTÆRÿNeuNQo‚ÈTÿµc&VåeO0ómNHQãUËzÿSc!OeQgÿwèòfÊvÛvÿŽVeg^XNÿ’N^NÝu0\n\nÊN'YT0±Rœ^øvçuJTf‹ÿýp.Xøvgÿ¬N^b%N0g®‹·u6qÿbŠHQÑS6RºNÿbŠúVˆRåN…V0"
+ lixue_oir.1.a:0 "‹sŽNtQ^"
+ lixue_oir.1.b:0 "‰WS*gšRÿýV‹NN‰R"
+ lixue_oir_tt_ruler_general:0 "TIN²NVÿl:NS†˜ÿåN 50 ¹pF–›Q.Oßuub	ÿ"
+ lixue_oir_manpower_recovery:0 "¹Y*gV"
 
  # ---------- mQÏu0fRô‹0ÿ*NºNIN^yÿpersonal_deity	ÿ----------
  # .•TÅV‰˜IrŽN common/personal_deities Ì‘„v deity hŒrÿ&TRb—gN>f:yŸSËY.•T0
@@ -300,8 +311,8 @@ lixue_rigidity:0 "tfRõPS"
  # TWR 26 WRÿÏcðêS²‹0:NÀNHN0ÿN²‹0`HNZP00ÙuÀNHN0ÿAGENTS §9.3	ÿ0
  lixue_siwailuchuan_title:0 "ÛV¨‹“žÝT"
  lixue_siwailuchuan_desc:0 "“žÝTÿmRoSmNÿNncÇn‰ÿ…–êúVÿaS¯r¹ƒX0Vy—Râes^‘NWSÿ`l3–z˜4–ÿÊNSVtQ^î•jÿåN‰R‰WS0"
- lixue_duhelibei_title:0 "!n³lËz‘x"
- lixue_duhelibei_desc:0 "fwIlºN*gS!n'YÑ‘™lml0ÊNb‹s^âe!nÿôvccâTtzÿSVËzówmlTuÿIR“Š:NLuÿOî†7Y8lNbeSŒ˜0"
+ lixue_duhelibei_title:0 "ówÂpml¯g"
+ lixue_duhelibei_desc:0 "fwIlºN*gS!n'YÑ‘™lml0ÊNb‹s^âe!nÿôvccâTtzÿSVËzówmlTuÿIR“Š:NLuÿðf0ówÂpml¯gÿSCN—V!n0ÿOî†7Y8lNbeSŒ˜0"
  lixue_anfumian_title:0 "‰Ršb8u"
  lixue_anfumian_desc:0 "“žÝTâes^ÿ‰WSø‹7Y—P`08u0(g¦0kQŒv'Y8uKN^Sÿ†vbé…ñrÿSVi`Zv^ËeÿOmQpaKN0WKSRV‹sS0"
  lixue_sanxuanliuwei_title:0 "	N±RmQpa"

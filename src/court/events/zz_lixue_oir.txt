@@ -1,0 +1,63 @@
+namespace = lixue_oir
+
+# ===========================================================================
+# 瓦剌寇边（用户 2026-11-13）
+#
+# 时间窗：1449 年起，不晚于 1453 年（NOT is_year = 1454）。理由：
+#   - 正统十四年（1449）八月土木之变，也先分道南下，此后边患连年
+#   - 1454 年也先在内乱中被杀，瓦剌由盛转衰，再写「寇边」不合史实
+# 条件：瓦剌（OIR）存在、尚未与我交战（已开打就不必再问宣战）
+# MTTH 1 月；fire_only_once。
+#
+# 文本口径（用户原话）：「不是指责宣称漠视瓦剌做大，即错误指向瓦剌不义」。
+# 所以正文只作中性叙述：瓦剌自宣德以来并部、西收哈密、东略兀良哈、贡使互市，
+# 不写「狼子野心」「背信弃义」，也不写「朝廷失察」。
+# ===========================================================================
+
+country_event = {
+	id = lixue_oir.1
+	title = lixue_oir.1.t
+	desc = lixue_oir.1.d
+	picture = CHINESE_GENERAL_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MNG
+		is_year = 1449
+		NOT = { is_year = 1454 }
+		OIR = { exists = yes }
+		NOT = { war_with = OIR }
+	}
+
+	mean_time_to_happen = {
+		months = 1
+	}
+
+	# 王于兴师：君主亲征（转为将领），以帝国主义 CB 对瓦剌宣战。
+	# convert_ruler_to_general 见原版 government_reforms:1856 与 flavorLIV:1347 用例。
+	# declare_war_with_cb 的 Casus belli 由脚本直接指派，不走常规「找 CB」流程；
+	# 天朝日不落（工坊 1728520255）同样用它提前使用 cb_imperial。
+	option = {
+		name = lixue_oir.1.a
+		custom_tooltip = lixue_oir_tt_ruler_general
+		convert_ruler_to_general = 50
+		declare_war_with_cb = {
+			casus_belli = cb_imperial
+			who = OIR
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	# 西南未定，国事不安：先安内，掉威望、换三年人力恢复。
+	# manpower_recovery_speed 见原版 event_modifiers:1562 等用例。
+	option = {
+		name = lixue_oir.1.b
+		add_prestige = -30
+		add_country_modifier = {
+			name = lixue_oir_manpower_recovery
+			duration = 1095
+		}
+		ai_chance = { factor = 40 }
+	}
+}

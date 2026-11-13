@@ -1,0 +1,5 @@
+# 瓦剌寇边：选「西南未定」后三年的边备修正
+# 用户 2026-11-13 指定：人力恢复速度 +50%，3 年（1095 天）
+lixue_oir_manpower_recovery = {
+	manpower_recovery_speed = 0.5
+}

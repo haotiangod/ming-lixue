@@ -201,9 +201,20 @@
  lixue_fused_done_sunni:0 "已相融：逊尼派"
 
  # ---------- heir event（1447 补皇嗣）----------
+ # 《明史·卷十三》：「初名见濬」，1457 年复立太子时改名见深。此事件在 1447 年，用初名。
  lixue_heir.1.t:0 "皇嗣"
  lixue_heir.1.d:0 "上即位已久，中宫未有所出，国本悬而未定。礼部具疏，请早建东宫，以系天下之心。"
- lixue_heir.1.a:0 "立皇子见深为皇太子"
+ lixue_heir.1.a:0 "立皇子见濬为皇太子"
+
+ # ---------- 瓦剌寇边（1449-1453）----------
+ # 口径：只作中性叙述（瓦剌自宣德以来并部、西收哈密、东略兀良哈、贡使互市），
+ # 不写「狼子野心」，也不写「朝廷失察」。
+ lixue_oir.1.t:0 "瓦剌寇边"
+ lixue_oir.1.d:0 "瓦剌自宣德以来，并漠北诸部，西收哈密，东略兀良哈，控弦日众。至也先嗣立，岁遣贡使入朝，而部曲益盛，往来塞下，互市不绝。\n\n今大同、宣府相继告警，烽堠相望，京师戒严。朝议纷然：或言先发制人，或言固守以待。"
+ lixue_oir.1.a:0 "王于兴师"
+ lixue_oir.1.b:0 "西南未定，国事不安"
+ lixue_oir_tt_ruler_general:0 "君主亲征，转为将领（以 50 点陆军传统生成）"
+ lixue_oir_manpower_recovery:0 "边备未弛"
 
  # ---------- 六经「学说」：个人主神（personal_deity）----------
  # 键名必须等于 common/personal_deities 里的 deity 标签，否则面板上显示原始键名。
@@ -300,8 +311,8 @@ lixue_rigidity:0 "理学僵化"
  # 名字 2–6 字；描述只讲「为什么」，不讲「怎么做」「给什么」（AGENTS §9.3）。
  lixue_siwailuchuan_title:0 "四讨麓川"
  lixue_siwailuchuan_desc:0 "麓川，孟卯也，世据滇西，负隅自固，屡犯边境。祖宗既平云南，思氏阳顺阴逆，今当兴师问罪，以安西南。"
- lixue_duhelibei_title:0 "渡河立碑"
- lixue_duhelibei_desc:0 "昔者汉人未尝渡大金沙江。今我王师既渡，直捣巢穴，当立石江畔，刻誓为界，使蛮夷永不敢北顾。"
+ lixue_duhelibei_title:0 "石烂江枯"
+ lixue_duhelibei_desc:0 "昔者汉人未尝渡大金沙江。今我王师既渡，直捣巢穴，当立石江畔，刻誓为界，曰「石烂江枯，尔乃得渡」，使蛮夷永不敢北顾。"
  lixue_anfumian_title:0 "安抚缅甸"
  lixue_anfumian_desc:0 "麓川既平，西南诸夷震恐。缅甸、木邦、八百大甸之属，皆我藩篱，当恩威并施，使六慰之地尽归王化。"
  lixue_sanxuanliuwei_title:0 "三宣六慰"

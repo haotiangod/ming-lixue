@@ -1224,3 +1224,44 @@ AI 把「缺 DLC 时该触发器行为未测」列进了待排期。
 **以后的规矩**：省名只改 `_local/zzzz_lixue_provinces_l_english.yml`，然后
 `python tools/eu4_loc.py encode _local/zzzz_lixue_provinces_l_english.yml mod/localisation/replace/zzzz_lixue_provinces_l_english.yml`；
 不要直接改产物，也不要手改 `mod/history/provinces` 里的名字（那是 build 产物）。
+
+## D-0034 瓦剌寇边事件：用 cb_imperial 脚本宣战；皇嗣用初名朱见濬
+
+**状态**：已做（宣战一条未实测）　**日期**：2026-11-13　**决定人**：用户
+**起因**：用户要求写「瓦剌寇边」事件（1449 ≤ 年 < 1454，MTTH 1 月，只触发一次；
+选项 1「王于兴师」君主转将领 + 以帝国主义对瓦剌宣战；选项 2 掉 30 威望 + 人力恢复 +50% 三年），
+并给皇嗣事件补上界与改回初名。
+
+### 一、宣战理由的取舍（唯一未实测项）
+
+`cb_imperial` 是「帝国主义」CB，但它的前置是 `dip_tech = 23`
+（`common/cb_types/00_cb_types.txt:503-516`），1449 年大明远达不到。
+
+改用脚本宣战效果 `declare_war_with_cb = { casus_belli = cb_imperial who = OIR }`：
+
+- 该效果存在于引擎（`eu4.exe` 内含 `declare_war_with_cb` 字符串）
+- 工坊实证：天朝日不落（1728520255）`events/CE_MonopolyPrivileges.txt:304-310`
+  用同一效果直接指派 `cb_imperial`，而它自己那份 `cb_imperial` 前置被改成 `dip_tech = 31`，
+  说明脚本指派 CB 不依赖前置达标
+- **未进游戏实测**。若点选项 1 没有开战，把 `casus_belli` 换成 `cb_annex`
+  （`is_triggered_only = yes`、无前置、`war_goal = annex_country`）或
+  `cb_force_tributary`（需天命 DLC + 中国皇帝，1449 的明满足）
+
+### 二、文本口径
+
+用户原话：「不是指责宣称漠视瓦剌做大，即错误指向瓦剌不义」。
+正文只作中性叙述——瓦剌自宣德以来并漠北诸部、西收哈密、东略兀良哈、贡使互市不绝，
+不写「狼子野心」「背信弃义」，也不写「朝廷失察」。见
+`src/court/events/zz_lixue_oir.txt` 顶部注释。
+
+### 三、皇嗣初名（史料）
+
+《明史·卷十三·宪宗本纪》：「宪宗……讳见深，英宗长子也。母贵妃周氏。**初名见濬**。
+英宗留瓦剌，皇太后命立为皇太子。景泰三年，废为沂王。天顺元年，复立为皇太子，改名见深。」
+
+- 「濬」简体作「浚」，拼音 jùn；故事件用 `Jianjun`（见濬），不用 `Jianshen`（见深）
+- 事件时点在 1447 年，用初名符合史实；1457 年改名见深的那一步本 mod 未做
+- 上界：`NOT = { is_year = 1454 }`（用户指定「不晚于 1453 年」）
+
+**落点**：`src/court/events/zz_lixue_oir.txt`、`src/court/common/event_modifiers/zz_lixue_oir.txt`、
+`src/court/events/zz_lixue_heir.txt`、`docs/EVENTS-INDEX.txt` §【9】。

@@ -57,13 +57,15 @@
       ]
     },
     "court": {
-      "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件、西南任务链事件",
+      "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件、西南任务链事件、瓦剌寇边",
       "files": [
         "events/zz_lixue_heir.txt",
         "events/zz_lixue_test.txt",
         "events/zz_lixue_southwest.txt",
+        "events/zz_lixue_oir.txt",
         "decisions/zz_lixue_balance_decisions.txt",
         "common/event_modifiers/zz_lixue_balance.txt",
+        "common/event_modifiers/zz_lixue_oir.txt",
         "common/opinion_modifiers/zz_lixue_opinion.txt"
       ]
     }

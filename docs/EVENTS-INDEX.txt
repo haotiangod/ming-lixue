@@ -328,6 +328,20 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 
 
 --------------------------------------------------------------------------------
+【9】外患 · 瓦剌
+--------------------------------------------------------------------------------
+[16] lixue_oir.1「瓦剌寇边」        events/zz_lixue_oir.txt:18
+    触发    tag = MNG；1449 ≤ 年 < 1454；OIR 存在；未与 OIR 交战；MTTH 1 月；只触发一次
+    选项a   王于兴师：君主转为将领（convert_ruler_to_general = 50）
+            + declare_war_with_cb 以 cb_imperial 对 OIR 宣战
+    选项b   西南未定，国事不安：-30 威望 + 修正 lixue_oir_manpower_recovery
+            （manpower_recovery_speed +50%，1095 天）
+    注      cb_imperial 的前置是外交科技 23，1449 年不满足；脚本宣战由
+            declare_war_with_cb 直接指派 CB，天朝日不落（工坊 1728520255）同用法。
+            未进游戏实测，见 docs/DECISIONS.md。
+
+
+--------------------------------------------------------------------------------
 【9】H 档 · 合流完成
 --------------------------------------------------------------------------------
 lixue.50–55，events/zz_lixue_yearly.txt:833 / 851 / 869 / 887 / 905 / 923
@@ -542,7 +556,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_sw.1, lixue_sw.2, lixue_sw.3
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_sw.1, lixue_sw.2, lixue_sw.3
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue
