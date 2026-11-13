@@ -14,7 +14,6 @@
         "common/cultures/zz_lixue_cultures.txt",
         "common/personal_deities/zz_lixue_jing.txt",
         "common/event_modifiers/zz_lixue_guoshi.txt",
-        "common/event_modifiers/zz_lixue_jing.txt",
         "common/event_modifiers/zz_lixue_jing_upgrades.txt",
         "common/event_modifiers/zz_lixue_paths.txt",
         "common/event_modifiers/zz_lixue_harmonized.txt",
@@ -66,12 +65,6 @@
         "decisions/zz_lixue_balance_decisions.txt",
         "common/event_modifiers/zz_lixue_balance.txt",
         "common/opinion_modifiers/zz_lixue_opinion.txt"
-      ]
-    },
-    "experiment": {
-      "desc": "实验性文件，验证完就该删。当前：make_state 试验",
-      "files": [
-        "common/on_actions/zz_lixue_exp_fullstate.txt"
       ]
     }
   }
