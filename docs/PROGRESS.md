@@ -459,9 +459,14 @@ M1 做实验，M2 做契合（含经学），它是宗教层的一部分。
 | `events/disaster_ming_crisis.txt` 等用 `area = yun_gui_area` 参数形式引用旧 area | 大明「明末危机」灾难范围略小 | 不崩：其余两个 area 仍在，灾难仍可触发 | M2 宗教契合（改灾难时顺手换 region） |
 | 原版 `DH_Mughal` / `WoC_Mughal` / `Korean` / `Japanese` 等文件里 66 处 `area = XXX` 参数引用 | 静默失效 | 不崩：日志 0 条 Unknown area | M3（帖木儿线） |
 | 事件缺 picture（lixue_sw.1/2/3、lixue.1/62 等） | 事件弹窗无配图 | 不崩：只有 eventmanager 提示 | M2 收尾美化 |
-| `common/on_actions/zz_lixue_exp_fullstate.txt` 里 `make_state` 未知 effect | experiment 模块，加载期报 1 条 | 不崩：实验文件 | 该模块已标「验证完就删」，直接删即可（待批准） |
+| `common/on_actions/zz_lixue_exp_fullstate.txt` 里 `make_state` 未知 effect | experiment 模块，加载期报 1 条 | 不崩：实验文件 | **已做（2026-11-13）**：实测新 area 开局自动成州（D-0032），`make_state` 无用，文件 + experiment 模块已删 |
 | 三宣六慰的 `trust = { who = ROOT value = 80 }` 是裸写；原版一律套 `if = { limit = { has_dlc = "Leviathan" } }` | 未装 Leviathan 时该条行为未测 | **不修**：用户 2026-11-11 定论「不维护 DLC 不全玩家」（D-0027） | 结案，不排期 |
 | 西南土司细分（把云南边地的宣慰司/宣抚司/长官司切成独立省份与属国） | 目前云南边地只有「府」，213 个单元里 `type=司` 的仅 6 个（永顺/石砫/酉阳/永宁/小金川/水西），且都不在滇西南 | **可做**：`tools/split_luchuan.py` 已切出干崖司/陇川司，新省全套流程（area/climate/continent/terrain/positions/history/loc/trade node）已有；瓶颈是边界——CHGIS 1820 只到府级，土司界要手工按山河划 | M3（做完才谈得上「经营西南」细化；做不出来就把西南改成按府经营） |
+| 理学机制外溢到儒教组其它国家：朝鲜/满洲/缅甸诸国跟着涨僵化、出心学、爆灾难；儒教国（含明自己）不再满足「夺取天命」CB 的宗教组条件 | 其它国家玩法被顺带改变；观感不可控 | **不修**：用户 2026-11-13 定「不影响运行就排 M6，我们不服务其它国家扮演者」 | M6（只保留「不影响运行」这一层兜底） |
+| 112 个新省缺 `PROV_ADJxxxx` 形容词键 | 部分句子里形容词位空着，启动日志 112 条提醒 | 不崩：只影响文案 | **M2 收尾**（和城市名一起重跑一次地图，别单独跑） |
+| 自定义属国类型缺 `lixue_vassal_long_desc` / `lixue_vassal_is_our` | 外交面板「这种附庸是什么」「X 是我们的附庸」显示成键名 | 不崩：只影响文案 | **M2**（西南线正在用这个属国，收尾一起补） |
+| `countrymissionsview.gfx` 3 条 `transparencecheck` 解析错误（行 35/43/51） | 影响未知——用户 2026-11-13 实测任务面板正常 | 不崩：面板可用 | **M2 收尾**（改 `tools/widen_missions_view.py`，换 `alwaystransparent`） |
+| 219 个新省的 `capital` 城市名是英文拼音（面板「黄州府」下写 Huangzhou） | 城市名不随汉化；主汉化包与工坊补充包 1999055990 都覆盖不到我们的省 | 不崩：只影响显示。`capital` 不走本地化，只能在生成 history 时写转义编码中文 | **M2 收尾**（与形容词同批重跑；参考工坊 1999055990 的做法，但只做我们自己的省，不写整份补充包） |
 
 ### 13.1 已完成（临时）
 

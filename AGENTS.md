@@ -320,6 +320,27 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 - 覆盖别人的文本必须放 `localisation/replace/`，文件名 `zzzz_` 开头。普通 `localisation/` 盖不住汉化 mod 的键。
 - `.gfx` 不许带 BOM（带过一次，UI 全崩）。
 
+**BOM 只属于本地化，别的文件一个都不能带（2026-11-13 崩服教训）**
+
+- `mod/` 下除 `localisation/*.yml` 外的所有文本——`.txt` / `.csv` / `.lua` / `.gui` / `.gfx` / `.map` **一律无 BOM**。
+  地图文件带 BOM 会让引擎读不懂第一行：`default.map` 会报 `Unknown field '﻿width' in mapfile`，随后直接
+  `EXCEPTION_ACCESS_VIOLATION` 崩在启动阶段（`crashes/eu4_2026…/exception.txt`）。
+- 写文件一律 `open(path, "w", encoding="utf-8", newline="\n")`。**不要用 `utf-8-sig` 写**——
+  `utf-8-sig` 只在读的时候用来吃掉已有 BOM，写的时候会主动加一个。
+- 生成脚本写完立即自检（应为 0）：
+
+  ```bash
+  python - <<'EOF'
+  import os
+  bad=[os.path.join(r,f) for r,_,fs in os.walk('mod') for f in fs
+       if f.endswith(('.txt','.csv','.lua','.gui','.gfx','.map','.mod'))
+       and open(os.path.join(r,f),'rb').read(3)==b'\xef\xbb\xbf']
+  print(len(bad), bad[:5])
+  EOF
+  ```
+
+- `tools/lint.py` 只扫 `src/` 下的 txt，**扫不到 `mod/map`**。改地图的脚本必须自己跑上面这段，别指望 lint。
+
 ### 8.2 脚本
 
 1. **状态切换只走 scripted_effects**。决议、事件里不许直接 `add_country_modifier`，否则互斥修正会残留。

@@ -1138,3 +1138,89 @@ AI 把「缺 DLC 时该触发器行为未测」列进了待排期。
 3. 选项3「蛮夷之邦，不配有其土」→ **继承思氏土地**（`inherit = MMA`）
 4. 三处都套 `MMA = { exists = yes }`：开局选「讨伐麓川」且已吞并时 MMA 不存在，不能因此报错或跳过整段效果。
 
+
+## D-0031 只服务大明扮演者；他国连带变化不影响运行就不修
+
+**状态**：已定　**日期**：2026-11-13　**决定人**：用户
+**起因**：审阅时我把「理学机制外溢到 27 个儒教国家」「儒教国失去夺取天命 CB」当作缺陷报上去，
+并按「要不要修」开了方案表。
+
+**用户原话**（2026-11-13）：
+
+> 「B1/B2.解释你误解了，我们的意图是，如果修改大明产生了其它国家变化但不影响运行，
+> 排期在M6，我们不服务其它国家扮演者。朝鲜等其它国家僵化一起出是我们的意图」
+
+**决定**：
+
+1. 本 mod **只服务大明扮演者**。其它国家（朝鲜、满洲、缅甸诸国、元等）的玩法、平衡、观感不在服务范围。
+2. 改大明连带产生的他国变化——宗教组外溢、跟着涨僵化、出心学、爆「理在何方」灾难、
+   儒教国不再满足 `cb_take_mandate` 的宗教组条件——**只要不影响运行，一律接受，不修**，排期 M6。
+3. 不为他国扮演者做适配：不加 `tag = MNG` 限定、不复制 `cb_types`、不把 confucianism 放回 `eastern`。
+4. 兜底条件只有一条：**会不会导致无法运行**（起不来 / 存档坏 / 主玩法不可用）。会，按 P0 立刻修；
+   不会，进 `PROGRESS.md` §13 待排期清单，M6。
+
+**落点**：`docs/PROGRESS.md` §13（外溢一条，标「不修」）。
+
+## D-0032 开局直属州由引擎自动建立，不靠脚本（实测）
+
+**状态**：已定（实测结论）　**日期**：2026-11-13　**决定人**：用户拍板删代码
+**起因**：大明重建后「新省开局是不是直属州」一直靠推断，我连着给了两版解释（先说默认全州，后说靠
+`governing_capacity`），都没实测。用户原话：「你不要xjb说，现在你做实验，把朝鲜的一块地，随便切成
+5快出现新州，我进游戏看看有没有直辖，都说了，禁止妄下断言」。
+
+**实验做法**：朝鲜 732 咸镜南道（703 px，mod 未改动过的原版省）南北切 5 块，
+从原 `hamgyeong_area` 摘出，单独组成**全新 area** `exp_hamgyeong_area`（中文「咸南试验」），
+1444 开局进游戏。脚本 `tools/exp_split_korea.py` + `data/exp_korea_units.json`。
+
+**结果**（2026-11-13 13:47 截图）：省份面板标题「北青」，副题「**咸南试验 直属州**」；
+州视图列出 5 省（北青/利原/永兴/咸兴/端川），自治 -0%，无「建立州」按钮。
+
+**结论**：
+
+1. **全新造的 area，开局由引擎自动建成该国的直属州**，不需要任何脚本效果。这个 area 之前不存在，
+   不存在「原本就是州」的可能。
+2. 大明存档里 59 个州 / 221 省是同一机制的结果，不是我上一轮说的 `governing_capacity` 设出来的。
+3. 只有游戏中途新获得的省才是领地（wiki 原句：A newly conquered province is considered as part of
+   a territory）。这也是「新城下来的省要手动设州」的来源。
+4. `make_state` 是控制台/界面命令，不是脚本效果（`error.log` 报 Unknown effect type），此路不通。
+
+**处置**：
+
+- `src/experiment/common/on_actions/zz_lixue_exp_fullstate.txt` 与 `experiment` 模块已删
+  （`data/modules.json`、`.gitignore` 同步清理）。
+- 实验对地图的改动已用 `tools/build.sh` 整图重画抹掉；`mod/history/provinces` 里被实验覆盖的
+  `732 - South Hamgyeong.txt` 已移入 `_local/trash_stale/`，朝鲜 732 回到原版数据。
+- 实验脚本与数据文件保留，供以后验证同类地图改动。
+
+## D-0033 省名只认 `_local` 明文源，产物由它编码
+
+**状态**：已做　**日期**：2026-11-13　**决定人**：用户（「好，那我们开始吧」）
+**起因**：`AGENTS.md` §8.1 规定「改文案改 `_local/`，再 encode 出产物」，但两个地图生成器
+（`tools/rebuild_han.py`、`tools/split_luchuan.py`）一直只往 `mod/localisation/` 写编码产物，
+从不回写 `_local`。结果两边漂移：
+
+- `_local` 缺 `PROV4405 / 5051 / 5052`（杰沙、干崖司、陇川司），产物里有
+- `_local` 里 `PROV2166` 还是切分前的旧名「干崖司」，产物是「孟卯」
+- 段注释每次重跑追加一行，累积到 15 条
+
+谁按 §8.1 的规矩去改 `_local` 再 encode，就会把三个省名抹掉、把 2166 改成错名。
+
+**改法**：
+
+1. `rebuild_han.write_loc`：读 `_local/zzzz_lixue_provinces_l_english.yml`（明文）→ 删掉自己管的
+   212 个汉地键与 `>= id_start` 的残留 → 追加新段 → **写回 `_local`** → 再由它 encode 出
+   `mod/localisation/replace/` 的产物。
+2. `split_luchuan.py` 的 loc 段：同样改成读 `_local`、改 `_local`、再 encode 产物。
+3. 两边都先删掉自己的旧段注释，只留一条，不再累积。
+
+**结果**（2026-11-13 重跑 `tools/build.sh` 后实测）：
+
+- `_local` 225 行：219 个 `PROV` 键（212 汉地 + 3 非汉地 660/703/707 + 4 麓川 2166/5051/5052/4405）
+- 段注释只剩 2 条（`# 明代府州` / `# 麓川本土`）
+- `PROV2166` = 孟卯（旧值干崖司已修正）
+- 明文与产物 decode 后**逐字节一致**
+- `lint` 258 txt + 6 yml 0 错 0 警告；`build_module --check` 全部一致
+
+**以后的规矩**：省名只改 `_local/zzzz_lixue_provinces_l_english.yml`，然后
+`python tools/eu4_loc.py encode _local/zzzz_lixue_provinces_l_english.yml mod/localisation/replace/zzzz_lixue_provinces_l_english.yml`；
+不要直接改产物，也不要手改 `mod/history/provinces` 里的名字（那是 build 产物）。

@@ -18,9 +18,6 @@ country_event = {
 	}
 
 	immediate = {
-		# [临时诊断 2026-11-11] 确认 lixue.1 到底有没有每年跑。跑完删掉。
-		log = "LIXUE yearly lixue.1 fired in year [GetYear]"
-
 		# --- 开局第一次：请玩家择本朝所尊之经（用户 21:13）---
 		if = {
 			limit = { NOT = { has_country_flag = lixue_jing_chosen } }
