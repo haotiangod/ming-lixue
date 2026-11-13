@@ -1,25 +1,10 @@
 ﻿l_english:
 
- # 新省份（tools/gen_province_map.py 生成）
 
- # 新省份（tools/gen_province_map.py 生成）
 
- # 新省份（tools/gen_province_map.py 生成）
- PROV2166:0 "干崖司"
  PROV660:0 "车里司"
  PROV703:0 "大宁卫"
  PROV707:0 "玉门"
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
- # 明代府州（tools/rebuild_han.py 生成）
  # 明代府州（tools/rebuild_han.py 生成）
  PROV1816:0 "顺天府"
  PROV668:0 "保定府"
@@ -178,7 +163,7 @@
  PROV2167:0 "丽江府"
  PROV663:0 "临安府"
  PROV5019:0 "元江府"
- PROV2165:0 "车里司"
+ PROV2165:0 "普洱府"
  PROV5020:0 "顺宁府"
  PROV5021:0 "景东府"
  PROV5022:0 "镇沅府"
@@ -233,3 +218,8 @@
  PROV5049:0 "山海卫"
  PROV2136:0 "延庆州"
  PROV5050:0 "威海卫"
+ # 麓川本土（tools/split_luchuan.py 生成）
+ PROV5051:0 "干崖司"
+ PROV5052:0 "陇川司"
+ PROV2166:0 "孟卯"
+ PROV4405:0 "杰沙"

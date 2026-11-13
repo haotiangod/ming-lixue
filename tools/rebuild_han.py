@@ -1009,26 +1009,42 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
 
 
 def write_loc(units, id_of, id_start):
+    """先写明文源 `_local/*.yml`，再由它编码出游戏用的产物。
+
+    2026-11-13 改（D-0033）：以前直接写 `mod/localisation/` 的编码产物，`_local` 从不更新，
+    结果明文源缺省名、还留着旧名字，谁按 AGENTS.md §8.1 改 `_local` 就会把省名改坏。
+    现在 `_local` 是唯一源，产物只是它的编码副本。
+    """
     import importlib.util as iu
     spec = iu.spec_from_file_location("eu4loc", os.path.join(HERE, "tools", "eu4_loc.py"))
     m = iu.module_from_spec(spec)
     spec.loader.exec_module(m)
-    path = os.path.join(MOD, "localisation", "replace",
-                        "zzzz_lixue_provinces_l_english.yml")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    text = m.decode_text(m.read_text(path)) if os.path.exists(path) else "l_english:\n"
+    src = os.path.join(HERE, "_local", "zzzz_lixue_provinces_l_english.yml")
+    dst = os.path.join(MOD, "localisation", "replace",
+                       "zzzz_lixue_provinces_l_english.yml")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    os.makedirs(os.path.dirname(src), exist_ok=True)
+    text = open(src, encoding="utf-8-sig").read() if os.path.exists(src) else "l_english:\n"
     managed = set(id_of.values())
     kept = []
     for line in text.split("\n"):
         pm = re.match(r"\s*PROV(\d+):", line)
         if pm and (int(pm.group(1)) in managed or int(pm.group(1)) >= id_start):
             continue
+        s = line.strip()
+        # 自己的旧段注释一并清掉，否则每跑一次多一行
+        if s.startswith("# 明代府州（tools/rebuild_han.py 生成）") \
+                or s.startswith("# 新省份（tools/gen_province_map.py 生成）"):
+            continue
         kept.append(line)
     lines = [' PROV%d:0 "%s"' % (id_of[i], units[i - 1]["name"]) for i in range(1, len(units) + 1)]
     out = "\n".join(kept).rstrip("\n") + "\n # 明代府州（tools/rebuild_han.py 生成）\n" \
         + "\n".join(lines) + "\n"
-    # 走同一个出口：编码后的字节 + BOM
-    emit(path, b"\xef\xbb\xbf" + m.encode_text(out).encode("utf-8"), group="loc")
+    # 明文源：UTF-8 + BOM，可以直接手改
+    with open(src, "wb") as f:
+        f.write(b"\xef\xbb\xbf" + out.encode("utf-8"))
+    # 产物：同一份明文编码，走同一个出口
+    emit(dst, b"\xef\xbb\xbf" + m.encode_text(out).encode("utf-8"), group="loc")
 
 
 if __name__ == "__main__":

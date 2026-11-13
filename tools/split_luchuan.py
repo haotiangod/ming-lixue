@@ -13,7 +13,8 @@
     1. 按 data/luchuan_units.json 把源省（2166）自北向南切成若干块；
        干崖司 / 陇川司 / 孟卯（南块保留原 id —— history/countries/MMA 里 capital = 2166）
     2. owner_moves：660 西双版纳改属大明（车里宣慰司本在明册封体系内）；
-       4405 Katha 改属麓川、改名「孟养」（1438「思任发略取孟养地」），原主阿瓦留核心
+       4405 Katha 改属麓川、改名「杰沙」（1438「思任发略取孟养地」，杰沙在孟养宣慰司辖境内；
+       孟养治所是 582 莫宁，不改名，避免两个「孟养」），原主阿瓦留核心
     3. 补齐 definition / default.map / area / positions / climate / continent /
        terrain / history / localisation
 
@@ -291,15 +292,24 @@ def main():
                 shutil.move(os.path.join(PROV_DIR, f), os.path.join(R.TRASH, f))
                 print("  旧历史文件 %s → _local/trash_stale" % f)
 
-    # ---- localisation ----
+    # ---- localisation：先改明文源，再由它编码（2026-11-13 改，见 D-0033） ----
     m = eu4loc()
-    text = m.decode_text(m.read_text(LOC_PATH)) if os.path.exists(LOC_PATH) else "l_english:\n"
+    src = os.path.join(HERE, "_local", "zzzz_lixue_provinces_l_english.yml")
+    text = open(src, encoding="utf-8-sig").read() if os.path.exists(src) else "l_english:\n"
     drop = set(new_ids)
-    kept = [ln for ln in text.split("\n")
-            if not (re.match(r"\s*PROV(\d+):", ln) and int(re.match(r"\s*PROV(\d+):", ln).group(1)) in drop)]
+    kept = []
+    for ln in text.split("\n"):
+        pm = re.match(r"\s*PROV(\d+):", ln)
+        if pm and int(pm.group(1)) in drop:
+            continue
+        if ln.strip().startswith("# 麓川本土（tools/split_luchuan.py 生成）"):
+            continue
+        kept.append(ln)
     lines = [' PROV%d:0 "%s"' % (pid, zh) for pid, zh in new_ids.items()]
     out = "\n".join(kept).rstrip("\n") + "\n # 麓川本土（tools/split_luchuan.py 生成）\n" \
         + "\n".join(lines) + "\n"
+    with open(src, "wb") as f:
+        f.write(b"\xef\xbb\xbf" + out.encode("utf-8"))
     R.emit(LOC_PATH, b"\xef\xbb\xbf" + m.encode_text(out).encode("utf-8"), group="loc")
 
     # ---- 核对表 ----
