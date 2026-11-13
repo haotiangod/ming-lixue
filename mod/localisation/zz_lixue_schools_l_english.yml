@@ -262,27 +262,23 @@
 
  # ---------- ³Q®‹ÿmod ËNÍuÿêSû‹ÿ¹p³Q®‹9V lixue.64	ÿ----------
  lixue_mod_intro_title:0 "Mod ËNÍu"
- lixue_mod_intro_desc:0 ",g mod åNtfRÍ‘ZPfg„v—RYeNNLuÂ‰0¹pVwø‹ïz—h‚i0"
+ lixue_mod_intro_desc:0 ",g mod åNtfRÍ‘ZPfg„v—RYeNNLuÂ‰0¹pVïSw†SòSOncN©sÕl:g6R0"
 
- # --- lixue.64ÿmod ËNÍu‹NöNÿR0†SòSòS™e / 8nb:g6R0	ÿ---
- lixue.64.t:0 "tfRø‹ïz"
- lixue.64.d:0 ",g mod åNtfRÍ‘ZPfg„v—RYeNNLuÂ‰0ø‹ïzR2NYÿNðf†SòSòS™eÿŒNðf8nb:g6R0ébNÂ‰KN0"
+ # --- lixue.64ÿeQãSÿébNÛ 66 / 67	ÿ---
+ lixue.64.t:0 "Mod ËNÍu"
+ lixue.64.d:0 ",g mod åNtfRÍ‘ZPfg„v—RYeNNLuÂ‰0R2NY²‹ÿNðf†SòSòS™eÿŠ:g6RÎNUOwegÿŒNðf8nb:g6RÿŠÛVïz‚YUOÐLˆ0"
  lixue.64.a:0 "†SòSòS™e"
  lixue.64.b:0 "8nb:g6R"
- lixue_mod_intro_reason:0 "§G†SòSòS™e§!ÿ,g mod „v¨š¶gÖSêfgÑy>Nçe6R8lPN0”NÏu'YhQ0ÿ1415 bfN	ÿšR”NÏu(u.Oÿ%fËy(uáw‰RýV0%fËy.O0ÿáwlIN0S‹se7Y0ÿðf0-NýVw7YÄrRÄrKNÿ7YÄr>sYRºKN0	ÿ0fN(u!…ˆl0fNÆ–.O00×‹(u1g¹q0×‹Æ–.O00<y°‹(uH–”o0<y°‹Æ–ô‹00f(uz˜0f.O0v^1g¹q0,gIN0ÿÛVfN(u1g¹q0àzåSÆ–èl00Ñy>N0”NÏuÖSN0ÛVfNPŸhQ0ÿEe,g mod ÛVfNKNHev^eQfRt,g«Žÿ”NÏuébN:NNÏu0TeˆNWWíwg0z1g0<hirwzt0apa…QT0èluaAuwžRfRauÿdk0tfRõPS0„vòSžROncÿ‹s3–fÃVfR0T…QBlÃV0ÿck=fõPSgYrÑS„v0ÃVfR00
 
- # --- 8nb:g6RÿŠŽraE²‹`HNÐLˆ ---
- lixue_mod_intro_mech_core:0 "§GtfRõPS§!ÿt^N¨mÿÇŒvÏkg·c°šÿNŒvŒNASÅVÑS0ÃVfR0ÿÃVfR.O­dTrŒp¾–0t(WUO¹e0ÿÛV	N0"
- lixue_mod_intro_mech_huayi:0 "§GNS7Y§!ÿaÆ‹bV` 100~+100 R”NchÿT†Ú‹–KN¨mK„ÿ0R2NïzïSÑS0(uYØS7Y007YYRVN00"
- lixue_mod_intro_mech_fuse:0 "§GTAm§!ÿ7YYRVNïzébNVYeøv‡ÿt^P¡‹öeÿRVö–wbÿòTøv‡KNYeNQÆ‰:NVïz0"
- lixue_mod_intro_mech_xinxue:0 "§GÃVfRN<hir§!ÿÃVfRbïS0 R:VTY¢c0t0ïy<hirÿ<hiránR<hirfRËz0"
+ # --- lixue.66ÿ†SòSòS™e	ÿ---
+ lixue.66.t:0 "†SòSòS™e"
+ lixue.66.a:0 "åwS†N"
+ lixue.66.d:0 ",g mod „v¨š¶gÖSêfgÑy>Nçe6R08lPN0”NÏu'YhQ0ÿ1415 bfN	ÿšR”NÏu(u.Oÿ%fËy(uáw‰RýV0%fËy.O0ÿáwlIN0S‹se7Y0ÿðf0-NýVw7YÄrRÄrKNÿ7YÄr>sYRºKN0	ÿ0fN(u!…ˆl0fNÆ–.O00×‹(u1g¹q0×‹Æ–.O00<y°‹(uH–”o0<y°‹Æ–ô‹00f(uz˜0f.O0v^1g¹q0,gIN0ÿÛVfN(u1g¹q0àzåSÆ–èl00\nÑy>N0”NÏuÖSN0ÛVfNPŸhQ0ÿEeÛVfNKNHev^eQfRt,g«Žÿ”NÏuébN:NNÏu0TeˆNWWíwg0\nz1g0<hirwzt0apa…QT0èluaAuwžRfRauÿdk0tfRõPS0„vòSžROncÿ‹s3–fÃVfR0T…QBlÃV0ÿck=fõPSgYrÑS„v0ÃVfR00"
 
- # ---------- ³Q®‹ÿmod ËNÍuÿçe.•ÿòTVÿÝOYu2–V(u	ÿ----------
- lixue_mod_intro_core:0 "§G8hÃV§!ÿtfRõPSt^N¨mÿÇŒvÏkg·c°š0NŒvŒNASÅVÑS0ÃVfR0ÿw—RYe	ÿÿÃVfR.O­dTrŒp¾–0t(WUO¹e0ÿŒp¾–Ì‘ÛV	N0"
- lixue_mod_intro_sishu:0 "§GÛVfNNmQÏu§!ÿÛVfNÿ'YfR·-N¸^·º‹í‹·mRPR	ÿ:N,ggúW,gÏuxQÿvQHe¡‹eQtfRÿmQÏuébN:NNÏuÿqVÍTNS7YOPTNø‹y˜îOck0"
- lixue_mod_intro_huayi:0 "§GNS7YÉbag§!ÿaÆ‹bV`ÿ-100~+100	ÿR”Nch7YYRVN0î†7Y	g<y0NS7Y	g+R0NS7Y”^2–0NS7Y'Y2–0T†Ú‹êS1uaÆ‹bV`«ˆ¨Rïy=tÿ0R2NïzïSÑSLˆ¨R0"
- lixue_mod_intro_fuse:0 "§GTAm§!ÿ7YYRVNïzïSébVYeøv‡ÿiOYe0'YXN0^yS0Ûlup0pS¦^Ye0)Y¹eYe	ÿÿt^P¡‹öeÿRVö–wbÿòTøv‡KNYeNQÆ‰:NVïz0"
- lixue_mod_intro_xinxue:0 "§GÃVfRN<hir§!ÿõPSgRuÃVfRÿÃVfRbÿïS0 R:VTY¢c0t0åNïy<hirÿ<hiránR<hirfRËz0"
+ # --- lixue.67ÿ8nb:g6R	ÿ---
+ lixue.67.t:0 "8nb:g6R"
+ lixue.67.a:0 "åwS†N"
+ lixue.67.d:0 "§GtfRõPS§!ÿt^N¨mÿÇŒvÏkg·c°šÿánNŒvŒNASÅVÑS0ÃVfR00ÃVfR.O­dTrŒp¾–0t(WUO¹e0ÿŒp¾–-NÛV	N0\n\n§GNS7Y§!ÿaÆ‹bV` 100 ~ +100ÿR”Nchÿ7YYRVN / î†7Y	g<y / NS7Y	g+R / NS7Y”^2– / NS7Y'Y2–	ÿ0T†Ú‹–aÆ‹bV`¨mK„ÿ0R2NïzïSÑS0(uYØS7Y007YYRVN00\n\n§GTAm§!ÿ7YYRVNïzébNVYeøv‡ÿiOYe0'YXN0^yS0Ûlup0pS¦^Ye0)Y¹eYe	ÿÿt^P¡‹öeÿRVö–wbÿòTøv‡KNYeNQÆ‰:NVïz0\n\n§GÃVfRN<hir§!ÿÃVfRbTïS0 R:VTY¢c0t0ïy<hirÿ<hiránR<hirfRËz0"
 
  # ---------- ØSÏ‘>f:yTÿ©‹ set_variable IrHeœg„v tooltip >f:y-N‡ew^—ØSÏ‘T	ÿ----------
  # ˜R¹e wiki Variables agîvÿÙuØSÏ‘TM‘ localisation keyÿsSïS(W tooltip >f:y-N‡e0
