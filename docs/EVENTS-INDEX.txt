@@ -57,7 +57,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
    event lixue.5     本朝经学：六选一
    event lixue.6     重尊经学：六选一
    event lixue.3     夷夏归一：六个合流目标 + 暂缓
-   event lixue.4     用夏变夷：转 10 个接壤省
+   event lixue.4     用夏变夷：按意识形态档位转接壤省份
    event lixue.10    心学登场（会改一个省宗教 + 立宗教中心）
    event lixue.11    士林之争
    event lixue.12    理在何方：四选一（需先跑了 lixue.10 才有经学选项）
@@ -102,7 +102,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 
   A 档  常驻结算（无界面，钩子驱动）        lixue.1  lixue.2
   B 档  择经（开局一次 / 决议再开）         lixue.5  lixue.6
-  C 档  阈值行动（虔诚打到两端才弹）        lixue.3  lixue.4
+  C 档  阈值行动（玩家到两端后点决议）        lixue.3  lixue.4
   D 档  学派出现（心学→经学→实学）          lixue.10 lixue.20 lixue.21
   E 档  灾难线「理在何方」                   lixue.12 lixue.11 lixue.19
   F 档  随机积累（MTTH 读条）                lixue.30 lixue.31
@@ -116,8 +116,8 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   lixue.2    yearly.txt:602  hidden   on_monthly_pulse（每月）
   lixue.5    yearly.txt:296  弹窗     由 lixue.1 在未择经时调用
   lixue.6    yearly.txt:356  弹窗     决议 lixue_change_jing
-  lixue.3    yearly.txt:168  弹窗     lixue.1：虔诚 < -0.74 且冷却满 1825 天；或决议 lixue_fuse_now
-  lixue.4    yearly.txt:272  弹窗     lixue.1 / 决议 lixue_convert_now：虔诚 >= 0.74
+  lixue.3    yearly.txt:168  弹窗     决议 lixue_fuse_now（虔诚 < -75）
+  lixue.4    yearly.txt:272  弹窗     决议 lixue_convert_now（虔诚 >= 75）
   lixue.10   yearly.txt:417  弹窗     lixue.2（僵化 100 起每月 2%，120 必发）
   lixue.20   yearly.txt:498  弹窗     MTTH 120 月（心学已出现后）
   lixue.21   yearly.txt:545  弹窗     lixue.1：格物 >= 20 且未成实学
@@ -146,17 +146,14 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     条件    religion_group = lixue_group（理学一族都跑；2026-11-09 从 religion = confucianism 改过来，
             否则国家改宗心学/经学后年度层整个停摆）
     干什么  ① 未择经 → 调 lixue.5
-            ② 首次运行初始化四个变量（用 flag 判，不用 check_variable 判）
-               lixue_yongxia=0 / lixue_yishi=0 / lixue_gewu_count=0
+            ② 首次运行初始化变量（用 flag 判，不用 check_variable 判）
+               lixue_yishi=0 / lixue_qiancheng=0 / lixue_gewu_count=0
                lixue_rigidity=40（1394 孟节文 +0.5%×21 年 + 1415 性理大全 +1%×29 年）
             ③ 僵化：非首次每年 +1，上限 120
             ④ 意识形态：所尊春秋 → lixue_yishi +2/年；上下限 -100..100
             ⑤ 调 lixue_update_huayi（按 yishi 挂五档国家修正）
-            ⑥ 调 lixue_update_b_tier（yongxia 档位）
-            ⑦ yishi >= 25 → yongxia +1；yishi < -25 → yongxia -1；夹 0..100
-            ⑧ 虔诚 < -0.74 且无冷却 → lixue.3；虔诚 >= 0.74 且无冷却 → lixue.4
-            ⑨ 调 lixue_tick_fuse（合流倒计时 -1，归零触发 lixue.50–55）
-            ⑩ 格物 >= 20 且没成实学、没走完「理在何方」→ lixue.21
+            ⑥ 调 lixue_tick_fuse（合流倒计时 -1，归零触发 lixue.50–55）
+            ⑦ 格物 >= 20 且没成实学、没走完「理在何方」→ lixue.21
     验证    event lixue.1 连点两次，开决议「改革呼声」看僵化 41 → 42
 
 [2] lixue.2「岁计」               events/zz_lixue_yearly.txt:602
@@ -201,11 +198,11 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 【4】C 档 · 阈值行动（行动层，两个端点）
 --------------------------------------------------------------------------------
 [5] lixue.3「夷夏归一」           events/zz_lixue_yearly.txt:168
-    触发    lixue.1：虔诚 < -0.74，且（无 lixue_fuse_cd 或该 flag 已满 1825 天）
+    触发    决议 lixue_fuse_now（虔诚 < -75，无冷却）
     界面    七项：融小乘佛教 / 融大乘佛教 / 融神道教 / 融泛灵信仰 / 融印度教 /
             融天方教 / 暂缓
     选项门槛 每项都要求：没有 lixue_fusing、本国有该教省份、尚未 has_harmonized_with 该教
-    选中后  lixue_set_fuse_years（按 yishi 档位写入 3/10/20/27/33 年）
+    选中后  lixue_set_fuse_years（按 yishi 档位写入 3/10/20/40/200 年）
             置 lixue_fusing + lixue_fuse_<教名>
             add_piety +0.5（把拉条推回中间）
     然后    每年 lixue_tick_fuse 减 1，归零触发 lixue.50–55 真正 add_harmonized_religion
@@ -321,8 +318,8 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
                -60 ~ -20  蛮夷有礼   融合 10 年
                -20 ~  0   华夷有别   融合 20 年
                  0 ~  20  华夷有别   融合 20 年
-                20 ~  60  华夷应防   融合 27 年
-                60 ~ 100  华夷大防   融合 33 年
+                20 ~  60  华夷应防   融合 40 年
+                60 ~ 100  华夷大防   融合 200 年
     选项里再用 custom_tooltip 打印：当前所尊之经 + 已相融的各教
     注      这个事件只读，不改任何数值
 
@@ -378,7 +375,7 @@ lixue_sw.2  events/zz_lixue_southwest.txt:50  经营云南（渡河立碑完成�
     选项a   遣使四方：缅甸地区国家好感 +（opinion_favorable）
     选项b   利益无多：威望 -10 + 士人忠诚 +10
     选项c   蛮夷不配有土：缅甸国家好感 -、触发 lixue_sw.3、明获缅甸宣称、华夷上限 +5
-    验证    任务 lixue_duhelibei 完成后应自动弹；或 event lixue_sw.2 手动
+    验证    任务 lixue_duhelibei 完成后应触发；或 event lixue_sw.2 手动
 lixue_sw.3  events/zz_lixue_southwest.txt:98  缅甸诸土司共御大明（lixue_sw.2 选项c 触发）
     选项a   歃血为盟：缅甸地区国家两两 create_alliance（不耗外交关系）
     验证    经营云南选 c 后，缅甸国家应两两结盟
@@ -397,10 +394,10 @@ decisions/zz_lixue_schools_decisions.txt，全部 potential 限 religion_group =
   :59  lixue_gewu_expand「加强向外探索」
                                   需 lixue_xinxue_active 且无 lixue_gewuxue
                                   -50 行政点，格物 +5
-  :76  lixue_convert_now「用夏变夷」需虔诚 >= 0.74，5 年冷却（lixue_convert_cd 满 1825 天）
+  :76  lixue_convert_now「用夏变夷」需虔诚 >= 75（无冷却）
                                   → 花虔诚 -50，弹 lixue.4
-  :90  lixue_fuse_now「夷夏归一」  需虔诚 <= -0.75，5 年冷却（lixue_fuse_cd 满 1825 天）
-                                  → 花虔诚 +50，弹 lixue.3（与年度自动弹并存）
+  :90  lixue_fuse_now「夷夏归一」  需虔诚 < -75（无冷却）
+                                  → 花虔诚 +50，弹 lixue.3
   :112 lixue_mod_intro「Mod 介绍」  always 可点，弹 lixue.64 → 择一进 lixue.66（历史史料）/ lixue.67（游戏机制）
 
 
@@ -409,17 +406,15 @@ decisions/zz_lixue_schools_decisions.txt，全部 potential 限 religion_group =
 --------------------------------------------------------------------------------
 common/scripted_effects/zz_lixue_effects.txt
   :17  lixue_update_huayi    按 yishi 五档挂/摘国家修正（guoshi.txt 里的 lixue_huayi_*）
-  :52  lixue_update_b_tier   按 yongxia 档位刷新
   :83  lixue_convert_one     转一个「本国、非理学、与本国有接壤」的省为理学
   :94  lixue_convert_tier    按 yishi 档位调 0/2/4/6/10 次 lixue_convert_one
   :83  lixue_convert_one     转成「本国当前宗教」（理学/心学/经学按 root 判断，2026-11-09 从写死理学改过来）
-  :140 lixue_set_fuse_years  按 yishi 档位写 lixue_fuse_left = 3/10/20/27/33
+  :140 lixue_set_fuse_years  按 yishi 档位写 lixue_fuse_left = 3/10/20/40/200
   :162 lixue_tick_fuse       倒计时 -1，<= 0 触发对应 lixue.50–55
 
 common/event_modifiers/
   guoshi.txt:12/23/32/41/50  lixue_huayi_yixia / manyi / youbie / tier4（华夷应防）/ dafang
                              ← 五档，与 lixue_update_huayi 的五个分支一一对应
-  guoshi.txt:63–75           lixue_b1..b4，B 轴（lixue_yongxia）四档修正，互斥
   paths.txt:14/21/28         lixue_path_yiduan / lixue_path_lixue / lixue_shixue
   jing.txt:14–35             lixue_jing_*_mod（六经各自的修正）
 
@@ -430,9 +425,8 @@ common/event_modifiers/
 变量（数值，决议 tooltip 可读）
   lixue_rigidity    0..120  开局 40，每年 +1，100 起按月掷骰，120 必发心学
   lixue_yishi     -100..100 意识形态层；只决定档位、融合年数、转教个数
-  lixue_yongxia     0..100  B 轴；>=20/40/60/80 时挂 lixue_b1..b4（减压 unrest / 降稳定花费）
   lixue_gewu_count   0..N   格物；20 触发实学；10/20 是 lixue.12 的选项门槛
-  lixue_fuse_left    0..33  合流倒计时（年）
+  lixue_fuse_left    0..200 合流倒计时（年）
 
 国家 flag
   lixue_jing_chosen        已择经（挡 lixue.5 反复弹）
@@ -445,8 +439,6 @@ common/event_modifiers/
   lixue_li_resolved        已走完「理在何方」四选一（挡 lixue.21）
   lixue_fusing             正在合流（挡重复选目标）
   lixue_fuse_<教名>        合流目标（buddhism/mahayana/shinto/animism/hinduism/sunni）
-  lixue_fuse_cd            合流冷却起点（满 1825 天可再触发 lixue.3）
-  lixue_convert_cd         转教冷却起点（满 1825 天可再触发 lixue.4）
   lixue_disaster_active    灾难进行中（can_end 的 9125 天兜底读它）
   had_lixue_li             灾难发生过（potential 里挡重犯）
   lixue_path_xinxue / jingxue / yiduan / lixue   lixue.12 走了哪条路
@@ -463,9 +455,9 @@ common/event_modifiers/
         └ lixue.5 择经（只一次）
 
   每年 on_yearly_pulse_2
-    └ lixue.1  僵化 +1，yishi 漂移，刷新档位，合流倒计时 -1
-        ├ 虔诚 <= -0.74 → lixue.3（选目标）→ 每年 -1 → lixue.50–55（合流成功）
-        ├ 虔诚 >= 0.74 → lixue.4（转 0/2/4/6/10 省）
+    └ lixue.1  僵化 +1，刷新档位，合流倒计时 -1
+        ├ 决议 lixue_fuse_now（虔诚 < -75）→ lixue.3（选目标）→ 每年 -1 → lixue.50–55（合流成功）
+        ├ 决议 lixue_convert_now（虔诚 >= 75）→ lixue.4（转 0/2/4/6/10 省）
         └ 格物 >= 20 → lixue.21（实学）
 
   每月 on_monthly_pulse

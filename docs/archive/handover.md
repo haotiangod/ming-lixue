@@ -65,7 +65,6 @@ experiments/                       ← 失败尝试的存档，见其 README
 
 - 所有 id 前缀 `lixue_`，文件名前缀 `zz_`（尽量晚加载，避免被别的 mod 覆盖）。
 - A 轴用 **country flag**（`lixue_a_m2`…`lixue_a_p2`）+ 对应修正，不用数值变量——flag 在 `debug_mode` 下能直接看。
-- B 轴用**变量** `lixue_yongxia`（0–100），因为它要连续漂移。
 - 改档一律走 `lixue_set_guoshi_*` / `lixue_set_xueshuo_*`，不要直接 `add_country_modifier`，否则会同时挂两个档。
 
 ## 已经踩过的坑

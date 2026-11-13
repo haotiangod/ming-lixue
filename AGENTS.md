@@ -266,9 +266,9 @@ experiments/                # 试过但没采用的路，先看 log.md
 | 类别 | 规则 | 例子 |
 |---|---|---|
 | 文件 | `zz_lixue_<主题>.txt` | `zz_lixue_guoshi.txt` |
-| 变量 | `lixue_<名>` | `lixue_yongxia` |
+| 变量 | `lixue_<名>` | `lixue_qiancheng` |
 | 国家 flag | `lixue_<域>_<档>` | `lixue_guoshi_m1` |
-| 永久修正 | `lixue_<层>_<档>` | `lixue_guoshi_p2`、`lixue_b3` |
+| 永久修正 | `lixue_<层>_<档>` | `lixue_huayi_dafang`、`lixue_qiancheng_zheng` |
 | 本地化键 | 与修正/决议同名 + `_title` / `_desc` | `lixue_move_hard_title` |
 | 事件 | `lixue.<序号>` | `lixue.1` |
 | 脚本效果 | `lixue_<动作>` | `lixue_set_fuse_years` |
