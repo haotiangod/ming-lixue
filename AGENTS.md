@@ -498,6 +498,27 @@ lint 查不了文风。两条：① 提交前念一遍，这句话明代人说�
 - 不写「不给奖励」「无额外修正」「（原版速度）」这类说明设计意图的句子。
 - 设计意图写进代码注释或 `docs/`，不进 localisation。
 
+### 10.1 术语：「属国」默认含朝贡
+
+`[用户 2026-11-13]` 原话：「允许属国就是包含朝贡国，不含朝贡会特别著名」
+（「著名」按上下文应作「注明」）。
+
+- 文案、注释、文档里写「属国」，**一律默认包含朝贡国**（`tributary_state`）。
+  不再逐处写「属国（含朝贡国）」这种补丁式说明。
+- 只有某处判定**确实不含**朝贡时，才显式写「不含朝贡」，并说明为什么不含。
+- 写判定时按这条对应关系（引擎事实，已有代码注释佐证）：
+
+| 写法 | 含朝贡？ |
+|---|---|
+| `is_subject_of = ROOT` | **含**（朝贡国为真） |
+| `is_subject_of_type = tributary_state` | 只朝贡 |
+| `country_or_non_sovereign_subject_holds` | **不含**（朝贡是 sovereign subject） |
+
+  所以「属国持有」要写成 `owned_by = ROOT` 或 `owner = { is_subject_of = ROOT }`，
+  不能用 `country_or_non_sovereign_subject_holds` 顶替。
+  旁证：原版 `is_free_or_tributary_trigger` 必须专门 OR 出 `is_subject_of_type = tributary_state`，
+  说明朝贡不在「非主权属国」之列。
+
 ---
 
 ## 11 文档制度

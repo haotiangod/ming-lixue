@@ -111,7 +111,12 @@ country_decisions = {
 		potential = { religion_group = lixue_group }
 		allow = { always = yes }
 		effect = {
-			country_event = { id = lixue.64 }
+			# 用户 2026-11-13：机制说明不要在决议 tooltip 里悬浮展开，点下去再弹事件看。
+			# 包进 hidden_effect 后，决议 tooltip 只显示 desc，lixue.64 照样弹出。
+			# 照原版 decisions/AustriaHungaryDecisions.txt:18-21 的写法。
+			hidden_effect = {
+				country_event = { id = lixue.64 }
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}
