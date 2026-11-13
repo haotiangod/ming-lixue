@@ -1,6 +1,6 @@
 namespace = lixue
 
-# 每年一次的静默结算：华夷意识形态（按虔诚值）刷新 + 行为值（B 轴）漂移
+# 每年一次的静默结算：意识形态档位刷新 + 僵化 / 融合倒计时 / 格物计数
 # 由 common/on_actions/zz_lixue_on_actions.txt 的 on_yearly_pulse_2 触发
 
 country_event = {
@@ -80,22 +80,6 @@ country_event = {
 		lixue_update_huayi = yes
 
 
-		# --- 虔诚到达两端阈值时的行动（用户 20:54：-75 融合、+75 宗教转换）---
-		if = {
-			limit = {
-				NOT = { check_variable = { which = lixue_qiancheng value = -75 } }
-				# had_country_flag = 已满 N 天；冷却期满才允许再来一次。
-				OR = {
-					NOT = { has_country_flag = lixue_fuse_cd }
-					had_country_flag = { flag = lixue_fuse_cd days = 1825 }
-				}
-			}
-			country_event = { id = lixue.3 days = 0 }
-		}
-		# [mod 2026-11-11 00:51] 原来这里有一条「虔诚 >= +75 就自动弹 lixue.4」。
-		# 用户改成「被动积累 -> 玩家查看 -> 自己点决议花 25 虔诚」，
-		# 自动弹等于替玩家把虔诚花掉，已删。入口只剩决议 lixue_convert_now。
-
 		# 格物之议不在这里掷骰：它是独立的 MTTH 事件（见 lixue.30），开局不乱弹（用户 03:14）。
 
 		# --- 融合倒计时：每年推进一次，归零触发「合流既成」 ---
@@ -118,23 +102,13 @@ country_event = {
 }
 
 # ---------------------------------------------------------------------------
-# 虔诚低端（<= -75）：夷夏归一 —— 择一教相融
-# [AI 2026-11-07] 用户 20:54：这个按钮的效果要改成融合宗教。
-# 原版这里对应什么效果：未核实（早前写「得人力 + 虔诚 +50」，2026-11-08 搜过
-# events/ 下所有 add_piety，没有找到同时给人力与虔诚的那段，已删）。
-# 现在保留的是 PIETY_COST = 0.50（defines.lua:2557），即选项扣 50 虔诚。
-# 融合效果名用原版在用的 add_harmonized_religion（events/ChineseEmpire.txt:108 有实例），
-# 直接置为已融合，即「瞬间相融」。harmonize_religion 不是有效效果名（error.log 有报）。
+# 虔诚低端：择一教相融，年数按意识形态档位排定。
 # ---------------------------------------------------------------------------
 country_event = {
 	id = lixue.3
 	title = lixue.3.t
 	desc = lixue.3.d
 	is_triggered_only = yes
-
-	immediate = {
-		set_country_flag = lixue_fuse_cd
-	}
 
 	option = {
 		name = lixue.3.a
@@ -143,12 +117,9 @@ country_event = {
 			any_owned_province = { religion = buddhism }
 			NOT = { has_harmonized_with = buddhism }
 		}
-		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
-		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_buddhism
-		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.b
@@ -157,12 +128,9 @@ country_event = {
 			any_owned_province = { religion = mahayana }
 			NOT = { has_harmonized_with = mahayana }
 		}
-		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
-		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_mahayana
-		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.c
@@ -171,12 +139,9 @@ country_event = {
 			any_owned_province = { religion = shinto }
 			NOT = { has_harmonized_with = shinto }
 		}
-		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
-		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_shinto
-		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.dd
@@ -185,12 +150,9 @@ country_event = {
 			any_owned_province = { religion = animism }
 			NOT = { has_harmonized_with = animism }
 		}
-		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
-		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_animism
-		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.e
@@ -199,12 +161,9 @@ country_event = {
 			any_owned_province = { religion = hinduism }
 			NOT = { has_harmonized_with = hinduism }
 		}
-		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
-		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_hinduism
-		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.f
@@ -213,22 +172,18 @@ country_event = {
 			any_owned_province = { religion = sunni }
 			NOT = { has_harmonized_with = sunni }
 		}
-		# 用户 03:29：先选目标，之后每年倒计时，归零才真正合流。
-		# 进度由 lixue.1 调 lixue_tick_fuse 推进，不再挂 days 延迟事件。
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_sunni
-		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 	option = {
 		name = lixue.3.g
+		change_variable = { which = lixue_qiancheng value = -50 }
 	}
 }
 
 # ---------------------------------------------------------------------------
-# 虔诚高端（>= +75）：用夏变夷 —— 转接壤省份的宗教
-# [AI 2026-11-07] 原版这里是「花 50 虔诚，-2 腐败」；腐败已在 defines 里清零，
-# 保留 -50 虔诚，换成转教。数量先写 10 个接壤省（占位），300 发展度的精确算法以后再调。
+# 虔诚高端：按意识形态档位转接壤省份的宗教。
 # ---------------------------------------------------------------------------
 country_event = {
 	id = lixue.4
@@ -236,17 +191,13 @@ country_event = {
 	desc = lixue.4.d
 	is_triggered_only = yes
 
-	immediate = {
-		set_country_flag = lixue_convert_cd
-	}
-
 	option = {
 		name = lixue.4.a
-		# 25 点成本在决议 lixue_convert_now 里扣，这里不再扣（否则一共 75，与用户口径不符）。
 		lixue_convert_tier = yes
 	}
 	option = {
 		name = lixue.4.b
+		change_variable = { which = lixue_qiancheng value = 50 }
 	}
 }
 
@@ -716,8 +667,8 @@ country_event = {
 	}
 }
 # ===========================================================================
-# 合流完成（延迟事件，由 lixue.3 按意识形态算出的年数排入队列）
-# 归一 2 年 / 有礼 5 年 / 有别 10 年 / 大防 20 年 [AI 数值]
+# 合流完成（由 lixue_tick_fuse 倒计时归零触发）
+# 归一 3 年 / 有礼 10 年 / 有别 20 年 / 应防 40 年 / 大防 200 年 [用户 2026-11-13]
 # ===========================================================================
 
 country_event = {

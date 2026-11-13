@@ -62,6 +62,8 @@ country_event = {
 			limit = { has_personal_deity = lixue_jing_bupian }
 			lixue_drift_qiancheng = yes
 		}
+
+		lixue_update_qiancheng = yes
 	}
 
 	option = { }

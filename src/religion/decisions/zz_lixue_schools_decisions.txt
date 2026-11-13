@@ -53,27 +53,15 @@ country_decisions = {
 	}
 
 	# ===== 4. 用夏变夷（手动转教）=====
-	# 用户 02:45：转教要有能点的入口，不能只靠年度事件。
-	# 2026-11-13 用户：改成常态决议——一直可见，条件不满足时灰着（allow 里判）。
-	# 虔诚 >= +75（华夷大防）才点得动；点了弹 lixue.4，按档位转接壤省份。
 	lixue_convert_now = {
 		potential = {
 			religion_group = lixue_group
 		}
 		allow = {
-			# 用户 2026-11-11 00:51：「虔诚至少 +75」才点得动这张卡。
-			# 虔诚为自定义变量 lixue_qiancheng（-100..100，只由意识形态被动积累）。
+			# 虔诚门槛写在 allow，卡始终可见；当前值与阈值见 desc。
 			check_variable = { which = lixue_qiancheng value = 75 }
-			OR = {
-				NOT = { has_country_flag = lixue_convert_cd }
-				had_country_flag = { flag = lixue_convert_cd days = 1825 }
-			}
 		}
 		effect = {
-			# [用户 2026-11-11 01:51] 更正：「-75 虔诚用决议是 +50 虔诚，+75 虔诚用决议是 -50 虔诚」。
-			# 即两端各有一张卡：低端（夷夏归一，融合）花 +50 把虔诚拉回中间，
-			# 高端（华夷大防，转教）花 -50。上一版写 -25，按这次口径改成 -50。
-			# 注意：lixue.4 里不再扣虔诚，避免和这里重复（2026-11-13 修的 +100 bug 同源）。
 			change_variable = { which = lixue_qiancheng value = -50 }
 			country_event = { id = lixue.4 days = 0 }
 		}
@@ -81,25 +69,15 @@ country_decisions = {
 	}
 
 	# ===== 5. 夷夏归一（手动融合）=====
-	# 2026-11-13 用户：同样改成常态决议——一直可见，条件不满足时灰着。
-	# 虔诚 < -75（-76 起，`NOT = { check_variable -75 }` 是严格小于）才点得动；点了弹 lixue.3。
-	# 与年度自动弹（zz_lixue_yearly.txt 里虔诚 <= -75 自动弹 lixue.3）并存。
 	lixue_fuse_now = {
 		potential = {
 			religion_group = lixue_group
 		}
 		allow = {
-			# 虔诚 <= -75（夷夏归一端）
-			NOT = { check_variable = { which = lixue_qiancheng value = -75 } }
-			OR = {
-				NOT = { has_country_flag = lixue_fuse_cd }
-				had_country_flag = { flag = lixue_fuse_cd days = 1825 }
-			}
+			NOT = { check_variable = { which = lixue_qiancheng value = -74 } }
 		}
 		effect = {
-			# 2026-11-13 修 bug：这里原来还有一条 change_variable +50，
-			# 而 lixue.3 的每个选项里也有 +50，点一次决议实际加了 100 虔诚（用户实测）。
-			# +50 只保留在事件选项里（年度自动弹那条路径也要吃这 +50），这里删掉。
+			change_variable = { which = lixue_qiancheng value = 50 }
 			country_event = { id = lixue.3 days = 0 }
 		}
 		ai_will_do = { factor = 0 }

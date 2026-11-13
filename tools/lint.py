@@ -11,7 +11,7 @@
    docs/EVENTS-INDEX.txt 末尾有一组 `#@` 声明，代码必须与它一致，否则报错：
      #@ EVENTS:    事件 id 全集          ← 与 mod/events/ 实际 id 比对
      #@ DECISIONS: 决议 id 全集          ← 与 mod/decisions/ 实际 id 比对
-     #@ RELIGIONS: 宗教:图标 的列表      ← 必须在 lixue_group 内，且有 uses_harmony + uses_piety
+     #@ RELIGIONS: 宗教:图标 的列表      ← 必须在 lixue_group 内，且有 uses_harmony（uses_piety 不挂）
      #@ CENTERS:   该有宗教中心的宗教    ← 必须有 <宗教>_center_of_reformation 块，
                                           且事件里真的 add_reform_center 过
    目的：让「文档过时」变成会红的检查，而不是靠自觉。

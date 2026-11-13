@@ -121,11 +121,29 @@ lixue_convert_tier = {
 	}
 }
 
+# [用户 2026-11-13] 虔诚 >= +75 挂「向夏」、<= -75 挂「怀远」，数值取原版 piety 两端的一半。
+# 门槛与两张常态决议一致：buff 在攒到门槛时给，玩家点决议花掉 50 点后自动消失，
+# 所以只走决议。check_variable 是 >= 语义；变量全是整数增量，
+# 故「NOT >= -74」等价于 <= -75。照 lixue_update_huayi 先全摘再挂一档。
+lixue_update_qiancheng = {
+	remove_country_modifier = lixue_qiancheng_zheng
+	remove_country_modifier = lixue_qiancheng_fu
+	if = {
+		limit = { check_variable = { which = lixue_qiancheng value = 75 } }
+		add_country_modifier = { name = lixue_qiancheng_zheng duration = -1 }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { which = lixue_qiancheng value = -74 } } }
+		add_country_modifier = { name = lixue_qiancheng_fu duration = -1 }
+	}
+}
+
 # ===========================================================================
 # 融合倒计时（用户 03:29）
 #   点击合流选项 -> 置目标 flag + 写入所需年数 -> lixue.1 每年 -1 -> 归零触发成功事件
 #   不用 days 延迟事件：那样玩家看不到进度，也无法在中间打断。
-#   年数按意识形态五档（一档 3 / 二档 10 / 三档 20 / 四档 27 / 五档 33）[AI 数值]
+#   年数按意识形态五档（一档 3 / 二档 10 / 三档 20 / 四档 40 / 五档 200）[用户 2026-11-13]
+#   与 guoshi.txt 的 harmonization_speed 反解值一致（X = 20/T - 1），两边必须同改。
 # ===========================================================================
 lixue_set_fuse_years = {
 	if = {
@@ -142,10 +160,10 @@ lixue_set_fuse_years = {
 	}
 	else_if = {
 		limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
-		set_variable = { which = lixue_fuse_left value = 27 }
+		set_variable = { which = lixue_fuse_left value = 40 }
 	}
 	else = {
-		set_variable = { which = lixue_fuse_left value = 33 }
+		set_variable = { which = lixue_fuse_left value = 200 }
 	}
 }
 

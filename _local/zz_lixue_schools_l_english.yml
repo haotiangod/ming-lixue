@@ -164,24 +164,22 @@
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "华夷偏向"
- lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合 3 年、禁传教、传教 −1、融合速度 +50%、异教容忍 +6、外交声望 +2、虔诚 −3/月。"
- lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合 10 年、转教 2 省、异教容忍 +3、顾问费 −10%、融合速度 +25%、虔诚 −2/月。"
- lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合 20 年、转教 4 省、外交声望 +1、顾问费 −5%、虔诚 −1/月。"
- lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合 20 年、转教 4 省、外交声望 +1、顾问费 −5%、虔诚 +1/月。"
- lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合 33 年、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、融合速度 −50%、虔诚 +3/月。"
+ lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合需要 3 年、融合速度 +566.67%、禁传教、传教 −1、异教容忍 +6、外交声望 +2、虔诚 −3/月。"
+ lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合需要 10 年、融合速度 +100%、转教 2 省、异教容忍 +3、顾问费 −10%、虔诚 −2/月。"
+ lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、虔诚 −1/月。"
+ lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、虔诚 +1/月。"
+ lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合需要 200 年、融合速度 −90%、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、虔诚 +3/月。"
  lixue.41.a:0 "知道了"
  lixue_convert_now_title:0 "用夏变夷"
- lixue_convert_now_desc:0 "命边地改奉本朝之教。虔诚须在 +75 以上，行之耗虔诚五十，转十个接壤省份。"
+ lixue_convert_now_desc:0 "命边地改奉本朝之教。§Y虔诚至少 +75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之耗虔诚五十，按意识形态档位转接壤省份。未达门槛时本卡仍显示，只不可点。"
 
  # ---------- ideology layer ----------
  lixue.50.t:0 "合流既成"
  lixue.50.d:0 "本朝与之相处既久，其教渐合于理学，不复为异。"
  lixue.50.a:0 "甚善"
- lixue_state_yishi:0 "本朝意识形态：[Root.lixue_yishi.GetValue]（负向是夷夏归一，正向是华夷大防）"
- lixue_state_qiancheng:0 "虔诚：[Root.lixue_qiancheng.GetValue]（−100 ~ +100，只由意识形态每月涨落；到 +75 可用「用夏变夷」）"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合 27 年、转教 6 省、异端容忍 −2、异教容忍 −1、融合速度 −25%、外交声望 −1、虔诚 +2/月。"
+ lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合需要 40 年、融合速度 −50%、转教 6 省、异端容忍 −2、异教容忍 −1、外交声望 −1、虔诚 +2/月。"
  lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
 
  # ---------- fuse countdown ----------
@@ -269,7 +267,7 @@
 
  # ---------- 决议：夷夏归一（手动融合）----------
  lixue_fuse_now_title:0 "夷夏归一"
- lixue_fuse_now_desc:0 "以德怀远，择一异教相融之。虔诚须在 -75 以下（夷夏归一端），行之得虔诚五十，之后逐年倒计时，归零方成。"
+ lixue_fuse_now_desc:0 "以德怀远，择一异教相融之。§Y虔诚须不高于 -75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之得虔诚五十，之后逐年倒计时，归零方成。未达门槛时本卡仍显示，只不可点。"
 
  # ---------- 决议：mod 介绍（只读，点决议弹 lixue.64）----------
  lixue_mod_intro_title:0 "Mod 介绍"
@@ -299,6 +297,8 @@ lixue_yishi_max:0 "意识形态上限"
 lixue_yishi_min:0 "意识形态下限"
 lixue_rigidity:0 "理学僵化"
  lixue_fuse_left:0 "合流剩余年数"
+ lixue_qiancheng_zheng:0 "理学：向夏（虔诚 ≥ +75）"
+ lixue_qiancheng_fu:0 "理学：怀远（虔诚 ≤ −75）"
  lixue_gewu_count:0 "格物"
 
  # ---------- lixue.65（合流详情，点进去看）----------

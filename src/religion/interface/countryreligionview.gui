@@ -774,7 +774,6 @@ guiTypes = {
 		#   融合本身仍在跑（zz_lixue_yearly.txt 的 lixue.3 选教 → 倒计时 → lixue.50~55
 		#   add_harmonized_religion），uses_harmony = yes 不能删，否则融合失效。
 		# 虔诚（piety）：已改用自定义变量 lixue_qiancheng，引擎 piety 面板拉条早已废弃，
-		#   这里不再放任何 current_piety_* / low_piety / high_piety 拉条。
 		# 保留的 widget（引擎按名字绑定，删了功能就没了）：
 		#   harmonizing_with_button / harmonizing_with_icon / harmonization_progress(_frame)
 		#   / harmonized_listbox / select_harmonize_religion_window。
