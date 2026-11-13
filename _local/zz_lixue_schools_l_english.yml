@@ -305,7 +305,14 @@ lixue_rigidity:0 "理学僵化"
 
  # ---------- lixue.65（合流详情，点进去看）----------
  lixue.65.t:0 "合流诸端"
- lixue.65.d:0 "本朝合流之数，列于下。"
+ # event text is assembled from conditional desc blocks (one line per fused religion)
+ lixue.65.d.none:0 "本朝尚未与外教合流。"
+ lixue.65.d.buddhism:0 "已合流：小乘佛教。"
+ lixue.65.d.mahayana:0 "已合流：大乘佛教。"
+ lixue.65.d.shinto:0 "已合流：神道教。"
+ lixue.65.d.animism:0 "已合流：泛灵信仰。"
+ lixue.65.d.hinduism:0 "已合流：印度教。"
+ lixue.65.d.sunni:0 "已合流：天方教。"
  lixue.65.a:0 "知道了"
 
  # ---------- 西南任务链（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）----------

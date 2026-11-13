@@ -688,12 +688,6 @@ country_event = {
 		if = { limit = { has_personal_deity = lixue_jing_chunqiu } custom_tooltip = lixue_current_school_chunqiu }
 
 		# 已合流之教
-		if = { limit = { has_country_flag = lixue_harmonized_buddhism } custom_tooltip = lixue_fused_buddhism }
-		if = { limit = { has_country_flag = lixue_harmonized_mahayana } custom_tooltip = lixue_fused_mahayana }
-		if = { limit = { has_country_flag = lixue_harmonized_shinto } custom_tooltip = lixue_fused_shinto }
-		if = { limit = { has_country_flag = lixue_harmonized_animism } custom_tooltip = lixue_fused_animism }
-		if = { limit = { has_country_flag = lixue_harmonized_hinduism } custom_tooltip = lixue_fused_hinduism }
-		if = { limit = { has_country_flag = lixue_harmonized_sunni } custom_tooltip = lixue_fused_sunni }
 	}
 }
 # ===========================================================================
@@ -919,8 +913,47 @@ country_event = {
 country_event = {
 	id = lixue.65
 	title = lixue.65.t
-	desc = lixue.65.d
 	is_triggered_only = yes
+
+	# [用户 2026-11-14 01:48]「合流宗教应该写进文本里」：
+	# 原来只写一句「本朝合流之数，列于下」，真正合了谁靠 option 上的
+	# custom_tooltip 硬凑，看着像按钮、也不在正文里。
+	# 改成多段条件 desc：每合流一教就多一行正文，引擎按顺序拼接。
+	desc = {
+		trigger = {
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+		}
+		text = lixue.65.d.none
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_buddhism }
+		text = lixue.65.d.buddhism
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_mahayana }
+		text = lixue.65.d.mahayana
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_shinto }
+		text = lixue.65.d.shinto
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_animism }
+		text = lixue.65.d.animism
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_hinduism }
+		text = lixue.65.d.hinduism
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_sunni }
+		text = lixue.65.d.sunni
+	}
 
 	option = {
 		name = lixue.65.a
@@ -931,12 +964,5 @@ country_event = {
 		if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
 		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
 		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
-		# 已合流
-		if = { limit = { has_country_flag = lixue_harmonized_buddhism } custom_tooltip = lixue_fused_buddhism }
-		if = { limit = { has_country_flag = lixue_harmonized_mahayana } custom_tooltip = lixue_fused_mahayana }
-		if = { limit = { has_country_flag = lixue_harmonized_shinto } custom_tooltip = lixue_fused_shinto }
-		if = { limit = { has_country_flag = lixue_harmonized_animism } custom_tooltip = lixue_fused_animism }
-		if = { limit = { has_country_flag = lixue_harmonized_hinduism } custom_tooltip = lixue_fused_hinduism }
-		if = { limit = { has_country_flag = lixue_harmonized_sunni } custom_tooltip = lixue_fused_sunni }
 	}
 }

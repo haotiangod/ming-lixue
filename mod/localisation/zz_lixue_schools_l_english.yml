@@ -305,7 +305,14 @@ lixue_rigidity:0 "tfRõPS"
 
  # ---------- lixue.65ÿTAmæ‹Å`ÿ¹pÛ»Sw	ÿ----------
  lixue.65.t:0 "TAmø‹ïz"
- lixue.65.d:0 ",ggTAmKNpeÿRŽNN0"
+ # event text is assembled from conditional desc blocks (one line per fused religion)
+ lixue.65.d.none:0 ",ggS*gNYYeTAm0"
+ lixue.65.d.buddhism:0 "òTTAmÿSXNiOYe0"
+ lixue.65.d.mahayana:0 "òTTAmÿ'YXNiOYe0"
+ lixue.65.d.shinto:0 "òTTAmÿ^ySYe0"
+ lixue.65.d.animism:0 "òTTAmÿÛlupáOðN0"
+ lixue.65.d.hinduism:0 "òTTAmÿpS¦^Ye0"
+ lixue.65.d.sunni:0 "òTTAmÿ)Y¹eYe0"
  lixue.65.a:0 "åwS†N"
 
  # ---------- ‰WSûN¡Rþ”ÿÛV¨‹“žÝT / !n³lËz‘x / ‰Ršb8u / 	N±RmQpa	ÿ----------
