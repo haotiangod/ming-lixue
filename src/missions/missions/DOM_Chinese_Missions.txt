@@ -7503,12 +7503,12 @@ DOM_Qing_Missions_5_b = {
 #
 # 结构照 Desktop/mission 的 project.eu4tree.json：
 #   四讨麓川  col=2 row=1 requires []
-#   渡河立碑  col=1 row=2 requires [四讨麓川]
+#   石烂江枯  col=1 row=2 requires [四讨麓川]      （草稿里叫「渡河立碑」，2026-11-13 改名）
 #   安抚缅甸  col=2 row=2 requires [四讨麓川]
-#   三宣六慰  col=2 row=3 requires [渡河立碑, 安抚缅甸]
+#   三宣六慰  col=2 row=3 requires [石烂江枯, 安抚缅甸]
 #
 # 「列」= series 的 slot，series 内 position 才是行（引擎依据见 ENGINE-FACTS
-# 「任务树结构」）。所以按 json 的 col 拆两个 series：col1 → slot 1（渡河立碑），
+# 「任务树结构」）。所以按 json 的 col 拆两个 series：col1 → slot 1（石烂江枯），
 # col2 → slot 2（四讨 / 安抚 / 三宣）。slot 2 原是军事通用任务位，已对 MNG 关闭。
 # =====================================================================
 
@@ -7522,7 +7522,7 @@ lixue_sw_col1 = {
 	}
 	has_country_shield = yes
 
-	# 渡河立碑（json row = 2）
+	# 石烂江枯（草稿名「渡河立碑」；json row = 2）
 	lixue_duhelibei = {
 		icon = mission_assemble_an_army
 		position = 2
