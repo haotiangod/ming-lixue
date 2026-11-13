@@ -28,6 +28,12 @@ country_event = {
 
 	fire_only_once = yes
 
+	# 「寇边已发」这个 flag 是任务「征伐瓦剌」判词 A2 的第 1、2 条要读的：
+	# A2 走的是「不救北边、先了南事」那条路，任务侧必须知道本事件确实来过。
+	immediate = {
+		set_country_flag = lixue_oir_koubian_fired
+	}
+
 	trigger = {
 		tag = MNG
 		is_year = 1449
@@ -64,6 +70,192 @@ country_event = {
 			name = lixue_oir_manpower_recovery
 			duration = 1095
 		}
+		# 选了「南事方殷」才置此 flag：任务「征伐瓦剌」的 A2 路径专指这条路
+		# （先打南边、回身备北），A1（已开战）与 A3（瓦剌已亡）不需要它。
+		set_country_flag = lixue_oir_south_first
 		ai_chance = { factor = 40 }
+	}
+}
+
+# ===========================================================================
+# 兵甲已足（用户 2026-11-14 指定由任务「征伐瓦剌」的 A2 路径触发）
+#
+# 为什么是 A2 才有：A1 是「已经打起来了」，A3 是「瓦剌都没了」，
+# 只有 A2 是「南事已了、回头备北」——这时候才谈得上「准备好了」。
+#
+# 效果口径（用户 2026-11-14 原话）：
+#   「陆军士气+5%持续到统治者结束，获得1点行政能力（大于6转换），
+#     如果特质不满上，添加特质鼓舞」
+#   - 「持续到统治者结束」用 add_ruler_modifier：修正挂在君主身上，君主一死自动消失，
+#     不需要另写清除逻辑（原版 flavorOIR.txt:68-71 同法，oir_captured_mng_emperor）。
+#   - 「大于 6 转换」照原版 99_Hansa_Missions.txt:339-345 的现成范式：
+#     未满 6 就 +1，已满 6 折成行政点数（用户 2026-11-14 定：折 100 点）。
+#   - 特质用原版 inspiring_leader_personality（汉化名「鼓舞人心」），直接加：
+#     用户 2026-11-14 定「不用管满了自动不上」——即不预判特质槽，交引擎处理。
+#     本事件 fire_only_once，同一君主只会得到一次，不存在重复添加。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.2
+	title = lixue_oir.2.t
+	desc = lixue_oir.2.d
+	picture = CHINESE_GENERAL_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.2.a
+
+		add_ruler_modifier = {
+			name = lixue_oir_bingjia_yizu
+			duration = -1
+		}
+
+		if = {
+			limit = { NOT = { adm = 6 } }
+			change_adm = 1
+		}
+		else = {
+			add_adm_power = 100
+		}
+
+		add_ruler_personality = inspiring_leader_personality
+
+		# 兵备既足，即日出师。A2 这条路本来就是「先南后北」——走到这一步才轮到动手，
+		# 所以宣战落在事件里，不在任务 effect 里。
+		# 用脚本指派 CB（D-0034）：cb_imperial 自身前置写着 dip_tech = 23
+		# （common/cb_types/00_cb_types.txt:503-516），1449 年的明远达不到，
+		# 但 declare_war_with_cb 是效果不是 CB 检查，工坊实证不依赖前置。
+		# 套 if 是因为 A1 路径可能已经开战，重复宣战会出错。
+		if = {
+			limit = {
+				OIR = { exists = yes }
+				NOT = { war_with = OIR }
+			}
+			declare_war_with_cb = {
+				casus_belli = cb_imperial
+				who = OIR
+			}
+		}
+	}
+}
+
+# ===========================================================================
+# 土木之变（用户 2026-11-14 指定）
+#
+# 定位：这是「被俘方」的事件，挂在大明身上。原版 flavor_oir.2 俘虏皇帝后
+#   只在明侧做了通知（flavor_oir.3：天命 −20、稳定 −1、流亡、摄政），
+#   没有写「京营被打散」这件事，本条补的就是组织崩溃。
+#   原版瓦剌方那条（flavor_oir.2）的描述与效果**一个字不动**，我们只读它设的 flag。
+#
+# 为什么玩家几乎不会触发：原版土木的成立条件（`flavorOIR.txt:15-22`）要求
+#   明君主 MIL<2、非摄政、男君，且君主亲领的部队战败（`00_on_actions.txt:827-848`）。
+#   大明玩家极少把皇帝送上前线，所以平时看不到；留到 M6 演周边、扮演瓦剌时才有戏。
+#
+# 条件口径（用户 2026-11-14「原版土木条件不变」）：不改原版任何判断，只接它的结果——
+#   原版把 `mng_emperor_captured` 置上（`flavorOIR.txt:60`），本事件即成立。
+#   所以「条件不变」= 我们不复制、也不放宽那套条件。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.3
+	title = lixue_oir.3.t
+	desc = lixue_oir.3.d
+	picture = MONGOL_BANNERS_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MNG
+		has_country_flag = mng_emperor_captured
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		# 记一笔「土木已发」，给后续任务/事件判时序用；本事件本身靠 fire_only_once 防重。
+		set_country_flag = lixue_oir_tumu_fired
+	}
+
+	# 「我朝天命将绝？」是这个时刻的自问，但玩家要做的是一个动作：
+	# 认下这场败，然后把京营重新拉起来。名字取明人语「乘舆蒙尘」。
+	option = {
+		name = lixue_oir.3.a
+		# 士气 −20%、募兵慢一倍，挂到与瓦剌停战为止（见下一个事件摘除）；
+		# 人力一次掉 50k（万），照「京营精锐尽没」的量级。
+		add_country_modifier = {
+			name = lixue_oir_org_collapse
+			duration = -1
+		}
+		add_manpower = -50
+	}
+}
+
+# ===========================================================================
+# 组织崩溃的摘除（隐藏，不面向玩家）
+#
+# 为什么要这条：用户要求「持续到与瓦剌战争结束」。引擎没有「和平即失效」的修正时长，
+# 挂 on_peace_actor 要新增 on_actions 文件，不在本线允许改动的范围内。
+# 所以用一条隐藏的月度事件兜：只要还有这个修正、且已不与瓦剌交战，就摘掉。
+# 代价是停战后最多晚一个月生效，肉眼不可辨。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.4
+	title = none
+	desc = none
+	picture = none
+
+	hidden = yes
+
+	trigger = {
+		tag = MNG
+		has_country_modifier = lixue_oir_org_collapse
+		NOT = { war_with = OIR }
+	}
+
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = lixue_oir.4.a
+		remove_country_modifier = lixue_oir_org_collapse
+	}
+}
+
+# ===========================================================================
+# 前进（任务「斡难河源」A1 路径的奖励事件，用户 2026-11-14 定）
+#
+# 定位：三地俱下之后的追击抉择。用户说「选项自动生成」，而效果只有一条
+# （战斗加成 + 蒙古宣称），没有可权衡的分叉——与其造一个假选项，不如直接给一条。
+#
+# province_warscore_cost 在 common/event_modifiers 里有多处用例（-0.05 / -0.1），
+#   正值会更贵，故取负；两年 = 730 天。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.5
+	title = lixue_oir.5.t
+	desc = lixue_oir.5.d
+	picture = MONGOL_BANNERS_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.5.a
+
+		add_country_modifier = {
+			name = lixue_oir_qianjin
+			duration = 730
+		}
+
+		# 宣称逐省给。已属己有的省不必再宣——permanent claim 落在自有省上是多余的。
+		hidden_effect = {
+			mongolia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
 	}
 }

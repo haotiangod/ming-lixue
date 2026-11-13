@@ -3,3 +3,33 @@
 lixue_oir_manpower_recovery = {
 	manpower_recovery_speed = 0.5
 }
+
+# 兵甲已足：任务「征伐瓦剌」走 A2 路径（南事已了、回头备北）时，
+# 由 lixue_oir.2 挂到君主身上，君主一死即消失——这就是「持续到统治者结束」，
+# 用 add_ruler_modifier 而不是 add_country_modifier，省掉一条手动清除。
+# 用户 2026-11-14 指定：陆军士气 +5%。
+lixue_oir_bingjia_yizu = {
+	land_morale = 0.05
+}
+
+# 组织崩溃：土木之变后京营被打散的样子（用户 2026-11-14 指定）。
+# 士气 −20%、募兵时间 +100%（引擎字段 global_regiment_recruit_speed 正值 = 更慢）。
+# 不写时长，由事件 lixue_oir.4 在与瓦剌停战后摘除——引擎没有「和平即失效」的修正时长。
+lixue_oir_org_collapse = {
+	land_morale = -0.2
+	global_regiment_recruit_speed = 1.0
+}
+
+# 长驱：事件「前进」（lixue_oir.5）给的两年作战便利（用户 2026-11-14 指定）。
+# 用户原话是「省份战争花费 -10%」，对应字段 province_warscore_cost——
+# 原版 event_modifiers 里的取值是 -0.05 / -0.1，负值是更便宜，故取 -0.1。
+lixue_oir_qianjin = {
+	province_warscore_cost = -0.1
+}
+
+# 罢黜伪元：任务 lixue_bachu_weiyuan 的永久奖励（用户 2026-11-14 指定）。
+# 用户原话「每月天命点数 +0.1」，对应字段 imperial_authority（原版取值 0.05/0.1/0.15 都有用例）。
+# 时长用户未给，暂定永久；要限期只改任务里的 duration。
+lixue_oir_bachu_weiyuan = {
+	imperial_authority = 0.1
+}

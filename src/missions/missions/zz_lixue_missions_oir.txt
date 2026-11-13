@@ -1,0 +1,298 @@
+# 瓦剌 / 北线任务链（M2「土木问题」的北线部分）
+#
+# 本文件归「瓦剌线」独占（docs/PARALLEL-WORK.md §3.1）。西南链在
+# zz_lixue_missions_sw.txt（slot 1/2），DOM_Chinese_Missions.txt 是纯原版，谁都不许往里加。
+#
+# 引擎依据（ENGINE-FACTS「任务树结构」）：
+#   - 面板的「列」= series 的 slot，series 内 position 才是行；同层任务写相同 position 才并排。
+#   - 一个 series 只能占一列，所以分叉树要靠「一个 series 放主干、另一列从主干挂 required_missions」。
+#   - required_missions 可跨 slot、同文件内引用（先例：zz_lixue_missions_sw.txt 里
+#     lixue_duhelibei 在 slot 1 依赖 slot 2 的 lixue_siwailuchuan）；跨文件未经实测，
+#     所以本链所有 series 都留在这个文件里。
+#
+# slot 分配（用户 2026-11-14 定，见 D-0041 §二）：北线用 6/7。
+#   分支两段（col1 / col1b）都占 slot 6 —— 只有同列替换才读得出「国难一来，计划作废」；
+#   slot 7 留空备用，暂不用。
+#   slot 1-5 被原版占满，面板 max_slots_horizontal = 10
+#   （src/missions/interface/countrymissionsview.gui:327）。
+#
+# 【待验证】引擎是否认 slot > 5：ENGINE-FACTS 无实测记录（D-0041 记着同一条）。
+#   验法：进游戏看任务面板是否多出第 6 列。不认则退回「与西南链共用 1/2、potential 互斥」。
+#
+# 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换）：
+#   col1   slot 6  potential: tag = MNG  AND  NOT = { has_country_flag = lixue_oir_tumu_fired }
+#     征伐瓦剌 p1（已写）
+#     忽里勒台 p2 → 罢黜伪元 p3        （未写，默认走这条）
+#   col1b  slot 6  potential: tag = MNG  AND  has_country_flag = lixue_oir_tumu_fired
+#     土木之变 p1 → 周公称王 p2          （未写，仅 lixue_oir.3 触发后替换上来）
+#
+# 为什么两段同占 slot 6：引擎只有 series 级 potential 能决定显示哪一组任务——
+#   mission 级没有 potential（原版 0 命中），add_mission / remove_mission 也不存在。
+#   原版三处同法：DOM_Britain_Missions.txt:706/:932（大不列颠 vs 安茹，同 slot 2）、
+#   AFR_Mali_Missions .txt:43/127/180（三段同 slot 1）、
+#   DOM_Chinese_Missions.txt:4698/:4833（明自己的海禁，同 slot 4 position 4）。
+#   两段任务数不必相等：原版安茹 3 条 vs 大不列颠 5 条、position 3/5/6 对 3/5/6/8，
+#   position 只在本段内部有意义。
+#
+# col1b 的 required_missions 留空：跨段引用（引用已被隐藏段里的任务）未实测，写死会在
+#   「征伐瓦剌未交、左段却已撤」时把两条路一起锁死。
+#
+# 未写的节点不占位：空壳任务会在面板上露出空节点，等判词下来再补。
+
+lixue_oir_col1 = {
+	slot = 6
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		# 建成 col1b 时同批加：NOT = { has_country_flag = lixue_oir_tumu_fired }
+		# 现在只判 tag —— col1b 尚未建，先加这行会让土木之变一旦触发就整列撤空、
+		# 玩家无任务可做。两段必须同批落地。
+	}
+	has_country_shield = yes
+
+	# =================================================================
+	# 征伐瓦剌（判词由用户 2026-11-14 给定）
+	#
+	# 三组条件「至少满足其一」：A1 已开战 / A2 南事方殷而兵备已具 / A3 瓦剌已亡。
+	# 奖励按路径分：A1、A3 给 100 金；A2 给事件 lixue_oir.2「兵甲已足」。
+	#
+	# 为什么按 A2 优先：用户 2026-11-14 定「A2 优先」。A2 是「南事已了、回头备北」
+	# 这条路的专属奖励（事件「兵甲已足」），A1（交战中）与 A3（瓦剌已亡）都给 100 金。
+	# A1 与 A2 可能同时成立（既在打、也满足了备战条件），此时按 A2 走，弹事件。
+	# 代价是 effect 里要把 A2 条件重写一遍——触发器是 OR，取反写不出来，只能重述。
+	#
+	# 触发器依据：
+	#   war_with / manpower / army_size 都是常规国家触发器；
+	#   army_size = 150 的原版用例见 DOM_Chinese_Missions.txt:975；
+	#   侮辱判定用原版 scripted trigger has_been_insulted_by_root
+	#   （common/scripted_triggers/00_scripted_triggers.txt:1289，判 insulted / scornfully_insulted
+	#   两个好感修正），任务里的用例见 DOM_Ottoman_Missions.txt:234。
+	# =================================================================
+	lixue_zhengfa_wala = {
+		icon = mission_chinese_general_riding
+		position = 1
+		required_missions = { }
+
+		# 点开任务时点亮「蒙古区域尚未归明的地」——A1 打的是瓦剌的帐，
+		# A3 要的是蒙古全境，两者都落在这个范围里。
+		provinces_to_highlight = {
+			region = mongolia_region
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				# A1 与瓦剌交战
+				war_with = OIR
+
+				# A2 寇边已发、择「南事方殷」，且兵备已具
+				AND = {
+					# 两个 flag 都是 lixue_oir.1 置的：事件来过、且选了缓北那条路。
+					# 合成一句提示，否则面板会露出 flag 的原始键名。
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_koubian_south_first
+						has_country_flag = lixue_oir_koubian_fired
+						has_country_flag = lixue_oir_south_first
+					}
+					manpower = 50
+					army_size = 150
+					OIR = {
+						exists = yes
+						has_been_insulted_by_root = yes
+					}
+				}
+
+				# A3 瓦剌已亡，且蒙古诸省尽入版图（明或其非朝贡属国持有）
+				AND = {
+					NOT = { OIR = { exists = yes } }
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_mongolia_held
+						mongolia_region = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
+			# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
+			if = {
+				limit = {
+					has_country_flag = lixue_oir_koubian_fired
+					has_country_flag = lixue_oir_south_first
+					manpower = 50
+					army_size = 150
+					OIR = {
+						exists = yes
+						has_been_insulted_by_root = yes
+					}
+				}
+				country_event = { id = lixue_oir.2 }
+			}
+			else = {
+				add_treasury = 100
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	# =================================================================
+	# 斡难河源（判词由用户 2026-11-14 给定，任务名同日定）
+	#
+	# 为什么叫斡难河源：1206 年铁木真在斡难河源开忽里勒台、称成吉思汗、建大蒙古国
+	#   （《元史·太祖本纪》）。取这个名字只为那句对比——「昔尔祖先由此兴，
+	#   今尔子孙如羊群」，所以描述里两处都用「尔」。「忽里勒台」本义是军政大会、
+	#   不是地名，不能当任务名用。
+	#
+	# 目标省为什么是 2190：游戏里没有斡难河这一省。2190 = Qaraqorum（哈拉和林，
+	#   蒙古旧都，与斡难河源同在一片腹地），是蒙古中部唯一对得上「故地」的省。
+	#   注：中文补丁把这个省译作「巴彦洪戈尔」，与哈拉和林对不上，所以条件提示用
+	#   custom_trigger_tooltip 写死「控制哈拉和林」，指路靠 provinces_to_highlight。
+	#
+	# 三处控制点（1444 开局坐标）：
+	#   2190 哈拉和林    属瓦剌（history/provinces/2190 - Qaraqorum.txt）
+	#   瓦剌都城         OIR 首都 718 科布多（history/countries/OIR - OiratHorde.txt:6）
+	#   蒙古汗国都城     KHA 首都 2116 大库伦（KHA - MongolKhanate.txt:8）
+	#   KHA 必须加 exists：它可能被灭，灭国后 capital_scope 会让解析器失步。
+	#
+	# A1 与 A2 同时成立时 A1 优先（用户 2026-11-14 定「事件优先」）。
+	# =================================================================
+	lixue_wonanheyuan = {
+		icon = mission_destroy_the_horde
+		position = 2
+		required_missions = { lixue_zhengfa_wala }
+
+		provinces_to_highlight = {
+			region = mongolia_region
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			OR = {
+				# A1 三地俱下
+				AND = {
+					war_with = OIR
+
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_karakorum
+						2190 = { controlled_by = ROOT }
+					}
+
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_oir_capital
+						OIR = { capital_scope = { controlled_by = ROOT } }
+					}
+
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_kha_capital
+						KHA = {
+							exists = yes
+							capital_scope = { controlled_by = ROOT }
+						}
+					}
+				}
+
+				# A2 瓦剌已亡、蒙古全收（明或其非朝贡属国持有）
+				AND = {
+					NOT = { OIR = { exists = yes } }
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_mongolia_held
+						mongolia_region = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
+			# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
+			if = {
+				limit = {
+					war_with = OIR
+					2190 = { controlled_by = ROOT }
+					OIR = { capital_scope = { controlled_by = ROOT } }
+					KHA = {
+						exists = yes
+						capital_scope = { controlled_by = ROOT }
+					}
+				}
+				country_event = { id = lixue_oir.5 }
+			}
+			else = {
+				# add_separatism 的单位是年。原版 events/ 与 common/ 里都搜不到用例，
+				# 属「推定存在」；若 error.log 报未知效果，退回
+				# remove_province_modifier = nationalism（那是清零，不是减十年）。
+				mongolia_region = {
+					add_separatism = -10
+				}
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	# =================================================================
+	# 罢黜伪元（判词由用户 2026-11-14 给定）
+	#
+	# 「伪元」指也先 1453 年僭称的「大元天圣大可汗」。他不是元裔（绰罗斯氏），
+	#   袭「大元」之号自立，在明廷眼里就是无名僭号，故曰「伪」。
+	#
+	# 三条全须成立：瓦剌不存在（OIR 灭）、蒙古不存在（KHA 灭）、蒙古全境归明。
+	#   第三条用引擎内置的 country_or_non_sovereign_subject_holds —— 「非主权属国」
+	#   天然不含朝贡国（朝贡是主权国家），正合用户「属国可以，朝贡国不算」的口径。
+	#   原版用例：events/flavorTIM.txt:670、AlcheringaEvents.txt:18。
+	#
+	# 效果：
+	#   军事 +2，君主已满 6 则折 100 点（范式同 99_Hansa_Missions.txt:358-363）。
+	#   天命每月 +0.1（字段 imperial_authority，原版取值 0.05/0.1/0.15 都有）。
+	#   用户未给时长，暂定永久；要限期改 duration 一处即可。
+	# =================================================================
+	lixue_bachu_weiyuan = {
+		icon = mission_seize_the_dragon_throne
+		position = 3
+		required_missions = { lixue_wonanheyuan }
+
+		trigger = {
+			NOT = { OIR = { exists = yes } }
+			NOT = { KHA = { exists = yes } }
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_mongolia_held
+				mongolia_region = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = { NOT = { mil = 6 } }
+				change_mil = 2
+			}
+			else = {
+				add_mil_power = 100
+			}
+
+			add_country_modifier = {
+				name = lixue_oir_bachu_weiyuan
+				duration = -1
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+}

@@ -2,7 +2,7 @@
 MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 ================================================================================
 对应提交   不写死提交号（行号与数量都会漂移，需要时用 `git log` 查）
-覆盖范围   mod/events/ 下全部 37 个事件 id（32 正式 + 5 测试）+ 8 个决议 + 1 个灾难
+覆盖范围   mod/events/ 下全部 41 个事件 id（36 正式 + 5 测试）+ 8 个决议 + 1 个灾难
            + 10 个脚本效果（`zz_lixue_effects.txt`；另有 12 个 area 空实现属兼容桩，不在此表）
 不覆盖     任务树、省份细化、宗教定义（那些见 docs/ 里各自的 spec）
 
@@ -28,12 +28,12 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   mod/events/zz_lixue_yearly.txt       religion   26 条
   mod/events/zz_lixue_qiancheng.txt    religion    1 条
   mod/events/zz_lixue_heir.txt         court       1 条
-  mod/events/zz_lixue_oir.txt          court       1 条
+  mod/events/zz_lixue_oir.txt          court       5 条
   mod/events/zz_lixue_southwest.txt    court       3 条
   mod/events/zz_lixue_test.txt         court       5 条（测试，不面向玩家）
-                                                      —— 合计 37 条
+                                                      —— 合计 41 条
 
-【覆盖缺口】下面的逐条条目只写了 16 条（2026-11-09 那批 + 瓦剌）。以下 21 条尚未写条目，
+【覆盖缺口】下面的逐条条目只写了 20 条（2026-11-09 那批 + 瓦剌）。以下 21 条尚未写条目，
 行号由 grep 取得（会漂移，对不上时以 `grep -n "id = X"` 为准）：
   yearly  lixue.50 :682  lixue.51 :701  lixue.52 :720  lixue.53 :739  lixue.54 :758
           lixue.55 :777  lixue.63 :800  lixue.64 :837  lixue.66 :857  lixue.67 :869
@@ -353,6 +353,39 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             未进游戏实测，见 docs/DECISIONS.md。
 
 
+[38] lixue_oir.2「兵甲已足」        events/zz_lixue_oir.txt（紧跟 lixue_oir.1 之后）
+    触发    仅由任务 lixue_zhengfa_wala（征伐瓦剌）的 A2 路径触发；is_triggered_only
+    选项    简阅京营（唯一选项）：君主挂 lixue_oir_bingjia_yizu（陆军士气 +5%，
+            随君主死亡消失）；行政未满 6 则 +1，已满 6 折 100 行政点；
+            添加 inspiring_leader_personality（汉化名「鼓舞人心」），不判特质槽
+    注      架空线专属：「王于兴师」是史实线（战后有土木之祸），本事件走的是
+            「没立刻开战、先整军」那条，正文不得出现「土木之后」这类既成事实。
+            正文底子取《明史·兵志一》「简精锐，一号令，兵将相习」的十团营事。
+
+
+[39] lixue_oir.3「土木之变」        events/zz_lixue_oir.txt（.2 之后）
+    触发    tag = MNG；原版把 mng_emperor_captured 置上（flavorOIR.txt:60）；MTTH 1 天；只触发一次
+    选项    乘舆蒙尘（唯一选项）：挂 lixue_oir_org_collapse（陆军士气 −20%、募兵时间 +100%，
+            至与瓦剌停战为止）+ 人力 −50k
+    注      被俘方的组织崩溃。原版瓦剌方那条（flavor_oir.2）描述与效果未动，本事件只读它的 flag；
+            原版土木条件（`flavorOIR.txt:15-22`）一字未改。大明玩家极少把君主送上前线，故平时不弹。
+
+[40] lixue_oir.4（隐藏，无标题）     events/zz_lixue_oir.txt
+    触发    tag = MNG；挂着 lixue_oir_org_collapse；未与 OIR 交战；MTTH 30 天
+    效果    摘掉 lixue_oir_org_collapse
+    注      「持续到战争结束」的兜底：引擎没有和平即失效的修正时长，挂 on_peace 要新增
+            on_actions 文件（本线不许改），故用隐藏月度事件清理，停战后最多晚一月。
+
+
+[41] lixue_oir.5「前进」            events/zz_lixue_oir.txt（.4 之后）
+    触发    仅由任务 lixue_wonanheyuan（斡难河源）的 A1 路径触发；is_triggered_only
+    选项    乘胜深入（唯一选项）：挂 lixue_oir_qianjin（省份战争分数花费 −10%，730 天）；
+            蒙古地区逐省 add_permanent_claim（跳过已属己有的省）
+    注      A1 = 与瓦剌交战 + 控制哈拉和林 + 控制瓦剌都城 + 控制蒙古汗国都城；
+            A2（瓦剌已亡）不给事件，改在任务 effect 里给蒙古全境减十年分离主义。
+            两路同时成立时 A1 优先（用户 2026-11-14 定）。
+
+
 --------------------------------------------------------------------------------
 【9】H 档 · 合流完成
 --------------------------------------------------------------------------------
@@ -563,7 +596,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

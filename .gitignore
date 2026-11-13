@@ -76,6 +76,7 @@ mod/missions/Asian_Missions.txt
 mod/missions/Chinese_Missions.txt
 mod/missions/DOM_Chinese_Missions.txt
 mod/missions/zz_lixue_missions_sw.txt
+mod/missions/zz_lixue_missions_oir.txt
 # 内测整合包产物（tools/package_release.ps1 生成，二进制，不进 git；模板 install_instructions.txt 保留）
 release/*.zip
 
