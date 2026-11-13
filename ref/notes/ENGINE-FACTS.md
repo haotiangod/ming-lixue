@@ -158,6 +158,17 @@
 | `provinces_to_highlight` 在 1.37 的实际高亮效果 | 进游戏点开任务看地图是否点亮（本项目已写，未实测） |
 | `every_country` 的 body 里只有 `hidden_effect` + `custom_tooltip` 时，tooltip 里的「（A，B，C）：」国家列表还渲不渲染 | 进游戏看三宣六慰奖励：若没有括号列表，就把 `custom_tooltip` 移出循环并改写文案 |
 
+## 已核（2026-11-14，harmony 记账粒度与传教）
+
+| 事实 | 依据 | 备注 |
+|---|---|---|
+| 异教（跨组）融合按【组】记账：存档只写 `harmonized_religion_groups = { N }`，没有单宗教列表 | 开局存档 `明1444_11_11.eu4` 解码：MNG 与 KOR 都只 `add_harmonized_religion = mahayana`，两者都记为 `{ 3 }` | 面板「已融合」列表按宗教渲染，组记账时无项可显示 → 看起来「没融合」 |
+| 融合进行中与融合完成后，**该宗教省份不可派传教士**（附庸省份不受此限） | EU4 wiki《Eastern denominations》Harmonize with Religion（1.34 校验） | 「融了大乘却传不了小乘」的直接原因 |
+| `harmonized_modifier` 按单宗教只能给「异端」；异教一律按组 | 同上 wiki「Harmony / Limited」段 | 结论：一教一组后「组」=「宗教」，等价于按宗教 |
+
+> 2026-11-14 按此拆出 `mahayana_group`（见 DECISIONS D-0042）。两条属于「存档 + wiki」证据，
+> 拆组后应进游戏实看一次（TEST-01 T2）：已融合列表出现大乘、上座部省份可派传教士。
+
 ## 未核（不许当依据）
 
 | 说法 | 状态 |

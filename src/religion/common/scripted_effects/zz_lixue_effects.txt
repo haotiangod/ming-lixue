@@ -387,6 +387,64 @@ lixue_clamp_yishi = {
 
 # 虔诚按月涨落一次（原来写在 lixue.1 里，一年才跑一次）。
 # 档位按 lixue_yishi，满档 ±3/月。中庸（lixue_jing_bupian）调两次 = 翻倍，见 lixue.62。
+# 本档民心月涨落「绝对值」：1 / 2 / 3，尊「不偏不移」翻倍为 2 / 4 / 6。
+# 只服务界面：lixue.41 六个档位说明里的「民心 ±N/月」读 lixue_qiancheng_mag，
+# 这样文本随档位与主神自动变，不再写死 +1（写死时选了不偏不移仍显示 +1）。
+# 真正的加减在 lixue_drift_qiancheng（它才 change_variable lixue_qiancheng）。
+lixue_set_qiancheng_mag = {
+	if = {
+		limit = { has_personal_deity = lixue_jing_bupian }
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 6 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 4 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 0 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 2 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 2 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 4 }
+		}
+		else = {
+			set_variable = { which = lixue_qiancheng_mag value = 6 }
+		}
+	}
+	else = {
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 3 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 2 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 0 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 1 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 1 }
+		}
+		else_if = {
+			limit = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+			set_variable = { which = lixue_qiancheng_mag value = 2 }
+		}
+		else = {
+			set_variable = { which = lixue_qiancheng_mag value = 3 }
+		}
+	}
+}
+
 lixue_drift_qiancheng = {
 	if = {
 		limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }

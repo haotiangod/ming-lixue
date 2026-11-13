@@ -1519,7 +1519,47 @@ eastern = {
 	
 		harmonized_modifier = harmonized_vajrayana
 	}
+	shinto = {
+		color = { 204 0 0 }
+		icon = 10
+		country = {
+			land_morale = 0.1
+			tolerance_heretic = 2
+		}
+		province = {
+			local_missionary_strength = -0.02
+		}
+		country_as_secondary = {
+			discipline = 0.05
+			global_unrest = -1
+		}
+		heretic = { SHUGENDO }
+		uses_isolationism = yes
+		
+		harmonized_modifier = harmonized_shinto
+		
+	}
 	
+	crusade_name = CRUSADE
+	
+}
+
+# =====================================================================
+# 大乘佛教（2026-11-14 独立成组，见 DECISIONS D-0042）
+#
+# 原与上座部（buddhism）/ 金刚乘（vajrayana）/ 神道同住 eastern。
+# 原版 harmony 对「异教」是按【组】记账的（存档字段 harmonized_religion_groups），
+# 于是「融了大乘」= 整个 eastern 都算已融合；而原版规则是
+# 「融合中与融合完成后，该宗教省份不可派传教士」——上座部因此一并被锁，
+# 表现为「能看见小乘省份、点不了传教士」。
+# 一教一组后，「组」与「宗教」重合，融合、容忍、传教都回到单宗教粒度。
+# 组级字段照抄 eastern（原版 eastern 也只声明这两项）。
+# =====================================================================
+mahayana_group = {
+
+	flags_with_emblem_percentage = 33
+	flag_emblem_index_range = { 58 80 }
+
 	mahayana = {
 		color = { 204 76 127 }
 		icon = 23
@@ -1550,31 +1590,8 @@ eastern = {
 		
 		uses_karma = yes
 	}
-
-	shinto = {
-		color = { 204 0 0 }
-		icon = 10
-		country = {
-			land_morale = 0.1
-			tolerance_heretic = 2
-		}
-		province = {
-			local_missionary_strength = -0.02
-		}
-		country_as_secondary = {
-			discipline = 0.05
-			global_unrest = -1
-		}
-		heretic = { SHUGENDO }
-		uses_isolationism = yes
-		
-		harmonized_modifier = harmonized_shinto
-		
-	}
-	
-	crusade_name = CRUSADE
-	
 }
+
 
 dharmic = {
 

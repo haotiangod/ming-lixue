@@ -54,6 +54,7 @@
 | D-0039 | 界面名分两层：条「人心所向」、条内数值「民心」；禁「获得 3 点人心」式写法 | 已定 | 11-14 |
 | D-0040 | 并行开发协议：代码按模块分、loc 按线分、台账只追加、任务树排队；新增 `build_loc.py` | 已定 | 11-14 |
 | D-0041 | 任务链并行：按 series 切、各占一文件、slot 从 6 起；西南链已拆出；宗教 × 任务可同时开 | 已定 | 11-14 |
+| D-0042 | 宗教组重建方案 A：`mahayana` 独立成组；开局融合搬进 `lixue.1`；民心月幅度改变量显示 | 已做 | 11-14 |
 
 ---
 
@@ -1706,3 +1707,67 @@ grep 任务文件对宗教层的引用，**只有 `lixue_vassal`（属国类型�
 - `AGENTS.md` §16.2 改「任务链各占一个文件」、§16.4（新）跨模块并行与契约
 - `src/missions/missions/zz_lixue_missions_sw.txt`（新）+ `DOM_Chinese_Missions.txt`（回到纯原版）
 - `data/modules.json`、`.gitignore`
+
+---
+
+## D-0042 宗教组重建方案 A：大乘独立成组；开局融合搬出 history；民心月幅度改为变量
+
+**状态**：已做　**日期**：2026-11-14　**决定人**：用户
+**起因**：`[用户 2026-11-14 01:10]`
+> 「重建宗教组选A吧，3.1的问题是事件上效果对了，但我们去决议里查当前虔诚状态是只加+1(实际应该+2）需要修这个，同时开局融合大乘佛教」
+
+### 一、方案 A：`mahayana` 移出 `eastern`，新建 `mahayana_group`
+
+原因是三条实证凑出来的（详见 `docs/diagnosis-2026-11-14.md` §6–§8）：
+
+1. harmony 对异教是按【组】记账（存档 `harmonized_religion_groups = { 3 }`，无单宗教列表）；
+2. 于是「融了大乘」= 整个 `eastern` 都算已融合；
+3. 原版规则「融合中与融合完成后，该宗教省份不可派传教士」→ 上座部一并被锁。
+
+改动：
+- `src/religion/common/religions/00_religion.txt`：新组 `mahayana_group`，组内只有 `mahayana`；
+  组级字段照抄 `eastern`（`flags_with_emblem_percentage = 33`、`flag_emblem_index_range = { 58 80 }`）。
+- 连带复查 4 处组引用：`religious_conversions` 的「不在这几组就不传」白名单 ×2 补 `mahayana_group`；
+  `mandala_reform` 的 `potential` 与 `nation_designer_trigger` 各补 `religion = mahayana`（原本靠 `eastern` 进来的）。
+- **未动**：`harmonized_modifier = harmonized_mahayana`（原版定义，照用）、`uses_karma`、`allowed_conversion`、`icon = 23`。
+- 当前 `eastern` 剩 `buddhism` / `vajrayana` / `shinto`；方案 B（三支各成组）未做。
+
+### 二、开局融合大乘：从被忽略的 history 搬进 `lixue.1`
+
+原来只在 `mod/history/countries/MNG - Ming.txt:6`，而 `mod/history/` 被 `.gitignore:19` 忽略、
+`tools/rebuild_han.py` 也不生成这行 —— 克隆后重建即丢，属交接性缺陷。
+
+现在写进 `lixue.1` 的 immediate：
+
+```
+if = {
+    limit = { tag = MNG  NOT = { has_harmonized_with = mahayana } }
+    add_harmonized_religion = mahayana
+}
+```
+
+`has_harmonized_with` 保证只加一次；history 那份保留也无害（幂等）。
+
+### 三、3.1 的显示修复：`lixue_qiancheng_mag`
+
+现象：效果是对的（尊「不偏不移」时民心实际 +2/月），但 `理学状态 → 查看华夷状态`（`lixue.41`）
+的档位说明写死「民心 +1/月」，对不上。
+
+改法：
+- 新增 `lixue_set_qiancheng_mag`：按意识形态档位设**绝对值** 1 / 2 / 3；尊「不偏不移」则为 2 / 4 / 6。
+- 在 `lixue.1`（开局初始化）与 `lixue.62`（每月）各调一次。
+- 六条 `lixue.41.d.*` 改成 `民心 +[Root.lixue_qiancheng_mag.GetValue]/月`（负档保留「−」字面，因为每档符号固定）。
+- **`lixue_drift_qiancheng` 的加减逻辑一行未动**（那次才是真正 change_variable 民心）。
+
+### 四、验证
+
+`build_module.py --all` 同步；`build_loc.py` 7/7 写入；`lint.py` **262 txt / 7 yml，0 错 0 警告**；
+`build_module.py --check` 全部一致。
+
+### 五、进游戏要验的（未验，需重启游戏）
+
+1. 宗教面板「已融合」列表出现**大乘**（3.2）。
+2. 上座部省份**可以**派传教士（3.3）。
+3. `理学状态 → 查看华夷状态` 的「民心 ±N/月」随主神变（3.1）。
+
+三条已写进 `docs/TEST-01.md`（T2 两条、T8 一条）。

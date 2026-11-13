@@ -102,6 +102,21 @@ country_event = {
 			}
 			country_event = { id = lixue.21 days = 0 }
 		}
+
+		# --- 开局预设：本朝已与大乘佛教相融（2026-11-14 从 history 搬入，D-0042）---
+		# 原先只写在 mod/history/countries/MNG - Ming.txt:6，而 mod/history/ 被 gitignore、
+		# rebuild_han.py 也不生成这一行 —— 克隆后重建即丢，属交接性缺陷。
+		# 放到这里成为可复现的源；has_harmonized_with 保证只加一次。
+		if = {
+			limit = {
+				tag = MNG
+				NOT = { has_harmonized_with = mahayana }
+			}
+			add_harmonized_religion = mahayana
+		}
+
+		# --- 民心月涨落幅度（界面显示用，lixue.41 的「民心 ±N/月」）---
+		lixue_set_qiancheng_mag = yes
 	}
 
 	# hidden 事件也必须有至少一个 option，否则 error.log 报 "has no options"。

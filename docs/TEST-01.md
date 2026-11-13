@@ -64,6 +64,9 @@ grep -E "lixue|Unknown modifier|Missing province adjective|not assigned to a con
 - 三派都挂 `uses_harmony`、都**不挂** `uses_piety`（虔诚已改成自定义变量 `lixue_qiancheng`）。
   面板上虔诚条怎么显示，按 D-0026 是「隐去数值条」，**这一条只能实看**。
 
+- 开局「已融合」列表应出现 **大乘佛教**：预设写在 `lixue.1`（`tag = MNG` + 未融合时 `add_harmonized_religion = mahayana`），2026-11-14 起不再依赖 `mod/history`。
+- 上座部（`buddhism`）省份应**可以**派传教士。若灰掉，说明组结构又被并回 `eastern`（D-0042）。
+
 > 名字不显示中文 → 查 `localisation/replace/` 是否有 `zzzz_lixue_override_l_english.yml`；
 > 图标错 → 查 `countryview.gfx` / `ledger.gfx` 的 `noOfFrames` 是否还是 29。
 
@@ -126,6 +129,7 @@ grep -E "lixue|Unknown modifier|Missing province adjective|not assigned to a con
 - `event lixue.3` 选一个目标 → 置 `lixue_fusing` 与 `lixue_fuse_left`（3 / 10 / 20 / 40 / 200 年，按档位）。
 - 每年 `lixue.1` 里 −1；归零才真正 `add_harmonized_religion` 并弹 `lixue.50`–`lixue.55`（按目标宗教）。
 - 进度在两处能看：决议「夷夏归一」的 tooltip、理学状态 → 选项 c（`lixue.65`）。
+- 档位说明里的「民心 ±N/月」随主神变：尊「不偏不移」时，华夷有别档应显示 **+2**（读 `lixue_qiancheng_mag`），未尊则为 +1。
 
 ### T9 西南链（任务 4 条 + 事件 3 个）
 

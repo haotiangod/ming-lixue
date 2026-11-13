@@ -176,11 +176,11 @@
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "NS7YOPT"
- lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T—‰ 3 t^0‡T¦^ +566.67%0y.OYe0.OYe 10VYe¹RÍV +60Y²NðXg +20lÃV 3/g0"
- lixue.41.d.manyi:0 ",ggî†7Y	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ60 ~ 20	ÿÿ‡T—‰ 10 t^0‡T¦^ +100%0lYe 2 w0VYe¹RÍV +30Œ˜î•9 10%0lÃV 2/g0"
- lixue.41.d.youbie_fu:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ 0	ÿÿ‡T—‰ 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0lÃV 1/g0"
- lixue.41.d.youbie_zheng:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ0 ~ +20	ÿÿ‡T—‰ 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0lÃV +1/g0"
- lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T—‰ 200 t^0‡T¦^ 90%0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20lÃV +3/g0"
+ lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T—‰ 3 t^0‡T¦^ +566.67%0y.OYe0.OYe 10VYe¹RÍV +60Y²NðXg +20lÃV [Root.lixue_qiancheng_mag.GetValue]/g0"
+ lixue.41.d.manyi:0 ",ggî†7Y	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ60 ~ 20	ÿÿ‡T—‰ 10 t^0‡T¦^ +100%0lYe 2 w0VYe¹RÍV +30Œ˜î•9 10%0lÃV [Root.lixue_qiancheng_mag.GetValue]/g0"
+ lixue.41.d.youbie_fu:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ 0	ÿÿ‡T—‰ 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0lÃV [Root.lixue_qiancheng_mag.GetValue]/g0"
+ lixue.41.d.youbie_zheng:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ0 ~ +20	ÿÿ‡T—‰ 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0lÃV +[Root.lixue_qiancheng_mag.GetValue]/g0"
+ lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T—‰ 200 t^0‡T¦^ 90%0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20lÃV +[Root.lixue_qiancheng_mag.GetValue]/g0"
  lixue.41.a:0 "åwS†N"
  lixue_convert_now_title:0 "(uYØS7Y"
  lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0§YlÃVóS +75§!ÿSVMR [Root.lixue_qiancheng.GetValue]	ÿÿLˆKNwlÃV”NASÿ	caÆ‹bV`chMOl¥cäXwýN0*g¾è•Ûiöe,gaSÍN>f:yÿêSNïS¹p0"
@@ -191,7 +191,7 @@
  lixue.50.a:0 "u„U"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 ",ggNS7Y”^2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T—‰ 40 t^0‡T¦^ 50%0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10Y²NðXg 10lÃV +2/g0"
+ lixue.41.d.tier4:0 ",ggNS7Y”^2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T—‰ 40 t^0‡T¦^ 50%0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10Y²NðXg 10lÃV +[Root.lixue_qiancheng_mag.GetValue]/g0"
  lixue_huayi_yingfang:0 "NS7YaÆ‹bV`ÿNS7Y”^2–"
 
  # ---------- fuse countdown ----------

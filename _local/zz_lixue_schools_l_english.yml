@@ -176,11 +176,11 @@
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "华夷偏向"
- lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合需要 3 年、融合速度 +566.67%、禁传教、传教 −1、异教容忍 +6、外交声望 +2、民心 −3/月。"
- lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合需要 10 年、融合速度 +100%、转教 2 省、异教容忍 +3、顾问费 −10%、民心 −2/月。"
- lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 −1/月。"
- lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 +1/月。"
- lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合需要 200 年、融合速度 −90%、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、民心 +3/月。"
+ lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合需要 3 年、融合速度 +566.67%、禁传教、传教 −1、异教容忍 +6、外交声望 +2、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
+ lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合需要 10 年、融合速度 +100%、转教 2 省、异教容忍 +3、顾问费 −10%、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
+ lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
+ lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
+ lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合需要 200 年、融合速度 −90%、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
  lixue.41.a:0 "知道了"
  lixue_convert_now_title:0 "用夏变夷"
  lixue_convert_now_desc:0 "命边地改奉本朝之教。§Y民心至少 +75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之耗民心五十，按意识形态档位转接壤省份。未达门槛时本卡仍显示，只不可点。"
@@ -191,7 +191,7 @@
  lixue.50.a:0 "甚善"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合需要 40 年、融合速度 −50%、转教 6 省、异端容忍 −2、异教容忍 −1、外交声望 −1、民心 +2/月。"
+ lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合需要 40 年、融合速度 −50%、转教 6 省、异端容忍 −2、异教容忍 −1、外交声望 −1、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
  lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
 
  # ---------- fuse countdown ----------
