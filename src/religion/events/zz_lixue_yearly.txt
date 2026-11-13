@@ -883,9 +883,9 @@ country_event = {
 
 	option = {
 		name = lixue.63.b
-		# 查看华夷状态：本朝意识形态 + 虔诚 + 弹 lixue.41（华夷档位 + 所尊之经 + 已合流之教）
-		custom_tooltip = lixue_state_yishi
-		custom_tooltip = lixue_state_qiancheng
+		# 2026-11-13 用户：本朝意识形态 / 虔诚 那两条说明是 mod 介绍性质，不该出现在这里；
+		# 「用夏变夷」「夷夏归一」已改为常态决议，玩家直接看决议即可，不需要在此解释。
+		# 这里只留入口：弹 lixue.41（华夷档位 + 所尊之经 + 已合流之教）。
 		country_event = { id = lixue.41 days = 0 }
 	}
 

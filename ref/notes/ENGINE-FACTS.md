@@ -97,6 +97,17 @@
 | 原版 `00_cultures.txt` 是 **CP1252/Latin-1 + 特殊转码中文**混合，非 UTF-8 | 整体 UTF-8 解码失败（position 1252 `0xed`） | 读写 cultures 文件要用 latin-1 字节无损 |
 | **同名文化组是「覆盖」不是「合并」**：整份重定义 `east_asian` 必须列全所有原成员 | 天朝日不落 `CE_cultures.txt`、萬方景明 `hf_china.txt:1` 均整份重定义 | 往组里加新文化要整份重写，否则原成员丢失 |
 
+## 已核（2026-11-13，事件 / 宣战 / 时间窗）
+
+| 事实 | 出处 | 备注 |
+|---|---|---|
+| 君主转为将领 = `convert_ruler_to_general = N`（N = 生成时用的陆军传统） | `common/government_reforms/01_government_reforms_monarchies.txt:1856`（`= 50`）、`events/flavorLIV.txt:1347`（`= 100`） | 要指定四维用 `define_ruler_to_general = { fire/shock/manuever/siege/trait }`（`decisions/aztec_decisions.txt:18`）。女性君主另有 `convert_female_ruler_to_general` |
+| `declare_war_with_cb = { casus_belli = cb_x  who = <tag> }` 由脚本直接指派 CB，**不检查该 CB 的 `prerequisites_self`** | 工坊 1728520255 `events/CE_MonopolyPrivileges.txt:304-310`：用 `cb_imperial` 宣战，而它自己那份 `cb_imperial` 前置写的是 `dip_tech = 31` | 旁证推断，未在 1.37.5 做「达标/不达标」对照实验。本 mod `zz_lixue_oir.txt` 靠这条在 1449 年用帝国主义 CB |
+| `cb_imperial` 前置 = `dip_tech = 23` 或 `invasion_nation = yes`；`war_goal = take_capital_imperial` | `common/cb_types/00_cb_types.txt:503-516` | 占首都即可割地，与 `cb_annex`（`war_goal = annex_country`，吞并全国）不是一回事 |
+| 时间窗写法：`is_year = 1449` 语义是「≥ 1449」，**没有「≤」形式**，上界只能取反：`NOT = { is_year = 1454 }` 才是「不晚于 1453」 | 本项目 `src/court/events/zz_lixue_oir.txt`、`zz_lixue_heir.txt` | |
+| 带 `trigger` 的 MTTH 事件，条件不满足的月份**不累计 MTTH** | 引擎行为；本项目按此设计窗口事件 | 后果：条件是「未与 X 交战」时，若窗口内一直在交战，事件永不触发。要覆盖交战中也弹，就不能把条件放 `trigger`，得放进选项的 `if` |
+| 一次事件 = `fire_only_once = yes`；否则 MTTH 事件满足条件会反复弹 | 本项目 AGENTS §8.2-4 | 与 `trigger` 里加 `has_country_flag` 相比，`fire_only_once` 更省事且不会漏 |
+
 ## 已核（2026-11-11，机制 / 效果 / 触发）
 
 | 事实 | 出处 | 备注 |
