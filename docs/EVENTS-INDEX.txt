@@ -334,7 +334,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     触发    tag = MNG；1449 ≤ 年 < 1454；OIR 存在；未与 OIR 交战；MTTH 1 月；只触发一次
     选项a   王于兴师：君主转为将领（convert_ruler_to_general = 50）
             + declare_war_with_cb 以 cb_imperial 对 OIR 宣战
-    选项b   未遑北顾：-30 威望 + 修正 lixue_oir_manpower_recovery
+    选项b   南事方殷，未遑北顾：-30 威望 + 修正 lixue_oir_manpower_recovery
             （manpower_recovery_speed +50%，1095 天）
     注      cb_imperial 的前置是外交科技 23，1449 年不满足；脚本宣战由
             declare_war_with_cb 直接指派 CB，天朝日不落（工坊 1728520255）同用法。
