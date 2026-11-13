@@ -27,7 +27,9 @@
 
 ## 写一个任务的顺序
 
-1. **先定结构再写字**：来源是 `Desktop/mission` 的 `project.eu4tree.json`（用户给的基准）。
+1. **先定结构再写字**：来源是 `ref/mission-forge/mng-draft/project.eu4tree.json`
+   （Mission Forge 工程，用工具画树；定位与边界见 `ref/mission-forge/README.md` §0——
+   草稿只给方向和布局，`requirements` / `rewards` 是空的，条件与数值落地时才写）。
    json 的 `col` → series 的 `slot`，`row` → 任务的 `position`。**col 相同的任务必须同属一个 series**，
    否则引擎会把它们排成两列。
 2. **series 头**固定四行：`slot` / `generic = no` / `potential = { tag = MNG }` / `has_country_shield = yes`。
