@@ -1,0 +1,25 @@
+{
+  "_comment": [
+    "实验数据：把朝鲜一块地切成 5 块，单独组成一个新 area，用来实测「新切出来的省开局是不是直属州」。",
+    "为什么切朝鲜：朝鲜是原版内容，我们没动过，切它不会碰到大明线的任何产物；",
+    "而且它不在 rebuild_han 的重建范围里，重跑 tools/build.sh 会自动抹掉这个实验。",
+    "",
+    "源省 732 South Hamgyeong（咸镜南道），703 px，是朝鲜像素最多的一块，够切 5 份。",
+    "5 块放进新 area exp_hamgyeong_area，从原 hamgyeong_area 里摘出来 ——",
+    "这样进游戏看这个 area 是「直属州」还是「领地」，答案直接、不受已有州干扰。",
+    "",
+    "dev 每块 1/1/1（原省是 1/1/2）。实验会抬高朝鲜总发展度，测完删掉即可。",
+    "keep=true 的块保留源省 id 732（原版多处引用它，不能丢）。"
+  ],
+  "source": 732,
+  "area_new": "exp_hamgyeong_area",
+  "area_zh": "咸南试验",
+  "region": "korea_region",
+  "parts": [
+    {"name_zh": "咸兴", "name_en": "Hamhung",  "dev": [1, 1, 1], "keep": true},
+    {"name_zh": "永兴", "name_en": "Yonghung", "dev": [1, 1, 1]},
+    {"name_zh": "北青", "name_en": "Pukchong", "dev": [1, 1, 1]},
+    {"name_zh": "端川", "name_en": "Tanchon",  "dev": [1, 1, 1]},
+    {"name_zh": "利原", "name_en": "Riwon",    "dev": [1, 1, 1]}
+  ]
+}
