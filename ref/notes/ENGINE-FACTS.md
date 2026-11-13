@@ -176,7 +176,7 @@
 | `capital_scope` 渲染固定填 ROOT 首都 | 用 `custom_trigger_tooltip` 包住，文案 `lixue_sw_tt_capital_outside_burma` 等；代价是失去逐条红绿 | `_local/zz_lixue_schools_l_english.yml` |
 | tooltip 不能列国家名 → 靠地图高亮 | 两个任务写了 `provinces_to_highlight`（安抚：不属明且好感不足的缅甸国家领土；三宣：未归明或其属国的缅甸省份） | 同上任务文件 |
 | 通用任务占 slot 2/3/4 + `asian_missions` 占 slot 5 | 整份复制原版文件、给各 series 的 potential 加 `NOT = { tag = MNG }`：`tools/make_generic_missions_blank.py` → `00_Generic_missions.txt` / `Asian_Missions.txt` | `src/missions/missions/` |
-| 「列」= slot | 西南链拆成 `lixue_sw_col1`（slot 1，渡河立碑）+ `lixue_sw_col2`（slot 2，四讨/安抚/三宣），对应工坊 json 的 col | 同上任务文件 |
+| 「列」= slot | 西南链拆成 `lixue_sw_col1`（slot 1，石烂江枯）+ `lixue_sw_col2`（slot 2，四讨/安抚/三宣），对应工坊 json 的 col | 同上任务文件 |
 | gui 三处宽度上限 | `tools/widen_missions_view.py` 从原版 gui/gfx 生成：窗口 1024→1544、`gridbox_listbox` size.x 518→1038、`maxWidth` 512→1032、`max_slots_horizontal` 5→10 | `src/missions/interface/countrymissionsview.{gui,gfx}` |
 | 删 area 会毁解析、空块合法 | `tools/rebuild_han.py` 保留空 area 块（不再删） | `tools/rebuild_han.py` |
 | 新省要进 9 处 | `tools/build.sh` 三步：`rebuild_han.py` → `split_luchuan.py` → `build_module.py --all`，顺序不能换（第一步拿原版 bmp 整张重画） | `tools/build.sh` |

@@ -1,0 +1,301 @@
+# 2026-11-14 从 DOM_Chinese_Missions.txt 拆出。理由见 docs/PARALLEL-WORK.md：
+# 那个文件是原版全文的覆盖副本（7788 行），我们的两条 series 混在末尾，
+# 两条任务线同时开发必冲突；拆出后本文件归「西南线」独占。
+#
+# 现在的分工：
+#   - 本文件                     西南链（slot 1 / 2），归西南线
+#   - DOM_Chinese_Missions.txt   纯原版内容，谁都不许往里加东西
+#   - zz_lixue_missions_oir.txt  瓦剌/北线，用 slot 6/7（面板 max_slots_horizontal = 10）
+#
+# 引擎依据（ENGINE-FACTS「任务树结构」）：列 = series 的 slot，行 = series 内 position。
+# slot 1-5 被原版占满（1: ming_missions_*；2/3/4: 通用；5: asian_missions），
+# 面板已加宽到 10 列，slot 6-10 空着。新链一律用 6 以上，不许再抢 1-5。
+
+# =====================================================================
+# 西南战役任务链（M2 排期）
+#
+# 结构照 Desktop/mission 的 project.eu4tree.json：
+#   四讨麓川  col=2 row=1 requires []
+#   石烂江枯  col=1 row=2 requires [四讨麓川]      （草稿里叫「渡河立碑」，2026-11-13 改名）
+#   安抚缅甸  col=2 row=2 requires [四讨麓川]
+#   三宣六慰  col=2 row=3 requires [石烂江枯, 安抚缅甸]
+#
+# 「列」= series 的 slot，series 内 position 才是行（引擎依据见 ENGINE-FACTS
+# 「任务树结构」）。所以按 json 的 col 拆两个 series：col1 → slot 1（石烂江枯），
+# col2 → slot 2（四讨 / 安抚 / 三宣）。slot 2 原是军事通用任务位，已对 MNG 关闭。
+# =====================================================================
+
+# json col = 1
+lixue_sw_col1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+	}
+	has_country_shield = yes
+
+	# 石烂江枯（草稿名「渡河立碑」；json row = 2）
+	lixue_duhelibei = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { lixue_siwailuchuan }
+		trigger = {
+			war_with = MMA
+			# 战争分数 ≥99。没有 any_war 这个触发器，攻守各写一条 is_in_war ——
+			# 引擎依据见 ENGINE-FACTS「任务树结构」。
+			OR = {
+				is_in_war = {
+					attacker_leader = MMA
+					war_score = 99
+				}
+				is_in_war = {
+					defender_leader = MMA
+					war_score = 99
+				}
+			}
+			MMA = {
+				capital_scope = {
+					controlled_by = ROOT
+				}
+			}
+		}
+		effect = {
+			country_event = { id = lixue_sw.2 }
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+}
+
+# json col = 2
+lixue_sw_col2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+	}
+	has_country_shield = yes
+
+	# 四讨麓川（json row = 1）
+	lixue_siwailuchuan = {
+		icon = mission_chinese_general_riding
+		position = 1
+		required_missions = { }
+		trigger = {
+			war_with = MMA
+		}
+		effect = {
+			add_treasury = -100
+			add_manpower = 5
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+
+	# 安抚缅甸（json row = 2）
+	lixue_anfumian = {
+		icon = mission_kowtow
+		position = 2
+		required_missions = { lixue_siwailuchuan }
+		# 点任务时地图高亮「不达标的缅甸国家领土」。
+		# owner 里的 capital_scope 不能省：首都不在缅甸、但在缅甸有地的国家
+		# 本来被蕴含式判为「不管它」，少了这句会被误亮。
+		provinces_to_highlight = {
+			region = burma_region
+			NOT = { owned_by = ROOT }
+			owner = {
+				capital_scope = { region = burma_region }
+				NOT = { is_subject_of = ROOT }
+				NOT = { has_opinion = { who = ROOT  value = 150 } }
+			}
+		}
+		trigger = {
+			OR = {
+				# 外交路线：所有首都在缅甸区域的国家（明除外）：皆为明的属国（含朝贡国），
+				# 或对明好感 ≥150。判定对象是**国家**。
+				# all_country 是无过滤全称量词，所以只能写蕴含式；外层 custom_trigger_tooltip
+				# 把否定从句换成正面文案。
+				custom_trigger_tooltip = {
+					tooltip = lixue_sw_burma_states_friendly
+					all_country = {
+						OR = {
+							NOT = { capital_scope = { region = burma_region } }
+							OR = {
+								has_opinion = { who = ROOT  value = 150 }
+								is_subject_of = ROOT
+							}
+						}
+					}
+				}
+				# 征服路线：缅甸区域所有省份归明。判定对象是**土地**。
+				# 与三宣六慰的省份判定同源（burma_region + type = all + owned_by）。
+				burma_region = {
+					type = all
+					owned_by = ROOT
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					burma_region = {
+						type = all
+						owned_by = ROOT
+					}
+				}
+				# 征服完成：+100 行政点，减分离主义
+				add_adm_power = 100
+				every_owned_province = {
+					limit = { region = burma_region }
+					add_nationalism = -5
+				}
+			}
+			else = {
+				# 外交完成：统治者外交+2，+100 外交点，缅甸诸国变朝贡
+				change_ruler_stat = { type = dip  amount = 2 }
+				add_dip_power = 100
+				# create_subject 的 scope 是**宗主**，subject 才是变的那个。
+				# 原来直接写在 every_country 里，scope 是缅甸国，于是「明变成它的朝贡」
+				# （面板显示「(阿拉干, 勃固, 阿瓦)：把明变成朝贡国」）。
+				# 照原版 peace_treaties/01_make_nahuatl_tributary.txt:41-47 写 ROOT = { … PREV }。
+				# 不判 is_subject：已是明属国的也强制转为朝贡。
+				every_country = {
+					limit = { capital_scope = { region = burma_region } }
+					ROOT = {
+						create_subject = {
+							subject_type = tributary_state
+							subject = PREV
+						}
+					}
+				}
+			}
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+
+	# 三宣六慰（json row = 3）
+	lixue_sanxuanliuwei = {
+		icon = mission_scholar_officials
+		position = 3
+		required_missions = { lixue_duhelibei lixue_anfumian }
+		# 点开任务时高亮「还没摆平的缅甸省份」：不属于明、也不属于明的非主权属国的地
+		# （三宣六慰要求缅甸全境归明或其属国，所以高亮的就是缺的那块）
+		provinces_to_highlight = {
+			region = burma_region
+			NOT = { owned_by = ROOT }
+			owner = { NOT = { is_subject_of = ROOT } }
+		}
+		trigger = {
+			# 已实施天命改革「改土归流」
+			empire_of_china_reform_passed = establish_gaituguiliu_decision
+			# 缅甸区域所有省份归明或其属国持有——**含朝贡国**。
+			# country_or_non_sovereign_subject_holds 不含朝贡（朝贡是 sovereign subject），
+			# 所以改写成 owned_by + owner.is_subject_of：朝贡国 is_subject 为 yes
+			# （证据：原版 is_free_or_tributary_trigger 必须专门 OR 出
+			#  is_subject_of_type = tributary_state，说明它不在 is_subject = no 之列）。
+			burma_region = {
+				type = all
+				OR = {
+					owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			# 明之陆军须压倒缅甸诸国：总量 ≥ 100k，且多于任何一国。
+			# - 一对一比较照原版 01_Generic_European_Missions.txt:298-308
+			#   （all_* 里 army_size = root，值可以是 scope）。
+			# - 引擎没有乘法（army_size 无 multiplier，check_variable 只对常量），
+			#   「五倍于每国」写不出来，改用绝对下限 100k 顶替（用户 2026-11-11 定案 B）。
+			custom_trigger_tooltip = {
+				tooltip = lixue_sw_tt_ming_army_dominant
+				ROOT = { army_size = 100 }
+				all_country = {
+					OR = {
+						NOT = { capital_scope = { region = burma_region } }
+						NOT = { army_size = root }
+					}
+				}
+			}
+			# 首都位于缅甸区域的国家：皆为明属国 + 信任≥80 + 好感≥150
+			# 蕴含式 + tooltip 包装的缘由同 lixue_anfumian，见 ENGINE-FACTS。
+			# 注意 trust 需 Leviathan，原版一律套 has_dlc 判断 —— 我们尚未处理，见待排期。
+			custom_trigger_tooltip = {
+				tooltip = lixue_sw_burma_states_loyal
+				all_country = {
+					OR = {
+						NOT = { capital_scope = { region = burma_region } }
+						AND = {
+							is_subject_of = ROOT
+							trust = { who = ROOT  value = 80 }
+							has_opinion = { who = ROOT  value = 150 }
+						}
+					}
+				}
+			}
+			# 明所领的缅甸省份：无分离主义 + 自治度不高于最低
+			# all_owned_province 只遍历自己拥有的省，region 是条件不是过滤器，
+			# 所以同样要写「不在缅甸的省不管」。写法照 WoC_Mughal_Missions.txt:2482-2503。
+			custom_trigger_tooltip = {
+				tooltip = lixue_sw_burma_provinces_calm
+				all_owned_province = {
+					OR = {
+						NOT = { region = burma_region }
+						AND = {
+							NOT = { nationalism = 5 }
+							NOT = { local_autonomy_above_min = 25 }
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			# 缅甸诸国一律变为明的**附庸**（不判是否独立、不排除已是明属国者——
+			# 用户 2026-11-12：「关于缅甸区域就是全部变为属国」，因为前面
+			# 三宣六慰的 trigger 本就要求缅甸全境归明或其属国），且**不占外交关系槽**。
+			# - scope：create_subject 的当前 scope 是宗主，subject 才是变的那个
+			#   （原版 EMP_Hansa_Missions.txt:1222-1224 / Malacca_Missions.txt:433-438）
+			# - 不占槽：用自定义属国 lixue_vassal（copy_from = vassal + takes_diplo_slot = no，
+			#   照原版 hereditary_pronoia_subject_type:1296-1330 的写法）
+			# - 提示为什么要包 hidden_effect：create_subject 的引擎 tooltip 是
+			#   CREATE_SUBJECT「把$WHO$变成$TYPE$」（中文补丁 3813976975
+			#   mandate_of_heaven_l_english.yml:41），放在 every_country 里 $WHO$
+			#   只取最后遍历到的一国，面板会显示成「把卑谬变成附庸」——13 国的
+			#   效果被写成 1 国。所以效果藏进 hidden_effect，另挂 custom_tooltip
+			#   写人话。原版同写法：LVT_Powhatan_Missions.txt:146（遍历 + custom_tooltip）。
+			every_country = {
+				limit = { capital_scope = { region = burma_region } }
+				hidden_effect = {
+					ROOT = {
+						create_subject = {
+							subject_type = lixue_vassal
+							subject = PREV
+						}
+					}
+				}
+				custom_tooltip = lixue_sw_tt_burma_all_subject
+				custom_tooltip = lixue_sw_tt_burma_no_slot
+			}
+			# 天命 +20
+			add_mandate = 20
+			# 缅甸文化汉化为「缅甸」（burmese_new，归中华文化组 east_asian）
+			every_owned_province = {
+				limit = { region = burma_region }
+				change_culture = burmese_new
+			}
+			# 生产 +10% [AI 数值] 待定
+			add_country_modifier = {
+				name = lixue_sw_burma_production
+				duration = -1
+			}
+		}
+		ai_weight = {
+			factor = 50
+		}
+	}
+}
+

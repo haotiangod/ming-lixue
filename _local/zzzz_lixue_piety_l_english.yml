@@ -1,6 +1,10 @@
 ﻿l_english:
  # [AI 2026-11-07] Piety axis = the two poles of the ideology. UTF-8 with BOM.
  # Names are [AI wording], taken from the four states the user gave.
- CURRENT_PIETY:0 "向化"
+ # 界面分两层（2026-11-14 定名，见 DECISIONS D-0038 / D-0039）：
+ #   条标题（玩家「查看」的东西）  CURRENT_PIETY      = 人心所向
+ #   条里装的数值（「获得 3 点…」） lixue_qiancheng    = 民心
+ # 内部键一律不改（改键要动上百处脚本、且存档变量会失配）。
+ CURRENT_PIETY:0 "人心所向"
  positive_piety:0 "华夷大防"
  negative_piety:0 "夷夏归一"

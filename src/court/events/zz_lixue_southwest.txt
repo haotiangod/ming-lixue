@@ -52,7 +52,7 @@ country_event = {
 	}
 }
 
-# 经营云南（渡河立碑完成后触发）
+# 经营云南（石烂江枯完成后触发）
 country_event = {
 	id = lixue_sw.2
 	title = lixue_sw_yunnan_title

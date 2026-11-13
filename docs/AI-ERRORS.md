@@ -517,6 +517,10 @@ loc 里 `PROV660` 和 `PROV2165` 都叫「车里司」，两个省重名。
 
 **处理**：commit `49dae5f` revert；该结论写进 `~/.workbuddy/AGENTS.md` P0.4「已证伪记录」。
 
+> 补记（2026-11-13）：上面那条「已证伪记录」原先只存在仓库外，按 `AGENTS.md` §15 已抄进仓库，
+> 位置在 `ref/notes/ENGINE-FACTS.md` 的「已作废」表（「`required_missions` 未满足就不显示」一行）
+> 与 `src/missions/README.md` 的「已验证的坑」表。仓库内即可读到，不必再去翻本机目录。
+
 **规则**：
 1. 字段语义**必须实测**，不许从「原版都这么写」反推。原版这么写可能只是习惯或为了连线美观。
 2. 面板「显示不全」的真因顺序：① error.log 里我们文件的 Parsing Error（P28）→ ② `slot` 列划分

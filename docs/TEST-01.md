@@ -1,116 +1,159 @@
-# 测试 01：v0.1.3 链路验证
+# 测试 01：链路验证
 
-`[AI 2026-11-07]` 这一份只验「已做的东西是否真的通了」，不验新内容。目的是在动宗教重写之前，确认底座不塌。
+> **2026-11-13 同步**：本文件原写于 2026-11-07（对应 v0.1.3），其中「任务面板一条任务都没有」「3 条国是 + 3 条学说」「事件 22 个」等表述已与代码不符，本次按当前代码重写。
+> 本次同步**只读代码**，没有进游戏，§4 结果表仍为空。
+> 事件逐条说明见 `EVENTS-INDEX.txt`（【0】三分钟上手），本文件不重复，只列「按什么顺序验」。
 
-> **2026-11-09 注**：本地化文件已改名 `zz_lixue_schools_l_english.yml`，且内容改为中文三字节编码。
-> 原文里「目前全是英文」「显示 Lixue」这类说法已过时；下面各验证项本身仍有效。
-
-**版本**：`mod/descriptor.mod` v0.1.3
-**改动范围**：宗教改名 + 图标 + 国是五档 + 乙轴 + 三派学说 + 任务面板对大明关空 + 宗教块占位修正（`tolerance_own = 1`）
-**未做**：宗教语义重写、经学、灾难、终局、大部分任务树
+**版本**：`mod/descriptor.mod` v0.1.3（之后未打 tag）
+**同步时的代码口径**：事件 37 个 id（含 5 个 `lixue_test.*`）、决议 8 条、任务 4 条（2 个 series）、汉地 212 省
+**不在本文件范围**：地图观感、省份形容词、城市名拼音（见 `PROGRESS.md` §13）
 
 ---
 
-## 0 当前环境（已核对）
+## 0 开工前自查
 
-| 项 | 状态 |
+| 项 | 怎么查 |
 |---|---|
-| 部署 | `~/Documents/Paradox Interactive/Europa Universalis IV/mod/ming_lixue.mod` 存在，`path` 指向仓库 `mod/` |
-| 启动器启用 | `dlc_load.json` 启用 **2 个**：`ming_lixue.mod` + `ugc_2976470733.mod`（Chinese Language Mod for 1.37，v3.11.6） |
-| 仓库 HEAD | 与远端同步（见 `git log -1`） |
-| 上次游戏日志 | `logs/error.log` 14 万行，**其中 0 处提到 lixue**（但那次启动未启用本 mod，只能说明无历史残留） |
-
-**测试环境是干净的**：只挂汉化和本 mod，冲突面最小。
+| mod 已挂上 | `~/Documents/Paradox Interactive/Europa Universalis IV/mod/ming_lixue.mod` 存在，`path` 指向本仓库 `mod/` |
+| 只挂汉化 + 本 mod | 启动器播放集里确认没有别的任务/宗教 mod（会抢同一批文件） |
+| 调试模式已开 | 启动器 → 游戏 → 启用调试模式，否则控制台 `event` 不认 |
+| 非铁人档 | 铁人档打不开控制台 |
 
 ---
 
-## 1 静态检查（已跑完，不必重复）
+## 1 静态检查（可复现，仓库副本上已跑过）
+
+```bash
+python tools/build_module.py --all      # src/ → mod/
+python tools/lint.py                    # 花括号 / BOM / 重复键 / 决议缺 title-desc / 文档硬对账
+```
+
+2026-11-13 实测结果（纯仓库副本，不含地图与 history 产物）：
 
 | 检查 | 结果 |
 |---|---|
-| 任务系列关空 | **17 个全关**：`Chinese_Missions.txt` 2 个（`chinese_missions_1/2`）、`DOM_Chinese_Missions.txt` 15 个（`ming_missions_1`、`1_b`、`1_c`、`2`、`2_b`、`3`、`3_b`、`4`、`4_generic`、`4_dynamic_1/2`、`4_b`、`4_moh`、`5`、`5_b`） |
-| 未关的系列 | `chinese_kingdoms_1..5`、`DOM_Qing_*` —— **故意不关**，只改大明 |
-| 宗教块改动 | 与原版 diff 仅 **1 行**：`confucianism` 块内加 `tolerance_own = 1`（`:1559`） |
-| 本地化 | `replace/zzzz_lixue_override_l_english.yml` 里 `confucianism:0 "理学"`（三字节编码）；其余文案在 `zz_lixue_schools_l_english.yml`，**目前全是英文** |
-| 语法自检 | `tools/lint.py`：0 错 1 警告（`confucianism` 键在两个文件重复，属预期——`replace/` 那份是覆盖用） |
+| `lint.py` | **0 错 0 警告**（34 个 txt、6 个 yml） |
+| 事件 / 决议硬对账 | `EVENTS-INDEX.txt` 的 `#@` 行与代码一致：37 个事件 id、8 条决议 |
+| 本地化可复现 | 6 个 `_local/*.yml` 重新 `encode` 后与 `mod/localisation/` 产物**逐字节相同** |
+| 修正字段合法性 | 我们的 `event_modifiers`/`static_modifiers` 全部字段都在原版词表内（0 个越界） |
 
-**预期里要接受的一件事**：国是名、学说名、决议名现在都是英文（`State Doctrine: Son of Heaven` 等）。不是 bug，是文案还没写。
+> 这份环境跑出 34 个 txt，是因为 `mod/map`、`mod/history` 不在 git 里。
+> 本机完整构建后数字会大得多，两边不可比，别拿 34 当「文件少了」的证据。
 
 ---
 
-## 2 进游戏要看什么
-
-按顺序做，每项记「通过 / 不通过 + 现象」。
+## 2 进游戏要看的（按顺序做，每项记「通过 / 不通过 + 现象」）
 
 ### T1 启动层
 
-- 启动器里「Ming Lixue」已勾选，**无红色感叹号**（有感叹号 = 版本或依赖问题）。
-- 进游戏不弹「mod 冲突」窗。
-- 退出后查 `logs/error.log` 是否出现 `lixue` 字样。
+- 进游戏不弹 mod 冲突窗；启动器里 Ming Lixue 无红色感叹号。
+- 退出后 `logs/error.log` 里没有我们文件的解析错误：
 
-> 不通过说明：`.mod` 的 `supported_version` 或路径写错，或与汉化 mod 抢同一个文件。
+```bash
+grep -E "lixue|Unknown modifier|Missing province adjective|not assigned to a continent" \
+  ~/Documents/Paradox\ Interactive/Europa\ Universalis\ IV/logs/error.log
+```
 
-### T2 任务面板（最关键）
+> 只认**根因行**（第一条 `Unknown trigger type` / `Unknown effect type` / `Parsing Error`），
+> 后面的 `Unexpected token` 是级联噪音。字体、图片那几万行是原版噪音，不要去修。
 
-- 选大明，开局暂停，打开任务面板。
-- **预期：一条任务都没有。**
+### T2 宗教面板
 
-> 若仍有任务，记下名字。三种可能：
-> 1. 有 series 的 `potential` 没盖住（`swap_non_generic_missions` 换上的动态系列）；
-> 2. `DOM_Chinese_Missions.txt` 里还有第 16 个 ming 系列没找到；
-> 3. **条件写错**——P 语言里「无效条件恒为真」<sup>[PDF §条件与指令]</sup>，写错的一个 trigger 会让任务永远可完成。
+- 国教显示 **理学**（不是 Confucianism），图标是太极图。
+- 代码里三派的 `icon` 是 `confucianism = 9`、`xinxue = 30`、`jingxue = 31`；图集 32 帧。
+- 三派都挂 `uses_harmony`、都**不挂** `uses_piety`（虔诚已改成自定义变量 `lixue_qiancheng`）。
+  面板上虔诚条怎么显示，按 D-0026 是「隐去数值条」，**这一条只能实看**。
 
-### T3 宗教面板
+> 名字不显示中文 → 查 `localisation/replace/` 是否有 `zzzz_lixue_override_l_english.yml`；
+> 图标错 → 查 `countryview.gfx` / `ledger.gfx` 的 `noOfFrames` 是否还是 29。
 
-- 国家宗教名显示 **理学**（不是 Confucianism）。
-- 宗教图标是**太极图**，不是原版儒教图标。
-- 国教修正列表里多一条 **+1 本国宗教容忍**（对比原版：原版无这条）。
+### T3 决议（8 条，逐条点开看）
 
-> 三条任何一条不成立：分别是本地化 / DDS 图集 / 宗教块覆盖没生效。第三条不成立说明 `common/religions/00_religion.txt` 的整份覆盖被原版压过了。
+| 决议 | 点下去会怎样 | 门槛（代码里的写法） |
+|---|---|---|
+| 理学状态 | 弹 `lixue.63`，三个选项：僵化数值 / 华夷档位与所尊之经 / 合流详情 | 无 |
+| 重尊经学 | 弹 `lixue.6` 六选一 | 无 flag 或离上次满 3650 天 |
+| 加强向外探索 | 扣 50 行政点、格物 +5 | 需心学已出现（`lixue_xinxue_active`）且未成实学 |
+| 用夏变夷 | 虔诚 −50，弹 `lixue.4` 转接壤省份 | 虔诚 ≥ 75 |
+| 夷夏归一 | 虔诚 +50，弹 `lixue.3` 选合流目标 | 虔诚 ≤ −75 |
+| Mod 介绍 | 弹 `lixue.64`（设计理由 / 游戏机制两段） | 无 |
+| 平衡：原版（最低自治度 +25%） | 恢复原版惩罚 | 无 |
+| 平衡：加重（最低自治度 +40%） | 加重惩罚 | 无 |
 
-**T3 有一个已知风险，先记在这里**：`confucianism` 这个键现在**定义了两处**——
+- 关键点：**「用夏变夷」「夷夏归一」是常态决议**（2026-11-13 起），不再是到阈值才冒出来的临时卡；
+  门槛写在 `allow` 里，所以卡一直在、不可点时是灰的。
+- 控制台备料：`add_adm_power 200`。
 
-| 文件 | 值 |
-|---|---|
-| `localisation/zz_lixue_schools_l_english.yml` | `"Lixue"`（英文） |
-| `localisation/replace/zzzz_lixue_override_l_english.yml` | `"理学"`（三字节） |
+### T4 开局事件
 
-`tools/lint.py` 已报这一条警告。按 P 语言的本地化规则是**先抢占后**，而 `zz_lixue` 的字典序在 `zzzz_lixue` 之前——**如果真按先抢占后，赢的是 `"Lixue"`**。`replace/` 目录是否例外，没验过。
+- 开局（1444.11.11）应当弹 `lixue_sw.1`「讨伐麓川」二选一（挂在 `on_startup`）。
+- `lixue.1` 也在 `on_startup` 上跑一次（隐藏），作用是先把 `lixue_rigidity`、`lixue_yishi`、
+  `lixue_qiancheng`、`lixue_gewu_count` 四个变量写初值，否则决议 tooltip 会读空。
+- 若 `lixue_jing_chosen` 还没有，`lixue.1` 会接着弹 `lixue.5`（择本朝所尊之经）。
 
-所以 T3 的第一条「显示理学」其实同时在验两件事：
-- 显示 **理学** → `replace/` 优先级确实最高；
-- 显示 **Lixue** → 不走 replace 优先，得把 `zz_lixue_schools_l_english.yml` 里那行删掉（单键单处定义）。
+### T5 年度 / 月度结算
 
-### T4 决议
+| 事件 | 频率 | 看什么 |
+|---|---|---|
+| `lixue.1` | 每年（`on_yearly_pulse_2`）+ 开局一次 | 僵化 40 → 每年 +1，上限 120；档位修正随 `lixue_yishi` 刷新；融合倒计时 −1 |
+| `lixue.2` | 每月 | 僵化 ≥100 每月 2% 概率弹 `lixue.10`；≥120 必弹 |
+| `lixue.62` | 每月 | 虔诚按档位 ±1…±3 摆动（中庸翻倍），夹在 ±100 |
 
-- 决议列表里有 **3 条国是切换**、**3 条学说切换**，都是英文名。
-- 点一次国是切换：档位变化、进入 **10 年冷却**、冷却期两条都不可点。
-- 点一次学说切换：扣 **100 ADM + 25 威望**，再点要等 10 年。
+- 读数值只走决议：理学状态 → 选项 a 看僵化；选项 b → `lixue.41` 看意识形态与所尊之经。
+- 手验：`event lixue.1` 连点两次，僵化应从 40 涨到 42（第一次初始化，第二次 +1）。
 
-> 控制台备料：`add_adm_power 200`、`add_prestige 100`。
-> 注意：国是只有**相邻档**能切，两端有额外门槛（当前用 B 轴数值当临时条件）。
+### T6 择经与换君主
 
-### T5 年度结算
+- `event lixue.5` → 六个个人主神（春秋 / 礼 / 书 / 诗 / 易 / 无所偏私）任选一。
+- 尊春秋每年 `lixue_yishi` +1，尊礼每年 −1，其余四条中性（代码在 `lixue.1` 的 immediate 段）。
+- **效果核对（2026-11-13 定值 v3，D-0035）**：选春秋后，面板与 `country_modifier` 应显示
+  「索地战争分数 −5%」「传教强度 +1%」，**不应再出现造核**；改选礼后应显示
+  「造核花费 −5%」「全国叛乱 −1」「异教/异端容忍 +1」。
+  判定口径：**宽容减造核、排他减战争分数，两者不许同挂一经**（`AGENTS.md` §10.2）。
+- 换君主后（`on_new_monarch`）应把上次选的经重新挂上；玩家另选新的之后不该被拽回旧的。
 
-- 让时间走一年（1444.11）。应触发隐藏事件 `lixue.1`（「Yearly Account of Assimilation」），B 轴数值 ±1。
-- 用控制台 `event lixue.1` 可手动触发，验证事件本身跑得通。
+### T7 心学 → 灾难 → 四选一
 
-> 不触发：`on_actions` 挂的槽位（`on_yearly_pulse_2`）没生效，或被别的 mod 覆盖。
+1. `event lixue.10`：心学登场（会改一个省的宗教 + 立宗教中心），置 `lixue_xinxue_appeared`。
+   **测前先存盘**。
+2. 灾难「理在何方」出现在灾难面板需要同时满足：心学已出现 + 宗教统一度 < 0.75 + 无其它灾难。
+   直接 `event lixue.12` 只测四选一，不会把灾难挂上面板。
+3. `lixue.12` 的选项是**按条件显示**的：格物 <10 只有「言之有理」；经学没出现就没有「返于注疏」；
+   格物 ≥20 才有「理学正道」。想看全，先 `event lixue.30` 几次把格物堆到 20。
 
-### T6 存读档
+### T8 合流倒计时
 
-- 存盘 → 退到主菜单 → 读档。
-- 检查：国是档位、学说、B 轴变量、冷却 flag 是否都还在。
+- `event lixue.3` 选一个目标 → 置 `lixue_fusing` 与 `lixue_fuse_left`（3 / 10 / 20 / 40 / 200 年，按档位）。
+- 每年 `lixue.1` 里 −1；归零才真正 `add_harmonized_religion` 并弹 `lixue.50`–`lixue.55`（按目标宗教）。
+- 进度在两处能看：决议「夷夏归一」的 tooltip、理学状态 → 选项 c（`lixue.65`）。
 
-> 变量丢失 = `check_variable` 的变量名与设置处不一致；flag 丢失 = 用了 `set_country_flag` 但读的是另一个名字。
+### T9 西南链（任务 4 条 + 事件 3 个）
+
+| 任务 | series / position | 完成条件（代码） |
+|---|---|---|
+| 四讨麓川 | `lixue_sw_col2` / 1 | 与麓川（MMA）交战 |
+| 石烂江枯 | `lixue_sw_col1` / 2 | 战争中分数 ≥99 且占住麓川首都 |
+| 安抚缅甸 | `lixue_sw_col2` / 2 | 缅甸区域诸国皆为属国或好感 ≥150 |
+| 三宣六慰 | `lixue_sw_col2` / 3 | 石烂江枯 + 安抚缅甸均完成，且明陆军 ≥100k 多于任何一国 |
+
+- 面板应有**两列**（列 = series 的 `slot`，col1 → slot 1、col2 → slot 2），窗口宽度 1544。
+- `lixue_sw.2`（经营云南，三选项）在石烂江枯完成后触发；选 c 会连带 `lixue_sw.3`。
+- 手验：`event lixue_sw.2` / `event lixue_sw.3`。
+
+### T10 存读档
+
+- 存盘 → 退主菜单 → 读档，检查：`lixue_yishi`、`lixue_qiancheng`、`lixue_rigidity`、`lixue_fuse_left`、
+  所尊之经、各冷却 flag 是否都在。
+
+> 变量丢了 = 写变量和读变量的名字不一致；flag 丢了 = `set_country_flag` 与 `has_country_flag` 名字不一致。
 
 ---
 
 ## 3 记录方式
 
-- 截图：任务面板、宗教面板、决议列表、事件弹窗。
-- 文字：每项写「通过 / 不通过 / 现象」，不通过时贴 `error.log` 里对应行。
-- 结果回填到本文件 §4，并更新 `docs/PROGRESS.md` 的卡点。
+- 截图：宗教面板、决议列表、任务面板、`lixue.63` 三个选项、`lixue.12` 弹窗。
+- 文字：每项写「通过 / 不通过 / 现象」，不通过时贴 `error.log` 对应行。
+- 结果回填本文件 §4，并同步 `PROGRESS.md` 的卡点。
 
 ---
 
@@ -119,19 +162,24 @@
 | 项 | 结果 | 备注 |
 |---|---|---|
 | T1 启动层 | | |
-| T2 任务面板 | | |
-| T3 宗教面板 | | |
-| T4 决议 | | |
-| T5 年度结算 | | |
-| T6 存读档 | | |
+| T2 宗教面板 | | |
+| T3 决议 | | |
+| T4 开局事件 | | |
+| T5 年度/月度结算 | | |
+| T6 择经与换君主 | | |
+| T7 心学→灾难 | | |
+| T8 合流倒计时 | | |
+| T9 西南链 | | |
+| T10 存读档 | | |
 
 ---
 
-## 5 顺带要验的两条（`[AI]`，不在原第 0 步清单里）
+## 5 已知会看到、但不是问题的现象
 
-这两条来自 `ref/mods/notes/` 的实测笔记，成本低但对后面影响大：
-
-1. **`aspects` 能不能给儒教用**：只要在宗教块里加一个空 `aspects = { }`，进游戏看宗教面板是否多出「信条」区块。**字段能读 ≠ 界面能点**，这个一直没人验过。验完就删。
-2. **文件同名 vs 条目同名的差别**：P 语言里，**文件名相同 → 整个文件被后载入者替换**；**文件名不同但条目同名 → `/common` 下许多是「先抢占后」（先载入的赢）**<sup>[PDF §模组的载入逻辑]</sup>。前者解释了我们为什么必须整份复制 `00_religion.txt`；后者提示任务书也许能用小文件只覆盖 1 个 series，不必整份 7480 行复制。**这条值得单独做一次最小实验**，能省掉大量维护成本。
-
-<sup>[PDF]</sup> 指 `P语言：从入门到弃坑.pdf`（Steam@Saltfish，2025-09，CC-BY-NC-SA-4.0）。
+| 现象 | 原因 |
+|---|---|
+| 事件弹窗左侧空白 | 部分事件没写 `picture`，见 `PROGRESS.md` §13 |
+| 新省城市名显示拼音（Huangzhou） | `capital` 不走本地化，见 `PROGRESS.md` §13 |
+| 任务面板有 3 条 `transparencecheck` 解析提示 | 已记在 `PROGRESS.md` §13，面板实测可用 |
+| 日志里几万行字体/图片报错 | 原版 + 汉化的固有噪音，与 mod 无关 |
+| `lixue.41` 里「首都在顺天府」读着别扭 | `capital_scope` 在 tooltip 里固定填 ROOT 首都，是渲染行为，条件本身是对的 |

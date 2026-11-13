@@ -19,14 +19,17 @@
 #   lixue_upgrade_jing = yes
 # 它会先看当前尊的是哪一经，再挂对应的升级档；每经只升一阶，重复调用无副作用。
 
-# ---------- 春秋：枣核 + 割地 ----------
+# ---------- 春秋：战争分数 + 传教 ----------
+# 2026-11-13 起春秋不再给造核（造核已移回礼记），升级档同步改。
 lixue_jing_up_chunqiu_1 = {
-	core_creation = -0.025
 	province_warscore_cost = -0.025
+	global_missionary_strength = 0.005
 }
 
-# ---------- 礼：叛乱 + 双容忍 ----------
+# ---------- 礼：造核 + 叛乱 + 双容忍 ----------
+# 整数型修正（unrest / tolerance）无法取半，按 +1 原值给；百分比型按基础档一半。
 lixue_jing_up_li_1 = {
+	core_creation = -0.025
 	global_unrest = -1
 	tolerance_heretic = 1
 	tolerance_heathen = 1

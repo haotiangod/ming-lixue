@@ -1209,7 +1209,7 @@ guiTypes = {
 			iconType =
 			{
 				name ="deity_icon"
-				spriteType = "GFX_lixue_deities_strip"
+				spriteType = "GFX_hindu_deities_strip"
 				position = { x= 25 y = -41 }
 			}
 			
@@ -2588,7 +2588,7 @@ guiTypes = {
 		iconType =
 		{
 			name ="deity_item_icon"
-			spriteType = "GFX_lixue_deities_strip"
+			spriteType = "GFX_hindu_deities_strip"
 			position = { x= 5 y = -4 }
 		}
 		
@@ -2853,7 +2853,7 @@ guiTypes = {
 		iconType =
 		{
 			name ="aspect_icon"
-			spriteType = "GFX_lixue_deities_strip"
+			spriteType = "GFX_hindu_deities_strip"
 			position = { x= 45 y = -14 }
 		}
 		
@@ -2906,7 +2906,7 @@ guiTypes = {
 		iconType =
 		{
 			name ="aspect_icon"
-			spriteType = "GFX_lixue_deities_strip"
+			spriteType = "GFX_hindu_deities_strip"
 			position = { x= 45 y = -14 }
 		}
 		
@@ -2958,7 +2958,7 @@ guiTypes = {
 		
 		iconType = {
 			name = "aspect_icon"
-			spriteType = "GFX_lixue_deities_strip"
+			spriteType = "GFX_hindu_deities_strip"
 			position = { x= 45 y = -14 }
 		}
 		
@@ -3011,7 +3011,7 @@ guiTypes = {
 		iconType =
 		{
 			name ="aspect_icon"
-			spriteType = "GFX_lixue_deities_strip"
+			spriteType = "GFX_hindu_deities_strip"
 			position = { x= -51 y = -10 }
 		}
 		

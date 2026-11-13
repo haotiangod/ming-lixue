@@ -15,13 +15,13 @@ _local/*.tsv
 # 本地化明文源（_local/*.yml）2026-11-11 起入 git，见 docs/DECISIONS.md D3
 # 生成物：地图文件由 tools/build.sh 现算（provinces.bmp 35MB，不进 git）
 mod/map/
-# 生成物：省份/国家历史文件由 tools/rebuild_han.py 现算（212 省 + 4 非汉地省，不进 git）
+# 生成物：省份/国家历史文件由 tools/rebuild_han.py 现算（219 省 = 108 老 id + 111 新 id，不进 git）
 mod/history/
 
 # ===========================================================================
-# 模块产物（2026-11-11 起，5 个模块全部迁移完成）
+# 模块产物（2026-11-11 起，4 个模块全部迁移完成；experiment 于 11-13 随 make_state 一起删除）
 #
-# 源码在 src/<模块>/，清单见 data/modules.json（共 30 个文件）。
+# 源码在 src/<模块>/，清单见 data/modules.json（4 个模块 / 42 条构建映射）。
 # 下面是构建产物，**不要手改**：改了 git 看不到，下次 build 还会覆盖。
 #
 #   python tools/build_module.py --module=religion   # 单模块同步
@@ -74,6 +74,7 @@ mod/missions/00_Generic_missions.txt
 mod/missions/Asian_Missions.txt
 mod/missions/Chinese_Missions.txt
 mod/missions/DOM_Chinese_Missions.txt
+mod/missions/zz_lixue_missions_sw.txt
 # 内测整合包产物（tools/package_release.ps1 生成，二进制，不进 git；模板 install_instructions.txt 保留）
 release/*.zip
 

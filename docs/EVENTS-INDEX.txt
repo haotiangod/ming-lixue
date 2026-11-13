@@ -1,8 +1,9 @@
 ﻿================================================================================
 MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 ================================================================================
-对应提交   e3e998e（2026-11-09）
-覆盖范围   mod/events/ 下全部 22 个事件 + 5 个决议 + 1 个灾难 + 6 个脚本效果
+对应提交   不写死提交号（行号与数量都会漂移，需要时用 `git log` 查）
+覆盖范围   mod/events/ 下全部 37 个事件 id（32 正式 + 5 测试）+ 8 个决议 + 1 个灾难
+           + 10 个脚本效果（`zz_lixue_effects.txt`；另有 12 个 area 空实现属兼容桩，不在此表）
 不覆盖     任务树、省份细化、宗教定义（那些见 docs/ 里各自的 spec）
 
 这份表的来历：
@@ -24,10 +25,24 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   事件级 → 只服务阅读，按主题把 id 排在一起，不改代码
 
 文件 → 模块（与 data/modules.json 对齐）
-  mod/events/zz_lixue_yearly.txt       religion   21 条
+  mod/events/zz_lixue_yearly.txt       religion   26 条
   mod/events/zz_lixue_qiancheng.txt    religion    1 条
   mod/events/zz_lixue_heir.txt         court       1 条
-  mod/events/zz_lixue_test.txt         court       1 条
+  mod/events/zz_lixue_oir.txt          court       1 条
+  mod/events/zz_lixue_southwest.txt    court       3 条
+  mod/events/zz_lixue_test.txt         court       5 条（测试，不面向玩家）
+                                                      —— 合计 37 条
+
+【覆盖缺口】下面的逐条条目只写了 16 条（2026-11-09 那批 + 瓦剌）。以下 21 条尚未写条目，
+行号由 grep 取得（会漂移，对不上时以 `grep -n "id = X"` 为准）：
+  yearly  lixue.50 :682  lixue.51 :701  lixue.52 :720  lixue.53 :739  lixue.54 :758
+          lixue.55 :777  lixue.63 :800  lixue.64 :837  lixue.66 :857  lixue.67 :869
+          lixue.65 :885
+  qiancheng lixue.62 :22
+  heir    lixue_heir.1 :36
+  sw      lixue_sw.1 :9  lixue_sw.2 :57  lixue_sw.3 :135
+  test    lixue_test.1 :8  .2 :30  .3 :53  .4 :74  .5 :96
+（补齐时按现有格式加 `[17]…[37]` 条目，别改上面已写的 16 条。）
 
 事件 → 主题分组（[AI 分组，只是阅读顺序，未给这些组命名]）
   结算 / hidden          lixue.1  lixue.2  lixue.62
@@ -360,7 +375,7 @@ lixue_test.1  events/zz_lixue_test.txt:8   空文本，两选项，add_piety +1.
 
 
 --------------------------------------------------------------------------------
-【10.5】西南任务链事件（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）
+【10.5】西南任务链事件（四讨麓川 / 石烂江枯 / 安抚缅甸 / 三宣六慰）
 --------------------------------------------------------------------------------
 lixue_sw.1  events/zz_lixue_southwest.txt:8   开局二选一（讨伐麓川）
     选项a   平定麓川，以安西南：declare_war_with_cb cb_annex 对 MMA（麓川），给 lixue_luchuan_war 旗
@@ -371,7 +386,7 @@ lixue_sw.1  events/zz_lixue_southwest.txt:8   开局二选一（讨伐麓川）
               5017 永昌府（明军大本营，从未失守）/ 2165 普洱府 / 660 车里司（1441 助明作战）
             依据：方案 B，用户 2026-11-11 拍板「用B吧」；见《明史·卷314》
     验证    event lixue_sw.1，看二选一是否弹出；选 b 后三省转 MMA、三省只多宣称
-lixue_sw.2  events/zz_lixue_southwest.txt:50  经营云南（渡河立碑完成后触发）
+lixue_sw.2  events/zz_lixue_southwest.txt:50  经营云南（石烂江枯完成后触发）
     选项a   遣使四方：缅甸地区国家好感 +（opinion_favorable）
     选项b   利益无多：威望 -10 + 士人忠诚 +10
     选项c   蛮夷不配有土：缅甸国家好感 -、触发 lixue_sw.3、明获缅甸宣称、华夷上限 +5

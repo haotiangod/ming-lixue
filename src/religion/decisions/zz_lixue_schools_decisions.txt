@@ -14,7 +14,7 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 2. 重尊经学：重新从六经（含无所偏私，共七项）择一所尊 =====
+	# ===== 2. 重尊经学：重新从六项（五经中的春秋/礼/书/诗/易 + 无所偏私）择一所尊 =====
 	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却。
 	lixue_change_jing = {
 		potential = { religion_group = lixue_group }

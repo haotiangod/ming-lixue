@@ -8,7 +8,7 @@
 # 数值来源：合并原 A 轴五档的 p2/p1/0/m1/m2，把最排他那两档并成一档（华夷大防）。
 # [AI 数值] 全部待调。
 #
-# [用户 2026-11-13]「给反解数值一档写融合速度+566.67%，五档写-90%」「基准是20年」
+# [待确认 2026-11-13]「给反解数值一档写融合速度+566.67%，五档写-90%」「基准是20年」
 # 融合速度按 20 年基准反解 X = 20/T - 1，与 effects.txt 的 lixue_set_fuse_years 查表一一对应：
 #   一档 3 年 -> +5.6667 / 二档 10 年 -> +1.0 / 三档 20 年 -> 0（不写）
 #   四档 40 年 -> -0.5 / 五档 200 年 -> -0.9（几不可成，替代全禁用）
@@ -52,13 +52,14 @@ lixue_huayi_yingfang = {
 	diplomatic_reputation = -1
 }
 
-### 虔诚两端：参考原版 positive_piety / negative_piety，数值取一半 [用户 2026-11-13] -----
+### 虔诚两端：参考原版 positive_piety / negative_piety，数值取一半 [待确认 2026-11-13] -----
 # 原版 common/static_modifiers/00_static_modifiers.txt:880-895：
 #   正端 technology_cost -0.10 / manpower +0.20 / tax +0.20；负端 morale +0.10 /
 #   missionary_strength +0.03 / idea_cost -0.10。此处各取一半。
 # 原版另有 6 条 brahmins_muslim / church / dhimmi 阶层忠诚字段，本 mod 无对应阶层，不照搬。
-# [用户 2026-11-13] 触发阈值：>= +75 挂向夏、<= -75 挂怀远，对齐两张常态决议的门槛。
-# [AI 命名] lixue_qiancheng_zheng / _fu，待用户定名。
+# 触发阈值：>= +75 挂「向化」、<= -75 挂「怀远」，对齐两张常态决议的门槛
+#   （+75 可点「用夏变夷」，-75 可点「夷夏归一」）。[用户 2026-11-13 00:03] 定名：+75 端叫「向化」。
+# 键名 lixue_qiancheng_zheng / _fu（AI 命名，界面上显示的是 loc 里的中文名）。
 lixue_qiancheng_zheng = {
 	technology_cost = -0.05
 	global_manpower_modifier = 0.10
