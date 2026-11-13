@@ -771,8 +771,10 @@ guiTypes = {
 		# [用户 2026-11-11 16:1x] 隐去和谐度背景图 + 和谐数值条（40/+50 进度条、low/high 图标）。
 		#   只留「正在融合 / 已融合列表」和融合按钮（harmonizing_with_button / harmonized_listbox）。
 		#   参考天朝日不落：注释掉 religion_overlay_confucianism_bg 背景图；数值条整段删掉。
-		#   融合本身仍在跑（zz_lixue_yearly.txt 的 lixue.3 选教 → 倒计时 → lixue.50~55
-		#   add_harmonized_religion），uses_harmony = yes 不能删，否则融合失效。
+		#   融合本身仍在跑（zz_lixue_yearly.txt 的 lixue.3 选教 → 倒计时 → lixue.50~55），
+		#   但 2026-11-14 D-0044 起改为「逐教记账」：完成时只加单宗教修正 + lixue_harmonized_* flag，
+		#   不再调 add_harmonized_religion（引擎对异教按整组记账，会锁整组传教）。
+		#   uses_harmony = yes 保留：引擎靠它渲染本区块与列表控件，删了界面会报错。
 		# 虔诚（piety）：已改用自定义变量 lixue_qiancheng，引擎 piety 面板拉条早已废弃，
 		# 保留的 widget（引擎按名字绑定，删了功能就没了）：
 		#   harmonizing_with_button / harmonizing_with_icon / harmonization_progress(_frame)
@@ -791,9 +793,15 @@ guiTypes = {
 			# 原版这里是 religion_overlay_confucianism_bg（GFX_religion_overlay_big_bg，
 			# 印着「宗教和谐 40/+50」的那块大板），以及 current_harmony 数值条一套。
 			# 参考天朝日不落：背景图注释掉；数值条整段删掉（本 mod 融合走文本+倒计时，不用数字）。
+			# 2026-11-14 D-0044：原版「选择融合目标」入口已挪出屏幕。
+			#   原因：引擎的 harmony 对跨组宗教按【整组】记账，玩家一旦从这里点融合，
+			#   就会写 harmonized_religion_groups，把整组（含上座部）锁死传教。
+			#   本 mod 的融合统一走决议「夷夏归一」→ lixue.3 选教 → 倒计时 → lixue.50~55，
+			#   完成时只加单宗教修正 + lixue_harmonized_* flag，不碰引擎字段。
+			#   控件保留（引擎按名字绑定，删了会报错），只把按钮移出可视区。
 			guiButtonType = {
 				name = "harmonizing_with_button"
-				position = { x = 275 y = 261 }
+				position = { x = -1000 y = -1000 }
 				quadTextureSprite ="GFX_province_religion_button"
 				buttonFont = "vic_18"
 				Orientation = "LEFT"

@@ -1572,96 +1572,14 @@ eastern = {
 		
 	}
 	
-	# --- 理学三教（原 lixue_group，2026-11-14 并入本组，理由见文件末 D-0043 注释）---
-	# [用户 2026-11-11 01:02] 六经不再用 religious_schools（伊斯兰学派那套），
-	# 改成印度教式的个人主神（personal_deity）：面板上一排图标点选，界面更直观。
-	# 主神定义见 common/personal_deities/zz_lixue_jing.txt，
-	# 图标见 gfx/interface/lixue_deities_strip.tga（第 13–18 格）。
-	
-
-	confucianism = {
-		color = { 214 229 140 }
-		icon = 9
-		country = {
-			tolerance_heretic = 2
-			adm_tech_cost_modifier = -0.1
-			tolerance_own = 1
-		}
-		country_as_secondary = {
-			adm_tech_cost_modifier = -0.1
-			stability_cost_modifier = -0.1
-		}
-		heretic = { TAOIST }
-
-		# [AI 2026-11-07] 用户 20:27：加回 harmony，只为「融合」这一件事；
-		# 和谐数值本身不显示、不给原版那两档奖惩（见 static_modifiers 覆盖文件）。
-		uses_harmony = yes
-		personal_deity = yes
-	}
-
-	# =====================================================================
-	# 心学（用户 22:26：做成独立宗教，与经学同属理学一族）
-	# 数值全部 [AI 占位]，待用户定。
-	# =====================================================================
-	xinxue = {
-		color = { 255 102 51 }
-		icon = 30
-		country = {
-			land_morale = 0.05
-			stability_cost_modifier = -0.1
-			tolerance_heretic = 1
-		}
-		province = {
-			local_unrest = -1
-		}
-		country_as_secondary = {
-			adm_tech_cost_modifier = -0.1
-			land_morale = 0.05
-		}
-		allowed_conversion = {
-			confucianism
-			jingxue
-		}
-		uses_harmony = yes
-		personal_deity = yes
-	}
-
-	# =====================================================================
-	# 经学（用户 22:26：独立宗教）
-	# 数值全部 [AI 占位]，待用户定。
-	# =====================================================================
-	jingxue = {
-		color = { 255 248 31 }
-		icon = 31
-		country = {
-			global_tax_modifier = 0.05
-			governing_capacity_modifier = 0.05
-			tolerance_heretic = 1
-		}
-		province = {
-			local_governing_cost = -0.2
-		}
-		country_as_secondary = {
-			global_tax_modifier = 0.05
-			prestige = 0.5
-		}
-		allowed_conversion = {
-			confucianism
-			xinxue
-		}
-		uses_harmony = yes
-		personal_deity = yes
-	}
-	
 	crusade_name = CRUSADE
 	
 }
 
 # =====================================================================
-# [2026-11-14 改判 D-0043] 大乘没有独立成组，留在上面 eastern 里；
-# 理学三教同期也并入了同一组（见文件末说明）。
-# 同组 = 互为异端，harmony 走【单宗教】记账，融大乘只锁大乘。
-# 先前那张「一教一组」的拆组方案（mahayana_group）已撤销。
+# [2026-11-14 D-0044] 大乘没有独立成组，留在上面 eastern 里（原版 4 教）。
+# 理学三教仍是独立的 lixue_group（文件末尾），未并入本组。
+# 跨组融合的「按组记账」问题不靠拆组解决，改由脚本逐教记账，见 D-0044。
 # =====================================================================
 
 
@@ -2678,21 +2596,103 @@ zoroastrian_group = {
 }
 
 # =====================================================================
-# [2026-11-14 改判 D-0043] 原 lixue_group（理学三教独立组）已撤销：
-# 孔教 / 心学 / 经学 并入上面的 eastern 组，与佛教各支同组。
+# [2026-11-14 D-0044] 理学三教维持独立 lixue_group。
 #
-# 依据（用户 2026-11-14 01:26 指出的机制，已复核确认）：
-#   原版 harmony 的记账粒度取决于「异端 / 异教」——
-#     同组不同教 = 异端 → 按【单宗教】记账（存档字段 harmonized_religions）；
-#     跨组       = 异教 → 按【整组】记账（存档字段 harmonized_religion_groups）。
-#   日不落能「只融大乘、不带上座部」，不是因为它拆了组，恰恰是因为它把
-#   理学和佛教放在同一个 eastern 组里（9 教同组）；同理原版天主教能单融
-#   东正教而不带动整个 christian 组。
-#   我们先前把理学做成独立组，等于亲手把「融大乘」推到异教分支，才会出现
-#   「融一个、锁整组」。并回同组后自动走异端分支，只锁所融的那一教。
+# 当天一度把三教并入 eastern（D-0043），目的是让「融大乘」落进异端分支、
+# 按单宗教记账。用户否决：理学必须是单独宗教组。已回退。
 #
-# 三教随宗教块搬走，personal_deity / uses_harmony / country 修正均不受影响。
-# 所有 religion_group = lixue_group 的判定改用 scripted_trigger
-#   is_lixue_religion（common/scripted_triggers/zz_lixue_religion_triggers.txt）。
+# 现行做法不依赖宗教组结构：
+#   引擎的 harmony 对「异教」按【整组】记账（存档 harmonized_religion_groups），
+#   跨组融一个就锁整组传教 —— 这是引擎硬编码，defines 无开关、effects 无组级变体。
+#   所以本 mod 干脆不调用 add_harmonized_religion / 不写任何 harmony 字段，
+#   改由 lixue_harmonized_<religion> 这组 flag + 单宗教 harmonized_xxx 修正
+#   逐教记账。一个宗教一份，互不牵连。
+#   入口：决议「夷夏归一」→ lixue.3 选教 → 倒计时 → lixue.50~55。
+#   原版面板的融合按钮已移出屏幕（interface/countryreligionview.gui）。
+#
+# 因此 religion_group = lixue_group 仍然是三教判定的正确写法，
+# is_lixue_religion 触发器保留为等价别名（供跨组场景使用）。
 # =====================================================================
 
+lixue_group = {
+	# [用户 2026-11-11 01:02] 六经不再用 religious_schools（伊斯兰学派那套），
+	# 改成印度教式的个人主神（personal_deity）：面板上一排图标点选，界面更直观。
+	# 主神定义见 common/personal_deities/zz_lixue_jing.txt，
+	# 图标见 gfx/interface/lixue_deities_strip.tga（第 13–18 格）。
+	
+
+	confucianism = {
+		color = { 214 229 140 }
+		icon = 9
+		country = {
+			tolerance_heretic = 2
+			adm_tech_cost_modifier = -0.1
+			tolerance_own = 1
+		}
+		country_as_secondary = {
+			adm_tech_cost_modifier = -0.1
+			stability_cost_modifier = -0.1
+		}
+		heretic = { TAOIST }
+
+		# [AI 2026-11-07] 用户 20:27：加回 harmony，只为「融合」这一件事；
+		# 和谐数值本身不显示、不给原版那两档奖惩（见 static_modifiers 覆盖文件）。
+		uses_harmony = yes
+		personal_deity = yes
+	}
+
+	# =====================================================================
+	# 心学（用户 22:26：做成独立宗教，与经学同属理学一族）
+	# 数值全部 [AI 占位]，待用户定。
+	# =====================================================================
+	xinxue = {
+		color = { 255 102 51 }
+		icon = 30
+		country = {
+			land_morale = 0.05
+			stability_cost_modifier = -0.1
+			tolerance_heretic = 1
+		}
+		province = {
+			local_unrest = -1
+		}
+		country_as_secondary = {
+			adm_tech_cost_modifier = -0.1
+			land_morale = 0.05
+		}
+		allowed_conversion = {
+			confucianism
+			jingxue
+		}
+		uses_harmony = yes
+		personal_deity = yes
+	}
+
+	# =====================================================================
+	# 经学（用户 22:26：独立宗教）
+	# 数值全部 [AI 占位]，待用户定。
+	# =====================================================================
+	jingxue = {
+		color = { 255 248 31 }
+		icon = 31
+		country = {
+			global_tax_modifier = 0.05
+			governing_capacity_modifier = 0.05
+			tolerance_heretic = 1
+		}
+		province = {
+			local_governing_cost = -0.2
+		}
+		country_as_secondary = {
+			global_tax_modifier = 0.05
+			prestige = 0.5
+		}
+		allowed_conversion = {
+			confucianism
+			xinxue
+		}
+		uses_harmony = yes
+		personal_deity = yes
+	}
+	
+}

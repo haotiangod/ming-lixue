@@ -13,8 +13,7 @@ country_event = {
 	trigger = {
 		# [AI 2026-11-09] 用户 03:07「经学没有实装」：原来写 religion = confucianism，
 		# 一旦国家改宗心学/经学，年度结算就整个停摆（僵化、意识形态、融合倒计时全断）。
-		# 三教同属 eastern 组（2026-11-14 起与原 lixue_group 合并），
-		# 这一层本来就该跟着「理学一族」走。
+		# 三教同属 lixue_group，这一层本来就该跟着「理学一族」走。
 		is_lixue_religion = yes
 	}
 
@@ -107,13 +106,21 @@ country_event = {
 		# --- 开局预设：本朝已与大乘佛教相融（2026-11-14 从 history 搬入，D-0042）---
 		# 原先只写在 mod/history/countries/MNG - Ming.txt:6，而 mod/history/ 被 gitignore、
 		# rebuild_han.py 也不生成这一行 —— 克隆后重建即丢，属交接性缺陷。
-		# 放到这里成为可复现的源；has_harmonized_with 保证只加一次。
+		# 放到这里成为可复现的源；flag 保证只加一次。
+		#
+		# 2026-11-14 D-0044：不再调 add_harmonized_religion。
+		# 引擎对「异教」（跨组）按整组记账（harmonized_religion_groups），
+		# 融大乘会把整个 eastern 组标记为已融合，上座部跟着被锁传教。
+		# 本 mod 的融合一律「逐教」：加该教的单宗教修正 + 自己的 flag，
+		# 一个宗教一份，互不牵连，也不写引擎的任何 harmony 字段。
 		if = {
 			limit = {
 				tag = MNG
-				NOT = { has_harmonized_with = mahayana }
+				NOT = { has_country_flag = lixue_harmonized_mahayana }
 			}
-			add_harmonized_religion = mahayana
+			add_country_modifier = { name = harmonized_mahayana duration = -1 }
+			set_country_flag = lixue_harmonized_mahayana
+			on_harmonized_effect = yes
 		}
 
 		# --- 民心月涨落幅度（界面显示用，lixue.41 的「民心 ±N/月」）---
@@ -138,7 +145,7 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = buddhism }
-			NOT = { has_harmonized_with = buddhism }
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
 		}
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
@@ -149,7 +156,7 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = mahayana }
-			NOT = { has_harmonized_with = mahayana }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
 		}
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
@@ -160,7 +167,7 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = shinto }
-			NOT = { has_harmonized_with = shinto }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
 		}
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
@@ -171,7 +178,7 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = animism }
-			NOT = { has_harmonized_with = animism }
+			NOT = { has_country_flag = lixue_harmonized_animism }
 		}
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
@@ -182,7 +189,7 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = hinduism }
-			NOT = { has_harmonized_with = hinduism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
 		}
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
@@ -193,7 +200,7 @@ country_event = {
 		trigger = {
 			NOT = { has_country_flag = lixue_fusing }
 			any_owned_province = { religion = sunni }
-			NOT = { has_harmonized_with = sunni }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
 		}
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
@@ -681,12 +688,12 @@ country_event = {
 		if = { limit = { has_personal_deity = lixue_jing_chunqiu } custom_tooltip = lixue_current_school_chunqiu }
 
 		# 已合流之教
-		if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
-		if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
-		if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }
-		if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
-		if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
-		if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
+		if = { limit = { has_country_flag = lixue_harmonized_buddhism } custom_tooltip = lixue_fused_buddhism }
+		if = { limit = { has_country_flag = lixue_harmonized_mahayana } custom_tooltip = lixue_fused_mahayana }
+		if = { limit = { has_country_flag = lixue_harmonized_shinto } custom_tooltip = lixue_fused_shinto }
+		if = { limit = { has_country_flag = lixue_harmonized_animism } custom_tooltip = lixue_fused_animism }
+		if = { limit = { has_country_flag = lixue_harmonized_hinduism } custom_tooltip = lixue_fused_hinduism }
+		if = { limit = { has_country_flag = lixue_harmonized_sunni } custom_tooltip = lixue_fused_sunni }
 	}
 }
 # ===========================================================================
@@ -708,8 +715,10 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		add_harmonized_religion = buddhism
+		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_buddhism duration = -1 }
+		set_country_flag = lixue_harmonized_buddhism
+		on_harmonized_effect = yes
 	}
 }
 
@@ -727,8 +736,10 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		add_harmonized_religion = mahayana
+		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_mahayana duration = -1 }
+		set_country_flag = lixue_harmonized_mahayana
+		on_harmonized_effect = yes
 	}
 }
 
@@ -746,8 +757,10 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		add_harmonized_religion = shinto
+		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_shinto duration = -1 }
+		set_country_flag = lixue_harmonized_shinto
+		on_harmonized_effect = yes
 	}
 }
 
@@ -765,8 +778,10 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		add_harmonized_religion = animism
+		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_animism duration = -1 }
+		set_country_flag = lixue_harmonized_animism
+		on_harmonized_effect = yes
 	}
 }
 
@@ -784,8 +799,10 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		add_harmonized_religion = hinduism
+		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_hinduism duration = -1 }
+		set_country_flag = lixue_harmonized_hinduism
+		on_harmonized_effect = yes
 	}
 }
 
@@ -803,8 +820,10 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		add_harmonized_religion = sunni
+		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_sunni duration = -1 }
+		set_country_flag = lixue_harmonized_sunni
+		on_harmonized_effect = yes
 	}
 }
 
@@ -913,11 +932,11 @@ country_event = {
 		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
 		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
 		# 已合流
-		if = { limit = { has_harmonized_with = buddhism } custom_tooltip = lixue_fused_buddhism }
-		if = { limit = { has_harmonized_with = mahayana } custom_tooltip = lixue_fused_mahayana }
-		if = { limit = { has_harmonized_with = shinto } custom_tooltip = lixue_fused_shinto }
-		if = { limit = { has_harmonized_with = animism } custom_tooltip = lixue_fused_animism }
-		if = { limit = { has_harmonized_with = hinduism } custom_tooltip = lixue_fused_hinduism }
-		if = { limit = { has_harmonized_with = sunni } custom_tooltip = lixue_fused_sunni }
+		if = { limit = { has_country_flag = lixue_harmonized_buddhism } custom_tooltip = lixue_fused_buddhism }
+		if = { limit = { has_country_flag = lixue_harmonized_mahayana } custom_tooltip = lixue_fused_mahayana }
+		if = { limit = { has_country_flag = lixue_harmonized_shinto } custom_tooltip = lixue_fused_shinto }
+		if = { limit = { has_country_flag = lixue_harmonized_animism } custom_tooltip = lixue_fused_animism }
+		if = { limit = { has_country_flag = lixue_harmonized_hinduism } custom_tooltip = lixue_fused_hinduism }
+		if = { limit = { has_country_flag = lixue_harmonized_sunni } custom_tooltip = lixue_fused_sunni }
 	}
 }

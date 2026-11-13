@@ -1,13 +1,12 @@
 # =====================================================================
-# 理学三教判定（2026-11-14，D-0043）
+# 理学三教判定（2026-11-14，D-0044）
 #
-# 原 lixue_group 已撤销，孔教/心学/经学并入 eastern 组（与佛教各支同组）。
-# 此前所有 `religion_group = lixue_group` 的判定改用本触发器。
+# 理学仍是独立的 lixue_group，`religion_group = lixue_group` 本身可用；
+# 本触发器是同义写法，留给需要逐个列教名、或日后调整组结构时只改一处的场合。
 #
-# 为什么不能直接写 religion_group = eastern：
-#   eastern 现在还包含 buddhism / vajrayana / mahayana / shinto，
-#   写组会让佛教、神道国家也命中「理学专属」的事件、灾难与主神。
-# 判定必须落到具体三个宗教。
+# 注意：不要改写成 religion_group = eastern —— eastern 里还有
+# buddhism / vajrayana / mahayana / shinto，写组会把佛教、神道国家
+# 一起捞进理学专属的事件、灾难与六经主神。
 # =====================================================================
 
 is_lixue_religion = {
