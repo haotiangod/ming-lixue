@@ -308,13 +308,21 @@ lixue_jing_cd:0 "ÏufRòTšR"
  # ---------- lixue.65ÿTAmæ‹Å`ÿ¹pÛ»Sw	ÿ----------
  lixue.65.t:0 "TAmø‹ïz"
  # event text is assembled from conditional desc blocks (one line per fused religion)
- lixue.65.d.none:0 ",ggS*gNYYeTAm0"
- lixue.65.d.buddhism:0 "òTTAmÿNµ^èiOYe0"
- lixue.65.d.mahayana:0 "òTTAmÿ'YXNiOYe0"
- lixue.65.d.shinto:0 "òTTAmÿ^ySYe0"
- lixue.65.d.animism:0 "òTTAmÿÛlupº‹0"
- lixue.65.d.hinduism:0 "òTTAmÿpS¦^Ye0"
- lixue.65.d.sunni:0 "òTTAmÿ<S>m0"
+ lixue.65.d.none:0 ",ggS*gNYYeTAm"
+ lixue.65.d.buddhism:0 "0Nµ^èiOYe"
+ lixue.65.d.mahayana:0 "0'YXNiOYe"
+ lixue.65.d.shinto:0 "0^ySYe"
+ lixue.65.d.animism:0 "0Ûlupº‹"
+ lixue.65.d.hinduism:0 "0pS¦^Ye"
+ lixue.65.d.sunni:0 "0<S>m"
+
+ # ===== [(u7b 2026-11-15 03:12] –™agÿYe^gMRNMRb—„vYe*gTAm	ÿN&^˜÷Sÿ1u defined_text ÌS`	ÖS =====
+ lixue.65.d.f.buddhism:0 "Nµ^èiOYe"
+ lixue.65.d.f.mahayana:0 "'YXNiOYe"
+ lixue.65.d.f.shinto:0 "^ySYe"
+ lixue.65.d.f.animism:0 "Ûlupº‹"
+ lixue.65.d.f.hinduism:0 "pS¦^Ye"
+ lixue.65.d.f.sunni:0 "<S>m"
  lixue.65.a:0 "åwS†N"
 
  # ---------- ‰WSûN¡Rþ”ÿÛV¨‹“žÝT / !n³lËz‘x / ‰Ršb8u / 	N±RmQpa	ÿ----------

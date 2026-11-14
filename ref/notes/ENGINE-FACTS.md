@@ -169,6 +169,16 @@
 > 2026-11-14 按此拆出 `mahayana_group`（见 DECISIONS D-0042）。两条属于「存档 + wiki」证据，
 > 拆组后应进游戏实看一次（TEST-01 T2）：已融合列表出现大乘、上座部省份可派传教士。
 
+## 已核（2026-11-15，事件描述与动态文本）
+
+| 事实 | 依据 | 备注 |
+|---|---|---|
+| 事件的**多段条件 `desc`**（多个 `desc = { trigger = … desc = KEY }` 块）**只渲染第一个 trigger 为真的块**，不拼接 | 2026-11-15 实测：存档 `lixue_harmonized_mahayana/catholic/orthodox` 三个 flag 齐全，事件窗口只出「大乘佛教」一行（用户 1445.1.1 截图 + 同刻存档解析，两路互证） | 原版 `events/flavorMAL.txt` 的 `flavor_mal.41` 确有 24 段 `desc = {`（内层键全为 `desc`），但其 trigger 是累进 flag 设计——静态代码看不出渲染行为，不能据它反推「会拼接」 |
+| `customizable_localization/` 下的 `defined_text` 是原版机制（1.20 起），可用在 **event descriptions**，也可用于 tooltip、决议标题/描述、事件标题与选项 | EU4 wiki《Customizable localization》；原版 `customizable_localization/00_customizable_localization.txt` 有 **251** 个 `defined_text` | 格式：`defined_text = { name = X  random = no  text = { localisation_key = K  trigger = { … } } … }` |
+| `defined_text` 多 text 块的语义：`random = no` 取**第一个** trigger 为真的块（类似 if-else）；不写或 `random = yes` 则在多个匹配中**随机**取一个。**没有「全部拼接」选项** | wiki 同页原文；原版 `random = no` **72** 处、`always = yes` 兜底 **31** 处 | 想做多段列表，只能把多个 command 串在**调用方的 loc 值**里 |
+| 一条本地化值里可串很多 bracket command，原版实测**最多 34 个** | 原版 `localisation/rights_of_man_l_german.yml` 的 `consort_events.55.df:0`（单行 34 个 `[`） | 动态列表 = 一条 loc 里按序写 N 个 `[Root.GetXxx]` |
+| 空串本地化键（`key: ""`）合法，可让 command 输出空文本 | wiki 同页「Localizing strings」段（只写引号即显示为空） | 条件兜底必须给空串键，否则显示原始键名 |
+
 ## 未核（不许当依据）
 
 | 说法 | 状态 |
@@ -198,6 +208,8 @@
 | 同盟必占外交槽、`diplomatic_upkeep` 可补 | 缅甸结盟事件给 `lixue_sw_burma_relations`（`diplomatic_upkeep = 3`），并在 tooltip 里说明 | `src/religion/common/event_modifiers/zz_lixue_southwest.txt` |
 | 未知 opinion modifier 名不报错、显示乱值 | 自定义 `lixue_sw_opinion_{favor,hostile,burma}` = +50 / -100 / +100 | `src/court/common/opinion_modifiers/zz_lixue_opinion.txt` |
 | `custom_tooltip` + `hidden_effect` 可换显示文本 | 华夷观上限改成「华夷观上限 +5」，真正的 `change_variable` 藏进 `hidden_effect` | `src/court/events/zz_lixue_southwest.txt` |
+| 多段 desc 只取第一个匹配 → 正文动态列表不能靠 desc 块 | 「合流诸端」按教序定义 27 个 `GetLixueHE_<教>`，每个三态：**首条**（该教已合流且教序在它之前的全部未合流）输出「教名」/ **续条** 输出「、教名」/ **空串兜底**；另加 `GetLixueHE_prefix`（有任一合流才输出「已合流：」）与 `GetLixueHE_none`（全未合流出整句）；正文 `desc = lixue.65.d.list` 把 29 个 command 串成一句 | `src/religion/customizable_localization/zz_lixue_he_list.txt`（D-0052）、`_local/zz_lixue_he_l_english.yml`、`_local/zz_lixue_schools_l_english.yml` |
+| loc 产物是转义编码，直接 grep `mod/localisation/*.yml` 会看到乱码字节（**不是文件坏了**） | 验证 loc 改动：`python tools/eu4_loc.py decode mod/localisation/X.yml <tmp>` 解码后看；`build_loc.py` 内部就调它（`tools/build_loc.py:45`） | `tools/eu4_loc.py` |
 
 ## 怎么用
 

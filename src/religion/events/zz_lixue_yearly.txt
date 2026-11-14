@@ -1782,150 +1782,15 @@ country_event = {
 	title = lixue.65.t
 	is_triggered_only = yes
 
-	# [用户 2026-11-14 01:48]「合流宗教应该写进文本里」：
-	# 原来只写一句「本朝合流之数，列于下」，真正合了谁靠 option 上的
-	# custom_tooltip 硬凑，看着像按钮、也不在正文里。
-	# 改成多段条件 desc：每合流一教就多一行正文，引擎按顺序拼接。
-	desc = {
-		trigger = {
-			NOT = { has_country_flag = lixue_harmonized_buddhism }
-			NOT = { has_country_flag = lixue_harmonized_mahayana }
-			NOT = { has_country_flag = lixue_harmonized_shinto }
-			NOT = { has_country_flag = lixue_harmonized_animism }
-			NOT = { has_country_flag = lixue_harmonized_hinduism }
-			NOT = { has_country_flag = lixue_harmonized_sunni }
-			NOT = { has_country_flag = lixue_harmonized_vajrayana }
-			NOT = { has_country_flag = lixue_harmonized_catholic }
-			NOT = { has_country_flag = lixue_harmonized_anglican }
-			NOT = { has_country_flag = lixue_harmonized_hussite }
-			NOT = { has_country_flag = lixue_harmonized_protestant }
-			NOT = { has_country_flag = lixue_harmonized_reformed }
-			NOT = { has_country_flag = lixue_harmonized_orthodox }
-			NOT = { has_country_flag = lixue_harmonized_coptic }
-			NOT = { has_country_flag = lixue_harmonized_shiite }
-			NOT = { has_country_flag = lixue_harmonized_ibadi }
-			NOT = { has_country_flag = lixue_harmonized_sikhism }
-			NOT = { has_country_flag = lixue_harmonized_shamanism }
-			NOT = { has_country_flag = lixue_harmonized_totemism }
-			NOT = { has_country_flag = lixue_harmonized_inti }
-			NOT = { has_country_flag = lixue_harmonized_nahuatl }
-			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
-			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
-			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
-			NOT = { has_country_flag = lixue_harmonized_dreamtime }
-			NOT = { has_country_flag = lixue_harmonized_jewish }
-			NOT = { has_country_flag = lixue_harmonized_zoroastrian }
-		}
-		desc = lixue.65.d.none
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_buddhism }
-		desc = lixue.65.d.buddhism
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_mahayana }
-		desc = lixue.65.d.mahayana
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_shinto }
-		desc = lixue.65.d.shinto
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_animism }
-		desc = lixue.65.d.animism
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_hinduism }
-		desc = lixue.65.d.hinduism
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_sunni }
-		desc = lixue.65.d.sunni
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_vajrayana }
-		desc = lixue.65.d.vajrayana
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_catholic }
-		desc = lixue.65.d.catholic
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_anglican }
-		desc = lixue.65.d.anglican
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_hussite }
-		desc = lixue.65.d.hussite
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_protestant }
-		desc = lixue.65.d.protestant
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_reformed }
-		desc = lixue.65.d.reformed
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_orthodox }
-		desc = lixue.65.d.orthodox
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_coptic }
-		desc = lixue.65.d.coptic
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_shiite }
-		desc = lixue.65.d.shiite
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_ibadi }
-		desc = lixue.65.d.ibadi
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_sikhism }
-		desc = lixue.65.d.sikhism
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_shamanism }
-		desc = lixue.65.d.shamanism
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_totemism }
-		desc = lixue.65.d.totemism
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_inti }
-		desc = lixue.65.d.inti
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_nahuatl }
-		desc = lixue.65.d.nahuatl
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_mesoamerican_religion }
-		desc = lixue.65.d.mesoamerican_religion
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
-		desc = lixue.65.d.norse_pagan_reformed
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
-		desc = lixue.65.d.tengri_pagan_reformed
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_dreamtime }
-		desc = lixue.65.d.dreamtime
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_jewish }
-		desc = lixue.65.d.jewish
-	}
-	desc = {
-		trigger = { has_country_flag = lixue_harmonized_zoroastrian }
-		desc = lixue.65.d.zoroastrian
-	}
+	# [用户 2026-11-14 01:48]「合流宗教应该写进文本里」；[用户 2026-11-15 02:58]
+	# 照映射方案改、暂不分行（27 行可能溢出）。
+	#
+	# 原来用 28 段条件 desc，假设引擎按顺序拼接——该假设被 1445.1.1 实测证伪：
+	# 大乘/天主/东正三个 flag 齐全，窗口只渲染第一个匹配块。「合流诸端」正文改成
+	# 单键，由 customizable_localization 的 defined_text 逐教取句、在 loc 里串接
+	# （引擎对 desc 多块只取第一个匹配，wiki Customizable localization 页确认
+	# defined_text 可用于 event descriptions）。
+	desc = lixue.65.d.list
 
 	option = {
 		name = lixue.65.a

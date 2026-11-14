@@ -2189,3 +2189,43 @@ production_efficiency / stability_cost_modifier / trade_efficiency），
 
 ### 验证
 `build_module --all` / `build_loc --check` / `lint.py` / `build_module --check`（本轮实跑结果见汇报）。
+
+## D-0052 合流诸端正文改用 customizable localization 动态拼接（2026-11-15）
+
+[用户 2026-11-14 01:48]「合流宗教应该写进文本里」（本轮按用户指令补录进 `AUTHORITY.md`）。
+[用户 2026-11-15 02:58]「照这个改，暂时不要分行（主要合流27个，27行可能溢出。）」
+
+### 根因
+`lixue.65` 原用 28 段条件 `desc`（none + 27 教），依据是 commit `6e10bfa` 里「引擎按顺序拼接」
+这一**未经核实的假设**。1445.1.1 实测证伪：存档 `lixue_harmonized_mahayana/catholic/orthodox`
+三个 flag 齐全，窗口只渲染第一段匹配（大乘）。引擎对多段 desc 只取第一个 trigger 为真的块。
+
+### 实现
+- 新增 `src/religion/customizable_localization/zz_lixue_he_list.txt`（`data/modules.json` religion
+  模块新增映射）：28 个 `defined_text` —— 27 教各一个（该教 flag → `lixue.65.d.<rel>`，
+  `always = yes` → 空串键），另加 `GetLixueHE_none`（27 个 NOT → `lixue.65.d.none`）。
+  `random = no`（取第一个匹配）+ `always = yes` 兜底，均为原版标准写法
+  （原版 `00_customizable_localization.txt`：251 个 defined_text、random=no 72 处、兜底 31 处）。
+- `lixue.65`：28 段 desc 撤除，改单键 `desc = lixue.65.d.list`。
+- loc：新增 `lixue.65.d.list`（按教序串 28 个 `[Root.GetLixueHE_*]`，**不分行**）与
+  `lixue.65.d.empty:0 ""`（空串兜底）。
+- 依据：wiki Customizable localization 页 —— defined_text 可用于 event descriptions；
+  原版单行最多 34 个 bracket command（`rights_of_man_l_german.yml` 的 `consort_events.55.df`）。
+
+### 验证
+`build_module --all/--check` 全部一致；`build_loc` 8 源全写入；`lint.py` 264 txt + 8 yml 0 错 0 警告；
+引用/定义对账 28/28 无差集。游戏内待实测（27 连写不换行的展开）。
+
+### 已知边界
+「正在合流」进度仍走 option 的 `custom_tooltip`（未改动）；分行方案待用户另行决定。
+### 追加（2026-11-15 03:12，用户实测反馈）
+
+[用户 2026-11-15 03:12]「成功了，但是重复已合流是不好的，应该是已合流：xxx、xxx、xxx」
+
+- 正文由「已合流：A。已合流：B。」改为「已合流：A、B、C。」：
+  每教三段——**首条**（该教已合流且教序在它之前的全部未合流）输出「教名」；
+  **续条**输出「、教名」；**空串**兜底。另加 `GetLixueHE_prefix`：有任一合流才输出「已合流：」，
+  全未合流时输出空、由 `GetLixueHE_none` 单独出「本朝尚未与外教合流」；
+  `lixue.65.d.none` 去掉句号，句号统一由 `lixue.65.d.list` 末尾给。
+- 引擎事实与实现模式已入库 `ref/notes/ENGINE-FACTS.md`：
+  「已核（2026-11-15，事件描述与动态文本）」5 条 + 《本项目实现对照》1 行。

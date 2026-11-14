@@ -1,0 +1,1051 @@
+# ===========================================================================
+# 合流诸端正文的动态文本（customizable localization，1.20 起原版机制）。
+#
+# [用户 2026-11-14 01:48]「合流宗教应该写进文本里」；
+# [用户 2026-11-15 02:58] 照映射方案改，暂不分行（27 行可能溢出）；
+# [用户 2026-11-15 03:12] 去掉重复的「已合流：」前缀，正文写成
+# 「已合流：A、B、C。」——首条不带顿号、后续条带顿号，靠 defined_text 的双态实现。
+#
+# 为什么不用事件的多段 desc：引擎对 desc = { trigger ... } 多块只渲染第一个触发
+# 为真的块（1445.1.1 实测：大乘/天主/东正三个 flag 齐全，窗口只出一行；
+# wiki Customizable localization 页确认 defined_text 可用于 event descriptions）。
+#
+# 每教三段：
+#   1) first —— 该教已合流、且教序在它之前的全部未合流 → 输出「教名」（无顿号）；
+#   2) sep   —— 该教已合流（前面已有别的教）     → 输出「、教名」；
+#   3) empty —— always = yes 兜底                → 空串键。
+# 正文 desc = lixue.65.d.list，值 = [prefix] + [none] + 27 个 command + "。"；
+# prefix 命令只在有任一合流时输出「已合流：」，全未合流时输出空，由 none 单独出整句。
+# always = yes 兜底是原版标准写法（00_customizable_localization.txt 里 31 处）。
+# ===========================================================================
+
+defined_text = {
+	name = GetLixueHE_buddhism
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.buddhism
+		trigger = {
+			has_country_flag = lixue_harmonized_buddhism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.buddhism
+		trigger = {
+			has_country_flag = lixue_harmonized_buddhism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_mahayana
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.mahayana
+		trigger = {
+			has_country_flag = lixue_harmonized_mahayana
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.mahayana
+		trigger = {
+			has_country_flag = lixue_harmonized_mahayana
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_shinto
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.shinto
+		trigger = {
+			has_country_flag = lixue_harmonized_shinto
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.shinto
+		trigger = {
+			has_country_flag = lixue_harmonized_shinto
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_animism
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.animism
+		trigger = {
+			has_country_flag = lixue_harmonized_animism
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.animism
+		trigger = {
+			has_country_flag = lixue_harmonized_animism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_hinduism
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.hinduism
+		trigger = {
+			has_country_flag = lixue_harmonized_hinduism
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.hinduism
+		trigger = {
+			has_country_flag = lixue_harmonized_hinduism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_sunni
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.sunni
+		trigger = {
+			has_country_flag = lixue_harmonized_sunni
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.sunni
+		trigger = {
+			has_country_flag = lixue_harmonized_sunni
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_vajrayana
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.vajrayana
+		trigger = {
+			has_country_flag = lixue_harmonized_vajrayana
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.vajrayana
+		trigger = {
+			has_country_flag = lixue_harmonized_vajrayana
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_catholic
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.catholic
+		trigger = {
+			has_country_flag = lixue_harmonized_catholic
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.catholic
+		trigger = {
+			has_country_flag = lixue_harmonized_catholic
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_anglican
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.anglican
+		trigger = {
+			has_country_flag = lixue_harmonized_anglican
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.anglican
+		trigger = {
+			has_country_flag = lixue_harmonized_anglican
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_hussite
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.hussite
+		trigger = {
+			has_country_flag = lixue_harmonized_hussite
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.hussite
+		trigger = {
+			has_country_flag = lixue_harmonized_hussite
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_protestant
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.protestant
+		trigger = {
+			has_country_flag = lixue_harmonized_protestant
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.protestant
+		trigger = {
+			has_country_flag = lixue_harmonized_protestant
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_reformed
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.reformed
+		trigger = {
+			has_country_flag = lixue_harmonized_reformed
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.reformed
+		trigger = {
+			has_country_flag = lixue_harmonized_reformed
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_orthodox
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.orthodox
+		trigger = {
+			has_country_flag = lixue_harmonized_orthodox
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.orthodox
+		trigger = {
+			has_country_flag = lixue_harmonized_orthodox
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_coptic
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.coptic
+		trigger = {
+			has_country_flag = lixue_harmonized_coptic
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.coptic
+		trigger = {
+			has_country_flag = lixue_harmonized_coptic
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_shiite
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.shiite
+		trigger = {
+			has_country_flag = lixue_harmonized_shiite
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.shiite
+		trigger = {
+			has_country_flag = lixue_harmonized_shiite
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_ibadi
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.ibadi
+		trigger = {
+			has_country_flag = lixue_harmonized_ibadi
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.ibadi
+		trigger = {
+			has_country_flag = lixue_harmonized_ibadi
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_sikhism
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.sikhism
+		trigger = {
+			has_country_flag = lixue_harmonized_sikhism
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.sikhism
+		trigger = {
+			has_country_flag = lixue_harmonized_sikhism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_shamanism
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.shamanism
+		trigger = {
+			has_country_flag = lixue_harmonized_shamanism
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.shamanism
+		trigger = {
+			has_country_flag = lixue_harmonized_shamanism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_totemism
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.totemism
+		trigger = {
+			has_country_flag = lixue_harmonized_totemism
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.totemism
+		trigger = {
+			has_country_flag = lixue_harmonized_totemism
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_inti
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.inti
+		trigger = {
+			has_country_flag = lixue_harmonized_inti
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.inti
+		trigger = {
+			has_country_flag = lixue_harmonized_inti
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_nahuatl
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.nahuatl
+		trigger = {
+			has_country_flag = lixue_harmonized_nahuatl
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.nahuatl
+		trigger = {
+			has_country_flag = lixue_harmonized_nahuatl
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_mesoamerican_religion
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.mesoamerican_religion
+		trigger = {
+			has_country_flag = lixue_harmonized_mesoamerican_religion
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.mesoamerican_religion
+		trigger = {
+			has_country_flag = lixue_harmonized_mesoamerican_religion
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_norse_pagan_reformed
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.norse_pagan_reformed
+		trigger = {
+			has_country_flag = lixue_harmonized_norse_pagan_reformed
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.norse_pagan_reformed
+		trigger = {
+			has_country_flag = lixue_harmonized_norse_pagan_reformed
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_tengri_pagan_reformed
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.tengri_pagan_reformed
+		trigger = {
+			has_country_flag = lixue_harmonized_tengri_pagan_reformed
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.tengri_pagan_reformed
+		trigger = {
+			has_country_flag = lixue_harmonized_tengri_pagan_reformed
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_dreamtime
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.dreamtime
+		trigger = {
+			has_country_flag = lixue_harmonized_dreamtime
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.dreamtime
+		trigger = {
+			has_country_flag = lixue_harmonized_dreamtime
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_jewish
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.jewish
+		trigger = {
+			has_country_flag = lixue_harmonized_jewish
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_dreamtime }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.jewish
+		trigger = {
+			has_country_flag = lixue_harmonized_jewish
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_zoroastrian
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.f.zoroastrian
+		trigger = {
+			has_country_flag = lixue_harmonized_zoroastrian
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_dreamtime }
+			NOT = { has_country_flag = lixue_harmonized_jewish }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.zoroastrian
+		trigger = {
+			has_country_flag = lixue_harmonized_zoroastrian
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_prefix
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.prefix
+		trigger = {
+			OR = {
+				has_country_flag = lixue_harmonized_buddhism
+				has_country_flag = lixue_harmonized_mahayana
+				has_country_flag = lixue_harmonized_shinto
+				has_country_flag = lixue_harmonized_animism
+				has_country_flag = lixue_harmonized_hinduism
+				has_country_flag = lixue_harmonized_sunni
+				has_country_flag = lixue_harmonized_vajrayana
+				has_country_flag = lixue_harmonized_catholic
+				has_country_flag = lixue_harmonized_anglican
+				has_country_flag = lixue_harmonized_hussite
+				has_country_flag = lixue_harmonized_protestant
+				has_country_flag = lixue_harmonized_reformed
+				has_country_flag = lixue_harmonized_orthodox
+				has_country_flag = lixue_harmonized_coptic
+				has_country_flag = lixue_harmonized_shiite
+				has_country_flag = lixue_harmonized_ibadi
+				has_country_flag = lixue_harmonized_sikhism
+				has_country_flag = lixue_harmonized_shamanism
+				has_country_flag = lixue_harmonized_totemism
+				has_country_flag = lixue_harmonized_inti
+				has_country_flag = lixue_harmonized_nahuatl
+				has_country_flag = lixue_harmonized_mesoamerican_religion
+				has_country_flag = lixue_harmonized_norse_pagan_reformed
+				has_country_flag = lixue_harmonized_tengri_pagan_reformed
+				has_country_flag = lixue_harmonized_dreamtime
+				has_country_flag = lixue_harmonized_jewish
+				has_country_flag = lixue_harmonized_zoroastrian
+			}
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}
+
+defined_text = {
+	name = GetLixueHE_none
+	random = no
+
+	text = {
+		localisation_key = lixue.65.d.none
+		trigger = {
+			NOT = { has_country_flag = lixue_harmonized_buddhism }
+			NOT = { has_country_flag = lixue_harmonized_mahayana }
+			NOT = { has_country_flag = lixue_harmonized_shinto }
+			NOT = { has_country_flag = lixue_harmonized_animism }
+			NOT = { has_country_flag = lixue_harmonized_hinduism }
+			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_dreamtime }
+			NOT = { has_country_flag = lixue_harmonized_jewish }
+			NOT = { has_country_flag = lixue_harmonized_zoroastrian }
+		}
+	}
+	text = {
+		localisation_key = lixue.65.d.empty
+		trigger = { always = yes }
+	}
+}

@@ -29,7 +29,8 @@
         "decisions/zz_lixue_schools_decisions.txt",
         "interface/countryreligionview.gui",
         "interface/zz_lixue_religion.gfx",
-        "gfx/interface/lixue_deities_strip.tga"
+        "gfx/interface/lixue_deities_strip.tga",
+        "customizable_localization/zz_lixue_he_list.txt"
       ]
     },
     "missions": {

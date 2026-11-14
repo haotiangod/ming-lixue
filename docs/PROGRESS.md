@@ -3,26 +3,30 @@
 > 每次会话结束更新这一页。它是**唯一的「现状」文件**：进展、卡点、下一步、文档地图、排期都在这。
 > 历史细节看 `DECISIONS.md`、`AI-ERRORS.md` 和 git log；不要再往这里堆。
 
-**最后更新**：2026-11-13 23:50
-**版本**：v0.1.3 之后未打 tag（三宗教 + 灾难「理在何方」+ 按府界重建省界）
-**阶段**：M2 的「地图细化」已切七批（含广西、云南）+ 麓川本土切分；宗教层只到「加载期无致命报错」，**玩法从未实跑**
-**工程结构**：4 个模块共 42 个手写源（religion 19 / missions 10 / state 6 / court 8，另 2 份模块 README）已全部迁入 `src/<模块>/`，
-`mod/` 下的同路径文件是构建产物（已 gitignore）。`data/modules.json` 管 42 条构建映射。
+**最后更新**：2026-11-15 03:10
+**版本**：v0.1.3 之后未打 tag（三宗教 + 灾难「理在何方」+ 按府界重建省界 + 27 教单教合流）
+**阶段**：M2「地图细化」已切七批（含广西、云南）+ 麓川本土切分；宗教层**已实跑**——单教合流全链（27 教镜像组 + 省份实时改奉 + 合流诸端正文）经用户 1445.1.1 存档与游戏内截图验证（D-0050～D-0052）
+**工程结构**：4 个模块共 47 个手写源（religion 21 / missions 11 / state 7 / court 8）已全部迁入 `src/<模块>/`，
+`mod/` 下的同路径文件是构建产物（已 gitignore）。`data/modules.json` 管 47 条构建映射。
 改代码改 `src/`，然后 `python tools/build_module.py --all`；`--check` 逐字节比对。规则见 `AGENTS.md` §7.1。
 
 ---
 
 ## 1 一句话
 
-宗教已有三派（理学/心学/经学）、灾难「理在何方」、华夷五档、合流倒计时、实学 buff；
+宗教已有三派（理学/心学/经学）、灾难「理在何方」、华夷五档、实学 buff；
+合流走**单教镜像**路线：原版 9 组不拆，另建 27 个 `lixue_he_<教>_group`（每组一个镜像宗教），
+融一教只改该教省份、不牵连同组（D-0050）；省份改奉由战和/吞并/整合/月度钩子实时同步（D-0051）；
+「合流诸端」正文用 customizable localization 按 flag 动态拼接，已合流诸教逐条列出（D-0052）；
 省份已按 CHGIS 1820 府界**整份重建**（一府一省，汉地 **219 省 = 108 个保留原版 id + 111 个新 id（4942–5052）**，
 `data/ming_units.json` 记 212 个设计单元、`data/dev_table.json` 设计 dev 合计 2415；
 开局实测大明 **221 省 / dev 2450**，多出的是 8 个名单外的辽东与河套边省），
 麓川本土另由 `split_luchuan.py` 切成干崖司/陇川司/孟卯三块（西双版纳归明），
 area 重划为 56 个（2–7 省一区）；上一版的「逐块切分 243 省」已停用，见 `DECISIONS.md` D-0015；
-事件 **37 个**（32 非测试 + 5 测试），全部只过 `tools/lint.py` 与一次**加载期**日志检查。
-**当前唯一该做的是进游戏把事件链点通**（清单见 `docs/TEST-01.md`
-与 `docs/EVENTS-INDEX.txt` 的「三分钟上手」），不是继续加内容。
+`events/` 现 **69 个** `country_event`（2026-11-15 实测 `grep -c '^country_event = {' src/*/events/*.txt`：
+`lixue.` 49 + `lixue_oir.` 11 + `lixue_heir.` 1 + `lixue_sw.` 3 + `lixue_test.` 5），
+静态校验全绿；宗教主线已在游戏内实跑，北线（瓦剌—西域）与西南线仍以加载期检查为主。
+**当前重点是按 §5 把剩余事件链点通**，不是继续加内容。
 
 AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 
@@ -58,9 +62,9 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 
 ---
 
-## 3 现状快照（持续更新，最新见 §3.5–3.7）
+## 3 现状快照（持续更新，最新见 §3.8）
 
-### 3.1 已写进代码，玩法未实跑
+### 3.1 各层落点（宗教层已实跑，地图层未实跑）
 
 | 模块 | 文件 | 说明 |
 |---|---|---|
@@ -69,8 +73,10 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 宗教图标「理」「心」「经」 | `gfx/interface/icon_religion*.dds` + `interface/countryview.gfx`、`ledger.gfx` | 图集 29 → 32 帧；两份 gfx 覆盖只为把 `noOfFrames` 改 32，**必须无 BOM**（`AI-ERRORS.md` E07） |
 | 两层分离 | `scripted_effects/zz_lixue_effects.txt` 头注释 | 意识形态层 `lixue_yishi`（−100~100，只算时间/档位）／行动层 `piety`（只在融合/转教时扣） |
 | 华夷五档 | 同上 + `event_modifiers/zz_lixue_guoshi.txt` | < −60 夷夏归一／−60~−20 蛮夷有礼／−20~20 华夷有别／20~60 华夷应防／≥60 华夷大防 |
-| 融合年数 | `lixue_set_fuse_years` | 3 / 10 / 20 / 27 / 33 年（`[AI 数值]`，33 对齐原版 3%/年） |
-| 合流倒计时 | `lixue_tick_fuse` + `lixue.50–55` | 选目标 → 每年 −1 → 归零才真正 `add_harmonized_religion`；进度在决议 tooltip 可见 |
+| 融合年数 | `lixue_set_fuse_years` | 3 / 10 / 20 / 40 / 200 年（意识形态五档，按 20 年基准反解 `harmonization_speed`，见 `AUTHORITY.md` C3） |
+| 合流倒计时 | `lixue_tick_fuse` + `lixue.50–55`、`lixue.68–88` | 选目标 → 每年 −1 → 归零才真正 `add_harmonized_religion`；进度在决议 tooltip 可见 |
+| 单教合流全链 | `00_religion.txt` 的 27 个 `lixue_he_<教>_group` + `zz_lixue_effects.txt` 的 `lixue_sync_he_provinces` | 融一教只改该教省份、不牵连同组；27 个完成事件 + 开局预融大乘镜像；省份由 5 个 on_action 钩子 + 月度兜底实时改奉（D-0050/D-0051） |
+| 合流诸端正文 | `customizable_localization/zz_lixue_he_list.txt` + `lixue.65` | 29 个 `defined_text`（prefix + 27 教 + none）+ 单键 `desc = lixue.65.d.list`，正文按 flag 输出「已合流：A、B、C。」（D-0052） |
 | 转教按档位 | `lixue_convert_tier` | 0 / 2 / 4 / 6 / 10 个接壤省份 |
 | 经学七项（所尊之经） | `decisions/` 的 `lixue_change_jing` + `lixue.5`/`lixue.6` | 十年冷却 |
 | 理学僵化 | `events/zz_lixue_yearly.txt`（`lixue.1`） | 开局 40，每年 +1，上限 120 |
@@ -98,6 +104,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 被删 area 的忽略层（止血） | `tools/make_area_stubs.py` → `src/missions/common/scripted_{effects,triggers}/zz_lixue_removed_areas.txt` | 地图重建删了 20 个旧大区名，原版脚本仍以作用域形式引用（`NAME_area = { … }`），报 `Unknown effect/trigger type` 后解析器失步、**整份文件后续内容被丢弃**。脚本按「原版 area.txt − mod area.txt」求差集，给其中真被作用域引用过的 12 个写同名空 scripted effect / 恒假 scripted trigger。**这是止血不是修复**：原版任务条件恒假、效果空转，要真生效得逐处改成新 area/region |
 | 关掉大明的通用任务 | `tools/make_generic_missions_blank.py` → `src/missions/missions/00_Generic_missions.txt` | 原版通用任务占 slot 2/3/4，`generic = yes` 有 potential 为真就显示；大明只写 `slot = 1` 的西南链，其余槽位被军事/外交/内政三条通用任务占满，看着像「我们的任务书没显示全」。整份复制原版 `00_Generic_missions.txt`，三条 series 的 potential 各加 `NOT = { tag = MNG }` |
 | 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5051 干崖司 / 5052 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 改名「孟养」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心）——**注意孟养与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
+| 北线（瓦剌—西域） | `src/missions/missions/zz_lixue_missions_oir.txt` + `src/court/events/zz_lixue_oir.txt` + `src/court/common/event_modifiers/zz_lixue_oir.txt` | **8 个任务节点**：col1（slot 6）征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5／确立王化 p6（p5 p6 并列挂 p4）；col1b（同 slot 6，靠 `lixue_oir_tumu_fired` 与 col1 互斥）土木之变 p1 → 周公称王 p2。**11 个事件** `lixue_oir.1–.11`（声罪西讨 = 原「夷灭瘸跛」，与任务撞名后改名；重返中亚；明使到来）。只过 `lint.py` 与 `build_module --check`，**未进游戏** |
 
 **id 是位置号，不是固定编号**（2026-11-10 发现）：脚本按 `id_start` 起、按 plan 里 `splits` 的
 顺序逐块发号。**前面任何一条 plan 增删一块，后面所有新省 id 全部顺移**——第六批跑完后
@@ -306,6 +313,23 @@ lint 246 txt + 5 yml **0 错 0 警告**。
 
 ---
 
+### 3.8 2026-11-15 宗教合流线收口（已实跑）
+
+| 项 | 落点 | 状态 |
+|---|---|---|
+| 27 教单教镜像组 | `common/religions/00_religion.txt` 末尾 27 个 `lixue_he_<教>_group` | **已实跑**：存档 `harmonized_religion_groups` 按单教记（如大乘记 10），同组其他教不受牵连（D-0050） |
+| 合流完成事件 | `lixue.68–88`（+ 原 `lixue.50–55` 保留） | 27 教各一；选项体包 `hidden_effect` + 前置 `custom_tooltip`，点完只显示「X已成为融合信仰」+ buff（D-0051） |
+| 开局预融大乘 | `lixue.1` immediate + `lixue.89` 次日补跑 | **已实跑**：1445.1.1 存档大乘省份已改奉镜像；on_startup 时点省份层静默无效，故补跑（D-0051） |
+| 省份实时改奉 | `zz_lixue_on_actions.txt` 5 个钩子 + `on_monthly_pulse` | **已实跑**：合流后新吃的省份签和约即改奉（用户实测确认） |
+| 合流诸端正文 | `customizable_localization/zz_lixue_he_list.txt` | **已实跑**（用户 1445.1.1 截图）：正文显示「已合流：大乘佛教、天主教、东正教。」；29 个 `defined_text`（prefix + 27 教 + none）+ 单键 `desc`（D-0052） |
+| 单教合流奖励 | `event_modifiers/zz_lixue_harmonized.txt`（27 个） | 已挂并补 23 条修饰名翻译；数值为 `[AI 数值]`，待用户调 |
+
+**已知边界**：旧存档里已写入的按组融合记录（如 `{3}`=东方组）引擎无移除效果，清不掉；新开局不受影响。
+
+当前静态校验：`lint.py` **264 txt + 8 yml，0 错 0 警告**；`build_module --all/--check` 全部一致；`build_loc` 8 源全写入。
+
+---
+
 ## 4 卡在这里（等用户拍板）
 
 | # | 事项 | 卡住的原因 |
@@ -332,8 +356,9 @@ lint 246 txt + 5 yml **0 错 0 警告**。
 
 ## 5 下一步
 
-1. **进游戏点事件链**（`TEST-01.md` + `EVENTS-INDEX.txt` §0）：
+1. **继续点未实跑的事件链**（`TEST-01.md` + `EVENTS-INDEX.txt` §0）：
    `lixue.5` → `lixue.10` → `lixue.12` → `lixue.3` → 看决议里的数值。任一条不成立 → 先修链路。
+   合流线（D-0050～D-0052）已游戏内实跑通过（含「合流诸端」正文 2026-11-15 截图确认），不在本项范围。
 2. **修 §3.2 剩下的报错**（顺序建议 3→2→1：省份显示 > 静默失效 > 图框）。
 3. **M2 地图细化继续**。`[用户 11-10 13:16]` 定下的口径：**先核史料，再看其余 mod 的汉地省数，印度只作参考**，
    不以印度的 368 px/省 当目标。
@@ -387,8 +412,8 @@ lint 246 txt + 5 yml **0 错 0 警告**。
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | **M1** | **宗教实验** | 代码已写；等事件链实跑 |
-| **M2** | 地图细化 · **西南战役** · 土木问题 · 宗教契合 | **地图细化已切七批（云贵/四川/湖广/江南/北方+江西，另加广西、云南）**；**西南战役任务链已落地**（四讨麓川 / 石烂江枯 / 安抚缅甸 / 三宣六慰，按 Mission 的 col→slot 拆成 slot 1/2 两个系列，面板已加宽 1544），瓦剌线未做 |
-| **M3** | 帖木儿 · 越南 · 美洲等 · **心学/经学细化** · **西南土司细化（已定在 M3）** | 未开始。`[用户 2026-11-14 00:03]`「细化西南土司落在M3期」，做法见 `docs/spec-tusi.md`：**一司一省，与卫所同粒度**（现有 18 卫 1 所 8 司 1 堡都是省一级），不再往峒寨切；同时新设属国类型 `lixue_tusi`（土司），`can_be_annexed = no`，只能改土归流 |
+| **M2** | 地图细化 · **西南战役** · 土木问题 · 宗教契合 | **地图细化已切七批（云贵/四川/湖广/江南/北方+江西，另加广西、云南）**；**西南战役任务链已落地**（四讨麓川 / 石烂江枯 / 安抚缅甸 / 三宣六慰，按 Mission 的 col→slot 拆成 slot 1/2 两个系列，面板已加宽 1544）；**瓦剌—西域线已落地 8 个任务节点 + 11 个事件**（col1 征伐瓦剌→斡难河源→罢黜伪元→西出阳关→夷灭瘸跛／确立王化，col1b 土木之变→周公称王），未进游戏 |
+| **M3** | 帖木儿 · 越南 · 美洲等 · **心学/经学细化** · **西南土司细化（已定在 M3）** | **帖木儿线已开工**（西出阳关 / 夷灭瘸跛 / 确立王化 三节点 + 声罪西讨 / 重返中亚 / 明使到来 三事件，未进游戏），其余未开始。`[用户 2026-11-14 00:03]`「细化西南土司落在M3期」，做法见 `docs/spec-tusi.md`：**一司一省，与卫所同粒度**（现有 18 卫 1 所 8 司 1 堡都是省一级），不再往峒寨切；同时新设属国类型 `lixue_tusi`（土司），`can_be_annexed = no`，只能改土归流 |
 | **M4** | 内地三司 · 相权 · **宗室问题** · 洪武型财政 | 未开始 |
 | **M5** | 其它细节（含守内虚外的种田内容） | 未开始 |
 
@@ -475,4 +500,5 @@ M1 做实验，M2 做契合（含经学），它是宗教层的一部分。
 | 日期 | 做什么 | 用户原话 | 落点 |
 |---|---|---|---|
 | 2026-11-12 | 三宣六慰奖励提示改成可读文本：把引擎自动生成的「（13 国）：把卑谬变成附庸」换成两句人话（诸国改附庸 / 不占外交关系）；华夷第四档键名 `lixue_huayi_tier4` → `lixue_huayi_yingfang`（定名「应防」） | 「tier4叫应防，关于缅甸区域就是全部变为属国…提示我们能不能想办法改成能读的语言：把[xxx,xxx]变为属国。同时任务奖励加一条描述，所有缅甸区域国家将不会占用外交关系。」 | `src/missions/missions/DOM_Chinese_Missions.txt`（三宣 effect）、`src/religion/common/event_modifiers/zz_lixue_guoshi.txt`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`_local/zz_lixue_schools_l_english.yml` |
+| 2026-11-15 | 北线（瓦剌—西域）：西出阳关 / 夷灭瘸跛 / 确立王化 三个任务节点 + 声罪西讨（原名夷灭瘸跛，与任务撞名后改名）/ 重返中亚 / 明使到来 三个事件；新拓扑 JSON 原样入库；七处文案润色 | 「接下来写一个任务，一个事件：西出阳关……」（02:31）、「夷灭瘸跛：……效果：触发事件[重返中亚]」（02:49）、「确立王化：所有中亚地区属于明或者属国……」（02:49）、「7.lixue_oir.2.d……查明史」（03:03）、「提交……只改授权地方」（03:07）、「PROGRESS.md需要更新」（03:10） | `src/missions/missions/zz_lixue_missions_oir.txt`、`src/court/events/zz_lixue_oir.txt`、`src/court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`_local/zz_lixue_schools_l_english.yml`、`docs/EVENTS-INDEX.txt`（[45][46][47]）、`docs/AI-ERRORS.md`（P33）、`ref/mission-forge/project-2026-11-15.eu4tree.json`；提交 `20e2acd` |
 
