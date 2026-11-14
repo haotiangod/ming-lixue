@@ -302,6 +302,8 @@ lixue_rigidity:0 "理学僵化"
  lixue_qiancheng_zheng:0 "理学：向化（民心 ≥ +75）"
  lixue_qiancheng_fu:0 "理学：怀远（民心 ≤ −75）"
  lixue_gewu_count:0 "格物"
+# 重尊经学冷却 flag（lixue_change_jing）：has/had_country_flag tooltip 显示名
+lixue_jing_cd:0 "经学已定"
 
  # ---------- lixue.65（合流详情，点进去看）----------
  lixue.65.t:0 "合流诸端"
