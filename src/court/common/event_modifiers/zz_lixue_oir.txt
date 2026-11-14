@@ -33,3 +33,19 @@ lixue_oir_qianjin = {
 lixue_oir_bachu_weiyuan = {
 	imperial_authority = 0.1
 }
+
+# 南渡之议：于谦驳南迁、守议乃定（用户 2026-11-14 定：陆军士气 +5%，持续 5 年）。
+# land_morale 正值用例见原版 common/event_modifiers/（0.05 / 0.075）；
+# 时长由事件 lixue_oir.7 给 duration = 1825。
+lixue_oir_nandu = {
+	land_morale = 0.05
+}
+
+# 周公称王：任务 lixue_zhougong_chengwang 的五年奖励（用户 2026-11-14 定）。
+# 「国家人力修正 +20%」对应 global_manpower_modifier，原版 0.2 的用例见
+# common/estate_privileges/02_noble_privileges.txt:666、
+# common/church_aspects/03_hussite_aspects.txt:195。
+# 时长由任务 effect 给 duration = 1825。
+lixue_oir_zhougong = {
+	global_manpower_modifier = 0.2
+}

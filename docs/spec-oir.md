@@ -38,8 +38,13 @@
 | `flavor_oir.7` | `:286-322` | 上皇在囚中死，MTTH 120 月 | **不碰** |
 | `flavor_oir.8` | `:325-372` | 1600 年后准噶尔登场 | 与本线无关 |
 
-**帝位更替也不归我们**：`history/countries/MNG - Ming.txt:215`（1449-11-23 景泰即位、英宗降为太子）
-与 `:239`（1457-02-23 夺门复位）已经把这两步写死。
+**之后的剧本不维护**（AGENTS §0 P0 铁律，用户 2026-11-14 17:31）：本 mod 只管
+1444.11.11 开局，原版 `history/` 里的日期君主条目不读、不查证、不作为设计依据。
+
+原版 `flavor_oir.3`（`flavorOIR.txt:76-111`）在土木之后会 `define_ruler` 立一个
+`regency = yes` 的 2/2/2 摄政；用户 17:08 要「废除原版摄政，改立朱祁钰」，故
+`lixue_oir.6` 用 `define_ruler` 覆盖它。原版后续「再立新君」由 `.3` 清
+`mng_emperor_captured` 静默（见 §3.3）。
 
 原版任务树里另有两个对瓦剌的任务，同属 `DOM_Chinese_Missions.txt`（整份复制、不许加东西）：
 `mng_tumu_crisis`（`:18`，slot 1）、`mng_nomadic_frontier`（`:2709`，slot 3）。
@@ -114,7 +119,7 @@
 ```
 征伐瓦剌（分支任务）
  ├─ 斡难河源 → 罢黜伪元      ← 默认走这条（三条均已落）
- └─ 土木之变 → 周公称王      ← 仅 lixue_oir.3 触发后替换（未写）
+ └─ 土木之变 → 周公称王      ← 仅 lixue_oir.3 触发后替换（2026-11-14 16:00 已落）
 ```
 
 「再临北海」已改名，草稿里不再有该节点。
@@ -140,13 +145,16 @@
 
 ```
 lixue_oir_col1   slot = 6   potential = { tag = MNG  NOT = { has_country_flag = lixue_oir_tumu_fired } }
-    征伐瓦剌 p1 / 忽里勒台 p2 / 罢黜伪元 p3
+    征伐瓦剌 p1 / 斡难河源 p2 / 罢黜伪元 p3
 
 lixue_oir_col1b  slot = 6   potential = { tag = MNG  has_country_flag = lixue_oir_tumu_fired }
     土木之变 p1 / 周公称王 p2
 ```
 
-`lixue_oir_tumu_fired` 由 `lixue_oir.3` 的 `immediate` 置（`src/court/events/zz_lixue_oir.txt:161`）。
+`lixue_oir_tumu_fired` 由 `lixue_oir.3` 的 `immediate` 置（`src/court/events/zz_lixue_oir.txt:178`）。
+
+**2026-11-14 16:00 已落地**：两段同批写完，`col1` 的 `NOT flag` 与 `col1b` 一起加，
+不再有「撤了没得补」的空窗（原先的顾虑见 git 历史）。
 
 **原版三处同一机制**：
 
@@ -164,8 +172,9 @@ lixue_oir_col1b  slot = 6   potential = { tag = MNG  has_country_flag = lixue_oi
 
 **两处代价**：
 
-1. 右段**不写 `required_missions`**。若写 `required_missions = { lixue_zhengfa_wala }`，一旦征伐瓦剌未交
-   而左段已消失，两条路同时锁死。跨段引用（引用已被隐藏段里的任务）未经实测，留空最稳。
+1. 右段**不跨段写 `required_missions`**。若写 `required_missions = { lixue_zhengfa_wala }`，一旦征伐瓦剌未交
+   而左段已消失，两条路同时锁死。跨段引用未经实测；但**段内引用是原版标准写法**，所以
+   `lixue_zhougong_chengwang` 写了 `required_missions = { lixue_tumu_zhibian }`，不冲突。
 2. 土木之变一触发，左段整段撤下，**征伐瓦剌若还没交就一起没了**。概率低（土木要求明君主亲征被俘，
    那时 A1 早已满足、随时可交），但确实存在。
 
@@ -207,15 +216,36 @@ lixue_oir_col1b  slot = 6   potential = { tag = MNG  has_country_flag = lixue_oi
 
 **天命时长待定**：用户只说「每月 +0.1」，没给期限，暂定永久（`duration = -1`）。要限期改一处。
 
-### 4.6 未写的两个节点
+### 4.6 已落：土木之变线（col1b，2026-11-14 16:00）
 
-`土木之变`、`周公称王`。判词未给，故**不占位**——空壳任务会在面板上露出空节点。
-两段的 `potential` 已定（见 4.3），但 col1b 在拿到判词前不建：只有 potential 没有任务的空 series
-会怎么渲染，没有实测把握。
+用户判词：`条件：触发了土木之变`（series potential）；`周公称王：条件当前统治者是朱祁钰，
+与瓦剌处于战争状态；效果：获得 50 贤能值，国家人力修正 +20% 持续 5 年`
+（「正统性」于 17:08 由用户改为贤能值——天朝制不用正统）。
 
-**当前的中间状态**：col1 已挂三条任务（征伐瓦剌 p1、斡难河源 p2、罢黜伪元 p3），但 `potential`
-仍只判 `tag = MNG` —— 没加 `NOT = { has_country_flag = lixue_oir_tumu_fired }`。
-所以土木之变触发后，这一列不会撤下。等 col1b 建成时两段一起加，避免「撤了没得补」的空窗。
+| 任务 | position | 条件 | 效果 |
+|---|---|---|---|
+| `lixue_tumu_zhibian` 土木之变 | 1 | `has_country_flag = lixue_oir_tumu_fired` | 触发事件 `lixue_oir.7`「南渡之议」 |
+| `lixue_zhougong_chengwang` 周公称王 | 2 | `has_ruler = "Qiyu"` + `war_with = OIR` | `add_meritocracy = 50` + `lixue_oir_zhougong`（`global_manpower_modifier = 0.2`，1825 天） |
+
+`Qiyu` 是朱祁钰（景泰帝）在游戏里的名字。本线不查证之后的剧本；
+所以 p2 的 `has_ruler` 不再只靠历史脚本。`has_ruler` 的原版任务用例见
+`EMP_Burgundian_Missions.txt:1840`、`KoK_Qara_Qoyunlu_Missions.txt:1930`。
+**中国式 `monarch_name` 是否影响匹配，未实测**，见 §7。
+
+**两个配套事件**（编号已登记在 `docs/EVENTS-INDEX.txt` [42] / [43]）：
+
+- `lixue_oir.6`「郕王登基」——用户要求「立刻触发（只要点击蒙尘）」，由 `lixue_oir.3` 的
+  选项 `country_event` 同日拉起。17:08 起不再纯叙事：`define_ruler` 立 Qiyu(3/3/4)
+  覆盖原版摄政、特质与年龄随机；`add_meritocracy = -100` 再 `= 10` 把贤能值定为 10。
+  正文后两段保留「周公称王」文本，前两段补「监国不可久摄 → 三上笺劝进 → 即皇帝位、
+  遥尊上皇、改元景泰」；选项「奉笺劝进，即皇帝位」。
+- `lixue_oir.7`「南渡之议」——由 p1 任务触发；文本自拟（本《明史·于谦传》徐珵请南迁、
+  于谦「言南迁者，可斩也……独不见宋南渡事乎」）；选项「言南渡者，斩」；
+  效果 `lixue_oir_nandu`（陆军士气 +5%，1825 天）。
+
+**触发时机已确认**（用户 2026-11-14 17:00）：「南迁南渡都行，由任务触发」。
+`lixue_oir.7` 挂在 p1 任务上、点完分支第一条即弹；「南渡淮河？」的问号销项。
+「点蒙尘立刻弹」的只有 `lixue_oir.6` 郕王登基，两条不混。
 
 ### 4.7 slot > 5 仍待验
 
@@ -254,6 +284,9 @@ lixue_oir_col1b  slot = 6   potential = { tag = MNG  has_country_flag = lixue_oi
 | 事件「前进」宣称 | 整个 `mongolia_region`，跳过已属己有的省 | 用户 2026-11-14 定 |
 | 任务「罢黜伪元」 | 军事 +2，君主满 6 折 100 点 | 用户 2026-11-14 定 |
 | 修正 `lixue_oir_bachu_weiyuan` | 天命每月 +0.1，永久 | 数值用户给定；**时长未给，暂定永久** |
+| 事件「南渡之议」 | 陆军士气 +5%，五年 | 用户 2026-11-14 定 |
+| 任务「周公称王」 | 贤能值 +50、国家人力 +20%，五年 | 原写「正统性 +50」，用户 17:08 改为贤能值 |
+| 事件「郕王登基」 | Qiyu 固定 3/3/4、贤能值定为 10、特质随机 | 用户 2026-11-14 17:08 定；贤能值用 `add_meritocracy = -100` 再 `= 10` 两步 |
 
 ---
 
@@ -269,24 +302,41 @@ lixue_oir_col1b  slot = 6   potential = { tag = MNG  has_country_flag = lixue_oi
 | 事件 `add_ruler_modifier` 是否显示为君主修正 | 未验 | 触发后看君主面板 |
 | 「特质槽已满」 | **引擎无该触发器**（全库 0 命中） | 不处理：直接加，槽满由引擎忽略（用户 2026-11-14 定） |
 | `declare_war_with_cb` + `cb_imperial`（既有事件） | 仍未实测 | 见 D-0034 |
+| 同 slot 两段 `potential` 是否真的互斥 | **未验** | 置 `lixue_oir_tumu_fired` 前后各看一次面板；两段并排挤在一起就说明方案 A 不成立 |
+| 分支事件的触发链（.6 同日 / .7 由任务） | **未验** | 见 `docs/UNVERIFIED.md` D10–D14、E1–E5 |
+| `add_meritocracy = -100` 是否被钳到 0 | **未验** | 看 `lixue_oir.6` 选项点完后贤能值是否恰为 10；若溢出或无效，改用脚本效果或直接给 |
+| `define_ruler` 是否真的覆盖原版摄政 | **未验** | 点「乘舆蒙尘」后看君主是不是 Qiyu 3/3/4、有没有摄政标记 |
 
 ---
 
 ## 8 需要你拍板的
 
-以下三条已于 2026-11-14 拍板，不再是待办：**A2 优先**、**满 6 折 100 点**、**特质直接加不判槽**。
+已拍板并落地：A2 优先、满 6 折 100 点、特质直接加不判槽、默认走左支只有触发才替换、
+分支两条判词与两个事件文本、南渡之议由任务触发、郕王登基改立 Qiyu(3/3/4) 并把
+「正统」换成贤能值、之后的原版剧本不维护（P0）。
 
 仍待你定的：
 
-1. **四个未写节点的判词**——`忽里勒台` / `土木之变` / `罢黜伪元` / `周公称王`，名字有了，条件与奖励没有。
-2. **slot 6/7 的验证**——要你开一次游戏，我跑不了。
-3. **`AUTHORITY.md` 是否补登**今天的口径（时间窗、判词、效果）。
+1. **「贤能值设为 10」的写法是否成立**：引擎没有 `set_legitimacy` / `set_meritocracy`，
+   按你给的「先 -100 再 +10」用 `add_meritocracy` 两步实现，负数是否被钳到 0 未实测。
+   若不成立，只能改脚本效果或接受近似值。另：`define_ruler` 未写 `age` / `claim` /
+   `personality`（用户只给了三维与「特质随机先」），年龄与宣称强度交引擎随机；
+   若要固定年龄说一声。
+2. **slot 6 的验证**——要你开一次游戏，我跑不了。
+3. **`AUTHORITY.md` 是否补登**今天的口径。
+
+按 P0 铁律，1444.11.11 之后的剧本、历史脚本、原版后续事件不列为待办或待验证项
+（原版「再立新君」已按你要求静默，见 §3.3 / `UNVERIFIED.md` D14）。
 
 ---
 
 ## 9 落地顺序（余下）
 
-1. 你开游戏验 slot 6 + 本任务（§7 前三行）。
-2. 给「忽里勒台 / 土木之变」判词 → 写 slot 6 position 2 与 slot 7 position 1。
-3. 给「罢黜伪元 / 周公称王」判词 → 写两个 position 3。
+**两条支线已全部写完**（默认支三条、分支两条 + 四个配套事件）。接下来只剩验证：
+
+1. 开游戏先验 E1 / E3（整列替换是否成立）与 B2（slot 6 是否认）——这两条不成立，
+   后面所有任务位置都要重排，别先测细项。
+2. 再走一遍闭环：点「乘舆蒙尘」→ 郕王登基（换君 3/3/4、贤能值 10）→ 分支出现
+   → p1 → 南渡之议 → p2 → 周公称王（贤能值 +50）。
+3. 结果回填 `docs/UNVERIFIED.md` §7；按不通过项改代码。
 4. 每步跑四条命令；`EVENTS-INDEX` 只追加本线条目。

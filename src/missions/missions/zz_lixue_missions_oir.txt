@@ -19,12 +19,11 @@
 # 【待验证】引擎是否认 slot > 5：ENGINE-FACTS 无实测记录（D-0041 记着同一条）。
 #   验法：进游戏看任务面板是否多出第 6 列。不认则退回「与西南链共用 1/2、potential 互斥」。
 #
-# 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换）：
+# 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换；两段均已于 11-14 落地）：
 #   col1   slot 6  potential: tag = MNG  AND  NOT = { has_country_flag = lixue_oir_tumu_fired }
-#     征伐瓦剌 p1（已写）
-#     忽里勒台 p2 → 罢黜伪元 p3        （未写，默认走这条）
+#     征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3
 #   col1b  slot 6  potential: tag = MNG  AND  has_country_flag = lixue_oir_tumu_fired
-#     土木之变 p1 → 周公称王 p2          （未写，仅 lixue_oir.3 触发后替换上来）
+#     土木之变 p1 → 周公称王 p2
 #
 # 为什么两段同占 slot 6：引擎只有 series 级 potential 能决定显示哪一组任务——
 #   mission 级没有 potential（原版 0 命中），add_mission / remove_mission 也不存在。
@@ -34,10 +33,11 @@
 #   两段任务数不必相等：原版安茹 3 条 vs 大不列颠 5 条、position 3/5/6 对 3/5/6/8，
 #   position 只在本段内部有意义。
 #
-# col1b 的 required_missions 留空：跨段引用（引用已被隐藏段里的任务）未实测，写死会在
-#   「征伐瓦剌未交、左段却已撤」时把两条路一起锁死。
+# col1b 不跨段写 required_missions：引用已被隐藏段（col1）里的任务未实测，写死会在
+#   「征伐瓦剌未交、左段却已撤」时把两条路一起锁死。但段内引用是原版标准写法，
+#   所以 p2 照常写 required_missions = { lixue_tumu_zhibian }。
 #
-# 未写的节点不占位：空壳任务会在面板上露出空节点，等判词下来再补。
+# 两段均已于 2026-11-14 16:00 写满，没有空壳任务；所有判词见 docs/spec-oir.md §4。
 
 lixue_oir_col1 = {
 	slot = 6
@@ -45,9 +45,9 @@ lixue_oir_col1 = {
 	ai = yes
 	potential = {
 		tag = MNG
-		# 建成 col1b 时同批加：NOT = { has_country_flag = lixue_oir_tumu_fired }
-		# 现在只判 tag —— col1b 尚未建，先加这行会让土木之变一旦触发就整列撤空、
-		# 玩家无任务可做。两段必须同批落地。
+		# 与 col1b 互斥：土木之变一发，这一列整段撤下、换成国难线。
+		# 为什么现在才加：col1b 未建时先加这行会撤空无补，两段必须同批落地（已同批）。
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
 	}
 	has_country_shield = yes
 
@@ -288,6 +288,100 @@ lixue_oir_col1 = {
 			add_country_modifier = {
 				name = lixue_oir_bachu_weiyuan
 				duration = -1
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+}
+
+# ===========================================================================
+# col1b：土木之变线（用户 2026-11-14 定："条件：触发了土木之变"）
+#
+# 与 col1 同占 slot 6，靠 lixue_oir_tumu_fired 互斥。这个 flag 由 lixue_oir.3 的
+# immediate 置，所以「土木之变一发生」就整列替换，正是用户说的「只有触发才替换」。
+#
+# 为什么两段同批落地：先加 col1 的 NOT flag 而 col1b 没建，会出现撤空无补的空窗。
+# 这一刀是之前 spec §4.3 记着要同批做的，本轮兑现——分支能被完整走通，才好测闭环。
+#
+# 为什么 p2 敢写 required_missions：§4.3 禁的是「跨段引用」（引用已被隐藏的 col1
+# 里的任务，可能两边锁死）。p2 引用的是同段 p1，是原版标准写法（col1 内 p2→p1 同法）。
+#
+# 注释明确说明只删 1435 的 heir，换君与复辟都保持原样）。
+# has_ruler = "Qiyu" 的原版任务用例：EMP_Burgundian_Missions.txt:1840、
+# KoK_Qara_Qoyunlu_Missions.txt:1930。
+# 【待验证】中国式 monarch_name 会不会让 has_ruler 匹配不上；以及土木之变若晚于
+# ===========================================================================
+lixue_oir_col1b = {
+	slot = 6
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		has_country_flag = lixue_oir_tumu_fired
+	}
+	has_country_shield = yes
+
+	# ---------------------------------------------------------------
+	# 土木之变（p1）：分支的入口。
+	# 条件按用户原话「触发了土木之变」——series 的 potential 已经保证，
+	# 这里再判一次 flag 是为了让任务一出现即可完成（好测闭环），
+	# 也让面板上这条任务有个可读的判词，不是空壳。
+	#
+	# 效果挂「南渡之议」事件：用户给的那段「文本／选项／效果」是事件格式，
+	# 所以由本任务带出。若你要它跟随「乘舆蒙尘」立刻弹，把 country_event
+	# 挪到 lixue_oir.3 的 option 里即可，一行的事。
+	# ---------------------------------------------------------------
+	lixue_tumu_zhibian = {
+		icon = mission_tumu_crisis
+		position = 1
+		required_missions = { }
+
+		trigger = {
+			has_country_flag = lixue_oir_tumu_fired
+		}
+
+		effect = {
+			country_event = { id = lixue_oir.7 }
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	# ---------------------------------------------------------------
+	# 周公称王（p2，用户 2026-11-14 判词；17:08 更正数值口径）
+	#   条件：当前统治者是朱祁钰 + 与瓦剌处于战争状态
+	#   效果：获得 50 贤能值、国家人力修正 +20% 持续 5 年
+	#
+	# 为什么不用 add_legitimacy：原判词写「50 正统性」，但大明是天朝制、
+	#   不用正统性，用户 17:08 改为贤能值。引擎对应的效果是
+	#   add_meritocracy（中文补丁 meritocracy = 「贤能值」），原版用例
+	#   CultureandReligionEvents.txt:1941、
+	#   01_scripted_effects_for_empire_of_china.txt:169/196。
+	#   与 lixue_oir.6「先 -100 再 +10 定为 10」是同一个字段，两次改动才对得上。
+	# global_manpower_modifier = 0.2：原版 event_modifiers 有 0.03/0.05/0.1
+	# 等正取值，0.2 是同字段的放大，不是新字段。5 年 = 1825 天
+	# （原版 AoWEvents.txt:481 同写法）。
+	# ---------------------------------------------------------------
+	lixue_zhougong_chengwang = {
+		icon = mission_monarch_in_throne_room
+		position = 2
+		required_missions = { lixue_tumu_zhibian }
+
+		trigger = {
+			has_ruler = "Qiyu"
+			war_with = OIR
+		}
+
+		effect = {
+			add_meritocracy = 50
+			add_country_modifier = {
+				name = lixue_oir_zhougong
+				duration = 1825
 			}
 		}
 
