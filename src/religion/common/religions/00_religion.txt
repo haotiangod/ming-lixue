@@ -2789,3 +2789,214 @@ lixue_he_sunni_group = {
 	}
 }
 
+# ---- [D-0050] 扩容：原版其余 21 教，各占一组（2026-11-14）----
+lixue_he_vajrayana_group = {
+	lixue_he_vajrayana = {
+		color = { 204 76 76 }
+		icon = 25
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_catholic_group = {
+	lixue_he_catholic = {
+		color = { 204 204 0 }
+		icon = 1
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_anglican_group = {
+	lixue_he_anglican = {
+		color = { 135 77 255 }
+		icon = 28
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_hussite_group = {
+	lixue_he_hussite = {
+		color = { 244 55 9 }
+		icon = 22
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_protestant_group = {
+	lixue_he_protestant = {
+		color = { 0 0 178 }
+		icon = 2
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_reformed_group = {
+	lixue_he_reformed = {
+		color = { 76 76 229 }
+		icon = 3
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_orthodox_group = {
+	lixue_he_orthodox = {
+		color = { 178 127 0 }
+		icon = 4
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_coptic_group = {
+	lixue_he_coptic = {
+		color = { 178 38 76 }
+		icon = 14
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_shiite_group = {
+	lixue_he_shiite = {
+		color = { 0 204 0 }
+		icon = 6
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_ibadi_group = {
+	lixue_he_ibadi = {
+		color = { 0 102 0 }
+		icon = 16
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_sikhism_group = {
+	lixue_he_sikhism = {
+		color = { 0 153 153 }
+		icon = 15
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_shamanism_group = {
+	lixue_he_shamanism = {
+		color = { 127 76 76 }
+		icon = 12
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_totemism_group = {
+	lixue_he_totemism = {
+		color = { 127 115 115 }
+		icon = 13
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_inti_group = {
+	lixue_he_inti = {
+		color = { 64 115 115 }
+		icon = 18
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_nahuatl_group = {
+	lixue_he_nahuatl = {
+		color = { 64 115 64 }
+		icon = 17
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_mesoamerican_religion_group = {
+	lixue_he_mesoamerican_religion = {
+		color = { 76 25 178 }
+		icon = 19
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_norse_pagan_reformed_group = {
+	lixue_he_norse_pagan_reformed = {
+		color = { 191 191 191 }
+		icon = 21
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_tengri_pagan_reformed_group = {
+	lixue_he_tengri_pagan_reformed = {
+		color = { 25 76 217 }
+		icon = 27
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_dreamtime_group = {
+	lixue_he_dreamtime = {
+		color = { 197 133 43 }
+		icon = 29
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_jewish_group = {
+	lixue_he_jewish = {
+		color = { 0 156 231 }
+		icon = 20
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_zoroastrian_group = {
+	lixue_he_zoroastrian = {
+		color = { 127 178 51 }
+		icon = 26
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+

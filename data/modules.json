@@ -56,7 +56,8 @@
         "common/tradenodes/00_tradenodes.txt",
         "common/defines/zz_lixue_defines.lua",
         "interface/countryview.gfx",
-        "interface/ledger.gfx"
+        "interface/ledger.gfx",
+        "history/countries/MNG - Ming.txt"
       ]
     },
     "court": {

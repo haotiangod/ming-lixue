@@ -36,12 +36,12 @@
  lixue_huayi_state_manyi:0 "aÆ‹bV`ÿî†7Y	g<y"
  lixue_huayi_state_youbie:0 "aÆ‹bV`ÿNS7Y	g+R"
  lixue_huayi_state_dafang:0 "aÆ‹bV`ÿNS7Y'Y2–"
- lixue_fused_buddhism:0 "òTøv‡ÿSXNiOYe"
+ lixue_fused_buddhism:0 "òTøv‡ÿNµ^èiOYe"
  lixue_fused_mahayana:0 "òTøv‡ÿ'YXNiOYe"
  lixue_fused_shinto:0 "òTøv‡ÿ^ySYe"
- lixue_fused_animism:0 "òTøv‡ÿÛlupáOðN"
+ lixue_fused_animism:0 "òTøv‡ÿÛlupº‹"
  lixue_fused_hinduism:0 "òTøv‡ÿpS¦^Ye"
- lixue_fused_sunni:0 "òTøv‡ÿ)Y¹eYe"
+ lixue_fused_sunni:0 "òTøv‡ÿ<S>m"
 
  # ---------- four ideology modifiers (shown in modifier list) ----------
  lixue_huayi_yixia:0 "NS7YaÆ‹bV`ÿ7YYRVN"
@@ -60,12 +60,12 @@
  # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
  lixue.3.t:0 "7YYRVN"
  lixue.3.d:0 "lÃVòTógNOÿ7YYKNLuïSïl0ébNYewøv‡ÿ)YNqQ1udkS0"
- lixue.3.a:0 "‡SXNiOYe"
+ lixue.3.a:0 "‡Nµ^èiOYe"
  lixue.3.b:0 "‡'YXNiOYe"
  lixue.3.c:0 "‡^ySYe"
- lixue.3.dd:0 "‡ÛlupáOðN"
+ lixue.3.dd:0 "‡Ûlupº‹"
  lixue.3.e:0 "‡pS¦^Ye"
- lixue.3.f:0 "‡)Y¹eYe"
+ lixue.3.f:0 "‡<S>m"
  lixue.3.g:0 "‚f"
 
  # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
@@ -195,7 +195,7 @@
  lixue_huayi_yingfang:0 "NS7YaÆ‹bV`ÿNS7Y”^2–"
 
  # ---------- fuse countdown ----------
- lixue_state_fuse_buddhism:0 "ck(WTAmÿiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
+ lixue_state_fuse_buddhism:0 "ck(WTAmÿNµ^èiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_mahayana:0 "ck(WTAmÿ'YXNiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_shinto:0 "ck(WTAmÿ^ySYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
  lixue_state_fuse_animism:0 "ck(WTAmÿÛlupº‹ÿØ— [Root.lixue_fuse_left.GetValue] t^"
@@ -203,9 +203,9 @@
  lixue_state_fuse_sunni:0 "ck(WTAmÿ<S>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
 
  # ---------- òTTAmŒRbÿ³Q®‹Ì‘ågÿùR”^ has_harmonized_with	ÿ----------
- lixue_fused_done_buddhism:0 "òTøv‡ÿiOYe"
+ lixue_fused_done_buddhism:0 "òTøv‡ÿNµ^èiOYe"
  lixue_fused_done_mahayana:0 "òTøv‡ÿ'YXNiOYe"
- lixue_fused_done_shinto:0 "òTøv‡ÿ^yS"
+ lixue_fused_done_shinto:0 "òTøv‡ÿ^ySYe"
  lixue_fused_done_animism:0 "òTøv‡ÿÛlupº‹"
  lixue_fused_done_hinduism:0 "òTøv‡ÿpS¦^Ye"
  lixue_fused_done_sunni:0 "òTøv‡ÿ<S>m"
@@ -289,7 +289,7 @@
  # --- lixue.67ÿ8nb:g6R	ÿ---
  lixue.67.t:0 "8nb:g6R"
  lixue.67.a:0 "åwS†N"
- lixue.67.d:0 "§GtfRõPS§!ÿt^N¨mÿÇŒvÏkg·c°šÿánNŒvŒNASÅVÑS0ÃVfR00ÃVfR.O­dTrŒp¾–0t(WUO¹e0ÿŒp¾–-NÛV	N0\n\n§GNS7Y§!ÿaÆ‹bV` 100 ~ +100ÿR”Nchÿ7YYRVN / î†7Y	g<y / NS7Y	g+R / NS7Y”^2– / NS7Y'Y2–	ÿ0\n\n§GºNÃVNbT§!ÿ—RYeb—gN±agsS=fÿh˜˜™Qf0ºNÃVNbT0ÿag…QÅˆ„vpe<Pðy§YlÃV§!ÿ100 ~ +100	ÿÿ–aÆ‹bV`g¨mK„0lÃV e +75 ïSÑS0(uYØS7Y0ÿd 75 ïSÑS07YYRVN0ÿ2NïzTcN*N8^`îOckÿTS / `Ü	ÿ0\n\n§GTAm§!ÿ7YYRVNïzébNVYeøv‡ÿiOYe0'YXN0^yS0Ûlup0pS¦^Ye0)Y¹eYe	ÿÿt^P¡‹öeÿRVö–wbÿòTøv‡KNYeNQÆ‰:NVïz0\n\n§GÃVfRN<hir§!ÿÃVfRbTïS0 R:VTY¢c0t0ïy<hirÿ<hiránR<hirfRËz0\n\n§G=gí‹§!ÿh°‹:N0^SýV0sSØž²‹S+Tg!ýVÿN+Tg!bvQYOÅ`bVÿO(Wå‹YUSìrô‹f0"
+ lixue.67.d:0 "§GtfRõPS§!ÿt^N¨mÿÇŒvÏkg·c°šÿánNŒvŒNASÅVÑS0ÃVfR00ÃVfR.O­dTrŒp¾–0t(WUO¹e0ÿŒp¾–-NÛV	N0\n\n§GNS7Y§!ÿaÆ‹bV` 100 ~ +100ÿR”Nchÿ7YYRVN / î†7Y	g<y / NS7Y	g+R / NS7Y”^2– / NS7Y'Y2–	ÿ0\n\n§GºNÃVNbT§!ÿ—RYeb—gN±agsS=fÿh˜˜™Qf0ºNÃVNbT0ÿag…QÅˆ„vpe<Pðy§YlÃV§!ÿ100 ~ +100	ÿÿ–aÆ‹bV`g¨mK„0lÃV e +75 ïSÑS0(uYØS7Y0ÿd 75 ïSÑS07YYRVN0ÿ2NïzTcN*N8^`îOckÿTS / `Ü	ÿ0\n\n§GTAm§!ÿ7YYRVNïzébNVYeøv‡ÿNµ^èiOYe0'YXNiOYe0^ySYe0Ûlupº‹0pS¦^Ye0<S>m	ÿÿt^P¡‹öeÿRVö–wbÿòTøv‡KNYeNQÆ‰:NVïz0\n\n§GÃVfRN<hir§!ÿÃVfRbTïS0 R:VTY¢c0t0ïy<hirÿ<hiránR<hirfRËz0\n\n§G=gí‹§!ÿh°‹:N0^SýV0sSØž²‹S+Tg!ýVÿN+Tg!bvQYOÅ`bVÿO(Wå‹YUSìrô‹f0"
 
  # ---------- ØSÏ‘>f:yTÿ©‹ set_variable IrHeœg„v tooltip >f:y-N‡ew^—ØSÏ‘T	ÿ----------
  # ˜R¹e wiki Variables agîvÿÙuØSÏ‘TM‘ localisation keyÿsSïS(W tooltip >f:y-N‡e0
@@ -309,12 +309,12 @@ lixue_jing_cd:0 "ÏufRòTšR"
  lixue.65.t:0 "TAmø‹ïz"
  # event text is assembled from conditional desc blocks (one line per fused religion)
  lixue.65.d.none:0 ",ggS*gNYYeTAm0"
- lixue.65.d.buddhism:0 "òTTAmÿSXNiOYe0"
+ lixue.65.d.buddhism:0 "òTTAmÿNµ^èiOYe0"
  lixue.65.d.mahayana:0 "òTTAmÿ'YXNiOYe0"
  lixue.65.d.shinto:0 "òTTAmÿ^ySYe0"
- lixue.65.d.animism:0 "òTTAmÿÛlupáOðN0"
+ lixue.65.d.animism:0 "òTTAmÿÛlupº‹0"
  lixue.65.d.hinduism:0 "òTTAmÿpS¦^Ye0"
- lixue.65.d.sunni:0 "òTTAmÿ)Y¹eYe0"
+ lixue.65.d.sunni:0 "òTTAmÿ<S>m0"
  lixue.65.a:0 "åwS†N"
 
  # ---------- ‰WSûN¡Rþ”ÿÛV¨‹“žÝT / !n³lËz‘x / ‰Ršb8u / 	N±RmQpa	ÿ----------
@@ -377,15 +377,15 @@ lixue_jing_cd:0 "ÏufRòTšR"
  lixue_sw_tt_burma_no_slot:0 "Nb	g8u:SßWýV¶RSNO`S(uY²NsQû|0"
 
  # ===== D-0045 TAmj•ÏP—RYeÿ>f:yŸSTÿ©s¶RµONŸSYeàeîT+R =====
- lixue_he_buddhism:0 "SXNiOYe"
- lixue_he_buddhism_group:0 "SXNiOYe·TAm"
+ lixue_he_buddhism:0 "Nµ^èiOYe"
+ lixue_he_buddhism_group:0 "Nµ^èiOYe·TAm"
  lixue_he_mahayana:0 "'YXNiOYe"
  lixue_he_mahayana_group:0 "'YXNiOYe·TAm"
  lixue_he_shinto:0 "^ySYe"
  lixue_he_shinto_group:0 "^ySYe·TAm"
- lixue_he_animism:0 "ÛlupáOðN"
- lixue_he_animism_group:0 "ÛlupáOðN·TAm"
+ lixue_he_animism:0 "Ûlupº‹"
+ lixue_he_animism_group:0 "Ûlupº‹·TAm"
  lixue_he_hinduism:0 "pS¦^Ye"
  lixue_he_hinduism_group:0 "pS¦^Ye·TAm"
- lixue_he_sunni:0 ")Y¹eYe"
- lixue_he_sunni_group:0 ")Y¹eYe·TAm"
+ lixue_he_sunni:0 "<S>m"
+ lixue_he_sunni_group:0 "<S>m·TAm"

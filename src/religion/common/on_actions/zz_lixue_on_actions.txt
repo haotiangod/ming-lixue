@@ -9,6 +9,8 @@ on_yearly_pulse_2 = {
 #   lixue.2  检查「心学是否出现」（僵化 100 起按月掷骰，120 必触发）
 #   lixue.62 虔诚按意识形态摆动（用户 2026-11-11 01:02：只能被动积累）
 on_monthly_pulse = {
+	# [用户 2026-11-15 00:46] 已合流宗教省份改奉：月度兜底（战和/吞并另有实时钩子）。
+	lixue_sync_he_provinces = yes
 	events = {
 		lixue.2
 		lixue.62
@@ -43,4 +45,32 @@ on_startup = {
 		lixue.1
 		lixue_sw.1
 	}
+}
+
+# ---------------------------------------------------------------------------
+# [用户 2026-11-15 00:46] 已合流宗教省份的实时同步钩子。
+# 根因：省份同步原本只在「融合完成」与年度脉冲跑，融合后新得的省份要等下一年才改奉。
+#   战和双方（on_peace_actor / on_peace_recipient）——战争割地实时改奉；
+#   外交吞并 on_diplomatic_annex（原版注释 root=winning）、联合统治整合 on_integrate、
+#   战争吞并 on_annexed（原版注释 FROM=被吞并方，ROOT=吞并方）。
+# 殖民地、继承等其余获得路径由上面的月度同步兜底（≤1 个月）。
+# 同步效果自带 flag 守卫，未合流国家空跑零开销。
+on_peace_actor = {
+	lixue_sync_he_provinces = yes
+}
+
+on_peace_recipient = {
+	lixue_sync_he_provinces = yes
+}
+
+on_diplomatic_annex = {
+	lixue_sync_he_provinces = yes
+}
+
+on_integrate = {
+	lixue_sync_he_provinces = yes
+}
+
+on_annexed = {
+	lixue_sync_he_provinces = yes
 }

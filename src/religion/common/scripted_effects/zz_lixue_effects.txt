@@ -215,6 +215,153 @@ lixue_tick_fuse = {
 			}
 			country_event = { id = lixue.55 days = 0 }
 		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_vajrayana
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.68 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_catholic
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.69 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_anglican
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.70 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_hussite
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.71 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_protestant
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.72 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_reformed
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.73 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_orthodox
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.74 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_coptic
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.75 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_shiite
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.76 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_ibadi
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.77 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_sikhism
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.78 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_shamanism
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.79 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_totemism
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.80 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_inti
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.81 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_nahuatl
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.82 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_mesoamerican_religion
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.83 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_norse_pagan_reformed
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.84 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_tengri_pagan_reformed
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.85 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_dreamtime
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.86 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_jewish
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.87 days = 0 }
+		}
+		if = {
+			limit = {
+				has_country_flag = lixue_fuse_zoroastrian
+				NOT = { check_variable = { which = lixue_fuse_left value = 1 } }
+			}
+			country_event = { id = lixue.88 days = 0 }
+		}
 	}
 }
 
@@ -554,6 +701,7 @@ lixue_upgrade_jing = {
 lixue_sync_he_provinces = {
 	if = {
 		limit = { has_country_flag = lixue_harmonized_buddhism }
+		enable_religion = lixue_he_buddhism
 		every_owned_province = {
 			limit = { religion = buddhism }
 			change_religion = lixue_he_buddhism
@@ -561,6 +709,7 @@ lixue_sync_he_provinces = {
 	}
 	if = {
 		limit = { has_country_flag = lixue_harmonized_mahayana }
+		enable_religion = lixue_he_mahayana
 		every_owned_province = {
 			limit = { religion = mahayana }
 			change_religion = lixue_he_mahayana
@@ -568,6 +717,7 @@ lixue_sync_he_provinces = {
 	}
 	if = {
 		limit = { has_country_flag = lixue_harmonized_shinto }
+		enable_religion = lixue_he_shinto
 		every_owned_province = {
 			limit = { religion = shinto }
 			change_religion = lixue_he_shinto
@@ -575,6 +725,7 @@ lixue_sync_he_provinces = {
 	}
 	if = {
 		limit = { has_country_flag = lixue_harmonized_animism }
+		enable_religion = lixue_he_animism
 		every_owned_province = {
 			limit = { religion = animism }
 			change_religion = lixue_he_animism
@@ -582,6 +733,7 @@ lixue_sync_he_provinces = {
 	}
 	if = {
 		limit = { has_country_flag = lixue_harmonized_hinduism }
+		enable_religion = lixue_he_hinduism
 		every_owned_province = {
 			limit = { religion = hinduism }
 			change_religion = lixue_he_hinduism
@@ -589,9 +741,178 @@ lixue_sync_he_provinces = {
 	}
 	if = {
 		limit = { has_country_flag = lixue_harmonized_sunni }
+		enable_religion = lixue_he_sunni
 		every_owned_province = {
 			limit = { religion = sunni }
 			change_religion = lixue_he_sunni
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_vajrayana }
+		enable_religion = lixue_he_vajrayana
+		every_owned_province = {
+			limit = { religion = vajrayana }
+			change_religion = lixue_he_vajrayana
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_catholic }
+		enable_religion = lixue_he_catholic
+		every_owned_province = {
+			limit = { religion = catholic }
+			change_religion = lixue_he_catholic
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_anglican }
+		enable_religion = lixue_he_anglican
+		every_owned_province = {
+			limit = { religion = anglican }
+			change_religion = lixue_he_anglican
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_hussite }
+		enable_religion = lixue_he_hussite
+		every_owned_province = {
+			limit = { religion = hussite }
+			change_religion = lixue_he_hussite
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_protestant }
+		enable_religion = lixue_he_protestant
+		every_owned_province = {
+			limit = { religion = protestant }
+			change_religion = lixue_he_protestant
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_reformed }
+		enable_religion = lixue_he_reformed
+		every_owned_province = {
+			limit = { religion = reformed }
+			change_religion = lixue_he_reformed
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_orthodox }
+		enable_religion = lixue_he_orthodox
+		every_owned_province = {
+			limit = { religion = orthodox }
+			change_religion = lixue_he_orthodox
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_coptic }
+		enable_religion = lixue_he_coptic
+		every_owned_province = {
+			limit = { religion = coptic }
+			change_religion = lixue_he_coptic
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_shiite }
+		enable_religion = lixue_he_shiite
+		every_owned_province = {
+			limit = { religion = shiite }
+			change_religion = lixue_he_shiite
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_ibadi }
+		enable_religion = lixue_he_ibadi
+		every_owned_province = {
+			limit = { religion = ibadi }
+			change_religion = lixue_he_ibadi
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_sikhism }
+		enable_religion = lixue_he_sikhism
+		every_owned_province = {
+			limit = { religion = sikhism }
+			change_religion = lixue_he_sikhism
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_shamanism }
+		enable_religion = lixue_he_shamanism
+		every_owned_province = {
+			limit = { religion = shamanism }
+			change_religion = lixue_he_shamanism
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_totemism }
+		enable_religion = lixue_he_totemism
+		every_owned_province = {
+			limit = { religion = totemism }
+			change_religion = lixue_he_totemism
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_inti }
+		enable_religion = lixue_he_inti
+		every_owned_province = {
+			limit = { religion = inti }
+			change_religion = lixue_he_inti
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_nahuatl }
+		enable_religion = lixue_he_nahuatl
+		every_owned_province = {
+			limit = { religion = nahuatl }
+			change_religion = lixue_he_nahuatl
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+		enable_religion = lixue_he_mesoamerican_religion
+		every_owned_province = {
+			limit = { religion = mesoamerican_religion }
+			change_religion = lixue_he_mesoamerican_religion
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+		enable_religion = lixue_he_norse_pagan_reformed
+		every_owned_province = {
+			limit = { religion = norse_pagan_reformed }
+			change_religion = lixue_he_norse_pagan_reformed
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+		enable_religion = lixue_he_tengri_pagan_reformed
+		every_owned_province = {
+			limit = { religion = tengri_pagan_reformed }
+			change_religion = lixue_he_tengri_pagan_reformed
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_dreamtime }
+		enable_religion = lixue_he_dreamtime
+		every_owned_province = {
+			limit = { religion = dreamtime }
+			change_religion = lixue_he_dreamtime
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_jewish }
+		enable_religion = lixue_he_jewish
+		every_owned_province = {
+			limit = { religion = jewish }
+			change_religion = lixue_he_jewish
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_zoroastrian }
+		enable_religion = lixue_he_zoroastrian
+		every_owned_province = {
+			limit = { religion = zoroastrian }
+			change_religion = lixue_he_zoroastrian
 		}
 	}
 }

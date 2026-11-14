@@ -62,6 +62,7 @@
 | D-0047 | 加载协议升级 v9＋指纹；采用 A+C（全量注入＋`tools/check_scope.py` 对账）；顺手发现只报告；缺陷判定走三次核查＋意图溯源 | 已做 | 11-14 |
 | D-0048 | 裁决 D-0046 第 2–4 项：6 个单教组／省份同步／7 处引擎融合全部保留 | 已裁决 | 11-14 |
 | D-0049 | 压缩后重载（未压缩不重复）；原版 28 宗教合流奖励批量补齐，覆盖 27/27 | 已做 | 11-14 |
+| D-0050 | 合流链扩到原版 27 教（一教一组、一教一奖励）；删除 history 残留的按组融合行并纳入源码树防复发 | 已做 | 11-14 |
 
 ---
 
@@ -2120,3 +2121,71 @@ production_efficiency / stability_cost_modifier / trade_efficiency），
 **本轮未做**：融合链扩容（选教选项／完成事件／单教组／flag／本地化仍只支持 6 教，
 新增 20 个 buff 是预生成）、数值调优、游戏内实测（当前 playset 另挂 4 个 mod）。
 三项属另一步。
+
+## D-0050 合流链扩到原版全部宗教；按组融合残留的根治
+
+**状态**：已做　**日期**：2026-11-14 18:24　**决定人**：用户
+
+### 一、用户原话
+
+> `[用户 2026-11-14 18:24]`「目前只接 6 教是什么意思？不是说用镜像融合原版所有宗教吗？查阅代码，回复设计意图达到没有，如果没有自己给出方案并修复……测试的结构再一次失败，我们还是融合大乘=融合了整个东方，我的意思是融合大乘不等于融合东方，要一个个融合」
+
+设计意图三条仍以 **D-0046** 为准（按单宗教融合／不拆原宗教组／单宗教各有奖励），本条不改这三条，只把它们**接全**。
+
+### 二、核查结论：此前**没有达到**
+
+「只接 6 教」指融合链的**接线**只覆盖 6 个宗教：选教选项 `lixue.3`、完成事件 `lixue.50~55`、已合流正文 `lixue.65`、镜像组、省份同步、本地化。D-0049 只批量生成了 21 个 `harmonized_*` 修正**定义**，没有接线；并行会话在源码追加了 21 个镜像组与 27 个 fuse 分支，但**没同步到 `mod/` 产物、也没写 `lixue.68~88` 完成事件**，所以游戏里跑的仍是 6 教版。这不是用户的理解偏差，是我上一轮把「接线」说成下一步、把设计意图打了折。
+
+### 三、「融大乘＝融整个东方」的根因（三种手段实证）
+
+1. **全库 grep**：`mod/history/countries/MNG - Ming.txt:6` 有 `add_harmonized_religion = mahayana`；原版同路径文件第 6 行**自带这一行**。原版儒教与大乘同在 `eastern`（异端→单宗教记账）故无害；本 mod 把理学三教拆成独立 `lixue_group` 后，同一行变成跨组→引擎按整组记账。
+2. **存档实测**：18:04 存档 `明1444_11_11.eu4` 里 `MNG` 主块 `harmonized_religion_groups={ 10 }`（大乘镜像单教组），另有一条 `{ 3 }`（eastern 整组）。18:04 时 history 尚无该行，`{10}` 是 `lixue.1` 的正确记录。
+3. **时间证伪**：`mod/history/countries/MNG - Ming.txt` 的 mtime 为 **18:13:27**，晚于 18:04 存档；`logs/error.log` 18:23 刷新。即 18:13 重建/复制 history 把这行带回来，18:2x 重开一局后 `MNG` 多出 `{3}`，与用户所见「又一次整个东方」吻合。
+
+### 四、修复
+
+- **删掉按组融合入口**：`mod/history/countries/MNG - Ming.txt` 精确删除第 6 行，保留 `government` 等全部原有字段，UTF-8 无 BOM；全 `mod/history/` 该 effect 0 命中。开局预融大乘仍由 `lixue.1` 负责，且目标为 `lixue_he_mahayana`（单教组）。
+- **防复发（§15.1 仓库自足）**：该文件原是 gitignore 的原版整份副本，重建必带回原版那行。现纳入 `src/state/history/countries/MNG - Ming.txt` 并登记进 `data/modules.json` 的 state 模块，`build_module --all` 每次覆盖成干净版本。
+- **融合链扩到 27 教**（原版 28 教减去理学本组 `confucianism`）：`lixue.3` 选教 6→27（+暂缓共 28）；新增完成事件 `lixue.68~88` 21 个；`lixue.65` 正文 6→27 段、兜底 trigger 扩到 27 个 `NOT`；两处「正在合流」tooltip 6→27。全部 `add_harmonized_religion` 指向 `lixue_he_<教>`，指向非镜像宗教的调用 **0**。
+- **本地化**：新建 `_local/zz_lixue_he_l_english.yml`（105 键，按 §16.2 与 schools 分文件），覆盖 21 教的选项名、正文、`lixue_state_fuse_*`、镜像宗教名与组名。
+- **事件登记**：`docs/EVENTS-INDEX.txt` 的 `#@ EVENTS` 与 H 档补 `lixue.68~88`。
+
+### 五、验证
+
+四条命令全绿：`build_module --all` / `build_loc --check`（8 源 0 过期）/ `lint.py` **263 txt + 8 yml，0 错 0 警告** / `build_module --check` 全部一致。逐项计数：镜像单教组 27、完成事件 27、`add_harmonized_religion` 28（27 完成 + 1 开局，全部指向镜像教）、选教 28、正文 28（含 none）、fuse 分支 27、省份同步 27、本地化键 105；逐教 27×8 项缺漏 0。原 8 组顺序 `christian…lixue_group` 不变，前 6 个镜像组 id 不平移，旧存档 `{10}` 仍指向大乘镜像组。
+
+### 六、未做与待验
+
+- **游戏内未实跑**：须重启游戏并新开局（旧档里可能已有 `{3}`，引擎没有 remove 效果，清不掉）。判据：存档 `MNG.harmonized_religion_groups` 不含 `3`；融大乘后上座部/金刚乘/神道省份仍可派传教士；再融一教两条独立。
+- **发现但未动**：原版 `KOR - Korea.txt:5` 同样自带 `add_harmonized_religion = mahayana`，朝鲜（AI）开局也会融整个 eastern。属其它国家，按 §10.3 不在本排期，未改。
+- 融合链扩容后的 21 个 `[AI 数值]` 奖励未调（§2.1 数值由用户定）。
+
+## D-0051 融合省份实时同步 + 开局次日补跑 + 融合点击效果改自定义句（2026-11-15）
+
+[用户 2026-11-15 00:46] 原话：
+「如图我合流东正之后，吃东正省份，修的东正不是镜像的，得想办法解决」；
+「怎么解决，给我方案:如果能实时最好，不行退回月刷新，或者能从代码里解决」；
+「关于融合宗教问题，实在不行我们自己写代码：比如融合大乘就写，大乘佛教成为融合信仰。以此类推，点击效果上变成这一句话+buff」；
+官方汉化名以其指定截图为准（与 52 汉化包宗教名一致）。
+
+### 根因（存档实测）
+省份同步（lixue_sync_he_provinces）原本只在「融合完成」与年度脉冲跑：融合后新得的省份要等下一年才改奉；
+开局 on_startup 时点省份未就绪——同一 immediate 里国家层效果（flag/修正/enable/融合记录）全部落地，
+省份层 every_owned_province 改奉静默无效（20:07、23:54 两份开局档 + 1454 autosave 实测）。
+
+### 实现
+- `zz_lixue_on_actions.txt`：on_monthly_pulse 加月度兜底；新增 5 个实时钩子
+  on_peace_actor / on_peace_recipient / on_diplomatic_annex / on_integrate / on_annexed
+  （原版 00_on_actions.txt 注释确认 ROOT=获得省份的一方；无 on_conquest 钩子，战和钩子即割地实时路径）。
+- `lixue.1` 开局融合块追加 `country_event = { id = lixue.89 days = 1 }`（开局次日补跑省份同步）。
+- 27 个完成事件：`add_harmonized_religion`+flag+`on_harmonized_effect`+sync 包进 `hidden_effect`，
+  前置 `custom_tooltip = lixue_fuse_tt_<教>`（「X已成为融合信仰，其省份视同正信（理学仍为国教）」）。
+  引擎自动句为硬编码文本（原版与 52 汉化包均无对应键，grep 证实），本地化不可覆盖——此写法与
+  参考mod CE `1399_events.txt:599` 同款（custom_tooltip + hidden_effect）。
+- 镜像宗教名/组名 15 对改官方汉化（上座部佛教/泛灵论/逊尼派/金刚乘佛教/圣公宗/改革宗/科普特正教/
+  拜物教/图腾崇拜/因蒂崇拜/纳瓦特尔宗教/玛雅宗教/诺斯信仰/腾格里/梦创神话）。
+- 补 23 个单教合流奖励修饰名（harmonized_animism/hinduism/sunni + 20 个 D-0049 新键；原版只有组级键）。
+- `EVENTS-INDEX.txt` 登记 `lixue.89`。
+
+### 验证
+`build_module --all` / `build_loc --check` / `lint.py` / `build_module --check`（本轮实跑结果见汇报）。

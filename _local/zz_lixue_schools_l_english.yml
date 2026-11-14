@@ -36,12 +36,12 @@
  lixue_huayi_state_manyi:0 "意识形态：蛮夷有礼"
  lixue_huayi_state_youbie:0 "意识形态：华夷有别"
  lixue_huayi_state_dafang:0 "意识形态：华夷大防"
- lixue_fused_buddhism:0 "已相融：小乘佛教"
+ lixue_fused_buddhism:0 "已相融：上座部佛教"
  lixue_fused_mahayana:0 "已相融：大乘佛教"
  lixue_fused_shinto:0 "已相融：神道教"
- lixue_fused_animism:0 "已相融：泛灵信仰"
+ lixue_fused_animism:0 "已相融：泛灵论"
  lixue_fused_hinduism:0 "已相融：印度教"
- lixue_fused_sunni:0 "已相融：天方教"
+ lixue_fused_sunni:0 "已相融：逊尼派"
 
  # ---------- four ideology modifiers (shown in modifier list) ----------
  lixue_huayi_yixia:0 "华夷意识形态：夷夏归一"
@@ -60,12 +60,12 @@
  # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
  lixue.3.t:0 "夷夏归一"
  lixue.3.d:0 "民心已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
- lixue.3.a:0 "融小乘佛教"
+ lixue.3.a:0 "融上座部佛教"
  lixue.3.b:0 "融大乘佛教"
  lixue.3.c:0 "融神道教"
- lixue.3.dd:0 "融泛灵信仰"
+ lixue.3.dd:0 "融泛灵论"
  lixue.3.e:0 "融印度教"
- lixue.3.f:0 "融天方教"
+ lixue.3.f:0 "融逊尼派"
  lixue.3.g:0 "暂缓"
 
  # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
@@ -195,7 +195,7 @@
  lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
 
  # ---------- fuse countdown ----------
- lixue_state_fuse_buddhism:0 "正在合流：佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
+ lixue_state_fuse_buddhism:0 "正在合流：上座部佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
  lixue_state_fuse_mahayana:0 "正在合流：大乘佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
  lixue_state_fuse_shinto:0 "正在合流：神道教，还需 [Root.lixue_fuse_left.GetValue] 年"
  lixue_state_fuse_animism:0 "正在合流：泛灵论，还需 [Root.lixue_fuse_left.GetValue] 年"
@@ -203,9 +203,9 @@
  lixue_state_fuse_sunni:0 "正在合流：逊尼派，还需 [Root.lixue_fuse_left.GetValue] 年"
 
  # ---------- 已合流完成（决议里查，对应 has_harmonized_with）----------
- lixue_fused_done_buddhism:0 "已相融：佛教"
+ lixue_fused_done_buddhism:0 "已相融：上座部佛教"
  lixue_fused_done_mahayana:0 "已相融：大乘佛教"
- lixue_fused_done_shinto:0 "已相融：神道"
+ lixue_fused_done_shinto:0 "已相融：神道教"
  lixue_fused_done_animism:0 "已相融：泛灵论"
  lixue_fused_done_hinduism:0 "已相融：印度教"
  lixue_fused_done_sunni:0 "已相融：逊尼派"
@@ -289,7 +289,7 @@
  # --- lixue.67（游戏机制）---
  lixue.67.t:0 "游戏机制"
  lixue.67.a:0 "知道了"
- lixue.67.d:0 "§G理学僵化§!：逐年上涨；过百每月掷骰，满一百二十必发「心学」。心学传播后爆灾难「理在何方」，灾难中四选一。\n\n§G华夷§!：意识形态 −100 ~ +100，分五档（夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷应防 / 华夷大防）。\n\n§G人心所向§!：宗教面板上那条即是，标题写明「人心所向」；条内装的数值称§Y民心§!（−100 ~ +100），随意识形态逐月涨落。民心 ≥ +75 可发「用夏变夷」，≤ −75 可发「夷夏归一」；两端各挂一个常态修正（向化 / 怀远）。\n\n§G合流§!：夷夏归一端择一异教相融（佛教、大乘、神道、泛灵、印度教、天方教），逐年倒计时，归零而成；已相融之教不再视为异端。\n\n§G心学与格物§!：心学成后可「加强向外探索」积格物，格物满则格物学立。\n\n§G术语§!：标记为「属国」即默认包含朝贡国；不含朝贡或其余情形，会在该处单独说明。"
+ lixue.67.d:0 "§G理学僵化§!：逐年上涨；过百每月掷骰，满一百二十必发「心学」。心学传播后爆灾难「理在何方」，灾难中四选一。\n\n§G华夷§!：意识形态 −100 ~ +100，分五档（夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷应防 / 华夷大防）。\n\n§G人心所向§!：宗教面板上那条即是，标题写明「人心所向」；条内装的数值称§Y民心§!（−100 ~ +100），随意识形态逐月涨落。民心 ≥ +75 可发「用夏变夷」，≤ −75 可发「夷夏归一」；两端各挂一个常态修正（向化 / 怀远）。\n\n§G合流§!：夷夏归一端择一异教相融（上座部佛教、大乘佛教、神道教、泛灵论、印度教、逊尼派），逐年倒计时，归零而成；已相融之教不再视为异端。\n\n§G心学与格物§!：心学成后可「加强向外探索」积格物，格物满则格物学立。\n\n§G术语§!：标记为「属国」即默认包含朝贡国；不含朝贡或其余情形，会在该处单独说明。"
 
  # ---------- 变量显示名（让 set_variable 等效果的 tooltip 显示中文而非变量名）----------
  # 官方 wiki Variables 条目：给变量名配 localisation key，即可在 tooltip 显示中文。
@@ -309,12 +309,12 @@ lixue_jing_cd:0 "经学已定"
  lixue.65.t:0 "合流诸端"
  # event text is assembled from conditional desc blocks (one line per fused religion)
  lixue.65.d.none:0 "本朝尚未与外教合流。"
- lixue.65.d.buddhism:0 "已合流：小乘佛教。"
+ lixue.65.d.buddhism:0 "已合流：上座部佛教。"
  lixue.65.d.mahayana:0 "已合流：大乘佛教。"
  lixue.65.d.shinto:0 "已合流：神道教。"
- lixue.65.d.animism:0 "已合流：泛灵信仰。"
+ lixue.65.d.animism:0 "已合流：泛灵论。"
  lixue.65.d.hinduism:0 "已合流：印度教。"
- lixue.65.d.sunni:0 "已合流：天方教。"
+ lixue.65.d.sunni:0 "已合流：逊尼派。"
  lixue.65.a:0 "知道了"
 
  # ---------- 西南任务链（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）----------
@@ -377,15 +377,15 @@ lixue_jing_cd:0 "经学已定"
  lixue_sw_tt_burma_no_slot:0 "所有缅甸区域国家将不会占用外交关系。"
 
  # ===== D-0045 合流镜像宗教：显示原名，玩家侧与原教无差别 =====
- lixue_he_buddhism:0 "小乘佛教"
- lixue_he_buddhism_group:0 "小乘佛教·合流"
+ lixue_he_buddhism:0 "上座部佛教"
+ lixue_he_buddhism_group:0 "上座部佛教·合流"
  lixue_he_mahayana:0 "大乘佛教"
  lixue_he_mahayana_group:0 "大乘佛教·合流"
  lixue_he_shinto:0 "神道教"
  lixue_he_shinto_group:0 "神道教·合流"
- lixue_he_animism:0 "泛灵信仰"
- lixue_he_animism_group:0 "泛灵信仰·合流"
+ lixue_he_animism:0 "泛灵论"
+ lixue_he_animism_group:0 "泛灵论·合流"
  lixue_he_hinduism:0 "印度教"
  lixue_he_hinduism_group:0 "印度教·合流"
- lixue_he_sunni:0 "天方教"
- lixue_he_sunni_group:0 "天方教·合流"
+ lixue_he_sunni:0 "逊尼派"
+ lixue_he_sunni_group:0 "逊尼派·合流"

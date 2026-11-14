@@ -122,6 +122,9 @@ country_event = {
 			add_harmonized_religion = lixue_he_mahayana
 			set_country_flag = lixue_harmonized_mahayana
 			on_harmonized_effect = yes
+			# [用户 2026-11-15 00:46] on_startup 时点省份未就绪（国家层效果落地、省份层静默无效，
+			# 三份存档实测），开局次日由 lixue.89 补跑一次省份同步。
+			country_event = { id = lixue.89 days = 1 }
 		}
 
 		# --- 民心月涨落幅度（界面显示用，lixue.41 的「民心 ±N/月」）---
@@ -208,6 +211,237 @@ country_event = {
 		lixue_set_fuse_years = yes
 		set_country_flag = lixue_fusing
 		set_country_flag = lixue_fuse_sunni
+	}
+	option = {
+		name = lixue.3.vajrayana
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_vajrayana
+	}
+	option = {
+		name = lixue.3.catholic
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = catholic }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_catholic
+	}
+	option = {
+		name = lixue.3.anglican
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = anglican }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_anglican
+	}
+	option = {
+		name = lixue.3.hussite
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = hussite }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_hussite
+	}
+	option = {
+		name = lixue.3.protestant
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = protestant }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_protestant
+	}
+	option = {
+		name = lixue.3.reformed
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = reformed }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_reformed
+	}
+	option = {
+		name = lixue.3.orthodox
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = orthodox }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_orthodox
+	}
+	option = {
+		name = lixue.3.coptic
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = coptic }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_coptic
+	}
+	option = {
+		name = lixue.3.shiite
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = shiite }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_shiite
+	}
+	option = {
+		name = lixue.3.ibadi
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = ibadi }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_ibadi
+	}
+	option = {
+		name = lixue.3.sikhism
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = sikhism }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_sikhism
+	}
+	option = {
+		name = lixue.3.shamanism
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = shamanism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_shamanism
+	}
+	option = {
+		name = lixue.3.totemism
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = totemism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_totemism
+	}
+	option = {
+		name = lixue.3.inti
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = inti }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_inti
+	}
+	option = {
+		name = lixue.3.nahuatl
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_nahuatl
+	}
+	option = {
+		name = lixue.3.mesoamerican_religion
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_mesoamerican_religion
+	}
+	option = {
+		name = lixue.3.norse_pagan_reformed
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = norse_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_norse_pagan_reformed
+	}
+	option = {
+		name = lixue.3.tengri_pagan_reformed
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = tengri_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_tengri_pagan_reformed
+	}
+	option = {
+		name = lixue.3.dreamtime
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = dreamtime }
+			NOT = { has_country_flag = lixue_harmonized_dreamtime }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_dreamtime
+	}
+	option = {
+		name = lixue.3.jewish
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = jewish }
+			NOT = { has_country_flag = lixue_harmonized_jewish }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_jewish
+	}
+	option = {
+		name = lixue.3.zoroastrian
+		trigger = {
+			NOT = { has_country_flag = lixue_fusing }
+			any_owned_province = { religion = zoroastrian }
+			NOT = { has_country_flag = lixue_harmonized_zoroastrian }
+		}
+		lixue_set_fuse_years = yes
+		set_country_flag = lixue_fusing
+		set_country_flag = lixue_fuse_zoroastrian
 	}
 	option = {
 		name = lixue.3.g
@@ -714,10 +948,15 @@ country_event = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_buddhism duration = -1 }
-		add_harmonized_religion = lixue_he_buddhism
-		set_country_flag = lixue_harmonized_buddhism
-		on_harmonized_effect = yes
-		lixue_sync_he_provinces = yes
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_buddhism
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_buddhism
+			set_country_flag = lixue_harmonized_buddhism
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
 	}
 }
 
@@ -737,10 +976,15 @@ country_event = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_mahayana duration = -1 }
-		add_harmonized_religion = lixue_he_mahayana
-		set_country_flag = lixue_harmonized_mahayana
-		on_harmonized_effect = yes
-		lixue_sync_he_provinces = yes
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_mahayana
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_mahayana
+			set_country_flag = lixue_harmonized_mahayana
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
 	}
 }
 
@@ -760,10 +1004,15 @@ country_event = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_shinto duration = -1 }
-		add_harmonized_religion = lixue_he_shinto
-		set_country_flag = lixue_harmonized_shinto
-		on_harmonized_effect = yes
-		lixue_sync_he_provinces = yes
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_shinto
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_shinto
+			set_country_flag = lixue_harmonized_shinto
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
 	}
 }
 
@@ -783,10 +1032,15 @@ country_event = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_animism duration = -1 }
-		add_harmonized_religion = lixue_he_animism
-		set_country_flag = lixue_harmonized_animism
-		on_harmonized_effect = yes
-		lixue_sync_he_provinces = yes
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_animism
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_animism
+			set_country_flag = lixue_harmonized_animism
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
 	}
 }
 
@@ -806,10 +1060,15 @@ country_event = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_hinduism duration = -1 }
-		add_harmonized_religion = lixue_he_hinduism
-		set_country_flag = lixue_harmonized_hinduism
-		on_harmonized_effect = yes
-		lixue_sync_he_provinces = yes
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_hinduism
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_hinduism
+			set_country_flag = lixue_harmonized_hinduism
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
 	}
 }
 
@@ -829,10 +1088,15 @@ country_event = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_sunni duration = -1 }
-		add_harmonized_religion = lixue_he_sunni
-		set_country_flag = lixue_harmonized_sunni
-		on_harmonized_effect = yes
-		lixue_sync_he_provinces = yes
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_sunni
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_sunni
+			set_country_flag = lixue_harmonized_sunni
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
 	}
 }
 
@@ -840,6 +1104,573 @@ country_event = {
 # 理学状态总览（决议 lixue_state 弹，三个选项分别看僵化 / 华夷 / 合流）
 # 用户 2026-11-11：收成一张卡，点进去三个选项，类似女仆之国。
 # ===========================================================================
+country_event = {
+	id = lixue.68
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_vajrayana
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_vajrayana duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_vajrayana
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_vajrayana
+			set_country_flag = lixue_harmonized_vajrayana
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.69
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_catholic
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_catholic duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_catholic
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_catholic
+			set_country_flag = lixue_harmonized_catholic
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.70
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_anglican
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_anglican duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_anglican
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_anglican
+			set_country_flag = lixue_harmonized_anglican
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.71
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_hussite
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_hussite duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_hussite
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_hussite
+			set_country_flag = lixue_harmonized_hussite
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.72
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_protestant
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_protestant duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_protestant
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_protestant
+			set_country_flag = lixue_harmonized_protestant
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.73
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_reformed
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_reformed duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_reformed
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_reformed
+			set_country_flag = lixue_harmonized_reformed
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.74
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_orthodox
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_orthodox duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_orthodox
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_orthodox
+			set_country_flag = lixue_harmonized_orthodox
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.75
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_coptic
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_coptic duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_coptic
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_coptic
+			set_country_flag = lixue_harmonized_coptic
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.76
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_shiite
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_shiite duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_shiite
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_shiite
+			set_country_flag = lixue_harmonized_shiite
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.77
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_ibadi
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_ibadi duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_ibadi
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_ibadi
+			set_country_flag = lixue_harmonized_ibadi
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.78
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_sikhism
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_sikhism duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_sikhism
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_sikhism
+			set_country_flag = lixue_harmonized_sikhism
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.79
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_shamanism
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_shamanism duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_shamanism
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_shamanism
+			set_country_flag = lixue_harmonized_shamanism
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.80
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_totemism
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_totemism duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_totemism
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_totemism
+			set_country_flag = lixue_harmonized_totemism
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.81
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_inti
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_inti duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_inti
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_inti
+			set_country_flag = lixue_harmonized_inti
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.82
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_nahuatl
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_nahuatl duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_nahuatl
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_nahuatl
+			set_country_flag = lixue_harmonized_nahuatl
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.83
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_mesoamerican_religion
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_mesoamerican_religion duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_mesoamerican_religion
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_mesoamerican_religion
+			set_country_flag = lixue_harmonized_mesoamerican_religion
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.84
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_norse_pagan_reformed
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_norse_pagan_reformed duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_norse_pagan_reformed
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_norse_pagan_reformed
+			set_country_flag = lixue_harmonized_norse_pagan_reformed
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.85
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_tengri_pagan_reformed
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_tengri_pagan_reformed duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_tengri_pagan_reformed
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_tengri_pagan_reformed
+			set_country_flag = lixue_harmonized_tengri_pagan_reformed
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.86
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_dreamtime
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_dreamtime duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_dreamtime
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_dreamtime
+			set_country_flag = lixue_harmonized_dreamtime
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.87
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_jewish
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_jewish duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_jewish
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_jewish
+			set_country_flag = lixue_harmonized_jewish
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
+country_event = {
+	id = lixue.88
+	title = lixue.50.t
+	desc = lixue.50.d
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = lixue_fusing
+		clr_country_flag = lixue_fuse_zoroastrian
+		set_variable = { which = lixue_fuse_left value = 0 }
+	}
+
+	option = {
+		name = lixue.50.a
+		add_country_modifier = { name = harmonized_zoroastrian duration = -1 }
+		# [用户 2026-11-15 00:46] 点击效果=一句话+buff：引擎自动句（“已成为己方主流宗教”
+		# “统治者也将改信”）是硬编码文本，本地化不可覆盖，故隐藏真实效果、改显自定义句。
+		custom_tooltip = lixue_fuse_tt_zoroastrian
+		hidden_effect = {
+			add_harmonized_religion = lixue_he_zoroastrian
+			set_country_flag = lixue_harmonized_zoroastrian
+			on_harmonized_effect = yes
+			lixue_sync_he_provinces = yes
+		}
+	}
+}
+
 country_event = {
 	id = lixue.63
 	title = lixue.63.t
@@ -869,6 +1700,27 @@ country_event = {
 		if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
 		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
 		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
+		if = { limit = { has_country_flag = lixue_fuse_vajrayana } custom_tooltip = lixue_state_fuse_vajrayana }
+		if = { limit = { has_country_flag = lixue_fuse_catholic } custom_tooltip = lixue_state_fuse_catholic }
+		if = { limit = { has_country_flag = lixue_fuse_anglican } custom_tooltip = lixue_state_fuse_anglican }
+		if = { limit = { has_country_flag = lixue_fuse_hussite } custom_tooltip = lixue_state_fuse_hussite }
+		if = { limit = { has_country_flag = lixue_fuse_protestant } custom_tooltip = lixue_state_fuse_protestant }
+		if = { limit = { has_country_flag = lixue_fuse_reformed } custom_tooltip = lixue_state_fuse_reformed }
+		if = { limit = { has_country_flag = lixue_fuse_orthodox } custom_tooltip = lixue_state_fuse_orthodox }
+		if = { limit = { has_country_flag = lixue_fuse_coptic } custom_tooltip = lixue_state_fuse_coptic }
+		if = { limit = { has_country_flag = lixue_fuse_shiite } custom_tooltip = lixue_state_fuse_shiite }
+		if = { limit = { has_country_flag = lixue_fuse_ibadi } custom_tooltip = lixue_state_fuse_ibadi }
+		if = { limit = { has_country_flag = lixue_fuse_sikhism } custom_tooltip = lixue_state_fuse_sikhism }
+		if = { limit = { has_country_flag = lixue_fuse_shamanism } custom_tooltip = lixue_state_fuse_shamanism }
+		if = { limit = { has_country_flag = lixue_fuse_totemism } custom_tooltip = lixue_state_fuse_totemism }
+		if = { limit = { has_country_flag = lixue_fuse_inti } custom_tooltip = lixue_state_fuse_inti }
+		if = { limit = { has_country_flag = lixue_fuse_nahuatl } custom_tooltip = lixue_state_fuse_nahuatl }
+		if = { limit = { has_country_flag = lixue_fuse_mesoamerican_religion } custom_tooltip = lixue_state_fuse_mesoamerican_religion }
+		if = { limit = { has_country_flag = lixue_fuse_norse_pagan_reformed } custom_tooltip = lixue_state_fuse_norse_pagan_reformed }
+		if = { limit = { has_country_flag = lixue_fuse_tengri_pagan_reformed } custom_tooltip = lixue_state_fuse_tengri_pagan_reformed }
+		if = { limit = { has_country_flag = lixue_fuse_dreamtime } custom_tooltip = lixue_state_fuse_dreamtime }
+		if = { limit = { has_country_flag = lixue_fuse_jewish } custom_tooltip = lixue_state_fuse_jewish }
+		if = { limit = { has_country_flag = lixue_fuse_zoroastrian } custom_tooltip = lixue_state_fuse_zoroastrian }
 		country_event = { id = lixue.65 }
 	}
 }
@@ -942,6 +1794,27 @@ country_event = {
 			NOT = { has_country_flag = lixue_harmonized_animism }
 			NOT = { has_country_flag = lixue_harmonized_hinduism }
 			NOT = { has_country_flag = lixue_harmonized_sunni }
+			NOT = { has_country_flag = lixue_harmonized_vajrayana }
+			NOT = { has_country_flag = lixue_harmonized_catholic }
+			NOT = { has_country_flag = lixue_harmonized_anglican }
+			NOT = { has_country_flag = lixue_harmonized_hussite }
+			NOT = { has_country_flag = lixue_harmonized_protestant }
+			NOT = { has_country_flag = lixue_harmonized_reformed }
+			NOT = { has_country_flag = lixue_harmonized_orthodox }
+			NOT = { has_country_flag = lixue_harmonized_coptic }
+			NOT = { has_country_flag = lixue_harmonized_shiite }
+			NOT = { has_country_flag = lixue_harmonized_ibadi }
+			NOT = { has_country_flag = lixue_harmonized_sikhism }
+			NOT = { has_country_flag = lixue_harmonized_shamanism }
+			NOT = { has_country_flag = lixue_harmonized_totemism }
+			NOT = { has_country_flag = lixue_harmonized_inti }
+			NOT = { has_country_flag = lixue_harmonized_nahuatl }
+			NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+			NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+			NOT = { has_country_flag = lixue_harmonized_dreamtime }
+			NOT = { has_country_flag = lixue_harmonized_jewish }
+			NOT = { has_country_flag = lixue_harmonized_zoroastrian }
 		}
 		desc = lixue.65.d.none
 	}
@@ -969,6 +1842,90 @@ country_event = {
 		trigger = { has_country_flag = lixue_harmonized_sunni }
 		desc = lixue.65.d.sunni
 	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_vajrayana }
+		desc = lixue.65.d.vajrayana
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_catholic }
+		desc = lixue.65.d.catholic
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_anglican }
+		desc = lixue.65.d.anglican
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_hussite }
+		desc = lixue.65.d.hussite
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_protestant }
+		desc = lixue.65.d.protestant
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_reformed }
+		desc = lixue.65.d.reformed
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_orthodox }
+		desc = lixue.65.d.orthodox
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_coptic }
+		desc = lixue.65.d.coptic
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_shiite }
+		desc = lixue.65.d.shiite
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_ibadi }
+		desc = lixue.65.d.ibadi
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_sikhism }
+		desc = lixue.65.d.sikhism
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_shamanism }
+		desc = lixue.65.d.shamanism
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_totemism }
+		desc = lixue.65.d.totemism
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_inti }
+		desc = lixue.65.d.inti
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_nahuatl }
+		desc = lixue.65.d.nahuatl
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_mesoamerican_religion }
+		desc = lixue.65.d.mesoamerican_religion
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_norse_pagan_reformed }
+		desc = lixue.65.d.norse_pagan_reformed
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_tengri_pagan_reformed }
+		desc = lixue.65.d.tengri_pagan_reformed
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_dreamtime }
+		desc = lixue.65.d.dreamtime
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_jewish }
+		desc = lixue.65.d.jewish
+	}
+	desc = {
+		trigger = { has_country_flag = lixue_harmonized_zoroastrian }
+		desc = lixue.65.d.zoroastrian
+	}
 
 	option = {
 		name = lixue.65.a
@@ -979,5 +1936,46 @@ country_event = {
 		if = { limit = { has_country_flag = lixue_fuse_animism } custom_tooltip = lixue_state_fuse_animism }
 		if = { limit = { has_country_flag = lixue_fuse_hinduism } custom_tooltip = lixue_state_fuse_hinduism }
 		if = { limit = { has_country_flag = lixue_fuse_sunni } custom_tooltip = lixue_state_fuse_sunni }
+		if = { limit = { has_country_flag = lixue_fuse_vajrayana } custom_tooltip = lixue_state_fuse_vajrayana }
+		if = { limit = { has_country_flag = lixue_fuse_catholic } custom_tooltip = lixue_state_fuse_catholic }
+		if = { limit = { has_country_flag = lixue_fuse_anglican } custom_tooltip = lixue_state_fuse_anglican }
+		if = { limit = { has_country_flag = lixue_fuse_hussite } custom_tooltip = lixue_state_fuse_hussite }
+		if = { limit = { has_country_flag = lixue_fuse_protestant } custom_tooltip = lixue_state_fuse_protestant }
+		if = { limit = { has_country_flag = lixue_fuse_reformed } custom_tooltip = lixue_state_fuse_reformed }
+		if = { limit = { has_country_flag = lixue_fuse_orthodox } custom_tooltip = lixue_state_fuse_orthodox }
+		if = { limit = { has_country_flag = lixue_fuse_coptic } custom_tooltip = lixue_state_fuse_coptic }
+		if = { limit = { has_country_flag = lixue_fuse_shiite } custom_tooltip = lixue_state_fuse_shiite }
+		if = { limit = { has_country_flag = lixue_fuse_ibadi } custom_tooltip = lixue_state_fuse_ibadi }
+		if = { limit = { has_country_flag = lixue_fuse_sikhism } custom_tooltip = lixue_state_fuse_sikhism }
+		if = { limit = { has_country_flag = lixue_fuse_shamanism } custom_tooltip = lixue_state_fuse_shamanism }
+		if = { limit = { has_country_flag = lixue_fuse_totemism } custom_tooltip = lixue_state_fuse_totemism }
+		if = { limit = { has_country_flag = lixue_fuse_inti } custom_tooltip = lixue_state_fuse_inti }
+		if = { limit = { has_country_flag = lixue_fuse_nahuatl } custom_tooltip = lixue_state_fuse_nahuatl }
+		if = { limit = { has_country_flag = lixue_fuse_mesoamerican_religion } custom_tooltip = lixue_state_fuse_mesoamerican_religion }
+		if = { limit = { has_country_flag = lixue_fuse_norse_pagan_reformed } custom_tooltip = lixue_state_fuse_norse_pagan_reformed }
+		if = { limit = { has_country_flag = lixue_fuse_tengri_pagan_reformed } custom_tooltip = lixue_state_fuse_tengri_pagan_reformed }
+		if = { limit = { has_country_flag = lixue_fuse_dreamtime } custom_tooltip = lixue_state_fuse_dreamtime }
+		if = { limit = { has_country_flag = lixue_fuse_jewish } custom_tooltip = lixue_state_fuse_jewish }
+		if = { limit = { has_country_flag = lixue_fuse_zoroastrian } custom_tooltip = lixue_state_fuse_zoroastrian }
 	}
+}
+
+# ---------------------------------------------------------------------------
+# [用户 2026-11-15 00:46] 开局融合的省份改奉延迟补跑。
+# on_startup 时点省份未就绪：同一 immediate 里国家层效果（flag/修正/enable/融合记录）
+# 全部落地，省份层 every_owned_province 改奉静默无效（20:07 / 23:54 两份开局档 +
+# 1454 autosave 实测）。开局次日由本事件补跑一次；之后月度/战和钩子接手新得省份。
+# ---------------------------------------------------------------------------
+country_event = {
+	id = lixue.89
+	title = lixue.1.t
+	desc = lixue.1.d
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		lixue_sync_he_provinces = yes
+	}
+
+	option = { }
 }
