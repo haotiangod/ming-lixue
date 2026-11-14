@@ -29,7 +29,12 @@ import subprocess
 import sys
 from typing import Dict, List, Optional, Sequence, Tuple
 
-ASSERT_WORDS = ("bug", "写错", "不存在", "静默无效", "缺陷", "原版没有", "应该改成")
+# 断言触发词（与 DEEPSEEK.md §1 同步）。命中即要求 commit message 带 [核查] 三次证据。
+# 用户 2026-11-14 23:40：「凡涉及『不存在』『做不到』等断言词，必须复查三次拿证据才能交付。」
+ASSERT_WORDS = (
+    "bug", "写错", "不存在", "没有", "原版没有", "静默无效", "缺陷", "应该改成",
+    "做不到", "做不了", "找不到", "查不到", "无此物", "不生效", "引擎不支持", "不渲染",
+)
 CHECK_MARK = "[核查]"
 KEY_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_.]*)\s*=")
 
@@ -103,8 +108,11 @@ def evaluate(files: Files, allow: Sequence[str], msg: str = "") -> Tuple[int, Li
 
     hits = assertion_hits(msg)
     if hits:
-        report.append("  [断言无核查痕迹] commit message 触发: %s；需补 %s + 三次核查／意图溯源"
-                      % (", ".join(hits), CHECK_MARK))
+        report.append(
+            "  [断言无核查痕迹] commit message 触发: %s；"
+            "需在 message 内补 %s 并附三次可复现核查证据（全库先例 / 实测 / 证伪），"
+            "否则拒绝（见 DEEPSEEK.md）" % (", ".join(hits), CHECK_MARK)
+        )
 
     return (1, report) if (unauthorized or hits) else (0, report)
 
@@ -188,6 +196,11 @@ diff --git a/src/b.txt b/src/b.txt
     cases.append(("假阳性检查：带 [核查] → 0", code == 0))
     code, _ = evaluate({}, ["src/a.txt"], "")
     cases.append(("空 diff → 0", code == 0))
+    code, _ = evaluate({"src/a.txt": [("+", "x = 1")]}, ["src/a.txt"], "这个效果做不到")
+    cases.append(("新增触发词「做不到」无 [核查] → 1", code == 1))
+    code, _ = evaluate({"src/a.txt": [("+", "x = 1")]}, ["src/a.txt"],
+                       "这个效果做不到 [核查] 全库/实测/证伪")
+    cases.append(("新增触发词带 [核查] → 0", code == 0))
     _, rep = evaluate({"src/a.txt": [("-", "a = 1"), ("+", "b = 2")]},
                       ["src/a.txt"], "")
     cases.append(("新键名只报告不阻断", any("新键名" in r for r in rep)))
