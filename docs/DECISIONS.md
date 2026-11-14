@@ -2229,3 +2229,58 @@ production_efficiency / stability_cost_modifier / trade_efficiency），
   `lixue.65.d.none` 去掉句号，句号统一由 `lixue.65.d.list` 末尾给。
 - 引擎事实与实现模式已入库 `ref/notes/ENGINE-FACTS.md`：
   「已核（2026-11-15，事件描述与动态文本）」5 条 + 《本项目实现对照》1 行。
+
+## D-0053 口径校验器 + 独立审阅清单 + 交付前六条（2026-11-15）
+
+[用户 2026-11-15 03:38]「其余几个对项目有价值的事务，你帮我判断，然后写吧，夜深了明天继续」
+——授权按价值判断执行，以下是判断结果与实现。
+
+### 判断：做 4 件，不做 2 件
+
+| 事项 | 判断 | 理由 |
+|---|---|---|
+| `tools/check_canon.py` 口径断言 | **做** | 用户每轮重复复述同一批口径（单教融合/不拆组/单教奖励/年数），工具层只有 lint/check/build/scope，都不管业务口径。固化后一条命令替代复述 |
+| `docs/REVIEW-CHECKLIST.md` | **做** | 作者自查挡不住判断偏向（P32/P34 同源），需固定清单给独立审阅者，否则每次审阅质量随会话漂移 |
+| `AGENTS.md` §7.1 交付前六条 | **做** | 新工具不进必跑清单 = 形同废纸；且现有条款只规定「落库」，没有「跑哪些命令」的清单 |
+| `README.md` 环境事实加 pip 镜像坑 | **做** | 本轮实测踩到（清华镜像走代理报 `from versions: none`），不记会重复浪费时间 |
+| `data/canon.json` | **不做** | JSON 描述 + 脚本解释 = 两条真相源，改口径要同步两处。口径本身就是解析逻辑，单文件更省 |
+| `ml-oir` 跑全量 `rebuild_han.py` | **不做** | 产物（`mod/history` 219 文件 + 35 MB 地图）只服务实测，而实测固定回主目录（`.mod` 只能指一个目录）。多生成一份反而出现两个产物真相源 |
+
+### `tools/check_canon.py`（10 条断言，PASS/FAIL + 退出码）
+
+| 编号 | 口径 | 判法 | 出处 |
+|---|---|---|---|
+| C1 | 理学组只含本门三派 | `lixue_group` 一级 key == {confucianism, xinxue, jingxue} | [用户]「理学是单独宗教组」 |
+| C2 | 原版 7 组完整、未被挪动 | 7 组存在 + 全排在 `lixue_group` 之前 + 每组非空 | [用户]「不拆分原组（理学除外）」D-0046 |
+| C3a | 27 个单教镜像组齐 | `lixue_he_*_group` 集合 == 27 教 | D-0050 |
+| C3b | 完成事件覆盖 27 教 | 事件内 `add_harmonized_religion` 集合 | D-0050 |
+| C3c | 省份同步覆盖 27 教 | `lixue_sync_he_provinces` 内 `change_religion` 集合 | D-0051 |
+| C3d | 单教各有奖励 | 每事件的 `add_country_modifier` 在「本项目 23 + 原版 4」内 | D-0049 |
+| C5 | 融合年数五档 | `lixue_set_fuse_years` 的 value 序列 == 3/10/20/40/200 | PROGRESS §3.1 / DECISIONS C3 |
+| C6 | 动态文本三向对账 | defined_text 定义 / loc 引用 / loc 键 差集为空 | D-0052 |
+| C7a | 事件 id 唯一 | `src/**/events/` 下定义块 id 不重复 | AGENTS 事件登记 |
+| C7b | 事件已登记 | 每个 id 在 `EVENTS_INDEX` 出现（只 WARN） | D-0042 |
+
+`--self-test` 5/5（块配平、去注释、一级 key、顶层组、事件切分）。
+**不做 C4（不用和谐度奖惩）**：无法精确判定（`harmonized_*` 本身既是修正名也是融合记录名，
+硬写断言必然误报），该条留在审阅清单 A2 由人判断——比一个天天误报的假检查好。
+
+### 实现要点（踩过的坑）
+
+- `block_at` 配平必须**跳过 `#` 注释**：原版覆盖文件里有 `# ... { ...` 写法，
+  直接数字符会把块截错（首版即如此，self-test 当时报 None）。
+- C7 首版按行首正则扫全库，把原版覆盖文件 `common/government_reforms/*.txt` 里的
+  `country_event = { id = flavor_gbr.20 }`（**调用**，非定义）误判成重复定义 → 改为
+  只扫 `src/**/events/` 且块内必须有 `title|desc|option`。
+
+### `docs/REVIEW-CHECKLIST.md`
+
+八项：A1 范围 / A2 断言 / A3 台账 / A4 不重复 / A5 单一真相 / A6 编码 / A7 产物一致 / A8 待办透明。
+硬规则：**任何结论无「文件:行」证据一律按 FAIL**；连续两次漏检同一项 → 改清单而不是加第 5 个 AI。
+附可直接粘贴的 prompt（含「先报三份规则指纹」）。
+
+### 验证
+
+`check_canon.py` 实跑 **10/10 PASS，WARN 0**（C1 三派 / C2 35 个顶层组 / C3 27-28-27-27 /
+C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
+`lint` 264 txt + 8 yml 0 错 0 警告；`build_module --check` 一致。

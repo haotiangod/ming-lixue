@@ -380,6 +380,22 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 `src/missions/ming/` 下按章节写片段，构建时拼接成一份完整的
 `mod/missions/DOM_Chinese_Missions.txt`；产物仍是单棵树。
 
+**交付前必跑（顺序固定，缺一条不算交付）**
+
+```bash
+python tools/build_module.py --all       # 1 源码 → 产物
+python tools/build_loc.py --check        # 2 本地化源是否过期
+python tools/lint.py                     # 3 语法 / 编码 / 重复键
+python tools/build_module.py --check     # 4 产物与源码逐字节一致
+python tools/check_canon.py              # 5 业务口径（单教融合 / 不拆原版组 / 年数 / 三向对账）
+python tools/check_scope.py --check --allow <本轮点名的每个文件>   # 6 范围对账
+```
+
+前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」。
+口径的**出处**写在 `tools/check_canon.py` 每条函数的 docstring（`AUTHORITY` 原话 / `DECISIONS` 编号）；
+新增可机械判定的口径时，同一次提交里把断言加进那个脚本，否则口径只存在于人的记忆里。
+独立审阅（push 前、worktree 合并前）按 `docs/REVIEW-CHECKLIST.md` 执行。
+
 **任务树工作流（2026-11-11 起，做任何任务树先读）**：用户用 Mission Forge
 工坊在桌面画拓扑草稿（`Desktop/mission/` 的 zip），`project.eu4tree.json` 里有
 任务 id↔中文名↔依赖映射；代码只在 `src/` 用 `lixue_` 命名重写，工坊包**只读不写、不进 git**。

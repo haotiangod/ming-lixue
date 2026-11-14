@@ -326,7 +326,7 @@ lint 246 txt + 5 yml **0 错 0 警告**。
 
 **已知边界**：旧存档里已写入的按组融合记录（如 `{3}`=东方组）引擎无移除效果，清不掉；新开局不受影响。
 
-当前静态校验：`lint.py` **264 txt + 8 yml，0 错 0 警告**；`build_module --all/--check` 全部一致；`build_loc` 8 源全写入。
+当前静态校验：`lint.py` **264 txt + 8 yml，0 错 0 警告**；`build_module --all/--check` 全部一致；`build_loc` 8 源全写入；`check_canon.py` **10/10 PASS**（C1 理学组 / C2 原版 7 组 / C3 27 教全链 / C5 年数 / C6 动态文本三向 / C7 事件 id）。交付前六条命令见 `AGENTS.md` §7.1，审阅见 `docs/REVIEW-CHECKLIST.md`。
 
 ---
 

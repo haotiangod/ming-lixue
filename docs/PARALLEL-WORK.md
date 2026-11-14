@@ -128,7 +128,11 @@ slot 1–5 已被原版占满，6–10 空着。所以：
 
 ```text
 【任务】征伐瓦剌（北线）开发
-【仓库】haotiangod/ming-lixue，分支 feat/oir
+【仓库】haotiangod/ming-lixue
+【开工位置】先建独立工作树（不要在 main 工作树里写）：
+    git worktree add ../ml-oir -b feat/oir
+    然后 cd ../ml-oir 开工；收工合并后再 git worktree remove ../ml-oir
+    注意：游戏 .mod 一次只指向一个目录，实测需与另一条线约窗口（§8.3-3）
 【只许改这些文件】
   - src/court/events/zz_lixue_oir.txt
   - src/court/common/event_modifiers/zz_lixue_oir.txt
@@ -192,9 +196,84 @@ slot 1–5 已被原版占满，6–10 空着。所以：
 
 ---
 
-## 8 一句话总结
+## 8 2026-11-15 实测复盘：分支隔离没落地，代价与修法
+
+> 本节由宗教线（D-0050～D-0052 那一轮）与瓦剌线并行时实测得出。§5 任务书里写了
+> 「分支 feat/oir」，但两条线**实际都提交在 main**，下面是这次没执行带来的真实代价。
+
+### 8.1 本轮实际状态（证据，可直接复跑）
+
+| 偏差 | 证据 | 后果 |
+|---|---|---|
+| 分支隔离没执行 | `git branch -a` 只有 `main`；提交在 main 上交替：`730d5e7`(宗教) → `20e2acd`(OIR) → `058bcf6`(宗教) → `35a7ade`(OIR) | 两条线的历史缠在一起，没有「每条线一个可回滚点」 |
+| 同一工作树，未提交改动混在一起 | 宗教线收口时 `git status` 有 6 个未提交文件：5 个属 OIR 线（oir loc×2、EVENTS-INDEX、HANDOVER、UNVERIFIED）、1 个属宗教线 | 每次 `check_scope` 都报「未授权改动」，要靠文件名/mtime 人工分辨归属；误用 `git add -A` 就会把对方文件卷进自己的提交 |
+| 共享台账按行不可分离 | `git add <文件>` 只能整文件暂存。若对方正在改 `AI-ERRORS.md` 而本线同时追加，一次 add 会连带提交对方未完成的段落 | 本轮侥幸：对方 P33 已先提交，本线 P34 的 diff 才是干净的（31 行） |
+| push 连带对方提交 | `058bcf6..730d5e7` 推送时把 `20e2acd`（OIR 三节点+三事件）一并带上 | 未经本线审阅/实测的提交直接进远端 |
+| 实测归因不清 | `.mod` 指向主目录，游戏加载的是**两条线的合并态** | 测出问题时分不清是哪条线的改动 |
+
+### 8.2 修法：每线一个 worktree（本项目适配）
+
+```bash
+# 主目录留当前线；给另一条线开独立工作树 + 分支（路径平级，不要放进仓库内）
+cd /c/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue
+git worktree add ../ml-oir -b feat/oir
+
+# 另一条线的会话从新目录开工，开工先自报身份：
+cd ../ml-oir && pwd && git branch --show-current && git status --short
+```
+
+**三条本项目特有的注意点**（通用指南里没有，因为它们是 web 项目）：
+
+1. **游戏只能加载一个 worktree**：`.mod` 的 `path=` 指向哪个目录，游戏就读哪个。
+   所以**实测永远串行**，且要在 `HANDOVER` 里写明「当前实测的是 <目录>/<分支>」。
+2. **产物要在每个 worktree 各自生成**：`mod/` 是构建产物，新 worktree 里没有。
+   开工第一条命令就是 `python tools/build_module.py --all && python tools/build_loc.py`，否则游戏里缺文件。
+
+   **2026-11-15 首次建 `../ml-oir` 实测的三条现状**（照抄即可，别当成故障）：
+
+   | 现象 | 原因 | 处置 |
+   |---|---|---|
+   | `lint.py` 只报 **39** 个 txt（主目录报 264） | 主目录 264 里 **219 个是 `mod/history/provinces/`**（`rebuild_han.py` 现算，`mod/history/` 被 gitignore），另有若干模块产物。新 worktree 只有 39 个模块产物 | 正常。新目录的 39 = `src/` 的 39 个源，覆盖率不缺本项目的代码；要完整 264 需先跑 `rebuild_han.py`（见下条） |
+   | `rebuild_han.py` 报 `ModuleNotFoundError: numpy` | 环境缺依赖（两目录 python 3.13.14 均无）。**2026-11-15 03:35 已解决**：按仓库 `requirements.txt` 装齐五个包（numpy 2.5.4 / pillow 13.0.0 / scipy 1.18.1 / pyshp 3.1.8 / pyproj 3.8.0），主目录与 `ml-oir` 的 `--dry-run` 均通过（212 单元 / dev 2415，与 `PROGRESS` 记录一致） | 已可重建。装的时候**必须指定官方源**：`python -m pip install --index-url https://pypi.org/simple -r requirements.txt`。本机 pip 全局配置指向清华镜像，走代理时只报 `Could not find a version that satisfies the requirement numpy (from versions: none)`（实测两个源 urllib 都返回 200，即网络正常、是镜像解析问题），换官方源立刻装上 |
+   | `_local/chgis/`（7.9 MB，CHGIS 1820 府界）不存在 | 被 gitignore，不随 checkout 过来 | 已手工从主目录 `cp -r ../ming-lixue/_local/chgis ./_local/`；将来重建 worktree 同样要拷这一份 |
+
+   结论：**依赖装齐后，新 worktree 可以做地图重建与完整 lint**（跑一次 `rebuild_han.py` 全量即补上 `mod/history/` 219 个文件，lint 从 39 变 264）。
+   但**实测仍回主目录**——`.mod` 一次只能指一个目录，与 §8.3-3 的实测窗口约定一致。
+3. **合并前跑四条命令 + 冲突处理**：台账类冲突（DECISIONS/AI-ERRORS/EVENTS-INDEX）保留双方条目按编号排序；
+   `mod/**` 产物冲突一律重生成，不许手工合。
+
+### 8.3 四条新增纪律
+
+1. **push 前看历史**：`git log --oneline origin/main..HEAD` —— 有别人的提交就要先问一句再推。
+2. **编号占位扩展到所有带编号台账**：§4 只规定了 `DECISIONS` 占号，实际 `AI-ERRORS`（P 号）也会撞。
+   凡 `D-` / `P-` 编号，开工先在末尾占一行。
+3. **实测窗口**：谁要进游戏测，先在 `HANDOVER` 写明；其余线在这期间只改代码、不要求测、不往 main 合。
+   这样 main 永远只有一个「待测态」，出问题能归因。
+4. **worktree 清理**：合并后 `git worktree remove ../ml-oir` + `git worktree prune`；
+   有未提交改动时**先看 status 再决定**，不许 `--force`。
+
+### 8.4 外部共识（2026-11 检索，仅供参考，非本项目依据）
+
+多个来源在「多 agent 并行」上给出同一组结论，与本项目实测吻合：
+
+- **瓶颈会从「生成」转到「评审与合并」**：1 个 agent 是看进度条，4 个就是当审阅者；
+  单账号/单人时，审核与决策能力才是真上限（这与「个人极限」的体感一致）。
+- **3–5 个并发是甜点**，再往上协调成本超过收益。
+- **worktree 只隔离文件与分支**，不隔离端口/数据库/凭证/外部副作用；依赖目录也要各自装。
+- **共享契约（schema/接口）未定时不要 fork**——先定契约再分线。
+- 主流工具已原生支持（如 Claude Code 的 `--worktree`、`.claude/worktrees/` 加 `.gitignore`、
+  `.worktreeinclude` 携带被 gitignore 的环境文件）。
+  来源：`agent.space/blog/git-worktrees-parallel-coding-agents`、
+  `continuumcode.ai/guides/parallel-claude-code-sessions`、
+  `noqta.tn/en/blog/git-worktrees-parallel-ai-coding-agents-guide-2026`。
+
+---
+
+## 9 一句话总结
 
 并行不是技术问题，是**边界问题**：
 > **代码按模块分，loc 按线分，台账只追加，任务树排队。**
 
 做到这四条，你随时可以在我审阅的同时开另一个会话写瓦剌；做不到，多开几个也只是互相覆盖。
+
+> 2026-11-15 补：这四条之外还差一条执行——**每线一个 worktree + 分支**。

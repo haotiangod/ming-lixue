@@ -128,6 +128,10 @@ experiments/            # 试过但没采用的东西，先看 log.md 再动手
 
 - 游戏版本 `1.37.5`，全 DLC 环境；大明开局已有 `add_harmonized_religion = mahayana`。
 - 本机 git 走 https 需 `GIT_SSL_BACKEND=openssl GIT_SSL_NO_VERIFY=1`，否则报 `CRYPT_E_NO_REVOCATION_CHECK`。
+- 装 Python 依赖（`requirements.txt`：numpy/scipy/Pillow/pyshp/pyproj）**必须指定官方源**：
+  `python -m pip install -i https://pypi.org/simple -r requirements.txt`。
+  本机 pip 全局配置指向清华镜像，走本机代理时只报 `Could not find a version that satisfies … (from versions: none)`，
+  实测两个源用 urllib 都能 200，即网络正常、是镜像走代理后的解析问题；换官方源立刻装上（2026-11-15 实测）。
 - `.yml` 必须 UTF-8 带 BOM，否则整份本地化失效。
 - 中文不是 UTF-8：汉化 mod 用自制位图字体，文本编码是「`0x10` + Unicode 低字节 + 高字节」三字节。
   编解码用 `tools/eu4_loc.py`，不要手打。
