@@ -928,31 +928,31 @@ country_event = {
 			NOT = { has_country_flag = lixue_harmonized_hinduism }
 			NOT = { has_country_flag = lixue_harmonized_sunni }
 		}
-		text = lixue.65.d.none
+		desc = lixue.65.d.none
 	}
 	desc = {
 		trigger = { has_country_flag = lixue_harmonized_buddhism }
-		text = lixue.65.d.buddhism
+		desc = lixue.65.d.buddhism
 	}
 	desc = {
 		trigger = { has_country_flag = lixue_harmonized_mahayana }
-		text = lixue.65.d.mahayana
+		desc = lixue.65.d.mahayana
 	}
 	desc = {
 		trigger = { has_country_flag = lixue_harmonized_shinto }
-		text = lixue.65.d.shinto
+		desc = lixue.65.d.shinto
 	}
 	desc = {
 		trigger = { has_country_flag = lixue_harmonized_animism }
-		text = lixue.65.d.animism
+		desc = lixue.65.d.animism
 	}
 	desc = {
 		trigger = { has_country_flag = lixue_harmonized_hinduism }
-		text = lixue.65.d.hinduism
+		desc = lixue.65.d.hinduism
 	}
 	desc = {
 		trigger = { has_country_flag = lixue_harmonized_sunni }
-		text = lixue.65.d.sunni
+		desc = lixue.65.d.sunni
 	}
 
 	option = {
