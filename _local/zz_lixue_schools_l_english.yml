@@ -373,3 +373,17 @@ lixue_rigidity:0 "理学僵化"
  # 三宣六慰：替换 create_subject 自动生成的「把$WHO$变成附庸」（只取最后一国，读不通）
  lixue_sw_tt_burma_all_subject:0 "缅甸区域诸国（含原朝贡国）一律改为明的附庸。"
  lixue_sw_tt_burma_no_slot:0 "所有缅甸区域国家将不会占用外交关系。"
+
+ # ===== D-0045 合流镜像宗教：显示原名，玩家侧与原教无差别 =====
+ lixue_he_buddhism:0 "小乘佛教"
+ lixue_he_buddhism_group:0 "小乘佛教·合流"
+ lixue_he_mahayana:0 "大乘佛教"
+ lixue_he_mahayana_group:0 "大乘佛教·合流"
+ lixue_he_shinto:0 "神道教"
+ lixue_he_shinto_group:0 "神道教·合流"
+ lixue_he_animism:0 "泛灵信仰"
+ lixue_he_animism_group:0 "泛灵信仰·合流"
+ lixue_he_hinduism:0 "印度教"
+ lixue_he_hinduism_group:0 "印度教·合流"
+ lixue_he_sunni:0 "天方教"
+ lixue_he_sunni_group:0 "天方教·合流"

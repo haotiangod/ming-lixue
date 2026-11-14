@@ -54,9 +54,10 @@
 | D-0039 | 界面名分两层：条「人心所向」、条内数值「民心」；禁「获得 3 点人心」式写法 | 已定 | 11-14 |
 | D-0040 | 并行开发协议：代码按模块分、loc 按线分、台账只追加、任务树排队；新增 `build_loc.py` | 已定 | 11-14 |
 | D-0041 | 任务链并行：按 series 切、各占一文件、slot 从 6 起；西南链已拆出；宗教 × 任务可同时开 | 已定 | 11-14 |
-| D-0042 | 宗教组重建方案 A：`mahayana` 独立成组；开局融合搬进 `lixue.1`；民心月幅度改变量显示 | **废弃**（见 D-0044） | 11-14 |
-| D-0043 | 撤销 `lixue_group` 与 `mahayana_group`：理学三教并入原版 `eastern` | **废弃**（见 D-0044） | 11-14 |
-| D-0044 | 理学保持独立组；融合改为脚本逐教记账（不调 `add_harmonized_religion`） | 已做 | 11-14 |
+| D-0042 | 宗教组重建方案 A：`mahayana` 独立成组；开局融合搬进 `lixue.1`；民心月幅度改变量显示 | **废弃**（见 D-0045） | 11-14 |
+| D-0043 | 撤销 `lixue_group` 与 `mahayana_group`：理学三教并入原版 `eastern` | **废弃**（见 D-0045） | 11-14 |
+| D-0044 | 理学保持独立组；融合改为脚本逐教记账（不调 `add_harmonized_religion`） | **废弃**（实测不算正信，见 D-0045） | 11-14 |
+| D-0045 | 保留独立组 + 不拆原组；新增 6 个「一教一组」合流镜像组，融合目标指向镜像宗教，省份改奉镜像宗教 | 已做 | 11-14 |
 
 ---
 
@@ -1851,6 +1852,11 @@ confucianism / yangmingism / jingxueism / jingjiao_cn` **九个宗教全塞进 `
 
 ## D-0044 理学保持独立组；融合改为脚本逐教记账，不调引擎的 `add_harmonized_religion`
 
+> **【2026-11-14 16:10 实测否决】** 新开局存档显示「合流的宗教没算正信」：
+> flag + 单教修正能列名单、给奖励，但引擎只认自己的 harmony 记录。
+> 该方案作废，替代方案见 **D-0045**。以下正文仅保留为过程记录。
+
+
 **状态**：已做　**日期**：2026-11-14　**决定人**：用户
 **起因**：`[用户 2026-11-14 01:33]`
 > 「1.我说过了理学是单独宗教组。2.我的意思是必须像日不落一样可以即融合天主教，又融合东正教（可能记错了，但有mod代码可以实现，核实），不是让你绕圈子。即我的核心目的是所有宗教必须单独融合不允许按组融合，同时不拆分原组（理学除外）」
@@ -1902,4 +1908,69 @@ confucianism / yangmingism / jingxueism / jingjiao_cn` **九个宗教全塞进 `
 3. 宗教面板不再有可点的融合按钮；决议「夷夏归一」是唯一入口。
 4. 开局即显示「已相融：大乘佛教」，且不占任何传教限制。
 
+## D-0045 逐教合流 + 引擎原生正信：新增「单教合流组」，不拆任何原版组
 
+**状态**：已做　**日期**：2026-11-14　**决定人**：用户（三条硬约束）
+
+### 一、裁决的三条约束
+
+1. 所有宗教必须**逐个**融合，不允许按组融合；
+2. **不拆分原版宗教组**（理学 `lixue_group` 例外）；
+3. 合流后的宗教要**算正信**（引擎意义，不是数值补偿）。
+
+### 二、为什么前四版都不成立（实证，不是推测）
+
+| 尝试 | 结果 |
+|---|---|
+| D-0042 拆 `mahayana_group` | 大乘失去异端对象；组 id 平移；旧存档错位 |
+| D-0043 理学并入 `eastern` | 用户否决：理学必须独立组 |
+| D-0044 完全不写 harmony 字段 | 逐教独立了，但引擎不认正信 |
+| 5e2a5dd `heretic` 里写跨组宗教 id | **新开局实测失败**：存档仍是 `harmonized_religion_groups={ 3 }`，`heretic` 不参与异端/异教判定 |
+
+引擎侧四重证据：`defines.lua` 的 `NReligion` 只有速度常量；Effects 只有
+`add_harmony` / `add_harmonized_religion` / `add_harmonization_progress` 三条，
+没有 remove、没有组级变体、没有 `set_harmonized_*`；wiki 明确「异教按整组」；
+存档里融大乘写的是组字段。结论：**跨组目标必写组，绕不开**。
+
+### 三、社区先例（用户记不起名字，已代为查到）
+
+- **书与剑:儒教 for 1.37**（工坊 `1350253537`）改动说明第 6 条作者自述：
+  「全宗教可教化，无论是否处于东方宗教组。**通过新增宗教组实现**」；
+  第 7 条「10 个新的汉传系宗教」。
+- **天朝日不落** `common/religions/CE_religion_ex_harmony.txt`：
+  `CE_EX_hussite_group` / `CE_EX_anglican_group` / `CE_EX_orthodox_group` ……
+  **20 个单教组**，每组一个 `date = 9999.1.1` 的占位宗教，各自挂
+  `harmonized_modifier`；`CE_scripted_effects.txt` 再逐个
+  `add_harmonized_religion = CE_EX_*`。
+
+即：这些 mod 靠「**新增**单教组」实现，不是「拆原组」。三条约束并不互斥，
+是我此前把「新增」和「拆分」混为一谈。
+
+### 四、落地做法
+
+- `00_religion.txt` **末尾追加** 6 个组
+  `lixue_he_{buddhism,mahayana,shinto,animism,hinduism,sunni}_group`，
+  每组只含一个镜像宗教 `lixue_he_<教>`（`date = 9999.1.1`，颜色/图标沿用原教）。
+  原 9 个组顺序与内容**一个字节未动**，组 id 不平移，旧存档不因组结构错位。
+- `lixue.1` 开局、`lixue.50~55` 完成：`add_harmonized_religion = lixue_he_<教>`。
+  引擎写 `harmonized_religion_groups={N}`，而第 N 组只有这一教 →
+  语义上就是单教记录，不牵连 eastern / christian / muslim 他教。
+- 新增 `lixue_sync_he_provinces`（`zz_lixue_effects.txt`）：已合流之教的
+  省份 `change_religion = lixue_he_<教>`，由 `lixue.1` 每年跑一次、
+  融合完成时立即跑一次。改奉镜像宗教后，引擎**真的算正信**。
+  本地化把镜像宗教显示成原教名，玩家侧看不出差别。
+- 逐教 flag（`lixue_harmonized_<教>`）与单教修正保留，负责
+  `lixue.65` 正文、`lixue.41/62` 状态与奖励。
+- 顺带修 3 个**原版不存在的修正名**：`harmonized_animism → harmonized_pagan`、
+  `harmonized_hinduism → harmonized_dharmic`、`harmonized_sunni → harmonized_muslim`。
+
+### 五、代价与待验
+
+1. 合流之教的省份宗教 id 变成镜像宗教；本地化同名同色，但按
+   `religion = <原教>` 的判定对**这些省份**不再命中。已核查：
+   `lixue.3` 选教条件对已合流之教本就被 flag 禁用，其余判定不受影响。
+2. 融合完成后该教省份仍不能派传教士（引擎规则），但**只限这一教**；
+   上座部、金刚乘、神道等未合流之教照常可派。这正是「逐教」的落点。
+3. `change_religion` 可能触发 `HARMONY_LOSS_PER_DEV_CONVERTED`，首轮实测留意和谐度。
+4. 旧存档里已有 `harmonized_religion_groups={3}`，**必须新开局**验证。
+5. 镜像宗教会在原版「已融合」面板列出，显示为「某某·合流」组名。

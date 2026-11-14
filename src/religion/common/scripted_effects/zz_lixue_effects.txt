@@ -543,3 +543,55 @@ lixue_upgrade_jing = {
 		set_country_flag = lixue_up_bupian_1
 	}
 }
+
+
+# =====================================================================
+# [2026-11-14 D-0045] 已合流之教的省份改奉「合流版」镜像宗教。
+# 镜像宗教各自独占一个组，引擎的 harmonized_religion_groups 只记那一组，
+# 所以这些省份算正信，而未合流的同组他教省份仍可派传教士。
+# 每年由 lixue.1 跑一次，覆盖新征服/新改宗的省份；融合完成时也立即跑一次。
+# =====================================================================
+lixue_sync_he_provinces = {
+	if = {
+		limit = { has_country_flag = lixue_harmonized_buddhism }
+		every_owned_province = {
+			limit = { religion = buddhism }
+			change_religion = lixue_he_buddhism
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_mahayana }
+		every_owned_province = {
+			limit = { religion = mahayana }
+			change_religion = lixue_he_mahayana
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_shinto }
+		every_owned_province = {
+			limit = { religion = shinto }
+			change_religion = lixue_he_shinto
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_animism }
+		every_owned_province = {
+			limit = { religion = animism }
+			change_religion = lixue_he_animism
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_hinduism }
+		every_owned_province = {
+			limit = { religion = hinduism }
+			change_religion = lixue_he_hinduism
+		}
+	}
+	if = {
+		limit = { has_country_flag = lixue_harmonized_sunni }
+		every_owned_province = {
+			limit = { religion = sunni }
+			change_religion = lixue_he_sunni
+		}
+	}
+}

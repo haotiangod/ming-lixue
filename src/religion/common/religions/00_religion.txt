@@ -2604,9 +2604,9 @@ zoroastrian_group = {
 # 现行做法不依赖宗教组结构：
 #   引擎的 harmony 对「异教」按【整组】记账（存档 harmonized_religion_groups），
 #   跨组融一个就锁整组传教 —— 这是引擎硬编码，defines 无开关、effects 无组级变体。
-#   所以本 mod 干脆不调用 add_harmonized_religion / 不写任何 harmony 字段，
-#   改由 lixue_harmonized_<religion> 这组 flag + 单宗教 harmonized_xxx 修正
-#   逐教记账。一个宗教一份，互不牵连。
+#   [D-0045 更正] D-0044 曾完全弃用 add_harmonized_religion，但那样引擎不认
+#   「正信」。现行做法：融合目标指向末尾的单教合流组（一教一组），
+#   flag + 单教修正照旧保留，用于逐教显示与奖励。
 #   入口：决议「夷夏归一」→ lixue.3 选教 → 倒计时 → lixue.50~55。
 #   原版面板的融合按钮已移出屏幕（interface/countryreligionview.gui）。
 #
@@ -2621,14 +2621,10 @@ lixue_group = {
 	# 图标见 gfx/interface/lixue_deities_strip.tga（第 13–18 格）。
 	
 
-	# 2026-11-14 实验（用户 15:39）：先例见工坊 2152606065
-	# （Doge Shattered Europa）01_christian.txt:50 —— heretic 列表里直接写
-	# 同组/跨组的宗教 id（anglican protestant reformed orthodox coptic hussite），
-	# 而该 mod 的 common/rebel_types/ 下没有同名文件。
-	# 若引擎据此把所列宗教判为「异端」，add_harmonized_religion 就走单宗教分支
-	# （harmonized_religions、算正信），无需拆任何宗教组。
-	# 待实测：新开局解码存档，看字段名是 harmonized_religions 还是
-	# harmonized_religion_groups。失败即整段回退。
+	# [2026-11-14 D-0045 更正] 5e2a5dd 的实验已实测失败：heretic 列表里写
+	# 跨组宗教 id 不参与「异端/异教」判定，存档仍是
+	# harmonized_religion_groups={3}。逐教合流改由文件末尾的
+	# 「单教合流组」实现，见 D-0045 说明。
 	confucianism = {
 		color = { 214 229 140 }
 		icon = 9
@@ -2641,7 +2637,7 @@ lixue_group = {
 			adm_tech_cost_modifier = -0.1
 			stability_cost_modifier = -0.1
 		}
-		heretic = { TAOIST buddhism mahayana shinto animism hinduism sunni }
+		heretic = { TAOIST }
 
 		# [AI 2026-11-07] 用户 20:27：加回 harmony，只为「融合」这一件事；
 		# 和谐数值本身不显示、不给原版那两档奖惩（见 static_modifiers 覆盖文件）。
@@ -2672,7 +2668,7 @@ lixue_group = {
 			confucianism
 			jingxue
 		}
-		heretic = { TAOIST buddhism mahayana shinto animism hinduism sunni }
+		heretic = { TAOIST }
 		uses_harmony = yes
 		personal_deity = yes
 	}
@@ -2700,9 +2696,96 @@ lixue_group = {
 			confucianism
 			xinxue
 		}
-		heretic = { TAOIST buddhism mahayana shinto animism hinduism sunni }
+		heretic = { TAOIST }
 		uses_harmony = yes
 		personal_deity = yes
 	}
 	
 }
+
+# =====================================================================
+# [2026-11-14 D-0045] 合流镜像组：六个「一教一组」，追加在文件末尾。
+#
+# 引擎硬约束（四重实证）：
+#   - defines.lua NReligion 只有速度常量，无「整组/单教」开关；
+#   - Effects 只有 add_harmony / add_harmonized_religion /
+#     add_harmonization_progress，无 remove、无组级变体；
+#   - heretic = {} 里写跨组宗教 id 实测无效（5e2a5dd）；
+#   - 存档「融大乘」写的是 harmonized_religion_groups={ 3 }，即 eastern 整组。
+# 结论：对跨组目标 add_harmonized_religion 必写【组】；要「融一教只算一教」，
+#       唯一办法是让该目标所在组只含它一个宗教。
+#
+# 社区先例（用户记不起名字的 mod，已替他找到）：
+#   - 书与剑:儒教 for 1.37（工坊 1350253537）改动说明第 6 条自述
+#     「全宗教可教化，无论是否处于东方宗教组。通过新增宗教组实现」；
+#   - 天朝日不落 CE_religion_ex_harmony.txt 定义 20 个 CE_EX_*_group，
+#     每组一个 date = 9999.1.1 的占位宗教，CE_scripted_effects.txt
+#     再逐个 add_harmonized_religion = CE_EX_*。
+#
+# 本 mod 照此办理且【不拆分任何原版组】：原 9 组顺序不变、组 id 不平移，
+# 新组全部追加在末尾。合流时 add_harmonized_religion = lixue_he_<教>，
+# 引擎记的是这个单教组，不会牵连 eastern / christian / muslim 他教。
+# 已合流之教的省份由 lixue_sync_he_provinces 改奉镜像宗教，从而真算正信；
+# 本地化显示原名，颜色/图标沿用原教。
+# =====================================================================
+
+lixue_he_buddhism_group = {
+	lixue_he_buddhism = {
+		color = { 204 76 0 }
+		icon = 24
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_mahayana_group = {
+	lixue_he_mahayana = {
+		color = { 204 76 127 }
+		icon = 23
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_shinto_group = {
+	lixue_he_shinto = {
+		color = { 204 0 0 }
+		icon = 10
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_animism_group = {
+	lixue_he_animism = {
+		color = { 127 0 0 }
+		icon = 11
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_hinduism_group = {
+	lixue_he_hinduism = {
+		color = { 0 204 204 }
+		icon = 8
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+
+lixue_he_sunni_group = {
+	lixue_he_sunni = {
+		color = { 0 153 0 }
+		icon = 5
+		date = 9999.1.1
+		country = { }
+		country_as_secondary = { }
+	}
+}
+

@@ -108,28 +108,26 @@ country_event = {
 		# rebuild_han.py 也不生成这一行 —— 克隆后重建即丢，属交接性缺陷。
 		# 放到这里成为可复现的源；flag 保证只加一次。
 		#
-		# 2026-11-14 D-0044 → 15:39 实验修订：
-		# D-0044 曾完全弃用 add_harmonized_religion（因为跨组会按整组记账、
-		# 锁住整组传教），但那样引擎不认「正信」。
-		# 按用户提供的线索，工坊 2152606065 在 heretic 列表里直接写宗教 id，
-		# 若引擎据此把所列宗教判为异端，融合就走单宗教分支 + 算正信。
-		# 故三教 heretic 已补 6 个目标，这里恢复 add_harmonized_religion。
-		# 待新开局解码存档验证；失败则整段回退到 D-0044。
+		# 2026-11-14 D-0045：heretic 实验（5e2a5dd）实测失败，存档仍写
+		# harmonized_religion_groups={3}。现行做法：目标指向文件末尾新增的
+		# 单教合流组 lixue_he_*_group，每组只含一教，故组级记录等价于单教记录。
 		if = {
 			limit = {
 				tag = MNG
 				NOT = { has_country_flag = lixue_harmonized_mahayana }
 			}
 			add_country_modifier = { name = harmonized_mahayana duration = -1 }
-			# 2026-11-14 实验：配合三教 heretic 列表的跨组异端声明，
-			# 让引擎把这条记成单宗教（算正信）。若实测仍是组级，整段回退。
-			add_harmonized_religion = mahayana
+			# D-0045：目标是单教组，引擎记组 = 只记这一教；省份随后改奉
+			# 镜像宗教，由 lixue_sync_he_provinces 完成，故真的算正信。
+			add_harmonized_religion = lixue_he_mahayana
 			set_country_flag = lixue_harmonized_mahayana
 			on_harmonized_effect = yes
 		}
 
 		# --- 民心月涨落幅度（界面显示用，lixue.41 的「民心 ±N/月」）---
 		lixue_set_qiancheng_mag = yes
+		# D-0045：已合流之教的省份改奉镜像宗教（每年同步新增省份）
+		lixue_sync_he_provinces = yes
 	}
 
 	# hidden 事件也必须有至少一个 option，否则 error.log 报 "has no options"。
@@ -714,11 +712,12 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
+		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_buddhism duration = -1 }
-		add_harmonized_religion = buddhism
+		add_harmonized_religion = lixue_he_buddhism
 		set_country_flag = lixue_harmonized_buddhism
 		on_harmonized_effect = yes
+		lixue_sync_he_provinces = yes
 	}
 }
 
@@ -736,11 +735,12 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
+		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_mahayana duration = -1 }
-		add_harmonized_religion = mahayana
+		add_harmonized_religion = lixue_he_mahayana
 		set_country_flag = lixue_harmonized_mahayana
 		on_harmonized_effect = yes
+		lixue_sync_he_provinces = yes
 	}
 }
 
@@ -758,11 +758,12 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
+		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
 		add_country_modifier = { name = harmonized_shinto duration = -1 }
-		add_harmonized_religion = shinto
+		add_harmonized_religion = lixue_he_shinto
 		set_country_flag = lixue_harmonized_shinto
 		on_harmonized_effect = yes
+		lixue_sync_he_provinces = yes
 	}
 }
 
@@ -780,11 +781,12 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
-		add_country_modifier = { name = harmonized_animism duration = -1 }
-		add_harmonized_religion = animism
+		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
+		add_country_modifier = { name = harmonized_pagan duration = -1 }
+		add_harmonized_religion = lixue_he_animism
 		set_country_flag = lixue_harmonized_animism
 		on_harmonized_effect = yes
+		lixue_sync_he_provinces = yes
 	}
 }
 
@@ -802,11 +804,12 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
-		add_country_modifier = { name = harmonized_hinduism duration = -1 }
-		add_harmonized_religion = hinduism
+		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
+		add_country_modifier = { name = harmonized_dharmic duration = -1 }
+		add_harmonized_religion = lixue_he_hinduism
 		set_country_flag = lixue_harmonized_hinduism
 		on_harmonized_effect = yes
+		lixue_sync_he_provinces = yes
 	}
 }
 
@@ -824,11 +827,12 @@ country_event = {
 
 	option = {
 		name = lixue.50.a
-		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
-		add_country_modifier = { name = harmonized_sunni duration = -1 }
-		add_harmonized_religion = sunni
+		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
+		add_country_modifier = { name = harmonized_muslim duration = -1 }
+		add_harmonized_religion = lixue_he_sunni
 		set_country_flag = lixue_harmonized_sunni
 		on_harmonized_effect = yes
+		lixue_sync_he_provinces = yes
 	}
 }
 
