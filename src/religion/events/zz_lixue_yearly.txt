@@ -108,17 +108,22 @@ country_event = {
 		# rebuild_han.py 也不生成这一行 —— 克隆后重建即丢，属交接性缺陷。
 		# 放到这里成为可复现的源；flag 保证只加一次。
 		#
-		# 2026-11-14 D-0044：不再调 add_harmonized_religion。
-		# 引擎对「异教」（跨组）按整组记账（harmonized_religion_groups），
-		# 融大乘会把整个 eastern 组标记为已融合，上座部跟着被锁传教。
-		# 本 mod 的融合一律「逐教」：加该教的单宗教修正 + 自己的 flag，
-		# 一个宗教一份，互不牵连，也不写引擎的任何 harmony 字段。
+		# 2026-11-14 D-0044 → 15:39 实验修订：
+		# D-0044 曾完全弃用 add_harmonized_religion（因为跨组会按整组记账、
+		# 锁住整组传教），但那样引擎不认「正信」。
+		# 按用户提供的线索，工坊 2152606065 在 heretic 列表里直接写宗教 id，
+		# 若引擎据此把所列宗教判为异端，融合就走单宗教分支 + 算正信。
+		# 故三教 heretic 已补 6 个目标，这里恢复 add_harmonized_religion。
+		# 待新开局解码存档验证；失败则整段回退到 D-0044。
 		if = {
 			limit = {
 				tag = MNG
 				NOT = { has_country_flag = lixue_harmonized_mahayana }
 			}
 			add_country_modifier = { name = harmonized_mahayana duration = -1 }
+			# 2026-11-14 实验：配合三教 heretic 列表的跨组异端声明，
+			# 让引擎把这条记成单宗教（算正信）。若实测仍是组级，整段回退。
+			add_harmonized_religion = mahayana
 			set_country_flag = lixue_harmonized_mahayana
 			on_harmonized_effect = yes
 		}
@@ -711,6 +716,7 @@ country_event = {
 		name = lixue.50.a
 		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_buddhism duration = -1 }
+		add_harmonized_religion = buddhism
 		set_country_flag = lixue_harmonized_buddhism
 		on_harmonized_effect = yes
 	}
@@ -732,6 +738,7 @@ country_event = {
 		name = lixue.50.a
 		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_mahayana duration = -1 }
+		add_harmonized_religion = mahayana
 		set_country_flag = lixue_harmonized_mahayana
 		on_harmonized_effect = yes
 	}
@@ -753,6 +760,7 @@ country_event = {
 		name = lixue.50.a
 		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_shinto duration = -1 }
+		add_harmonized_religion = shinto
 		set_country_flag = lixue_harmonized_shinto
 		on_harmonized_effect = yes
 	}
@@ -774,6 +782,7 @@ country_event = {
 		name = lixue.50.a
 		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_animism duration = -1 }
+		add_harmonized_religion = animism
 		set_country_flag = lixue_harmonized_animism
 		on_harmonized_effect = yes
 	}
@@ -795,6 +804,7 @@ country_event = {
 		name = lixue.50.a
 		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_hinduism duration = -1 }
+		add_harmonized_religion = hinduism
 		set_country_flag = lixue_harmonized_hinduism
 		on_harmonized_effect = yes
 	}
@@ -816,6 +826,7 @@ country_event = {
 		name = lixue.50.a
 		# D-0044：逐教融合，不写引擎组级记录（引擎对异教按组记账，会锁整组传教）
 		add_country_modifier = { name = harmonized_sunni duration = -1 }
+		add_harmonized_religion = sunni
 		set_country_flag = lixue_harmonized_sunni
 		on_harmonized_effect = yes
 	}

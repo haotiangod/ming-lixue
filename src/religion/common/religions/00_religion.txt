@@ -2621,6 +2621,14 @@ lixue_group = {
 	# 图标见 gfx/interface/lixue_deities_strip.tga（第 13–18 格）。
 	
 
+	# 2026-11-14 实验（用户 15:39）：先例见工坊 2152606065
+	# （Doge Shattered Europa）01_christian.txt:50 —— heretic 列表里直接写
+	# 同组/跨组的宗教 id（anglican protestant reformed orthodox coptic hussite），
+	# 而该 mod 的 common/rebel_types/ 下没有同名文件。
+	# 若引擎据此把所列宗教判为「异端」，add_harmonized_religion 就走单宗教分支
+	# （harmonized_religions、算正信），无需拆任何宗教组。
+	# 待实测：新开局解码存档，看字段名是 harmonized_religions 还是
+	# harmonized_religion_groups。失败即整段回退。
 	confucianism = {
 		color = { 214 229 140 }
 		icon = 9
@@ -2633,7 +2641,7 @@ lixue_group = {
 			adm_tech_cost_modifier = -0.1
 			stability_cost_modifier = -0.1
 		}
-		heretic = { TAOIST }
+		heretic = { TAOIST buddhism mahayana shinto animism hinduism sunni }
 
 		# [AI 2026-11-07] 用户 20:27：加回 harmony，只为「融合」这一件事；
 		# 和谐数值本身不显示、不给原版那两档奖惩（见 static_modifiers 覆盖文件）。
@@ -2664,6 +2672,7 @@ lixue_group = {
 			confucianism
 			jingxue
 		}
+		heretic = { TAOIST buddhism mahayana shinto animism hinduism sunni }
 		uses_harmony = yes
 		personal_deity = yes
 	}
@@ -2691,6 +2700,7 @@ lixue_group = {
 			confucianism
 			xinxue
 		}
+		heretic = { TAOIST buddhism mahayana shinto animism hinduism sunni }
 		uses_harmony = yes
 		personal_deity = yes
 	}
