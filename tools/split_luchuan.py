@@ -196,8 +196,10 @@ def main():
     ptext = open(pos_path, encoding="utf-8-sig", errors="ignore").read()
     miss = 0
     for pid, _, en, _, cx, cy, _, kind in report:
-        if kind != "new":
-            continue
+        # keep 省（保留源 id，如 2166 孟卯）也要按切分后的新质心重定位：
+        # 它最初的位置是切分前整块的旧中心；若保留块不是中间块，旧中心会落在
+        # 邻块领地内（本次 bug：2166 旧中心落进 5052 陇川司区，两省 positions
+        # 仅差 5.9px，游戏内地点几乎重合）。set_position 对已有条目就地覆盖，不重复。
         ptext, ok = R.set_position(ptext, pid, cx, H - cy)
         if not ok:
             miss += 1
