@@ -463,3 +463,247 @@ country_event = {
 		}
 	}
 }
+# ===========================================================================
+# 声罪西讨（lixue_oir.9）——任务「西出阳关」（col1 p4）的奖励事件
+# 【原名】本事件原叫「夷灭瘸跛」，与任务 lixue_yimie_queobo 撞名；
+#   2026-11-15 02:57 用户定：事件改名「声罪西讨」，任务名不动。
+#
+# 用户 2026-11-15 原话：「效果：获得10天命 触发事件：夷灭瘸跛。以强迫附庸为借口
+#   向帖木耳宣战 获得中亚所有省份的宣称」——即：任务给 10 天命并拉起本事件，
+#   宣战与宣称由本事件执行。
+# 【已定名】任务仍叫「夷灭瘸跛」（拓扑名不动），本事件改名「声罪西讨」。
+#   此事经过见 docs/AI-ERRORS.md P33（撞名不报 + 擅自重构触发链）。
+#
+# 正文口径（用户 2026-11-15 定）：「汉唐故道这些少讲，写其暴政，不仁和对我朝宣战」——
+#   只列三罪：屠城积髑髅（暴）、戕同列挟可汗（不仁）、羁使东向（宣战）。
+#
+# 「瘸跛」二字：帖木儿（1336–1405）早年征战伤足，西域诸国号曰「帖木儿·兰」，
+#   义即「跛者」，欧西作 Tamerlane。取其号，不作评语。
+# 史实底子（均早于 1444 开局，P0 口径内）：
+#   · 不仁：洪武三年（1370）杀其同列之酋忽辛，立成吉思汗之裔苏尤尔加特米什为
+#     傀儡可汗，自号「古尔干」（驸马），明廷因旧称之「驸马帖木儿」。
+#   · 屠城：洪武十四年（1381）破哈烈、洪武二十年（1387）屠亦思法杭、
+#     建文三年（1401）屠报达，皆聚髑髅为塔。明人所知多出于西域贡使与傅安等归朝之报。
+#   · 洪武二十年（1387）明遣傅安等使撒马儿罕，帖木儿羁之不遣，凡十三年
+#     （《明史·西域传》撒马儿罕条）。
+#   · 洪武中屡遣使入贡，明廷以藩属待之，故「撒马儿罕」在《明会典》列于朝贡之邦。
+#   · 永乐三年（1405）帖木儿治兵东向，声言取甘、凉，未出境而死于讹答剌，
+#     其东征之志遂绝（同上；此事即用户所指「实际上其向明朝宣战了」）。
+#
+# 机制依据：
+#   · cb_vassalize_mission：common/cb_types/00_cb_types.txt:163，「CB for vassalization
+#     missions」，war_goal = take_capital_vassalize，即「强迫附庸」。原版由
+#     common/estate_agendas/0002_rajput_agendas.txt:1198 以 add_casus_belli 授予。
+#   · declare_war_with_cb 写法：events/disaster_ming_crisis.txt:229-232、
+#     disaster_GeorgianCrisis.txt:103；本仓库 lixue_oir.1 / .2 同法（D-0034：
+#     脚本指派 CB 不走常规「找 CB」流程，故不依赖 CB 块的 prerequisites）。
+#   · add_permanent_claim 逐省给，区域作用域写法同 lixue_oir.5（前进）：
+#     central_asia_region = { limit = { NOT = { owned_by = ROOT } } add_permanent_claim = ROOT }。
+#     central_asia_region 定义见 map/region.txt:580（含 transoxiana / ferghana /
+#     kashgaria / tarim_basin 等 16 个 area），本 mod 与 原版同名，未随 area 重划改动。
+#   · exists = TIM 判存在：原版 DOM_Chinese_Missions.txt:2321 同写法。
+#
+# 【待实测】① cb_vassalize_mission 是 is_triggered_only 的 CB，脚本直接
+#   declare_war_with_cb 能否套用（未找到原版先例，只有 add_casus_belli 的先例）；
+#   ② 帖木儿 government_rank = 3（history/countries/TIM - Timurid Empire.txt），
+#   同为大明的帝国级，强迫附庸的和平条款是否受同级限制，未查证。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.9
+	title = lixue_oir.9.t
+	desc = lixue_oir.9.d
+	picture = MONGOL_BANNERS_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.9.a
+		custom_tooltip = lixue_oir_tt_yimie_effect
+
+		# 宣称逐省给，已属己有的省不必再宣（与 lixue_oir.5 同法）。
+		hidden_effect = {
+			central_asia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+
+		# 帖木儿已灭、或已在交战中，则不再宣战（守卫写法同 lixue_oir.2）。
+		if = {
+			limit = {
+				exists = TIM
+				NOT = { war_with = TIM }
+			}
+			declare_war_with_cb = {
+				who = TIM
+				casus_belli = cb_vassalize_mission
+			}
+		}
+	}
+}
+
+# ===========================================================================
+# 重返中亚（lixue_oir.10）——任务「夷灭瘸跛」（col1 p5）完成时触发
+#
+# 用户 2026-11-15 原话：「任务夷灭瘸跛触发重返中亚；重返中亚：自高仙芝败绩以来，
+#   中原之礼久不在此蛮荒之地……（自动帮我生成文本大意如此）选项：1.遣使四方
+#   2.蒙古余孽，尽当除之。获得：所有波斯、中亚、呼罗珊省份宣称，省份花费修正-10%
+#   持续10年；明使到来：所有波斯、中亚、呼罗珊触发事件」。
+#
+# 两个选项是两条路（用户 2026-11-15 02:49 确认：明使到来只由选项一触发）：
+#   一、遣使四方 —— 三区内每国各弹一次 lixue_oir.11「明使到来」（文服）。
+#   二、蒙古余孽尽除 —— 三区全境永久宣称 + 十年省份战争分数 −10%（武定）。
+#
+# 史料（均早于 1444，P0 口径内）：
+#   · 天宝十载（751）怛罗斯之战，高仙芝为大食所败，唐之兵威不复逾葱岭；
+#     未几安史乱起，安西四镇内撤，河中遂为伊斯兰诸国所据（《旧唐书·高仙芝传》）。
+#   · 波斯 / 呼罗珊 / 中亚 三区 region 定义：map/region.txt:363 / :380 / :580，
+#     本 mod 的 mod/map/region.txt 同名同位，16 个 area 成员与原版逐省一致。
+#
+# 机制依据：
+#   · every_country + capital_scope 判区域：国家作用域里取首都所在 region。
+#   · 省份战争分数修正 province_warscore_cost = −0.1：本仓库 lixue_oir_qianjin 同值同字段。
+#   · 宣称三区逐省给，写法同 lixue_oir.5（前进）。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.10
+	title = lixue_oir.10.t
+	desc = lixue_oir.10.d
+	picture = MONGOL_BANNERS_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# ---------------------------------------------------------------
+	# 选项一：遣使四方——三区内每国各弹一次「明使到来」。
+	# 用 every_country 而不是写死 tag：用户口径是「所有波斯、中亚、呼罗珊」，
+	# 不是一份名单（与 lixue_oir.8 的四国点名不同）。
+	# days = 1 是为了不在同一帧里堆一屏弹窗。
+	# ---------------------------------------------------------------
+	option = {
+		name = lixue_oir.10.a
+		custom_tooltip = lixue_oir_tt_mingshi_sifen
+
+		every_country = {
+			limit = {
+				NOT = { tag = ROOT }
+				capital_scope = {
+					OR = {
+						region = persia_region
+						region = khorasan_region
+						region = central_asia_region
+					}
+				}
+			}
+			country_event = { id = lixue_oir.11 days = 1 }
+		}
+	}
+
+	# ---------------------------------------------------------------
+	# 选项二：蒙古余孽，尽当除之——三区全境永久宣称 + 十年省分战争分数 −10%。
+	# ---------------------------------------------------------------
+	option = {
+		name = lixue_oir.10.b
+		custom_tooltip = lixue_oir_tt_jinchu_effect
+
+		add_country_modifier = {
+			name = lixue_oir_chongfan_zhongya
+			duration = 3650
+		}
+
+		hidden_effect = {
+			persia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			khorasan_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			central_asia_region = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+
+# ===========================================================================
+# 明使到来（lixue_oir.11）——由「重返中亚」选项一「遣使四方」逐国触发
+#
+# 用户 2026-11-15 原话：「明使到来：所有波斯、中亚、呼罗珊触发事件；选项：
+#   1.天朝来此，我当臣之（可以帮我拟定别的名字）成为明的朝贡国，清除所有对明的ae
+#   （如果可以实现）；2.拒绝！明获得对其强迫成为朝贡国宣战理由，持续50年」。
+#   02:49 复述确认：本事件只由「重返中亚」选项一触发。
+#
+# 命名：选项一按用户允许改拟为「愿为藩臣」（「天朝来此，我当臣之」的文言收缩，
+#   与同期事件的四个字选项名一致）。
+#
+# 机制依据：
+#   · 纳为朝贡：MNG = { create_subject = { subject_type = tributary_state subject = ROOT } }
+#     （字段结构 common/new_diplomatic_actions/00_diplomatic_actions.txt:534；
+#       subject_type 取值实证 events/flavorMNG.txt:1883；本仓库 lixue_oir.8 同法）。
+#   · 清 AE：add_aggressive_expansion = { who = MNG value = -1000 apply_calc = no }。
+#     负值是原版写法：common/on_actions/00_on_actions.txt:5363-5369 用
+#     every_country + add_aggressive_expansion { who = ROOT value = -3 apply_calc = no } 降 AE。
+#   · 强迫朝贡 CB：cb_force_tributary_mission（common/cb_types/00_cb_types.txt:1498），
+#     is_triggered_only = yes、war_goal = take_capital_force_tributary，正是
+#     「强迫成为朝贡国」；块内默认 months = 300，用户要 50 年故授予时写 months = 600
+#     （授予写法：common/estate_agendas/0002_rajput_agendas.txt:1198）。
+#   · 宣战方绑 MNG 硬 tag，不依赖 FROM（与 lixue_oir.8 同一取舍）。
+#
+# 【待实测】① add_aggressive_expansion 取 −1000 是否真能把 AE 清零（原版最大先例 −3）；
+#   ② cb_force_tributary_mission 由脚本授予后，能否直接宣战（CB 块无 prerequisites，风险低）。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.11
+	title = lixue_oir.11.t
+	desc = lixue_oir.11.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# ---------------------------------------------------------------
+	# 选项一：愿为藩臣——受诏称臣。已为朝贡国者不重复纳，只抹 AE。
+	# 正文写死「大明」而不是 $FROMCOUNTRY$：本事件由 every_country 拉起，
+	# FROM 是谁未实测（lixue_oir.8 已记着同一条风险），不冒这个险。
+	# ---------------------------------------------------------------
+	option = {
+		name = lixue_oir.11.a
+
+		if = {
+			limit = { NOT = { is_subject_of_type = tributary_state } }
+			MNG = {
+				create_subject = {
+					subject_type = tributary_state
+					subject = ROOT
+				}
+			}
+		}
+
+		# 既已称臣，旧怨一笔勾销。AE 记在「本国对大明」这一向上。
+		add_aggressive_expansion = {
+			who = MNG
+			value = -1000
+			apply_calc = no
+		}
+		add_opinion = { who = MNG modifier = opinion_grateful }
+	}
+
+	# ---------------------------------------------------------------
+	# 选项二：拒绝——大明得到「强迫朝贡」宣战理由，五十年内有效。
+	# ---------------------------------------------------------------
+	option = {
+		name = lixue_oir.11.b
+
+		MNG = {
+			add_casus_belli = {
+				type = cb_force_tributary_mission
+				months = 600
+				target = ROOT
+			}
+		}
+	}
+}

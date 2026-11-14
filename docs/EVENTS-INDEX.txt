@@ -420,6 +420,50 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             取值实证 events/flavorMNG.txt:1883；cb_annex 见 cb_types:301
     【待实测】cb_annex 对 tributary 能否真正宣战；desc 的 $FROMCOUNTRY$ 是否显示大明
 
+[45] lixue_oir.9「声罪西讨」        events/zz_lixue_oir.txt（.8 之后）
+    触发    仅由任务 lixue_xichu_yangguan（西出阳关，col1 p4）完成触发；is_triggered_only
+    选项    命将西征（唯一选项）：以 cb_vassalize_mission（war_goal =
+            take_capital_vassalize，即强迫附庸）向 TIM 帖木儿宣战；中亚区域
+            central_asia_region 逐省 add_permanent_claim（跳过已属己有的省）
+    注      用户 2026-11-15：「效果：获得10天命 触发事件：夷灭瘸跛。以强迫附庸为借口
+            向帖木耳宣战 获得中亚所有省份的宣称」。CB 见 cb_types:163；原版由
+            estate_agendas/0002_rajput_agendas.txt:1198 以 add_casus_belli 授予；
+            declare_war_with_cb 见 disaster_ming_crisis.txt:229-232；
+            区域名见 map/region.txt:580
+    【原名】原叫「夷灭瘸跛」，与任务 lixue_yimie_queobo 撞名；
+            2026-11-15 02:57 用户定：事件改名「声罪西讨」，任务名不动
+    【待实测】is_triggered_only 的 cb_vassalize_mission 能否由脚本直接
+            declare_war_with_cb 套用（原版只找到 add_casus_belli 的先例）；
+            TIM government_rank = 3，与大明同级时强迫附庸的和平条款是否受限（未查证）
+
+[46] lixue_oir.10「重返中亚」        events/zz_lixue_oir.txt（.9 之后）
+    触发    仅由任务 lixue_yimie_queobo（夷灭瘸跛，col1 p5）完成触发；is_triggered_only
+    选项    遣使四方：波斯 / 呼罗珊 / 中亚三区之内每一国（首都在该区的）各触发一次
+            lixue_oir.11「明使到来」（days = 1）
+            蒙古余孽，尽当除之：挂 lixue_oir_chongfan_zhongya（省份战争分数花费 −10%，
+            3650 天）；三区逐省 add_permanent_claim（跳过已属己有的省）
+    注      用户 2026-11-15：「任务夷灭瘸跛触发重返中亚；重返中亚：自高仙芝败绩以来，
+            中原之礼久不在此蛮荒之地……」；02:49 复述确认「明使到来只有选项 1 触发」。
+            区域：persia_region（map/region.txt:363）/ khorasan_region（:380）/
+            central_asia_region（:580），三区在 mod/map/region.txt 同名同位
+    【待实测】every_country + capital_scope 判区的覆盖是否与「所有」相符
+            （首都已迁出三区的国家不会收到；属国也会收到，选项一已做成幂等）
+
+[47] lixue_oir.11「明使到来」        events/zz_lixue_oir.txt（.10 之后）
+    触发    仅由 lixue_oir.10 选项一「遣使四方」逐国触发；is_triggered_only；fire_only_once
+    选项    愿为藩臣：非朝贡国则 MNG create_subject tributary_state；随后
+            add_aggressive_expansion { who = MNG value = -1000 } 抹平对明 AE、
+            add_opinion opinion_grateful
+            拒绝！：MNG 得 add_casus_belli cb_force_tributary_mission months = 600
+            （50 年）target = ROOT
+    注      用户 2026-11-15：「成为明的朝贡国，清除所有对明的ae（如果可以实现）；
+            拒绝！明获得对其强迫成为朝贡国宣战理由，持续50年」。选项一名按用户
+            授权改拟为「愿为藩臣」。CB 见 cb_types:1498（is_triggered_only、
+            war_goal = take_capital_force_tributary）；AE 负值先例见
+            on_actions/00_on_actions.txt:5363-5369（value = -3）
+    【待实测】add_aggressive_expansion 取 −1000 是否真清零（原版最大先例 −3）；
+            cb_force_tributary_mission 由脚本授予后能否直接宣战
+
 
 --------------------------------------------------------------------------------
 【9】H 档 · 合流完成
@@ -631,7 +675,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

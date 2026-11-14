@@ -73,3 +73,25 @@ lixue_oir_zhougong = {
 lixue_oir_menggu_anfu = {
 	years_of_nationalism = -10
 }
+
+# 重返中亚·用兵：事件「重返中亚」选项二「蒙古余孽，尽当除之」的十年便利
+# （用户 2026-11-15 定：省份花费修正 −10%，持续 10 年）。
+# 字段同 lixue_oir_qianjin（province_warscore_cost，原版取值 −0.05 / −0.1）；
+# 时长由事件给 duration = 3650。
+lixue_oir_chongfan_zhongya = {
+	province_warscore_cost = -0.1
+}
+
+# 确立王化：任务 lixue_queli_wanghua 的永久奖励（用户 2026-11-15 定）。
+#   ① 天命增长每月 +0.1 —— imperial_mandate（同 lixue_oir_bachu_weiyuan，
+#      原版先例 01_mission_modifiers.txt:8902）。
+#   ② 来自属国的朝贡点数 +1 —— monarch_power_tribute，原版大明本家
+#      01_mission_modifiers.txt:8675 mng_reformed_tributary_obligation_system_modifier
+#      = { monarch_power_tribute = 1 }（贡举改革任务给的修正），取同一个 1。
+#   ③ 诗经升级不写在这里：它挂的是既有升级档 lixue_jing_up_shi_1
+#      （religion 模块的 zz_lixue_jing_upgrades.txt），由任务 effect 调
+#      lixue_upgrade_jing 挂上，且只在尊诗时生效。
+lixue_oir_queli_wanghua = {
+	imperial_mandate = 0.1
+	monarch_power_tribute = 1
+}

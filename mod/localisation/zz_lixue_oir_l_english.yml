@@ -50,7 +50,7 @@
  # ---------- ûN¡Rÿ¡e¾–³lnÿslot 6 position 2	ÿ----------
  # ãS„Vÿf÷^Æ‰Ò‰ÿ0Y0WR|QYÇNNßz*YVy*Y—RKN×V2NBSÿ2NY0S0=fNætLRùRÙS„vãSl0
  lixue_wonanheyuan_title:0 "¡e¾–³ln"
- lixue_wonanheyuan_desc:0 "¡e¾–³lnwÿb	T`Wlw¶RKN0W0Á”(gwncdkv^ø‹èÿðyïSWlÿB:V0\n\nvQPRYReQIN-NýVÿÝu‹RKNNyÿ7YÄrwESNSYwkNASYOt^0*YVywuQÿKNg.oÿ*Y—R”NúQ^XÿrvQ­^wTØÿ6q9h*h*gKS0\n\nÊNvQEe0W¹rXRÿætLRncKNÿ‰6eÈTÆRÿNÁwø‹é…0fSVyHQ1udktQÿÊNSPRYRceY.oSÿ‚YŠ²àegrÿ‹s^Nbóÿ„ÛVceTYÿNYýwZw0\n\nYvQEe0WÿNåNßz*YVy*Y—RKN×VÿNåNY¹l«ˆ cKNÇN01YÊNNÖSÿ¹±`*g	gwzòT0"
+ lixue_wonanheyuan_desc:0 "¡e¾–³lnwÿb	T`Wlw¶RKN0W0Á”(gwncdkv^ø‹èÿðyïSWlÿB:V0\n\nvQPRYReQIN-NýVÿÝu‹RKNNyÿ7YÄrwESNSYwkNASYOt^0*YVywuQÿKNg.oÿ*Y—R”NúQ^XÿrvQ­^wTØÿ6q9h*h*gKS0\n\nÊNvQEe0WÿætLRncKNÿ‰6eÈTÆRÿNÁwø‹é…0fSVyHQ1udktQÿÊNSPRYRceY.oSÿ‚YŠ²àegrÿ‹s^Nbóÿ„ÛVceTYÿNYýwZw0\n\nYvQEe0WÿNåNßz*YVy*Y—RKN×VÿNåNY¹l«ˆ cKNÇN01YÊNNÖSÿ¹±`*g	gwzòT0"
  # 	NYµc6R¹p„vÐc:yÿ2190 „v-N‡eeˆNÑ‹T=f0ôTfV*mbS0ÿNÈTÉbŒT—gùRNNÿ
  # NbåNb—g‡eWR™Q‰kÿ+RQ©‹VÎd»SÖSwT0
  lixue_oir_tt_karakorum:0 "µc6RÈTÉbŒT—g"
@@ -61,7 +61,7 @@
 
  # ---------- MRÛÿlixue_oir.5ÿûN¡R0¡e¾–³ln0A1 ï„Væ‰ÑS	ÿ----------
  lixue_oir.5.t:0 "MRÛ"
- lixue_oir.5.d:0 "‹s^âeeQvQEe0WÿætLRKNOèK„Nøv6e0\n\nø‹S÷‹ðfÿO†òT1YâTÿœRXNÜwñmeQÿKS6e.oSø‹èÿÿROYZw0\n\nuQèŠÿ.oSCSÌ‘ÿˆ™w™¾–çuÿ^wRØSu06qÊNåeµuKNÿpet^KNTÅVY:N±`0\n\nNðfÿNåNÑŸRŸ^ÜþV0BÏ‹ø‹›Q•qšÿM–wšbKNÿ—bwRKN0"
+ lixue_oir.5.d:0 "‹s^âeeQvQEe0WÿætLRø‹èNøvßu^Sÿcep.oS0\n\nø‹S÷‹ðfÿO†òT1YâTÿœRXNÜwñmeQÿKS6e.oSø‹èÿÿROYZw0\n\nuQèŠÿ.oSCSÌ‘ÿˆ™w™¾–çuÿ^wRØSu06qÊNåeµuKNÿpet^KNTÅVY:N±`0\n\nNðfÿNåNÑŸRŸ^ÜþV0BÏ‹ø‹›Q•qšÿM–wšbKNÿ—bwRKN0"
  lixue_oir.5.a:0 "XNÜwñmeQ"
  lixue_oir_qianjin:0 "•qš"
  desc_lixue_oir_qianjin:0 "wýNb‰NRpe±‚9 10%ÿcíu2Nt^0"
@@ -112,3 +112,69 @@
  lixue_oir_tt_xiyu_guifu:0 "‰ßWRVD–ÿNßRTðS0öSSŒ0ÈTÆR0’dÌ‘OuNQ?QÛVýV‚YSXRÿ'YfScO1åNã<yHSÎNR:Ng!ýVÿÒbNIYÏ‹RTv^KN^óãw0"
  lixue_oir_menggu_anfu:0 ".oSåušb"
  desc_lixue_oir_menggu_anfu:0 "R»yININt^pe 10 t^ÿcíuNt^0"
+
+ # ---------- ûN¡Rÿ‰úQ3–sQÿslot 6 position 4	ÿ----------
+ # ãS„Vÿf÷^Æ‰Ò‰0(u7b 2026-11-15 šR0S²‹IlUEeSÿ™QvQ´f?e0NÁNŒTùRbg±Rb0
+ #   Eeº‹Á‹êSp	Nagÿ`SÎWïyÑšÅšÿ´f	ÿ0bTRcïSWlÿNÁN	ÿ0ONTÿ±Rb	ÿÿ
+ #   NQ(u0IlUEe†u00Vy—R†ut0Ëzº‹ÿ)YNêS	gNåS0úQsQw‰00
+ # 0+R1YkQÌ‘0=f0fòS·‰ßW.O0ùRNßRTðS„vðy|TÿN(u0NßRTðS0ÙÍyTNhŒr0
+ # 0xšlš0=ff÷^ùR^(g?Q„vçeðyÿ6Z™„äSKNsYÿsSvQê÷S Gurkani KNIN	ÿÿ(ueg¹p0×Sé…<ywÍS00
+ # ÏcðêS²‹0:NÀNHN0ÿN²‹agöNNVY±R0
+ lixue_xichu_yangguan_title:0 "‰úQ3–sQ"
+ lixue_xichu_yangguan_desc:0 "’dlš?QUKN^(g?Qÿ,g‰ßWNK‘•3w0bvQTRKNK‘ÿc™„äSKNÔˆ:NïSWlwêNvQ?eÿ‰IeÈTÈp0¦N`Õlmg0¥b¾ÿNbNKNÎW„`SKNÿïyÑšÅš:N¬NÂ‰0‰ßWø‹ýVÍ‘³wËzÿg!KNOówÿaSåNvQ´f:NŠ0\n\n*mfk-NcOIY!ÿg÷^…VåNé…<yÿçeðyKN:N0xšlš00CNbOã…P‰RIrAS	g	Nt^NcÿÈS»luQNTÿðXŠÖSbu0ÉQ0*gúQƒXw<‰kÿNVKNŒBÝRÿ6qTbg±RbÿdkjNåNvQ‰kwŸ^0\n\nÊNÈTÆR0kpÞT0+R1YkQÌ‘bòTæmpÿbòTIYckg0R:Né…gÿê	VêSúQsQÿSïàeI–0œRðXvQjw¨‹KNÿ¨‹vQ´fÿ¨‹vQNÁNÿ¨‹vQ RuQŽNbgKNj01åNã<yÿO‰ßWø‹ýVåw‹sÕlKNNb(W0"
+ # ÛVýVagöNÐc:yÿb—gNåSÝ‹ÿ+R2—úQ tag N flag ŸSËY.•TÿAGENTS §9.4ÿd20 WR	ÿ
+ lixue_oir_tt_chg:0 "NßRTðSòT¡Nÿb:N^SýV"
+ lixue_oir_tt_kas:0 "öSSŒòT¡Nÿb:N^SýV"
+ lixue_oir_tt_hmi:0 "ÈTÆRòT¡Nÿb:N^SýV"
+ lixue_oir_tt_syg:0 "’dÌ‘OuNQ?QòT¡Nÿb:N^SýV"
+ lixue_oir_tt_xichu_rewards:0 "·ƒ—V 10 )Y‹Tÿæ‰ÑS0ðXj‰¨‹0ÿåN:VëD–¸^:NTT^(g?Q±Rbÿv^·ƒ—V-NšNhQƒX8lEN±Rðy0"
+
+ # ---------- ûN¡Rÿ7Ymp8vÛÿslot 6 position 5	ÿ----------
+ # ãS„Vÿb0‰úQ3–sQ0„v	Njÿ´f0NÁN0±Rb	ÿÿdkYêS™QÓuNSNTRÿ
+ #   vQýVbmpbgÿ08vÛ0KN÷SNYðyŽN‰ßW0NYðòS‹NÿMQNNNûN¡RÍ‘Y0
+ # 0Í‘T0,gûN¡RN‹NöN lixue_oir.9 TTÿ(u7b 2026-11-15 cúQv^‰BlÙuP	T
+ #   ÿNÅdê9e	ÿÿP	Á‰ docs/AI-ERRORS.md P33ÿšRTMRÝOcŸST0
+ lixue_yimie_queobo_title:0 "7Ymp8vÛ"
+ lixue_yimie_queobo_desc:0 ")YuQâe‰úQÿ³l-N—P`0^(g?QKNObòTce¡NÿbòTJR÷Sðyã0eQ:Né…D–ÿ08vÛ0KN÷SÿNYðyŽN‰ßW0\n\n6qvQèOceYø‹ÎWÿçeÓg*gd–ÿíP÷SKNK‘‹†OÿwöQãUNïSYËz0\n\n+Y¨‹	gjwÿjbkvQ«Žÿ6qíPƒzT÷SåNÑ`OwÿN7YvQ÷S0NÝuvQãUÿ‰WÈuN‰R0Ee7YvQ÷S0ÝuvQãUÿwT‰W‰R0"
+ # agöNÐc:yÿNåSÝ‹ô‹n2NÍy¾bï„VÿAGENTS §9.4ÿd20 WR	ÿ
+ lixue_oir_tt_tim_gone:0 "^(g?QòT¡NÿbòT:N^SýVÿ^—g!	ÿ"
+
+ # ---------- ûN¡RÿnxËz‹sSÿslot 6 position 6	ÿ----------
+ # ãS„VÿÎN0	gW0W0Û0R0	gYeS0nš0˜†S0¾‹˜RÿK„¹p=f)Y‹TNg!ÿN=f†uW0
+ lixue_queli_wanghua_title:0 "nxËz‹sS"
+ lixue_queli_wanghua_desc:0 "³l-NâešRÿq„­SN‰†veQHrþVÿbRé…gÿšSøvgÿ¥ePøvÿFUÅeYLˆŽN’dlš?QUKNS0\n\n+Y	gW0WwàeYeSÿRNàeW0WT0œRnšåNO‹Tÿ˜†SåNckSöeÿ¾‹˜RåNt‰N¼‹ÿvQ	g—hSwÿåN‹sÕlóuKNÿNåN0WÜwŸ^vQZ0\n\n‹sSâeLˆÿR)Y‹TÊv†–ÿg!	g8^ÿ×‹YeÜ­dŽN‰r–0"
+ lixue_oir_tt_zhongya_held:0 "-NšNhQƒXRVfb^SýV"
+ lixue_oir_tt_wanghua_rewards:0 "Ïkg)Y‹T +0.1ÿegê^SýV„vg!¹ppe +1ÿå‚,ggS×‹ÿR×‹ÏuKNHe RPÿY²NðX‰Š +20Tv^±‚9 10%	ÿ0"
+
+ # ---------- ðXj‰¨‹ÿlixue_oir.9ÿûN¡R0‰úQ3–sQ0æ‰ÑS„v‹NöNÿŸST07Ymp8vÛ0ÿ
+ #   NûN¡RTTÿ2026-11-15 02:57 (u7bšR9eT	ÿ----------
+ # ãS„Vÿf÷^Æ‰Ò‰0(u7b 2026-11-15 šR0S²‹IlUEeSÿ™QvQ´f?e0NÁNŒTùRbg±Rb00
+ #   NûN¡RTTÿÍ‘T…V(u7bšRT	ÿÿck‡eNYðûN¡RÏcðÿêSRvQjN¨‹OKNT0
+ lixue_oir.9.t:0 "ðXj‰¨‹"
+ lixue_oir.9.d:0 "^(g?QwŽN’dlš?QUÿbvQTRKNK‘ÿc™„äSKNÔˆ:NïSWlwêNýV?eÿ‰`SÈTÈp0¦N`Õlmg0¥b¾ÿïyÑšÅš:N¬NÂ‰ÿ‰ßWø‹ýVÍ‘³wËzÿ«ƒbeðNÆ‰0\n\n*mfk-NcOIY!ÿg÷^…VåNé…<yÿçeðyKNðf0xšlš00CNbOã…P‰RIrAS	g	Nt^NcÿÈS»luQNTÿðXŠÖSbu0ÉQ0*gúQƒXw<‰kÿNVKNŒBÝRÿ6qvQTbg±RbKNjÿNåNvQ‰kwŸ^0\n\nÊNvQPRYRnc³l-NÿíP÷SêSÿP†vQèO‚YEe0œRðXjô¨‹ÿ‹TS‰Vÿ1åNã<yÿO‰ßWø‹ýVåw´fwÅVÛ‹0¯rz˜wÅV¨‹0"
+ lixue_oir.9.a:0 "‹TS‰V"
+ lixue_oir_tt_yimie_effect:0 "åN:VëD–¸^:NTT^(g?Q±Rbÿ·ƒ—V-NšNhQƒX8lEN±Rðy0"
+
+ # ---------- Í‘Ô-NšNÿlixue_oir.10ÿûN¡R07Ymp8vÛ0æ‰ÑS	ÿ----------
+ # ãS„VÿÎN0ØšÙN‚%éu0wrÿ(u7bÙu„vwåS	ÿÿ¹púQ0-NŸSKN<yENN(Wdk0ÿ
+ #   K„¹p=f2NagïÿcOÿ‡eg	ÿNKSd–™„äSYO‹RÿfkšR	ÿ0åSVNMRàQÇrNô0
+ lixue_oir.10.t:0 "Í‘Ô-NšN"
+ lixue_oir.10.d:0 "êØšÙN‚%ŽN`W¯eÿUuQNY>q„­Sÿ‰R‰âe²dÿ³l-NKNlB`NŽN7Y0peŒvt^egÿÎWí‚YEeÿw Q&^kb0Wÿ-NŸSKN<yENN(Wdkî†RƒKN0W0\n\nÊN^(g?QKNObòTce¡NÿbòTðyãÿ’dlš?QUSNàeYP‘š0‰ßWø‹ýVàeINÿvQlg-NýVKNOÿ‚YgS	q0\n\nfUn‰R‰ÛVG•ÿåN·V`KN0åNuQZKN0ÊNœRÿNvQaÿcOÛVúQÿ±RŒø‹ýVÿvQbN¾RÿR‹TS¨‹KNÿKSd–™„äSKNYO‹RÿO<yPNYLˆŽN‰W0"
+ lixue_oir.10.a:0 "cOÛV¹e"
+ lixue_oir.10.b:0 "™„äSYO‹RÿKSSVd–KN"
+ lixue_oir_tt_mingshi_sifen:0 "âl¯e0-NšN0|TWÊs	N0WKN…QNb	gýV¶RÿTæ‰ÑSN!k0fO0Reg0‹NöN0"
+ lixue_oir_tt_jinchu_effect:0 "·ƒ—Vâl¯e0-NšN0|TWÊshQƒX8lEN±RðyÿwýNb‰NRpe±‚9 10%ÿcíuASt^0"
+
+ # ---------- fO0Regÿlixue_oir.11ÿ1u0Í‘Ô-NšN0	y˜NýVæ‰ÑS	ÿ----------
+ # ãS„VÿfOãSIT„vÏ‹Œ0N(u $FROMCOUNTRY$/$CAPITAL$ ØSÏ‘,g‹NöN1u every_country Ébwÿ
+ #   FROM =fŒ*gžRKmÿlixue_oir.8 òT°‹NwTNagÎ˜i–	ÿÿEe™Q‰k0'Yf00
+ lixue_oir.11.t:0 "fO0Reg"
+ lixue_oir.11.d:0 "'YfOãc‚‚óvQ­^ÿMÏ‹Œðfÿ)Ygâes^.oSÿZ R‰ßWÿSýVûPY‰r–ÿENNIYckg0\n\nê	VêSúQsQÿ>Am™lÿ‰mq„­SÿOwŽVegáQpeCSÌ‘0z˜wS×SOI0’N^ÿw‹s^5ŽóÿÎWí:NŸX0\n\nSTãvQ¡R`KNÿIYhˆðyãÿRN:Né…gÿÅeÒbNgÿRT”`àeÊS0"
+ lixue_oir.11.a:0 "?a:Né…ã"
+ lixue_oir.11.b:0 "ÒbÝuÿ"
+
+ # 2NagîOck„vTWRNô‹fÿTWR + desc 2N*N.•ÿT lixue_oir_qianjin „v™QÕl	ÿ
+ lixue_oir_chongfan_zhongya:0 "Í‘Ô-NšN"
+ desc_lixue_oir_chongfan_zhongya:0 "wýNb‰NRpe±‚9 10%ÿcíuASt^0"
+ lixue_oir_queli_wanghua:0 "nxËz‹sS"
+ desc_lixue_oir_queli_wanghua:0 "Ïkg)Y‹T +0.1ÿegê^SýV„vg!¹ppe +10"

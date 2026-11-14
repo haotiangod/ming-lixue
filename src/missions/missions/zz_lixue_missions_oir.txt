@@ -21,7 +21,8 @@
 #
 # 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换；两段均已于 11-14 落地）：
 #   col1   slot 6  potential: tag = MNG  AND  NOT = { has_country_flag = lixue_oir_tumu_fired }
-#     征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3
+#     征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5
+#                                                        └→ 确立王化 p6（与 p5 并列，同需 p4）
 #   col1b  slot 6  potential: tag = MNG  AND  has_country_flag = lixue_oir_tumu_fired
 #     土木之变 p1 → 周公称王 p2
 #
@@ -313,6 +314,202 @@ lixue_oir_col1 = {
 			add_country_modifier = {
 				name = lixue_oir_bachu_weiyuan
 				duration = -1
+			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	# =================================================================
+	# 西出阳关（判词与奖励由用户 2026-11-15 给定；文本本轮自拟）
+	#
+	# 拓扑：新任务树 ref/mission-forge/project-2026-11-15.eu4tree.json（forge_task_1ktdubu，
+	#   c4r4）里父节点就是「罢黜伪元」，故直接接 col1 p3 之后。
+	#   另：旧稿（ref/mission-forge/mng-draft/…，col5 row6）中间还隔一个「元朝之论」；
+	#   新稿把「元朝之论」改挂 c7r5（罢黜伪元 + 保卫北京 + 再议太子），已不在本链上，
+	#   所以这里不再需要「将来插一行」的预留。
+	#
+	# 四组条件「至少满足其一」（用户 2026-11-15 原话 A1–A4）：东察合台 CHG /
+	#   叶尔羌 KAS / 哈密 HMI / 撒里畏兀儿 SYG，各自「不存在，或是明属国」。
+	#   属国判定用 is_subject_of = ROOT —— AGENTS §10.1：该写法含朝贡国，
+	#   正合「属国默认含朝贡」的口径。原版用例 AFR_Adal_Missions.txt:124
+	#   （owner = { OR = { religion = ROOT is_subject_of = ROOT } }）、
+	#   99_Hansa_Missions.txt:300。四国 tag 实证见 lixue_oir.8 文件头。
+	#   「不存在」用 NOT = { exists = TAG }，原版用例 DOM_Chinese_Missions.txt:2321。
+	#   custom_trigger_tooltip 包 OR 的原版用例：DOM_Chinese_Missions.txt:1588-1598。
+	#
+	# 效果（用户 2026-11-15）：
+	#   ① 获得 10 天命 —— add_mandate = 10（原版任务用例
+	#      DOM_Chinese_Missions.txt:407 add_mandate = 10）。
+	#   ② 触发事件 lixue_oir.9「夷灭瘸跛」——宣战与宣称在该事件里执行，
+	#      与 lixue_oir.2 的分工一致：任务只判「时机已到」，外交动作由事件做。
+	#      （2026-11-15 02:49 用户指出：我上一版擅自把这两条从事件搬进任务，
+	#        属重大越权，已按用户明文改回事件。）
+	# =================================================================
+	lixue_xichu_yangguan = {
+		icon = mission_central_asian_city
+		position = 4
+		required_missions = { lixue_bachu_weiyuan }
+
+		# 点亮中亚尚未归明的省——事件所给宣称就落在这一片上。
+		provinces_to_highlight = {
+			region = central_asia_region
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_chg
+				OR = {
+					NOT = { exists = CHG }
+					CHG = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_kas
+				OR = {
+					NOT = { exists = KAS }
+					KAS = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_hmi
+				OR = {
+					NOT = { exists = HMI }
+					HMI = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_syg
+				OR = {
+					NOT = { exists = SYG }
+					SYG = { is_subject_of = ROOT }
+				}
+			}
+		}
+
+		effect = {
+			# country_event 不生成可读奖励文字，故补一条自定义提示写明事件给的赏格。
+			custom_tooltip = lixue_oir_tt_xichu_rewards
+			add_mandate = 10
+			country_event = { id = lixue_oir.9 }
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	# =================================================================
+	# 夷灭瘸跛（用户 2026-11-15 第二版：由事件升为任务节点）
+	#
+	# 拓扑：新任务树 ref/mission-forge/project-2026-11-15.eu4tree.json（c3r5，
+	#   forge_task 名「夷灭瘸跛」），requires = 西出阳关。
+	#
+	# 条件（用户原话）：「以下条件至少满足一个：帖木耳不存在；
+	#   帖木耳是明属国（不是朝贡国）」。
+	#   属国判定 is_subject_of = ROOT 含朝贡国（AGENTS §10.1），所以要显式排除
+	#   朝贡：is_subject_of_type = tributary_state（原版用例 achievements.txt:1599）。
+	#
+	# 效果：触发事件「重返中亚」（lixue_oir.10）。
+	#   用户「任务夷灭瘸跛触发重返中亚」的明文；2026-11-15 02:49 复述确认。
+	#
+	# 【重名已解】本任务与事件 lixue_oir.9 原同名「夷灭瘸跛」。2026-11-15 02:57
+	#   用户定：事件改名「声罪西讨」，本任务名不动（拓扑里的名字不变）。
+	# =================================================================
+	lixue_yimie_queobo = {
+		icon = mission_persian_soldiers
+		position = 5
+		required_missions = { lixue_xichu_yangguan }
+
+		provinces_to_highlight = {
+			region = central_asia_region
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_tim_gone
+				OR = {
+					NOT = { exists = TIM }
+					AND = {
+						TIM = { is_subject_of = ROOT }
+						NOT = { TIM = { is_subject_of_type = tributary_state } }
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = lixue_oir.10 }
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+
+	# =================================================================
+	# 确立王化（用户 2026-11-15 第二版）
+	#
+	# 拓扑：新任务树 ref/mission-forge/project-2026-11-15.eu4tree.json（c5r5），
+	#   requires = 西出阳关（与「夷灭瘸跛」并列，不是串在它后面）。
+	#
+	# 条件（用户原话）：「所有中亚地区属于明或者属国」。
+	#   「属国」按 AGENTS §10.1 含朝贡国，故不能直接用原版的
+	#   country_or_non_sovereign_subject_holds（那条排除朝贡国），改用
+	#   逐省 OR：own 明，或 owner 是明的属国。type = all + OR 的原版写法见
+	#   DOM_Chinese_Missions.txt:1590-1596（manchuria_region + OR）。
+	#
+	# 效果（用户原话三条）：
+	#   ① 天命增长每月 +0.1 —— 修正字段 imperial_mandate（同 lixue_oir_bachu_weiyuan）。
+	#   ② 来自属国的朝贡点数 +1 —— 字段 monarch_power_tribute，原版大明本家
+	#      common/event_modifiers/01_mission_modifiers.txt:8675
+	#      mng_reformed_tributary_obligation_system_modifier = { monarch_power_tribute = 1 }
+	#      （贡举改革任务给的修正），取同一个 1。
+	#   ③ 升级诗经：外交声誉 +2、吞并花费 −10%（用户注「即翻倍」）。
+	#      不另造数值：基础档 lixue_jing_shi 已是 diplomatic_reputation 1.0 +
+	#      diplomatic_annexation_cost −0.05（personal_deities/zz_lixue_jing.txt:199），
+	#      升级档 lixue_jing_up_shi_1 是同值一半一半的叠加（event_modifiers/
+	#      zz_lixue_jing_upgrades.txt:47），叠上去恰好 +2 / −10%，正是「翻倍」。
+	#      挂载走既有机制 lixue_upgrade_jing（scripted_effects，B7：升级层单独一套修正），
+	#      它按「当前尊哪一经」挂对应升级档，所以先判 has_personal_deity = lixue_jing_shi；
+	#      未尊诗者不升，面板用 custom_tooltip 写明。
+	# =================================================================
+	lixue_queli_wanghua = {
+		icon = mission_early_modern_university
+		position = 6
+		required_missions = { lixue_xichu_yangguan }
+
+		provinces_to_highlight = {
+			region = central_asia_region
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_zhongya_held
+				central_asia_region = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = lixue_oir_tt_wanghua_rewards
+			add_country_modifier = {
+				name = lixue_oir_queli_wanghua
+				duration = -1
+			}
+			if = {
+				limit = { has_personal_deity = lixue_jing_shi }
+				lixue_upgrade_jing = yes
 			}
 		}
 

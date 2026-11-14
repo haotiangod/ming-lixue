@@ -320,7 +320,7 @@ lixue_jing_cd:0 "经学已定"
  # ---------- 西南任务链（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）----------
  # 名字 2–6 字；描述只讲「为什么」，不讲「怎么做」「给什么」（AGENTS §9.3）。
  lixue_siwailuchuan_title:0 "四讨麓川"
- lixue_siwailuchuan_desc:0 "麓川，孟卯也，世据滇西，负隅自固，屡犯边境。祖宗既平云南，思氏阳顺阴逆，今当兴师问罪，以安西南。"
+ lixue_siwailuchuan_desc:0 "麓川者，孟卯也，世据滇西，负隅自固，屡犯边境。祖宗既平云南，思氏阳顺阴逆，今当兴师问罪，以安西南。"
  lixue_duhelibei_title:0 "石烂江枯"
  lixue_duhelibei_desc:0 "昔者汉人未尝渡大金沙江。今我王师既渡，直捣巢穴，当立石江畔，刻誓为界，曰「石烂江枯，尔乃得渡」，使蛮夷永不敢北顾。"
  lixue_anfumian_title:0 "安抚缅甸"
