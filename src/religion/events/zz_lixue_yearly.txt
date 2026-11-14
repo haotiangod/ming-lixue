@@ -782,7 +782,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
-		add_country_modifier = { name = harmonized_pagan duration = -1 }
+		add_country_modifier = { name = harmonized_animism duration = -1 }
 		add_harmonized_religion = lixue_he_animism
 		set_country_flag = lixue_harmonized_animism
 		on_harmonized_effect = yes
@@ -805,7 +805,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
-		add_country_modifier = { name = harmonized_dharmic duration = -1 }
+		add_country_modifier = { name = harmonized_hinduism duration = -1 }
 		add_harmonized_religion = lixue_he_hinduism
 		set_country_flag = lixue_harmonized_hinduism
 		on_harmonized_effect = yes
@@ -828,7 +828,7 @@ country_event = {
 	option = {
 		name = lixue.50.a
 		# D-0045：融合目标指向单教合流组，引擎记的组里只有这一教，不牵连他教
-		add_country_modifier = { name = harmonized_muslim duration = -1 }
+		add_country_modifier = { name = harmonized_sunni duration = -1 }
 		add_harmonized_religion = lixue_he_sunni
 		set_country_flag = lixue_harmonized_sunni
 		on_harmonized_effect = yes

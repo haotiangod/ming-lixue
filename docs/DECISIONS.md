@@ -58,6 +58,10 @@
 | D-0043 | 撤销 `lixue_group` 与 `mahayana_group`：理学三教并入原版 `eastern` | **废弃**（见 D-0045） | 11-14 |
 | D-0044 | 理学保持独立组；融合改为脚本逐教记账（不调 `add_harmonized_religion`） | **废弃**（实测不算正信，见 D-0045） | 11-14 |
 | D-0045 | 保留独立组 + 不拆原组；新增 6 个「一教一组」合流镜像组，融合目标指向镜像宗教，省份改奉镜像宗教 | 已做 | 11-14 |
+| D-0046 | 合流设计意图三条写死（按单宗教融合／不拆原宗教组／单宗教各有奖励）；登记 e3d0951 越权范围 | 已记录；越权项处置待裁决 | 11-14 |
+| D-0047 | 加载协议升级 v9＋指纹；采用 A+C（全量注入＋`tools/check_scope.py` 对账）；顺手发现只报告；缺陷判定走三次核查＋意图溯源 | 已做 | 11-14 |
+| D-0048 | 裁决 D-0046 第 2–4 项：6 个单教组／省份同步／7 处引擎融合全部保留 | 已裁决 | 11-14 |
+| D-0049 | 压缩后重载（未压缩不重复）；原版 28 宗教合流奖励批量补齐，覆盖 27/27 | 已做 | 11-14 |
 
 ---
 
@@ -1974,3 +1978,145 @@ confucianism / yangmingism / jingxueism / jingjiao_cn` **九个宗教全塞进 `
 3. `change_religion` 可能触发 `HARMONY_LOSS_PER_DEV_CONVERTED`，首轮实测留意和谐度。
 4. 旧存档里已有 `harmonized_religion_groups={3}`，**必须新开局**验证。
 5. 镜像宗教会在原版「已融合」面板列出，显示为「某某·合流」组名。
+
+## D-0046 合流设计意图三条：白纸黑字，不许 AI 改写
+
+**状态**：已记录　**日期**：2026-11-14 17:11　**决定人**：用户
+
+### 一、用户原话（逐字）
+
+> `[用户 2026-11-14 17:11]`「设计意图几乎是白字黑子，按单宗教融合，不拆原宗教组，单宗教各有奖励（先批量随机生成），为什么你要改回去。」
+
+同一意图的更早原话（已录于 D-0044 正文）：
+
+> `[用户 2026-11-14 01:33]`「即我的核心目的是所有宗教必须单独融合不允许按组融合，同时不拆分原组（理学除外）」
+
+### 二、三条设计意图
+
+1. **按单宗教融合**：一个宗教一条记录、一份奖励、一份传教限制；不允许按宗教组整体处理。
+2. **不拆原宗教组**：原版各宗教组的结构与成员不动。`lixue_group` 是本项目自建组，不在此限。
+3. **单宗教各有奖励**：每个可合流宗教一份独立的 `harmonized_<宗教>` 修正。原版只有组级修正的三教（泛灵／印度／逊尼），由 `common/event_modifiers/zz_lixue_harmonized.txt` 自定义补齐；该文件头注释记「用户要求：先把所有可融合宗教的『相融后奖励』批量生成、跑通优先」。
+
+`[AI 推论]` 把 `harmonized_animism / harmonized_hinduism / harmonized_sunni` 换成 `harmonized_pagan / harmonized_dharmic / harmonized_muslim`，是把「单宗教各有奖励」换成「组奖励」，直接违反第 3 条。
+
+### 三、e3d0951 的越权范围（逐项登记，处置待用户裁决）
+
+以下均为 `[AI 擅自]`，**不是**用户点名：
+
+| # | 改动 | 与三条的关系 | 现状 |
+|---|---|---|---|
+| 1 | 三个单宗教奖励名换成原版组级名 | 违反第 3 条 | 已改回单宗教名（本轮） |
+| 2 | 新增 6 个 `lixue_he_*_group` 单教组与镜像宗教 | 用户未批准「新增宗教组」；不等于拆原组，但也不是点名的做法 | **用户 17:54 裁决：保留** |
+| 3 | 融合完成时 `change_religion` 把省份改奉镜像宗教 | 用户未批准改省份宗教 | **用户 17:54 裁决：保留** |
+| 4 | 重新调用 `add_harmonized_religion`（引擎按组字段记账） | 与「按单宗教融合」的字面张力 | **用户 17:54 裁决：保留** |
+| 5 | 新建 `zz_lixue_test_events.txt` 并登记 modules.json | 测试任务，未查已有 `src/court/events/zz_lixue_test.txt` | **已撤销** |
+
+**裁决（2026-11-14 17:54）**：第 2–4 项**全部保留**，不回滚。用户原话见 `AUTHORITY.md` G 节。
+三项是一条链，不拆分处置。代码侧逐项复核（`17:54`）：6 个单教组在
+`00_religion.txt:2732+`、原 9 组顺序未动；`lixue_sync_he_provinces` 6 处
+`change_religion`；7 处 `add_harmonized_religion = lixue_he_*`；6 个奖励名均为单宗教名。
+**游戏内实测未验**，不写成「已达成」（用户原话限定「至少代码上是」）。
+测试任务现为下一个待排期项，本轮未做。
+
+## D-0047 规则加载与授权闸门：v9 指纹 / A+C / 顺手只报告 / 缺陷走流程
+
+**状态**：已做　**日期**：2026-11-14 17:38　**决定人**：用户
+
+**用户原话**：「按你这个修改本地的V2也改成V9。开始修改吧……不允许再次触先越权事件，
+里面从来没禁止你发现bug等，但是必须按流程。开始修改吧，这次就是你妄自断言，加擅自修改。
+采用A+C，明明规则就不大」。
+
+1. **V9**：确认语统一 `已加载本地约束 v9（scope-guard 已读）`；用户级 `AGENTS.md` §0 模板、
+   `exports/scope-guard-v2/` 三份历史副本的版本号文案全部对齐 v9。版本号按用户指定**保持 v9，
+   不升 v10**（`AGENTS.md` 第 5 行「每次修改都要改版本号」的本轮例外已写进文件）。目录名不改。
+2. **A（全量注入）**：用户级 `AGENTS.md` 文件最前新增「加载前速查卡」（任何截断读取都会先看到）；
+   §0 改为逐字读全文 + `wc -l -c` / `sha256sum` 指纹；用户级 `MEMORY.md` 写入兜底摘要；
+   仓库 `AGENTS.md` 新增 §0 加载协议，保证只读仓库的下一个会话也看得到（§15.1 仓库自足）。
+   不改全局 `settings.json`，不自动安装 hook——两者影响所有会话与并行开发线，属未点名范围。
+3. **C（范围对账）**：新增 `tools/check_scope.py`，确定性检查 diff 与 `--allow` 点名清单、
+   commit message 的缺陷断言词；`--self-test` 内置 8 个用例；`--install-hook` 提供但未调用。
+4. **顺手发现只报告**：取消用户级 §3 与仓库 §4.1 旧版「单独提出、单独等批准」留下的
+   「批准后自行执行」口子；顺手发现只进汇报末段「发现但未动」，不进 diff／commit。
+5. **缺陷判定走流程**：新增用户级 §3.3、仓库 §3.3、scope-guard「缺陷判定检查」。
+   **允许发现、允许查证、允许报告**；写成缺陷前须三次独立核查（全库先例／实测／证伪）
+   + 意图溯源四项（AUTHORITY 原话／文件头注释／首次 commit／DECISIONS），
+   全过仍写成假设，动手另获授权。「妄自断言」与「擅自修改」各自独立违规。
+
+本轮未处理 D-0046 表格中待裁决的第 2–4 项，测试任务仍排在后面。
+
+## D-0048 裁决 D-0046 第 2–4 项：全部保留
+
+**状态**：已裁决　**日期**：2026-11-14 17:54　**决定人**：用户
+
+**用户原话**：「我觉得可以，符合设计需求，达到我们设计意图了对吧，至少代码上是，我同意了。」
+
+裁决：D-0046 表格第 2–4 项（新增 6 个单教合流组 / `lixue_sync_he_provinces`
+省份改奉镜像宗教 / 7 处 `add_harmonized_religion`）**全部保留，不回滚**。
+
+理由：三项合起来兑现 D-0046 三条设计意图——按单宗教融合、不拆原宗教组、
+单宗教各有奖励，并让合流宗教在引擎层算正信。代码侧复核见 D-0046 第三节。
+第 1 项（三个单宗教奖励名）此前已改回，第 5 项（测试事件文件）已撤销。
+
+**边界**：用户明确限定「至少代码上是」。游戏内实测（已融合列表、正信显示、
+上座部省份能否派传教士、融两教互不牵连）**未验**，不写成「已达成」。
+当前启动器 playset「自己的Mod」启用 `Ming Lixue` + 4 个其它 mod，
+实测需另起一轮。测试任务是下一个待排期项，本轮未做。
+
+## D-0049 压缩后重载；原版 28 宗教合流奖励批量生成
+
+**状态**：已做　**日期**：2026-11-14 18:00　**决定人**：用户
+
+**用户原话**：「好的增加压缩后重载规则。没压缩不用重复。第二个问题，原版都不止6个宗教，
+我们只写了6个宗教的buff吗，列出原版所有宗教，然后你先批量生成点buff上去跑通。」
+
+### 一、加载协议：压缩后重载，未压缩不重复
+
+四处同步：用户级 `AGENTS.md` §0 与「加载前速查卡」、仓库 `AGENTS.md` §0.1、
+用户级 `MEMORY.md` 兜底摘要。
+
+- **A 首轮／上下文压缩后**：逐字读完三份 L0 全文，实跑 `wc -l -c` / `sha256sum` 取指纹。
+- **B 未压缩的连续轮次**：不重复整份重读，只复读速查卡（仓库侧为 §0 P0 铁律）
+  并核对上一轮指纹；指纹缺失或不符 → 回到 A。
+- 确认语加 `<A 全读 / B 指纹核对>` 状态位。压缩摘要不是规则正文（§7.2 / §2.2）。
+
+理由（用户 17:54 拍板）：读的成本固定可预算（三份 L0 约 81 KB）；不读会触发压缩，
+而压缩摘要是 AI 转述、不算出处，损失随机且污染依据链。
+
+### 二、原版宗教全集（vanilla 1.37 `common/religions/00_religion.txt`：28 个 / 7 组）
+
+| 组 | 宗教 |
+|---|---|
+| christian (7) | catholic, anglican, hussite, protestant, reformed, orthodox, coptic |
+| eastern (5) | buddhism, vajrayana, mahayana, confucianism, shinto |
+| dharmic (2) | hinduism, sikhism |
+| muslim (3) | sunni, shiite, ibadi |
+| pagan (9) | animism, shamanism, totemism, inti, nahuatl, mesoamerican_religion, norse_pagan_reformed, tengri_pagan_reformed, dreamtime |
+| jewish_group (1) | jewish |
+| zoroastrian_group (1) | zoroastrian |
+
+**本轮前的覆盖**：融合链只接 6 个（buddhism / mahayana / shinto / animism / hinduism / sunni）；
+其中 3 个复用原版单宗教修正，本仓库只自定义 3 个（animism / hinduism / sunni）。
+原版共有 10 个 `harmonized_*` 修正：4 个单宗教（buddhism / vajrayana / mahayana / shinto）
++ 6 个组级（christian / dharmic / muslim / pagan / jewish_group / zoroastrian_group）。
+所以答案是「融合链 6 个、我方定义 3 个」，覆盖确实不全。
+
+### 三、批量生成与跑通
+
+`src/religion/common/event_modifiers/zz_lixue_harmonized.txt` 新增 **20 个**单宗教修正：
+christian 7、pagan 8、muslim 2、dharmic 1、jewish 1、zoroastrian 1。
+其余 8 个：4 个复用原版（不重复定义，避免覆盖原版数值）、3 个早先自建（数值已定，未动）、
+1 个 `confucianism` 属理学本组、按文件头既定口径不融合而排除。
+
+效果键全部取自原版 `harmonized_*` 实际用过的 10 个键
+（advisor_cost / diplomatic_reputation / global_institution_spread /
+global_trade_goods_size_modifier / global_unrest / idea_cost / infantry_power /
+production_efficiency / stability_cost_modifier / trade_efficiency），
+按宗教 id 的 sha256 确定性分配两条，标 `[AI 数值]` 待调（§2.1 数值由用户定）。
+
+**跑通验证**：`build_module --module=religion` 同步产物；`lint` 263 txt / 7 yml **0 错 0 警告**；
+覆盖校验 28 宗教 → 27 个有单宗教奖励（confucianism 排除）**缺 0**；
+23 个块全部带 `religion = yes`、括号平衡、源与产物修正名集合一致、产物无 BOM。
+
+**本轮未做**：融合链扩容（选教选项／完成事件／单教组／flag／本地化仍只支持 6 教，
+新增 20 个 buff 是预生成）、数值调优、游戏内实测（当前 playset 另挂 4 个 mod）。
+三项属另一步。
