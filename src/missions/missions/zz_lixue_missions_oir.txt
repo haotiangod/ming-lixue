@@ -117,10 +117,15 @@ lixue_oir_col1 = {
 			}
 		}
 
-		effect = {
-			# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
-			# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
-			if = {
+	effect = {
+		# 引擎只会把 else 里的 add_treasury 自动生成「获得 100 金币」，读不出
+		# 三条完成路径各自的赏格，故补一条自定义提示写明各种可能性。
+		# 原版写法：00_Generic_missions.txt:26 custom_tooltip = claim_neighbor_province；
+		# 本仓库 src/missions/README.md:40-41 同口径。
+		custom_tooltip = lixue_oir_tt_zhengfa_rewards
+		# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
+		# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
+		if = {
 				limit = {
 					has_country_flag = lixue_oir_koubian_fired
 					has_country_flag = lixue_oir_south_first
@@ -213,10 +218,13 @@ lixue_oir_col1 = {
 			}
 		}
 
-		effect = {
-			# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
-			# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
-			if = {
+	effect = {
+		# 这两条路径都不会自动生成可读的奖励文字（country_event 不显示），
+		# 面板上便像「没写奖励」，故补一条自定义提示。
+		custom_tooltip = lixue_oir_tt_wonan_rewards
+		# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
+		# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
+		if = {
 				limit = {
 					war_with = OIR
 					2190 = { controlled_by = ROOT }
@@ -229,11 +237,16 @@ lixue_oir_col1 = {
 				country_event = { id = lixue_oir.5 }
 			}
 			else = {
-				# add_separatism 的单位是年。原版 events/ 与 common/ 里都搜不到用例，
-				# 属「推定存在」；若 error.log 报未知效果，退回
-				# remove_province_modifier = nationalism（那是清零，不是减十年）。
-				mongolia_region = {
-					add_separatism = -10
+				# 用户 2026-11-14 指定「蒙古地区分离主义 −10 年」。
+				# years_of_nationalism（本地化 = "Years of Separatism"）全库只有
+				# modifier 定义位用例——原版任务 01_mission_modifiers.txt:514 / :1352 /
+				# :1486 / :5816 均取 −10，人文主义理念 indirect_rule
+				# （00_basic_ideas.txt:1580）同值；没有 effect 位用例，
+				# add_separatism 已被 error.log:542 实证为未知效果。
+				# 故定义为 lixue_oir_menggu_anfu 修正后挂 1 年（365 天）。
+				add_country_modifier = {
+					name = lixue_oir_menggu_anfu
+					duration = 365
 				}
 			}
 		}
@@ -256,7 +269,8 @@ lixue_oir_col1 = {
 	#
 	# 效果：
 	#   军事 +2，君主已满 6 则折 100 点（范式同 99_Hansa_Missions.txt:358-363）。
-	#   天命每月 +0.1（字段 imperial_authority，原版取值 0.05/0.1/0.15 都有）。
+	#   天命每月 +0.1（字段 imperial_mandate；大清任务先例 01_mission_modifiers.txt:8902）。
+#   20:33 实测：原写 imperial_authority 会显示成「帝国权威增长修正 +10.0%」。
 	#   用户未给时长，暂定永久；要限期改 duration 一处即可。
 	# =================================================================
 	lixue_bachu_weiyuan = {
@@ -277,6 +291,17 @@ lixue_oir_col1 = {
 		}
 
 		effect = {
+			# 西域归附（用户 2026-11-15 追加）：任务完成后，东察合台/叶尔羌/
+			# 哈密/撒里畏兀儿四国「只要存在就触发事件」明使前来（lixue_oir.8）。
+			# exists 判断保证国已灭亡时不发空事件（用户原话「如果存在就触发」）。
+			# scope 内触发先例：events/CentralAfrican.txt:41
+			#   MFY = { country_event = { id = central_african.1 days = 2 } }
+			custom_tooltip = lixue_oir_tt_xiyu_guifu
+			if = { limit = { exists = CHG } CHG = { country_event = { id = lixue_oir.8 days = 1 } } }
+			if = { limit = { exists = KAS } KAS = { country_event = { id = lixue_oir.8 days = 1 } } }
+			if = { limit = { exists = HMI } HMI = { country_event = { id = lixue_oir.8 days = 1 } } }
+			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.8 days = 1 } } }
+
 			if = {
 				limit = { NOT = { mil = 6 } }
 				change_mil = 2

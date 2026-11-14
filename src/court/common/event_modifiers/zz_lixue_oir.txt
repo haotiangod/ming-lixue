@@ -28,10 +28,16 @@ lixue_oir_qianjin = {
 }
 
 # 罢黜伪元：任务 lixue_bachu_weiyuan 的永久奖励（用户 2026-11-14 指定）。
-# 用户原话「每月天命点数 +0.1」，对应字段 imperial_authority（原版取值 0.05/0.1/0.15 都有用例）。
+# 用户原话「每月天命点数 +0.1」，字段是 imperial_mandate，不是 imperial_authority。
+# 实测（用户 2026-11-14 20:33 截图）：写成 imperial_authority 时游戏显示「帝国权威增长修正 +10.0%」。
+# 原版先例：common/event_modifiers/01_mission_modifiers.txt:8902 的
+#   qng_new_chinese_dynasty_modifier = { imperial_mandate = 0.15 }（大清任务
+#   DOM_Chinese_Missions.txt:5546 调用）；同文件 :8929 / :9601 有 0.1 取值。
+# 本地化：modifers_l_english.yml:52 MODIFIER_IMPERIAL_MANDATE = "Mandate Growth Modifier"；
+#   :50 MODIFIER_IMPERIAL_AUTHORITY = "Imperial Authority Growth Modifier"（截图那行）。
 # 时长用户未给，暂定永久；要限期只改任务里的 duration。
 lixue_oir_bachu_weiyuan = {
-	imperial_authority = 0.1
+	imperial_mandate = 0.1
 }
 
 # 南渡之议：于谦驳南迁、守议乃定（用户 2026-11-14 定：陆军士气 +5%，持续 5 年）。
@@ -48,4 +54,22 @@ lixue_oir_nandu = {
 # 时长由任务 effect 给 duration = 1825。
 lixue_oir_zhougong = {
 	global_manpower_modifier = 0.2
+}
+
+# 漠北绥抚：任务「斡难河源」A2 路径（瓦剌已亡）的奖励，用户 2026-11-14 指定
+# 「蒙古地区分离主义 −10 年」。字段 years_of_nationalism 就是「分离主义年数」——
+# 原版本地化实证：localisation/text_l_english.yml:795
+#   MODIFIER_YEARS_OF_NATIONALISM = "Years of Separatism"。
+# 取 −10 的先例：common/event_modifiers/01_mission_modifiers.txt:514 / :1352 /
+#   :1486 / :5816（原版任务修正，均 −10）；人文主义理念组 indirect_rule
+#   （common/ideas/00_basic_ideas.txt:1580，用户 2026-11-15 提示查证处）同为 −10。
+# 为什么绕道 modifier：years_of_nationalism 全库 30 处用例全是 modifier 定义位，
+#   没有 effect 位用例；add_separatism / add_years_of_nationalism /
+#   reduce_separatism 全库 0 命中，且 add_separatism 已被 error.log:542
+#   实证「Unknown effect type. Key: add_separatism」。故只能「定义修正 +
+#   add_country_modifier」，不能直接写进 effect。
+# 时长由任务 effect 给 duration = 365：该年内全国（此时蒙古已全境归明）
+#   各省 separatism 加速衰减共约 10 年。
+lixue_oir_menggu_anfu = {
+	years_of_nationalism = -10
 }

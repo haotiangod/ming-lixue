@@ -367,3 +367,99 @@ country_event = {
 		}
 	}
 }
+
+# ===========================================================================
+# 明使前来（lixue_oir.8）——「西域归附」，罢黜伪元（lixue_bachu_weiyuan）任务的奖励
+#
+# 用户 2026-11-15 定：「同时再一个事件：西域归附。作为任务：罢黜伪元的奖励。
+#   追加。完成任务后，所有西域的国家触发事件明使前来，文本自动生成，选项是：
+#   屈从明使，ai：倾向：0，如果是朝贡国，且独立倾向小于：50，倾向则为：90%，
+#   如果好感度大于：150，则倾向100。绝不：效果，被明朝以吞并战争宣战。」
+# 范围口径（用户 2026-11-15 拍板）：「按国家写，就对这四个国家如果存在就触发
+#   事件」——东察合台 CHG、叶尔羌 KAS、哈密 HMI、撒里畏兀儿 SYG。
+#
+# 四国 tag 三轮核查（2026-11-15）：
+#   ① common/country_tags/00_countries.txt:603  HMI = "countries/Karadel.txt"
+#   ② history/countries/HMI - Kara Del.txt        capital = 2122 # hami
+#   ③ 用户 2026-11-14 15:34 截图，地图上确有「哈密」国家
+#   （此前「哈密开局不存在」系一次 grep 误判后妄下断言，已记入 DEEPSEEK.md §3）
+#
+# 朝贡判定 / 纳降 / 宣战的原版实证（2026-11-15 六轮核查）：
+#   · 朝贡触发器：is_subject_of_type = tributary_state
+#     （common/achievements.txt:1599 等 6 处；add_tributary / is_tributary_of
+#       全库 0 命中，故不用无据的 effect 名）
+#   · 纳为朝贡：create_subject = { subject_type = tributary_state subject = X }
+#     （字段结构 common/new_diplomatic_actions/00_diplomatic_actions.txt:534；
+#       subject_type 取值实证 events/flavorMNG.txt:1883，大明本家风味事件）
+#   · 吞并 CB：cb_annex（common/cb_types/00_cb_types.txt:301，
+#     war_goal = annex_country；块内无 is_subject_other_than_tributary_trigger
+#     排除标记，而 cb_independence_war 在 :433 有该标记，反证 cb_annex 不禁 tributary）
+#
+# 【待实测】① cb_annex 对 tributary 能否真正宣战；② 事件里 FROM 是否为触发
+#   任务的大明（效果侧已改绑 MNG 硬 tag 不依赖 FROM；desc 的 $FROMCOUNTRY$
+#   变量仍依赖 FROM，待游戏内核对）。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.8
+	title = lixue_oir.8.t
+	desc = lixue_oir.8.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# ---------------------------------------------------------------
+	# 选项一：屈从明使
+	# AI 倾向按用户原话三条：基础 0；已是朝贡国且独立倾向 < 50 → 90%；
+	# 对大明好感度 > 150 → 100%。
+	# has_opinion 的 value 是「>=」语义，「大于 150」故写 value = 151。
+	# 注：is_subject_of_type 未限定宗主（未实证 is_subject_of / overlord
+	#   触发器名），此处按「是朝贡国」判；精确到「是大明的朝贡国」列待办。
+	# ---------------------------------------------------------------
+	option = {
+		name = lixue_oir.8.a
+
+		ai_chance = {
+			factor = 0
+			modifier = {
+				factor = 0.9
+				is_subject_of_type = tributary_state
+				liberty_desire < 50
+			}
+			modifier = {
+				factor = 1.0
+				has_opinion = { who = MNG value = 151 }
+			}
+		}
+
+		# 尚未奉正朔者，勒令称臣纳贡；本已为朝贡国者，表忠——削其独立之志。
+		if = {
+			limit = { NOT = { is_subject_of_type = tributary_state } }
+			MNG = {
+				create_subject = {
+					subject_type = tributary_state
+					subject = ROOT
+				}
+			}
+		}
+		add_liberty_desire = -10
+		add_opinion = { who = MNG modifier = opinion_grateful }
+	}
+
+	# ---------------------------------------------------------------
+	# 选项二：绝不——大明以吞并战争（cb_annex，war_goal = annex_country）宣战。
+	# 宣战方绑 MNG 硬 tag（本任务是 MNG 专属 mission，执行国必为大明），
+	# 不依赖 FROM，避免「FROM 不是大明」时打错对象。
+	# declare_war_with_cb 写法：events/disaster_GeorgianCrisis.txt:103
+	# ---------------------------------------------------------------
+	option = {
+		name = lixue_oir.8.b
+
+		MNG = {
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_annex
+			}
+		}
+	}
+}

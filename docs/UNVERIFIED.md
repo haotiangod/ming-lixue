@@ -54,7 +54,7 @@ B2 是今天最要紧的一条：不成立的话，后面所有任务位置都�
 
 | # | 测什么 | 怎么测 | 通过判据 | 不通过怎么办 | 代码位置 | 出处 |
 |---|---|---|---|---|---|---|
-| D1 | **`add_separatism` 效果存在** | 走「斡难河源」A2 路径（瓦剌已亡），完成任务 | 蒙古各省分离主义 −10 年，日志无 `Unknown effect type` | 换 `remove_province_modifier = nationalism`（那是清零，不是减十年） | `:236` | `[AI 整理]`；原版 `events/` 与 `common/` 里 0 用例 |
+| D1 | **蒙古各省 separatism 加速衰减** | 走「斡难河源」A2 路径（瓦剌已亡），完成任务 | 修正栏出现「漠北绥抚」（Years of Separatism −10）持续一年，日志无 `Unknown effect type` | 修正不出现 → 查 modifier 名拼写 / `add_country_modifier` 写法 | `missions/` p2 effect；`event_modifiers/zz_lixue_oir.txt` | `[AI 整理]`；原版任务同款 `01_mission_modifiers.txt:514/1352/1486` |
 | D2 | **脚本指派 `cb_imperial` 真能开战** | 点「兵甲已足」唯一选项 | 真的对 OIR 进入战争状态，且 CB 显示可用 | 换 `cb_annex`（无前置、`war_goal = annex_country`） | `events/zz_lixue_oir.txt:133-140`；D-0034 §一有工坊实证但未进游戏 | `[AI 整理]` |
 | D3 | 兵甲已足三条效果 | 同一次弹窗后看君主面板 | 士气 +5%（挂在君主身上）、行政 +1 或满 6 折 100 点、特质「鼓舞」出现 | — | `events/:109-122` | `[AI 整理]` |
 | D4 | 前进事件 | 走「斡难河源」A1 路径（三地俱下） | 弹「前进」、给两年 `province_warscore_cost -0.1`、蒙古全境永久宣称 | — | `events/:237-259`、`:229` | `[AI 整理]` |
@@ -68,6 +68,13 @@ B2 是今天最要紧的一条：不成立的话，后面所有任务位置都�
 | D12 | 周公称王奖励 | 条件转绿后完成分支 p2 | **贤能值 +50**、国家人力 +20%（1825 天）；看贤能值栏不是正统性栏 | 若已接近 100 上限，涨幅被截断属正常；`add_meritocracy` 无效 → 换 `add_meritocracy_effect`（只给 +5，需多次） | `missions/` col1b p2 | `[AI 整理]`；`CultureandReligionEvents.txt:1941` 用例 |
 | D13 | **贤能值两步法是否恰为 10** | 造一个贤能值较高（如 60）的存档，再走 D10 | 点完选项后贤能值 = 10 | `-100` 若未被钳到 0（溢出/无效）→ 只能改脚本效果或接受近似值；引擎无 `set_meritocracy` / `set_legitimacy`（全库 0 命中） | `events/` .6；`01_scripted_effects_for_empire_of_china.txt:163-198` | `[AI 整理]`；用户 17:08 给的实现法 |
 | D14 | **原版后续链是否静默** | 走完 D10 后查 `mng_emperor_captured` 是否已清；必要时跳到五年后 | flag 已清；不弹「另立新君」`flavor_oir.4` | 仍弹 → 把 `clr_country_flag` 从 `.3` 的 immediate 挪到 `.6` 的 option | `events/` .3 immediate；`flavorOIR.txt:114-183` | `[AI 整理]`；用户 17:31 要求静默 |
+| D15 | **西域归附触发链** | 完成「罢黜伪元」（OIR/KHA 已亡 + 蒙古全境持有） | 四国（若存在）次日各弹「明使前来」；desc 的 `$FROMCOUNTRY$` 显示「大明」、`$CAPITAL$`/`$MONARCH$` 为本国值 | 某国不弹 → 查 `exists` 判断或 tag 拼写；desc 变量显示错国名 → FROM 非大明（效果侧已绑 MNG 硬 tag，宣战不受影响） | `missions/` p3 effect；`events/` .8 | `[AI 整理]`；tag/CB 实证链见 `EVENTS-INDEX` [44] |
+| D16 | **明使前来两选项** | 在四国之一弹出的「明使前来」里分别选 | 「屈从明使」：非朝贡国成为大明朝贡国、独立倾向 −10、好感 +；已是朝贡国则只降倾向加好感。「绝不」：大明以 `cb_annex`（吞并战争）宣战 | `create_subject` 无效 → 查 `subject_type` 名；`cb_annex` 被引擎拒绝 → 备选 `cb_conquest` 或改走和平选项 `po_become_tributary_state` | `events/` .8 两个 option | `[AI 整理]`；AI 倾向三条规则已按用户 2026-11-15 原话落地 |
+
+> **2026-11-14 20:44 实测（D1）**：`logs/error.log:542` 报
+> `Parsing Error. File: "missions/zz_lixue_missions_oir.txt", Error: Unknown effect type. Key: add_separatism: add_separatism, near line: 236`。
+> 与 D1 原记的「原版 0 用例、属推定存在」相符，实测判据「日志无 `Unknown effect type`」不成立。
+> 换 `remove_province_modifier = nationalism` 是原表写的退路，本轮未改代码，等用户另起指令。
 
 ## 5 E 组：分支（**本轮已落地，可测**）
 
@@ -108,7 +115,9 @@ B2 是今天最要紧的一条：不成立的话，后面所有任务位置都�
 | B1 | | |
 | B2 | | |
 | C1–C6 | | |
-| D1–D14 | | |
+| D1 | 已修待测 | 2026-11-14 20:44 `error.log:542`：`Unknown effect type. Key: add_separatism`。2026-11-15 改为 `years_of_nationalism` modifier 路径（原版任务同款 −10，`01_mission_modifiers.txt:514` 等），待游戏内验证 |
+| D9 | 通过 | `[用户 2026-11-14 20:33]`「瓦剌寇边，没有问题，测试通过」 |
+| D2–D8 / D10–D16 | | |
 | E1–E5 | | |
 
 > 记录口径：`docs/TEST-01.md` §3 —— 每项写「通过 / 不通过 / 现象」，不通过时贴 `error.log` 对应行。

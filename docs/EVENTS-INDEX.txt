@@ -2,7 +2,7 @@
 MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 ================================================================================
 对应提交   不写死提交号（行号与数量都会漂移，需要时用 `git log` 查）
-覆盖范围   mod/events/ 下全部 43 个事件 id（38 正式 + 5 测试）+ 8 个决议 + 1 个灾难
+覆盖范围   mod/events/ 下全部 44 个事件 id（39 正式 + 5 测试）+ 8 个决议 + 1 个灾难
            + 10 个脚本效果（`zz_lixue_effects.txt`；另有 12 个 area 空实现属兼容桩，不在此表）
 不覆盖     任务树、省份细化、宗教定义（那些见 docs/ 里各自的 spec）
 
@@ -123,6 +123,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   F 档  随机积累（MTTH 读条）                lixue.30 lixue.31
   G 档  面板（只读）                         lixue.41
   H 档  合流完成（倒计时归零）               lixue.50 ~ lixue.55
+  H 档  合流完成·扩容（D-0050）              lixue.68 ~ lixue.88（原版其余 21 教）
   Z 档  测试用，交付前应删                    lixue_test.1
 
 一览（id / 行号 / 界面 / 触发者）：
@@ -405,6 +406,20 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             独不见宋南渡事乎」，只叙事不议政。用户原话「触发时间：南渡淮河？」带问号，
             此处按「土木之变后朝议战守」处理，挂在 p1 任务上以便测闭环。
 
+[44] lixue_oir.8「明使前来」        events/zz_lixue_oir.txt（.7 之后）
+    触发    仅由任务 lixue_bachu_weiyuan（col1 p3）完成时，对东察合台 CHG / 叶尔羌 KAS /
+            哈密 HMI / 撒里畏兀儿 SYG 四国逐个 exists 判断后触发
+            （用户 2026-11-15：「按国家写，就对这四个国家如果存在就触发事件」）
+    选项    屈从明使：AI 倾向基础 0；是朝贡国且独立倾向 <50 → 0.9；对大明好感
+            >150 → 1.0。效果：非朝贡国则 MNG create_subject tributary_state，
+            降独立倾向 -10、对大明好感 opinion_grateful
+            绝不：MNG 以 cb_annex（war_goal = annex_country，吞并战争）对 ROOT 宣战
+    注      tag 实证：HMI = countries/Karadel.txt（00_countries.txt:603，capital 2122）；
+            朝贡判定 is_subject_of_type = tributary_state（achievements.txt:1599）；
+            create_subject 字段结构见 new_diplomatic_actions.txt:534、subject_type
+            取值实证 events/flavorMNG.txt:1883；cb_annex 见 cb_types:301
+    【待实测】cb_annex 对 tributary 能否真正宣战；desc 的 $FROMCOUNTRY$ 是否显示大明
+
 
 --------------------------------------------------------------------------------
 【9】H 档 · 合流完成
@@ -616,7 +631,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue
