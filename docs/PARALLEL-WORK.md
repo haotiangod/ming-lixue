@@ -175,6 +175,11 @@
 **键名由定义方定**是硬规则。需方自己起名、定义方另起一名，等于两份合同，
 静默失效就是这么来的。
 
+> **收件箱**：单据填在 `docs/IFACE-REQUESTS.md`（2026-11-15 建）。本文只留规则与模板，
+> 实际单据往那个文件追加。典型分界：任务给的天命／朝贡点数属甲类（北线自己的
+> `event_modifiers`）；**「升级后诗经的数值」属乙类**——`lixue_jing_shi_up` 定义在
+> `religion/personal_deities/zz_lixue_jing.txt`，归宗教层，北线只负责「升诗」这个动作。
+
 #### 3.5.3 冻结面：改它必须三步签字
 
 宗教线对外的**公共接口面**（2026-11-15 实测）：变量 5 个（`lixue_yishi`／`lixue_qiancheng`／
@@ -312,6 +317,21 @@ git worktree add ../ml-oir -b feat/oir
 
 # 另一条线的会话从新目录开工，开工先自报身份：
 cd ../ml-oir && pwd && git branch --show-current && git status --short
+```
+
+**2026-11-15 19:55 起已实际启用**（此前只建了目录、两条线仍在 main 上交替提交）：
+
+| 位置 | 归属 | 不许出现 |
+|---|---|---|
+| `ming-lixue`（`main`） | 宗教线、工程、台账、审阅 | 北线的 `zz_lixue_*oir*` 未提交改动 |
+| `../ml-oir`（`feat/oir`） | 北线：`missions/zz_lixue_missions_oir.txt`、`court/events/zz_lixue_oir.txt`、`court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml` | 宗教层与工程文件 |
+
+搬法（两目录同属一个 `.git`，stash 可跨 worktree）：
+
+```bash
+cd ming-lixue && git stash push -u -m "<线>: <一句话>"
+git -C ../ml-oir merge --ff-only main     # 两边基线必须同一提交，否则 pop 会冲突
+git -C ../ml-oir stash pop
 ```
 
 **三条本项目特有的注意点**（通用指南里没有，因为它们是 web 项目）：
