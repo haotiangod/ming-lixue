@@ -4,15 +4,17 @@
 # zz_lixue_missions_sw.txt（slot 1/2），DOM_Chinese_Missions.txt 是纯原版，谁都不许往里加。
 #
 # 引擎依据（ENGINE-FACTS「任务树结构」）：
-#   - 面板的「列」= series 的 slot，series 内 position 才是行；同层任务写相同 position 才并排。
-#   - 一个 series 只能占一列，所以分叉树要靠「一个 series 放主干、另一列从主干挂 required_missions」。
+#   - 面板的「列」= series 的 slot，series 内 position 才是行。**同一 series 内无论 position
+#     怎么给都只排一列**，同 position 的两个任务会上下紧贴、看着像串联（2026-11-15 截图证伪了
+#     「同 position 就并排」的旧说法）；要左右并排必须另开 series、给另一个 slot。
+#   - 所以分叉树 = 主干一个 series + 并行支各开一个 series，支线用 required_missions 挂主干。
 #   - required_missions 可跨 slot、同文件内引用（先例：zz_lixue_missions_sw.txt 里
 #     lixue_duhelibei 在 slot 1 依赖 slot 2 的 lixue_siwailuchuan）；跨文件未经实测，
 #     所以本链所有 series 都留在这个文件里。
 #
 # slot 分配（用户 2026-11-14 定，见 D-0041 §二）：北线用 6/7。
-#   分支两段（col1 / col1b）都占 slot 6 —— 只有同列替换才读得出「国难一来，计划作废」；
-#   slot 7 留空备用，暂不用。
+#   slot 6：分支两段（col1 / col1b）—— 只有同列替换才读得出「国难一来，计划作废」；
+#   slot 7：col2（确立王化）—— 它要与夷灭瘸跛并列同挂西出阳关，必须另占一列（见文件末 col2 段）。
 #   slot 1-5 被原版占满，面板 max_slots_horizontal = 10
 #   （src/missions/interface/countrymissionsview.gui:327）。
 #
@@ -23,7 +25,8 @@
 # 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换；两段均已于 11-14 落地）：
 #   col1   slot 6  potential: tag = MNG  AND  NOT = { has_country_flag = lixue_oir_tumu_fired }
 #     征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5
-#                                                        └→ 确立王化 p6（与 p5 并列，同需 p4）
+#   col2   slot 7  potential: 同 col1（土木一来一起撤下）
+#     确立王化 p5 —— required_missions = { 西出阳关 }，与夷灭瘸跛同一行、在其右侧一列
 #   col1b  slot 6  potential: tag = MNG  AND  has_country_flag = lixue_oir_tumu_fired
 #     土木之变 p1 → 周公称王 p2
 #
@@ -449,73 +452,6 @@ lixue_oir_col1 = {
 			factor = 100
 		}
 	}
-
-	# =================================================================
-	# 确立王化（用户 2026-11-15 第二版）
-	#
-	# 拓扑：新任务树 ref/mission-forge/project-2026-11-15.eu4tree.json（c5r5），
-	#   requires = 西出阳关（与「夷灭瘸跛」并列，不是串在它后面）。
-	#
-	# 条件（用户原话）：「所有中亚地区属于明或者属国」。
-	#   「属国」按 AGENTS §10.1 含朝贡国，故不能直接用原版的
-	#   country_or_non_sovereign_subject_holds（那条排除朝贡国），改用
-	#   逐省 OR：own 明，或 owner 是明的属国。type = all + OR 的原版写法见
-	#   DOM_Chinese_Missions.txt:1590-1596（manchuria_region + OR）。
-	#
-	# 效果（用户原话三条）：
-	#   ① 天命增长每月 +0.1 —— 修正字段 imperial_mandate（同 lixue_oir_bachu_weiyuan）。
-	#   ② 来自属国的朝贡点数 +1 —— 字段 monarch_power_tribute，原版大明本家
-	#      common/event_modifiers/01_mission_modifiers.txt:8675
-	#      mng_reformed_tributary_obligation_system_modifier = { monarch_power_tribute = 1 }
-	#      （贡举改革任务给的修正），取同一个 1。
-	#   ③ 升级诗经：外交声誉 +2、吞并花费 −10%（用户注「即翻倍」）。
-	#      做法是把**当前所尊之经直接换成进阶版** lixue_jing_shi_up
-	#      （personal_deities/zz_lixue_jing.txt 末尾；其 potential 带 flag
-	#      lixue_up_shi_1，原版形态见 00_hindu_deities.txt:6-13 的 buddha）。
-	#      进阶版数值 = 基础档 + 原一阶升级档，恰好 +2 / −10%。
-	#      切换由 lixue_upgrade_jing 完成；未尊诗者不升，面板用 custom_tooltip 写明。
-	# =================================================================
-	lixue_queli_wanghua = {
-		icon = mission_early_modern_university
-		position = 5
-		required_missions = { lixue_xichu_yangguan }
-
-		provinces_to_highlight = {
-			region = central_asia_region
-			NOT = { owned_by = ROOT }
-		}
-
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_zhongya_held
-				central_asia_region = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = { is_subject_of = ROOT }
-					}
-				}
-			}
-		}
-
-		effect = {
-			add_country_modifier = {
-				name = lixue_oir_queli_wanghua
-				duration = -1
-			}
-			if = {
-				limit = { has_personal_deity = lixue_jing_shi }
-				lixue_upgrade_jing = yes
-			}
-			# 顺序即面板顺序：上面两条由引擎自动转成文本，本句只补引擎说不出的一项
-			# （诗经升级走 scripted_effect 内的 add_country_modifier，面板不展开）。
-			custom_tooltip = lixue_oir_tt_wanghua_rewards
-		}
-
-		ai_weight = {
-			factor = 100
-		}
-	}
 }
 
 # ===========================================================================
@@ -604,6 +540,105 @@ lixue_oir_col1b = {
 				name = lixue_oir_zhougong
 				duration = 1825
 			}
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+}
+
+# ===========================================================================
+# col2：确立王化（独立 series，slot 7）
+#
+# 为什么单独开 series（用户 2026-11-15：「拓扑结构依然不对，确立王化在西出阳关下面」）：
+#   引擎的「列」= series 的 slot，同一 series 内部无论 position 怎么给都只排一列，
+#   两个 position = 5 的任务只会上下紧贴、看着像「夷灭瘸跛 → 确立王化」的串联
+#   （ENGINE-FACTS「任务树结构」；2026-11-15 截图即此形态）。要「同挂西出阳关、
+#   左右并排」只能另给一列。
+#
+# 拓扑：ref/mission-forge/project-2026-11-15.eu4tree.json 里 确立王化 = c5r5，
+#   夷灭瘸跛 = c3r5，西出阳关 = c4r4 —— 面板上就是西出阳关下方一左一右两支。
+#   本 mod slot 5 被原版 asian_missions 占着，无法复现「主干左边那一列」的绝对位置，
+#   故两支都在主干右侧：slot 6 的夷灭瘸跛、slot 7 的确立王化，同一行。
+#
+# slot 7 的来历：D-0041 §二 原定「瓦剌链 6/7」，7 一直留空备用，此处启用。
+#   与 col1 同 potential（土木一来，两列一起撤下），不会出现「国难已起还挂着西域任务」。
+# 【已实测 2026-11-15】slot 7 与 slot 6 同样渲染：用户进游戏截图，夷灭瘸跛（slot 6 p5）
+#   与确立王化（slot 7 p5）左右并排、同一行显示。并排只能靠换 slot，这条再次被证实。
+# ===========================================================================
+lixue_oir_col2 = {
+	slot = 7
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
+	}
+	has_country_shield = yes
+
+	# =================================================================
+	# 确立王化（用户 2026-11-15 第二版）
+	#
+	# 拓扑：c5r5，requires = 西出阳关（与「夷灭瘸跛」同行并列，不是串在它后面）。
+	#
+	# 条件（用户原话）：「所有中亚地区属于明或者属国」。
+	#   「属国」按 AGENTS §10.1 含朝贡国，故不能直接用原版的
+	#   country_or_non_sovereign_subject_holds（那条排除朝贡国），改用
+	#   逐省 OR：own 明，或 owner 是明的属国。type = all + OR 的原版写法见
+	#   DOM_Chinese_Missions.txt:1590-1596（manchuria_region + OR）。
+	#
+	# 效果（用户原话三条）：
+	#   ① 天命增长每月 +0.1 —— 修正字段 imperial_mandate（同 lixue_oir_bachu_weiyuan）。
+	#   ② 来自属国的朝贡点数 +1 —— 字段 monarch_power_tribute，原版大明本家
+	#      common/event_modifiers/01_mission_modifiers.txt:8675
+	#      mng_reformed_tributary_obligation_system_modifier = { monarch_power_tribute = 1 }
+	#      （贡举改革任务给的修正），取同一个 1。
+	#   ③ 无条件升级诗经（用户 2026-11-15：「若本朝尊诗经错的，这个任务是无条件升级诗经」）。
+	#      做法：置 flag lixue_up_shi_1（永久，表示「诗已升一阶」），若当前所尊正是诗则
+	#      立刻 change_personal_deity 换到进阶版 lixue_jing_shi_up；未尊诗者 flag 留着，
+	#      日后尊诗时由 lixue_sync_jing_upgrades 切过去。
+	#      进阶版数值 = 基础档 + 原一阶升级档，恰好 +2 / −10%（用户注「即翻倍」）。
+	#      原版解锁形态：00_hindu_deities.txt:6-13 的 buddha 用 mission_completed 控制 potential。
+	# =================================================================
+	lixue_queli_wanghua = {
+		icon = mission_early_modern_university
+		position = 5
+		required_missions = { lixue_xichu_yangguan }
+
+		provinces_to_highlight = {
+			region = central_asia_region
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_zhongya_held
+				central_asia_region = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+
+		effect = {
+			add_country_modifier = {
+				name = lixue_oir_queli_wanghua
+				duration = -1
+			}
+
+			# ③ 无条件升诗：flag 永久留；已尊诗者当场换进阶版，否则等日后尊诗时由 sync 补上。
+			set_country_flag = lixue_up_shi_1
+			if = {
+				limit = { has_personal_deity = lixue_jing_shi }
+				change_personal_deity = lixue_jing_shi_up
+			}
+
+			# 前两条修正由引擎自动成文；本句只补引擎说不出的一项（诗经升级）。
+			custom_tooltip = lixue_oir_tt_wanghua_rewards
 		}
 
 		ai_weight = {
