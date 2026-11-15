@@ -52,7 +52,7 @@
 | 开发线 | 私有文件 | 占 slot | 命名空间（事件 id ／ flag ／ 修正键） | 现状 |
 |---|---|---|---|---|
 | **北线：瓦剌—西域** | `src/missions/missions/zz_lixue_missions_oir.txt`（614 行）<br>`src/court/events/zz_lixue_oir.txt`（709 行）<br>`src/court/common/event_modifiers/zz_lixue_oir.txt`（97 行 / 10 键）<br>`_local/zz_lixue_oir_l_english.yml`（89 键） | **6（col1）** | `lixue_oir.*` ／ `lixue_oir_*` | 8 节点 + 11 事件，未进游戏 |
-| **土木支**（北线的第二支，不是第四条线） | 待建四件：`court/events/zz_lixue_tumu.txt`、`court/common/event_modifiers/zz_lixue_tumu.txt`、`_local/zz_lixue_tumu_l_english.yml`、`missions/zz_lixue_missions_tumu.txt`（T2 才建） | **借 6（col1b）** | `lixue_tumu.*` ／ `lixue_tumu_*` | 未建；判别标签 `lixue_oir_tumu_fired` 只读（§3.4.1） |
+| **土木支**（北线的第二支，不是第四条线） | **已建四件（2026-11-15，D-0056）**：`src/court/events/zz_lixue_tumu.txt`、`src/court/common/event_modifiers/zz_lixue_tumu.txt`、`_local/zz_lixue_tumu_l_english.yml`、`src/missions/missions/zz_lixue_missions_tumu.txt`（T2，跨文件同 slot 待实测） | **借 6（col1b）** | `lixue_oir.*`（沿用未改号） ／ `lixue_oir_*` | 已迁出，事件 .3/.4/.6/.7 + 修正 3 键 + 两条任务；判别标签**写方已随 .3 移到本线**，北线只读（§3.4.1） |
 | **宗教层**（三派／六经／华夷／融合／灾难） | `src/religion/**` 21 个源（**除** `event_modifiers/zz_lixue_southwest.txt`，那 2 个键归西南线）<br>`src/religion/customizable_localization/`<br>`_local/zz_lixue_religion_l_english.yml`（177 键，2026-11-15 拆出）<br>`_local/zz_lixue_schools_l_english.yml`（42 键，六经）<br>`_local/zz_lixue_he_l_english.yml`（179 键）<br>`_local/zzzz_lixue_piety_l_english.yml` | 无 | `lixue.*` ／ `lixue_harmonized_*`、`lixue_fuse_*` ／ `harmonized_*`、变量 `lixue_yishi` 等 | 已实跑（D-0050～D-0052） |
 | **西南任务链** | `src/missions/missions/zz_lixue_missions_sw.txt`（301 行）<br>`src/court/events/zz_lixue_southwest.txt`（182 行）<br>`src/religion/common/event_modifiers/zz_lixue_southwest.txt`（16 行 / 2 键）<br>`_local/zz_lixue_sw_l_english.yml`（38 键，2026-11-15 拆出） | 1 ／ 2 | `lixue_sw.*` ／ `lixue_sw_*` | 4 条任务，未进游戏；卡 M3 名单 |
 | 内政 ／ 平衡 | `src/court/decisions/zz_lixue_balance_decisions.txt`、`src/court/events/zz_lixue_heir.txt`<br>`_local/zz_lixue_heir_l_english.yml`（3 键）、`_local/zz_lixue_test_l_english.yml`（20 键，测试用） | 无 | `lixue_balance*`、`lixue_heir.*`、`lixue_test.*` | 已写 |
@@ -92,7 +92,7 @@
 | 1 | 原版 `Chinese_Missions` + 我们的 `lixue_sw_col1`（石烂江枯） | 西南线 `zz_lixue_missions_sw.txt:30` |
 | 2 | 原版通用军事 + 我们的 `lixue_sw_col2`（四讨／安抚／三宣） | 西南线 `:74` |
 | 3 / 4 / 5 | 原版通用（行政／外交）+ `asian_missions` | 原版，别动 |
-| **6** | **两支共用**：`col1` 瓦剌（`zz_lixue_missions_oir.txt:44`）／`col1b` 土木（`:540`），靠 `lixue_oir_tumu_fired` 互斥 | 北线独占 slot 号，写法见 §3.4.1 |
+| **6** | **两支共用**：`col1` 瓦剌（`zz_lixue_missions_oir.txt:44`）／`col1b` 土木（`zz_lixue_missions_tumu.txt:29`），靠 `lixue_oir_tumu_fired` 互斥 | 两线各写自己的文件（D-0056），slot 号共用，写法见 §3.4.1 |
 | 7–10 | 空 | 新链用这里 |
 
 面板 gui 的 `max_slots_horizontal = 10`（`src/missions/interface/countrymissionsview.gui:327`）。
@@ -131,7 +131,7 @@
 
 **T1／T2 都要守的两条**：
 
-1. `lixue_oir_tumu_fired` 的**写方只有一个**（`zz_lixue_oir.txt:178`，北线）；土木支只读，
+1. `lixue_oir_tumu_fired` 的**写方只有一个**（`events/zz_lixue_tumu.txt`，土木线；2026-11-15 随 `.3` 迁出前在 `zz_lixue_oir.txt:178`）；北线只读，
    开发期用控制台 `set_country_flag = lixue_oir_tumu_fired` 测自己那支。
 2. 土木支开工先建三大件（`events`／`event_modifiers`／`_local`）并登记 `data/modules.json`
    与 `docs/EVENTS-INDEX.txt`，否则 `build_module --check` 与 `check_canon` 的 C7 会拦。
@@ -200,7 +200,7 @@
 | # | 串行点 | 谁独占 |
 |---|---|---|
 | 1 | 同一 slot 的 series 声明 | slot 归属线（slot 6 = 北线） |
-| 2 | 判别标签的**写方**（`lixue_oir_tumu_fired`，`zz_lixue_oir.txt:178`） | 北线；土木支只读 |
+| 2 | 判别标签的**写方**（`lixue_oir_tumu_fired`，`events/zz_lixue_tumu.txt`） | 土木线；北线只读（D-0056 起换了归属） |
 | 3 | 乙类键的定义 | 定义方（宗教线） |
 | 4 | `scripted_effects/zz_lixue_effects.txt` | `AGENTS.md` §16.2：一次一条线 |
 | 5 | 游戏实测窗口 | 主目录（`.mod` 只指一个目录，§8.2-1） |

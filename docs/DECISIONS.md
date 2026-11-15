@@ -2392,3 +2392,62 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 
 - **跨文件**同 slot 是否被引擎接受仍未实测（`2cace08` 已记：slot 6 本身进游戏验证可渲染，
   剩这一条未验）。土木支走 T2 前要先做那次「搬 col1b → build → 看面板」的判定。
+
+## D-0056 土木线独立成文件：四件套落地 + 工作树 feat/tumu（2026-11-15）
+
+[用户 2026-11-15 19:49]「我的意思是，你是做土木线的ai你不应该读别的线啊，除非交叉了，你该建立自己的」
+（承 D-0055 同一条口径：「独立吧回到自己的家」。）
+
+### 一、缘由
+
+「土木支」此前是**寄生**在北线文件里的：事件 `.3/.4/.6/.7` 在 `zz_lixue_oir.txt`、
+修正 3 键在 `zz_lixue_oir.txt`、loc 20 键在 `zz_lixue_oir_l_english.yml`、
+两条任务 `col1b` 在 `zz_lixue_missions_oir.txt`。土木 AI 每写一行都要读北线的文件，
+而 `PARALLEL-WORK.md` §3.2 要求台账只追加、文件不重叠——寄生形态做不到。
+
+### 二、做法（纯搬家，不改内容）
+
+| 新文件（土木线独占） | 内容 | 来源 |
+|---|---|---|
+| `src/court/events/zz_lixue_tumu.txt` | 事件 `lixue_oir.3` 京营尽没 / `.4` 组织崩溃摘除（隐藏） / `.6` 郕王登基 / `.7` 南渡之议 | 自 `src/court/events/zz_lixue_oir.txt` 整块迁出（L143–242、L279–370） |
+| `src/court/common/event_modifiers/zz_lixue_tumu.txt` | `lixue_oir_org_collapse` / `lixue_oir_nandu` / `lixue_oir_zhougong` | 自 `event_modifiers/zz_lixue_oir.txt` 迁出（L15–22、L43–58） |
+| `_local/zz_lixue_tumu_l_english.yml` | 20 键：四个事件的 t/d/a、三个修正名+desc、两条任务的 title/desc | 自 `_local/zz_lixue_oir_l_english.yml` 按「全键属本线」的块整块切出 |
+| `src/missions/missions/zz_lixue_missions_tumu.txt` | series `lixue_oir_col1b`（`slot = 6`）：土木之变 p1 → 周公称王 p2 | 自 `zz_lixue_missions_oir.txt` L521–613 迁出 |
+
+**编号一律未动**：事件 id 仍 `.3/.4/.6/.7`、修正键仍 `lixue_oir_*`、判别标签仍
+`lixue_oir_tumu_fired`。改名属 `§3.5.3` 冻结面，要走「加—迁—删」三步，不在本次范围。
+`namespace = lixue_oir` 在新文件里重复声明一次，原版先例：`events/FlavorPirates.txt`
+与 `events/PirateEvents.txt` 同声明 `namespace = pirates`。
+
+### 三、跨线接口只剩两处（其余互不读）
+
+1. **判别标签**：`lixue_oir_tumu_fired` 的写方随 `.3` 一起搬到本线（原在 `zz_lixue_oir.txt:178`）。
+   北线 `col1` 的 `potential` 仍只读它做互斥，读方不变。
+2. **slot 6 的 series 声明**：两线各在自己的文件里各写一条 series，同 slot 6。
+   跨文件同 slot **仍未进游戏实测**（D-0055「未做」已记）。红了退回 T1。
+
+### 四、连带同步
+
+- `data/modules.json`：missions 加 `zz_lixue_missions_tumu.txt`；court 加 `events/zz_lixue_tumu.txt`
+  与 `common/event_modifiers/zz_lixue_tumu.txt`。
+- `.gitignore`：三个新产物路径登记（loc 产物与同批兄弟一样入库）。
+- `docs/EVENTS-INDEX.txt`：`[39][40][42][43]` 的来源文件改为 `events/zz_lixue_tumu.txt`；
+  文件→模块表加一行 `mod/events/zz_lixue_tumu.txt court 4 条`。**合计数字未动**，
+  按规定归收口方统一改（`PARALLEL-WORK.md` §3.2）。
+- `docs/PARALLEL-WORK.md` §3.1 土木支一行：从「待建四件」改为已建并给出路径。
+
+### 五、验证（工作树 `../ml-tumu` / `feat/tumu`，基于 `db9c01a`）
+
+`build_module --all` 变更 10 个 / `build_loc` 写 13 个 → 之后七条命令：
+`build_loc --check` 13 源过期 0、`lint` 41 txt + 13 yml **0 错 0 警告**、
+`build_module --check` 全部一致、`check_canon` **全部 PASS**、
+`check_iface --base origin/main` **通过**（删/改 1 个名字 = 三个修正键换文件，断链 0）。
+
+> 新工作树的 `lint` 只报 41 个 txt（主目录 264），因为 `mod/history/` 是 `rebuild_han.py` 现算且被
+> gitignore——`PARALLEL-WORK.md` §8.2 已记，属正常，不是缺文件。
+
+### 六、未做
+
+- **跨文件同 slot 判定没做**：要进游戏看面板第 6 列。游戏 `.mod` 只指主目录，实测必须串行（§8.3-3）。
+- **未提交**：本线改动全在工作树 `feat/tumu`，等用户授权。合并前需北线先提交其未提交改动
+  （main 里有 4 个未提交文件，含 `zz_lixue_missions_oir.txt` 的 col2 拆分），否则同文件会撞。

@@ -3,7 +3,7 @@
 > 每次会话结束更新这一页。它是**唯一的「现状」文件**：进展、卡点、下一步、文档地图、排期都在这。
 > 历史细节看 `DECISIONS.md`、`AI-ERRORS.md` 和 git log；不要再往这里堆。
 
-**最后更新**：2026-11-15 19:45
+**最后更新**：2026-11-15 19:56（土木线拆分，D-0056）
 **版本**：v0.1.3 之后未打 tag（三宗教 + 灾难「理在何方」+ 按府界重建省界 + 27 教单教合流）
 **阶段**：M2「地图细化」已切七批（含广西、云南）+ 麓川本土切分；宗教层**已实跑**——单教合流全链（27 教镜像组 + 省份实时改奉 + 合流诸端正文）经用户 1445.1.1 存档与游戏内截图验证（D-0050～D-0052）
 **工程结构**：4 个模块共 47 个手写源（religion 21 / missions 11 / state 7 / court 8）已全部迁入 `src/<模块>/`，
@@ -503,4 +503,4 @@ M1 做实验，M2 做契合（含经学），它是宗教层的一部分。
 |---|---|---|---|
 | 2026-11-12 | 三宣六慰奖励提示改成可读文本：把引擎自动生成的「（13 国）：把卑谬变成附庸」换成两句人话（诸国改附庸 / 不占外交关系）；华夷第四档键名 `lixue_huayi_tier4` → `lixue_huayi_yingfang`（定名「应防」） | 「tier4叫应防，关于缅甸区域就是全部变为属国…提示我们能不能想办法改成能读的语言：把[xxx,xxx]变为属国。同时任务奖励加一条描述，所有缅甸区域国家将不会占用外交关系。」 | `src/missions/missions/DOM_Chinese_Missions.txt`（三宣 effect）、`src/religion/common/event_modifiers/zz_lixue_guoshi.txt`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`_local/zz_lixue_schools_l_english.yml` |
 | 2026-11-15 | 北线（瓦剌—西域）：西出阳关 / 夷灭瘸跛 / 确立王化 三个任务节点 + 声罪西讨（原名夷灭瘸跛，与任务撞名后改名）/ 重返中亚 / 明使到来 三个事件；新拓扑 JSON 原样入库；七处文案润色 | 「接下来写一个任务，一个事件：西出阳关……」（02:31）、「夷灭瘸跛：……效果：触发事件[重返中亚]」（02:49）、「确立王化：所有中亚地区属于明或者属国……」（02:49）、「7.lixue_oir.2.d……查明史」（03:03）、「提交……只改授权地方」（03:07）、「PROGRESS.md需要更新」（03:10） | `src/missions/missions/zz_lixue_missions_oir.txt`、`src/court/events/zz_lixue_oir.txt`、`src/court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`_local/zz_lixue_schools_l_english.yml`、`docs/EVENTS-INDEX.txt`（[45][46][47]）、`docs/AI-ERRORS.md`（P33）、`ref/mission-forge/project-2026-11-15.eu4tree.json`；提交 `20e2acd` |
-
+| 2026-11-15 | **土木线独立成文件**（D-0056）：事件 .3/.4/.6/.7 → `events/zz_lixue_tumu.txt`，修正 3 键 → `event_modifiers/zz_lixue_tumu.txt`，loc 20 键 → `_local/zz_lixue_tumu_l_english.yml`，任务 col1b → `missions/zz_lixue_missions_tumu.txt`（slot 6）；编号一律未改；工作树 `../ml-tumu` / 分支 `feat/tumu` | 「你是做土木线的ai你不应该读别的线啊，除非交叉了，你该建立自己的」（19:49） | 上列四文件 + `data/modules.json`、`.gitignore`、`docs/EVENTS-INDEX.txt`（[39][40][42][43] 来源路径）、`docs/PARALLEL-WORK.md`（§3.1/§3.4/§3.4.1）、`docs/DECISIONS.md`（D-0056）；未提交 |

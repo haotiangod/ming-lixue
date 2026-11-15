@@ -29,6 +29,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   mod/events/zz_lixue_qiancheng.txt    religion    1 条
   mod/events/zz_lixue_heir.txt         court       1 条
   mod/events/zz_lixue_oir.txt          court       7 条
+  mod/events/zz_lixue_tumu.txt         court       4 条（土木线，2026-11-15 自 oir 迁出）
   mod/events/zz_lixue_southwest.txt    court       3 条
   mod/events/zz_lixue_test.txt         court       5 条（测试，不面向玩家）
                                                       —— 合计 43 条
@@ -364,7 +365,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             正文底子取《明史·兵志一》「简精锐，一号令，兵将相习」的十团营事。
 
 
-[39] lixue_oir.3「京营尽没」        events/zz_lixue_oir.txt（.2 之后）
+[39] lixue_oir.3「京营尽没」        events/zz_lixue_tumu.txt（.2 之后）
     触发    tag = MNG；原版把 mng_emperor_captured 置上（flavorOIR.txt:60）；MTTH 1 天；只触发一次
     选项    乘舆蒙尘（唯一选项）：挂 lixue_oir_org_collapse（陆军士气 −20%、募兵时间 +100%，
             至与瓦剌停战为止）+ 人力 −50k
@@ -374,7 +375,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             「另立新君」（flavor_oir.4）及同 flag 的后续链；按 AGENTS §0 P0 铁律，
             1444.11.11 之后的原版剧本不属本 mod 维护范围。
 
-[40] lixue_oir.4（隐藏，无标题）     events/zz_lixue_oir.txt
+[40] lixue_oir.4（隐藏，无标题）     events/zz_lixue_tumu.txt
     触发    tag = MNG；挂着 lixue_oir_org_collapse；未与 OIR 交战；MTTH 30 天
     效果    摘掉 lixue_oir_org_collapse
     注      「持续到战争结束」的兜底：引擎没有和平即失效的修正时长，挂 on_peace 要新增
@@ -390,7 +391,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             两路同时成立时 A1 优先（用户 2026-11-14 定）。
 
 
-[42] lixue_oir.6「郕王登基」        events/zz_lixue_oir.txt（.5 之后）
+[42] lixue_oir.6「郕王登基」        events/zz_lixue_tumu.txt（.5 之后）
     触发    仅由 lixue_oir.3 的选项「乘舆蒙尘」country_event 同日拉起；is_triggered_only
     选项    奉笺劝进，即皇帝位（唯一选项）：define_ruler 立 Qiyu（adm/dip/mil = 3/3/4，
              dynasty = Zhu，不写 personality / claim / age 故特质与年龄随机）覆盖原版
@@ -399,7 +400,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     注      用户 2026-11-14 17:08「废除原版摄政，改为我们的朱祁钰；正统改贤能值；
              先 -100 再加 10」。正文后两段仍是「周公称王」文本，前两段补换君实写。
 
-[43] lixue_oir.7「南渡之议」        events/zz_lixue_oir.txt（.6 之后）
+[43] lixue_oir.7「南渡之议」        events/zz_lixue_tumu.txt（.6 之后）
     触发    仅由分支任务 lixue_tumu_zhibian（col1b p1）完成触发；is_triggered_only
     选项    言南渡者，斩（唯一选项）：挂 lixue_oir_nandu（陆军士气 +5%，1825 天）
     注      正文取《明史·卷一百七十·于谦传》徐珵请南迁、于谦「言南迁者，可斩也……
