@@ -37,16 +37,6 @@
  # ûN¡RVY±RÐc:yÿVÎdêSO>f:y else Ì‘„v0·ƒ—V 100 Ñ‘^0ÿÙÌ‘eˆ™QTagŒRbï„V„vO<h0
  lixue_oir_tt_zhengfa_rewards:0 "‚YœgåNNætLR²Nb¾bÿ·ƒ—V 100 Ñ‘^ÿ\n‚YœgåNætLRmp¡N0™„äShQƒXRVb¾bÿ·ƒ—V 100 Ñ‘^ÿ\n‚YœgåNÇR¹T	éb0WS‹N¹e·k00uQYòT³¾bÿæ‰ÑS0uQ2uòT³0‹NöNÿF–›QëXl +5%0Lˆ?e +1 b 100 Lˆ?e¹p0·ƒÀo±R	N›QKNyr(0sS—VùRætLRKN±Rbt1u0"
 
- # ---------- W(gKNØSÿlixue_oir.3ÿ«ˆØO¹e„vÄuÇu)Tƒn	ÿ----------
- # ãS„Vÿf÷^Æ‰Ò‰ÿêSÙS‹NN®‹?eN™Q0N,TŒ001YßR0ÿêS™Q^ƒn0XN‚™„S0
- lixue_oir.3.t:0 "¬N%„KS¡l"
- lixue_oir.3.d:0 "ËyNgÿO†RÛVSeQÇRÿ¹¥båe%`0N³QVr²NVÿ¬N%„¾|•KSLˆ0^ó'YTÿMR•1Y)RÿBís^ÿóW(gÿO†ýÊSKNÿÛVb—TôVÿ^Bƒn0ñ‚ýVlQ…åNN‰kwpeASºNÿXN‚™„Sÿ¬N^'Y—0\n\n¬N%„Z†wÿäR‹sKN^*gÆ–ÿºNàeúV×V0"
- lixue_oir.3.a:0 "XN‚™„S"
- # –Ï…‹NöN lixue_oir.4 „v	y˜TNO>f:yÿYuN*N.•MQã‰ghV¥b:T
- lixue_oir.4.a:0 "ÿTðS	ÿ"
- lixue_oir_org_collapse:0 "ÄuÇu)Tƒn"
- desc_lixue_oir_org_collapse:0 "F–›QëXl 20%ÿßRuQöeô• +100%ÿóNætLRjPb:Nbk0"
-
  # ---------- ûN¡Rÿ¡e¾–³lnÿslot 6 position 2	ÿ----------
  # ãS„Vÿf÷^Æ‰Ò‰ÿ0Y0WR|QYÇNNßz*YVy*Y—RKN×V2NBSÿ2NY0S0=fNætLRùRÙS„vãSl0
  lixue_wonanheyuan_title:0 "¡e¾–³ln"
@@ -72,34 +62,6 @@
  lixue_bachu_weiyuan_desc:0 "CQêz˜^SérÿýVßuòTÝuÿvQPRYRœzY.oSÿ÷SäNNúQ^U^0\n\nætLRmNHQÿ,g^—CQÔˆÿC`vQ‘šSÿÁwø‹èêËzÿíPðyïSWlÿ­ˆ0'YCQ0KN÷SåNÑ`O0+Yckßu(WfÿÛVwmNbåwÿO†­^„YêS'YÿTNckRŠNz˜0\n\nÊNætLRâes^ÿ.oSø‹èKSeQHrþV0œRckvQTÿJR*O÷SÿbíPðyÿO)YNåwCQãUENÝuÿ)Y‹T	gRV0\n\n*O÷Sâebÿ.oSàeŒNINÿTRâešRÿ¹	W8lR0"
  lixue_oir_bachu_weiyuan:0 "bÜž*OCQ"
  desc_lixue_oir_bachu_weiyuan:0 "Ïkg)Y‹T +0.10"
-
- # ---------- R=e col1bÿW(gKNØS¿uÿ2NagûN¡R	ÿ----------
- # ãS„Vÿf÷^Æ‰Ò‰ÿêSÙS‹NN®‹?e00hTlQðy‹s0NµkTöeÙuûN¡R desc N‹NöN .6 „v desc0
- lixue_tumu_zhibian_title:0 "W(gKNØS"
- lixue_tumu_zhibian_desc:0 "W(gKN%ÿ¬N%„KS'NÿXN‚™„S0¬N^b%NÿkNè•<fí•ÿºNÅ`ylyl0\n\ng®‹·u6qÿb÷‹WSÁåNvQ•ÿb÷‹úVˆRåN…Vôc^0WSÁKN®‹Nwÿ)YNKNºNÃVceãw0\n\n+Y¬N^wÿ)YNKN9h,gÿ9h,gN¨RÿRÛV¢wã‰SO0ÊNSVZw)YNuQÿˆRkNè•ÿZWÁXnÎ‘ÿÿROO†‘š—VeQ:SøR0"
- lixue_zhougong_chengwang_title:0 "hTlQðy‹s"
- lixue_zhougong_chengwang_desc:0 "W(gKNØSÿXN‚™„SŽNO†0ýVNïSNåeàeTÿg®‹÷‹Õ‹sÑvýVÿûRsS'YMOÿeSN‡v:N*YN‡v0\n\nfhTlQ…b‹sÿDd?ewRV?eÿ)YNðyvQàVÿÊNýV	g•Tÿ>y7z	gINÿTRâešRÿºNÃVCN‰R0\n\n+YMOwÿ)YNKNlQhV0ESKNwSVåN>y7z:NÍ‘ÿNåNÁyaô•KN0"
-
- # ---------- Õ‹s‰vúWÿlixue_oir.6ÿ¹p0XN‚™„S0ËzIRæ‰ÑS	ÿ----------
- # (u7b 17:08ÿŸ^d–ŸSHrDd?e09eËz1gAy°”ÿ3/3/4	ÿÿ‡e,gN	y˜,gnêßb0
- # ck‡eT2NµkÝOYu(u7bNncšR„v0hTlQðy‹s0‡e,gÿMR2NµkeˆbcTžR™Qÿ
- # O‹NöN‡e,gN define_ruler „vHeœgùR—VNÿûN¡RÏcðÍN(uŒRtehTlQðy‹s‡e,g0
- lixue_oir.6.t:0 "Õ‹s‰vúW"
- lixue_oir.6.d:0 "W(gKNØSÿXN‚™„SŽNO†0ýVNïSNåeàeTÿg®‹÷‹Õ‹sÑvýVÿ‚fDdýV‹N0\n\n6qÑvýVNïSåNENDdÿ²ã	NN:rRÛ0CNsS‡v^MOÿeSN‡v:N*YN‡vÿåNft^:NofðlCQt^0\n\nfhTlQ…b‹sÿDd?ewRV?eÿ)YNðyvQàVÿÊNýV	g•Tÿ>y7z	gINÿTRâešRÿºNÃVCN‰R0\n\n+YMOwÿ)YNKNlQhV0ESKNwSVåN>y7z:NÍ‘ÿNåNÁyaô•KN0"
- lixue_oir.6.a:0 "IY:rRÛÿsS‡v^MO"
-
- # ---------- WS!nKN®‹ÿlixue_oir.7ÿ1u col1b p1 ûN¡Ræ‰ÑS	ÿ----------
- # (u7b 2026-11-14 17:00 òTnx²‹0WSÁWS!nýLˆÿ1uûN¡Ræ‰ÑS0ÿî•÷S•y˜0
- # òSžRÿ0fòS·wSNŒvNAS·ŽN&Œ.O0ÿckßuASÛVt^Õ‹sÑvýV®‹bˆRÿVõs÷‹WSÁÿ
- #   ŽN&Œ‰SðX0ŠWSÁwÿïS©emN&&ìrNÁ‰‹RWS!n‹NNN0ÿˆR®‹CNšRÿ
- #   N‡e„jø‹ï›QeQkS0RˆRkNè•ÿ¦N,g.OŸS‡e0êSÙS‹NÿN™Qg÷^1YßR0
- lixue_oir.7.t:0 "WS!nKN®‹"
- lixue_oir.7.d:0 "Œšw–W(gÿ¬N^'Y—ÿO«ƒåwNb:N0Õ‹sÑvýVÿ‹T²ã®‹bˆR0O²‹VõsåNfaŒ:NŠÿ÷‹x^WS¬NÿåNO†•0\n\nuQèOÎŽN&Œ‰SðXðfÿŠWS!nwÿïS©emN0¬N^)YN9h,gÿN¨RR'Y‹N»SãwÿìrNÁ‰‹RWS!n‹NNNÿ‹s=fvQŠÿˆR®‹CNšR0\n\nöe²R2u¾|‘š†vw–¡lÿNbYO²uRSNÊSASNÿºNÃV—P`0CN„j2N¬N0³lWSYÍd›QÿqSNÊSWS¬NY-P›QÿmlSø‹œ^Ð®|›QÿŸNt¬N^ÿRcø‹SˆRkNè•ÿR%„íYÿºNÃVz‰R0"
- lixue_oir.7.a:0 "ŠWS!nwÿ©e"
- lixue_oir_nandu:0 "ˆR®‹CNšR"
- desc_lixue_oir_nandu:0 "F–›QëXl +5%ÿcíu”Nt^0"
- lixue_oir_zhougong:0 "hTlQðy‹s"
- desc_lixue_oir_zhougong:0 "ýV¶RºN›R +20%ÿcíu”Nt^0"
 
  # ---------- ‰ßWRVD– / fOMRegÿlixue_oir.8ÿbÜž*OCQûN¡RVY±R	ÿ----------
  # (u7b 2026-11-15 šRÿÛVýVÿCHG NßRTðS / KAS öSSŒ / HMI ÈTÆR / SYG ’dÌ‘OuNQ?Q	ÿ

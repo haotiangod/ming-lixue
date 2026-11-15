@@ -41,6 +41,7 @@ mod/common/event_modifiers/zz_lixue_guoshi.txt
 mod/common/event_modifiers/zz_lixue_harmonized.txt
 mod/common/event_modifiers/zz_lixue_jing_upgrades.txt
 mod/common/event_modifiers/zz_lixue_oir.txt
+mod/common/event_modifiers/zz_lixue_tumu.txt
 mod/common/event_modifiers/zz_lixue_paths.txt
 mod/common/event_modifiers/zz_lixue_southwest.txt
 mod/common/government_reforms/01_government_reforms_monarchies.txt
@@ -60,6 +61,7 @@ mod/decisions/zz_lixue_balance_decisions.txt
 mod/decisions/zz_lixue_schools_decisions.txt
 mod/events/zz_lixue_heir.txt
 mod/events/zz_lixue_oir.txt
+mod/events/zz_lixue_tumu.txt
 mod/events/zz_lixue_qiancheng.txt
 mod/events/zz_lixue_southwest.txt
 mod/events/zz_lixue_test.txt
@@ -77,6 +79,7 @@ mod/missions/Chinese_Missions.txt
 mod/missions/DOM_Chinese_Missions.txt
 mod/missions/zz_lixue_missions_sw.txt
 mod/missions/zz_lixue_missions_oir.txt
+mod/missions/zz_lixue_missions_tumu.txt
 # 内测整合包产物（tools/package_release.ps1 生成，二进制，不进 git；模板 install_instructions.txt 保留）
 release/*.zip
 

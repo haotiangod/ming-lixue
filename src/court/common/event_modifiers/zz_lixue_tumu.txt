@@ -1,0 +1,32 @@
+# ===========================================================================
+# 土木线（土木之变 / 国难支）· 事件修正 —— 2026-11-15 自 zz_lixue_oir.txt 迁出
+#
+# 归属：土木线独占。键名沿用 lixue_oir_* 未改（改键名属冻结面，走「加—迁—删」三步）。
+# 三个键：org_collapse（.3 挂、.4 摘）、nandu（.7 挂，1825 天）、zhougong（col1b p2 挂，1825 天）。
+# 编码：UTF-8 无 BOM。
+# ===========================================================================
+
+# 组织崩溃：土木之变后京营被打散的样子（用户 2026-11-14 指定）。
+# 士气 −20%、募兵时间 +100%（引擎字段 global_regiment_recruit_speed 正值 = 更慢）。
+# 不写时长，由事件 lixue_oir.4 在与瓦剌停战后摘除——引擎没有「和平即失效」的修正时长。
+lixue_oir_org_collapse = {
+	land_morale = -0.2
+	global_regiment_recruit_speed = 1.0
+}
+
+# 南渡之议：于谦驳南迁、守议乃定（用户 2026-11-14 定：陆军士气 +5%，持续 5 年）。
+# land_morale 正值用例见原版 common/event_modifiers/（0.05 / 0.075）；
+# 时长由事件 lixue_oir.7 给 duration = 1825。
+lixue_oir_nandu = {
+	land_morale = 0.05
+}
+
+# 周公称王：任务 lixue_zhougong_chengwang 的五年奖励（用户 2026-11-14 定）。
+# 「国家人力修正 +20%」对应 global_manpower_modifier，原版 0.2 的用例见
+# common/estate_privileges/02_noble_privileges.txt:666、
+# common/church_aspects/03_hussite_aspects.txt:195。
+# 时长由任务 effect 给 duration = 1825。
+lixue_oir_zhougong = {
+	global_manpower_modifier = 0.2
+}
+
