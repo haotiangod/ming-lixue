@@ -464,6 +464,45 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     【待实测】add_aggressive_expansion 取 −1000 是否真清零（原版最大先例 −3）；
             cb_force_tributary_mission 由脚本授予后能否直接宣战
 
+[48] lixue_oir.12「天下之大」        events/zz_lixue_oir.txt（.11 之后）
+    触发    仅由任务 lixue_queli_wanghua（确立王化，col2 slot 7 p5）完成触发；
+            is_triggered_only；fire_only_once
+    选项    西讨不庭：置 flag lixue_oir_xizheng；六区逐省 add_permanent_claim
+            （kashmir / sind_sagar / lahore / sirhind / upper_doab / jangladesh 共 24 省，
+            跳过已属己有的省），面板用 custom_tooltip 合成一句
+            经营华夏：只置 flag lixue_oir_jingying_huaxia，无效果（用户原话「选项2还没做」）
+    注      用户 2026-11-15：「给确立王化后加个事件。天下之大（初拟）……做两个选项：
+            不懈向西（初拟）／经营华夏（初拟）……1选项还获得克什米尔、信德萨格尔，拉合尔，
+            西尔欣德，上河间地，禅伽罗宣称」。「信德萨格尔」即 sind_sagar_area 一个区
+            （非「信德」＋「萨格尔」两区）；「禅伽罗」= jangladesh_area。
+            六区 24 省 1444 全部有主、无荒地（2026-11-15 当场核 map/area.txt）
+            命名    选项一原名「不懈向西」（用户 11-15 初拟），2026-11-15 22:07 用户定名
+            「西讨不庭」——「不懈」修饰方向不合中文习惯（近俄语直译），改取《尚书》
+            「四征不庭」，「不庭」即不来朝贡之国
+    待接    后续西征线：惩戒德里已落地（见 [49]，col3 slot 8，potential 判
+            flag lixue_oir_xizheng）；西海雪耻／广德之难未做——用户 2026-11-15：
+            「这两个都说挂在确立王化下面的」，按同法接 col4／col5（slot 9／10）
+    选项一  除六区宣称外，另授 estate_eunuchs_outwards_perfection_privilege
+            （外王之道）：未持「内圣」特权时 set mng_outward_perfection_flag +
+            set_estate_privilege；原版 mng_inward_perfection 任务同款写法。
+            2026-11-15 22:04 用户定：外王（outwards）与向西一路同向，
+            从选项二迁到选项一
+    选项二  经营华夏：仅置 flag lixue_oir_jingying_huaxia，无效果（用户原话
+            「选项2还没做」）
+
+[49] lixue_oir.13「恒河立碑」        events/zz_lixue_oir.txt（.12 之后）
+    触发    仅由任务 lixue_chengjie_deli（惩戒德里，col3 slot 8 p1）完成触发；
+            is_triggered_only；fire_only_once
+    选项    天朝之大，非汝应窥（唯一选项）：挂 lixue_oir_henghe_libei
+            （imperial_mandate 0.1 + prestige 1，duration = -1）
+    注      用户 2026-11-15：「效果：触发恒河立碑……选项一个：天朝之大，非汝应窥。
+            年度天命+0.1，每年威望+1」。字段同构先例：原版
+            qng_subjugation_of_burma_modifier（01_mission_modifiers.txt:8928-8931，
+            同样是 imperial_mandate 0.1 + prestige）；原版无 monthly_prestige，
+            故 prestige 即年度威望
+    史实    图格鲁克（1325–1351）谋东征：集骑兵于呼罗珊、散财一年而师不出；
+            另遣十万越雪山攻中国，1333 年因山道被断与康格拉王阻击而覆没
+
 
 --------------------------------------------------------------------------------
 【9】H 档 · 合流完成
@@ -675,7 +714,7 @@ common/event_modifiers/
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

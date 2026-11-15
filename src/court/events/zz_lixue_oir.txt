@@ -707,3 +707,142 @@ country_event = {
 		}
 	}
 }
+
+# ===========================================================================
+# 天下之大（lixue_oir.12）——任务「确立王化」（col2 slot 7 p5）完成时触发
+#
+# 用户 2026-11-15 21:16 原话：「先做事件。……天下之大（初拟）大意：是现在四海平定
+#   应该怎么走，一方是蒙古西征均可以，我们为什么不行。一方大概走宋的逻辑，认为边患已除，
+#   扩张已够，应该经验华夏等等。……做两个选项：不懈向西（初拟）／经营华夏（初拟）
+#   ……1选项还获得克什米尔、信德萨格尔，拉合尔，西尔欣德，上河间地，禅伽罗宣称。」
+#
+# 两个选项是路线分叉，不是奖励差别：
+#   · 西讨不庭（原名「不懈向西」，2026-11-15 22:07 用户定名）—— 得印度西北六区永久宣称（24 省），置 flag 供后续西征线（惩戒德里／
+#     西海雪耻／广德之难）判 potential。任务本轮未做（用户「任务先不做」）。
+#   · 经营华夏 —— 用户 2026-11-15：「选项2还没做」。此处只置 flag 占位，无任何效果，
+#     等设计定了再接。
+#
+# 六个 area 与省份（2026-11-15 当场核 map/area.txt，共 24 省，1444 全部有主、无荒地）：
+#   kashmir_area    508 Kashmir / 2073 Baltistan / 2074 Ladakh / 4449 Jammu / 4521 Skardu
+#   sind_sagar_area 2077 Margalla / 2078 Sind Sagar / 4511 Bhera
+#   lahore_area     507 Lahore / 2075 Doaba / 2076 Sialkot / 4510 Shorkot / 4513 Dipalpur
+#   sirhind_area    510 Sirhind / 2065 Bhattiana / 4411 Samana / 4463 Bhatnair
+#   upper_doab_area 522 Delhi / 2060 Upper Doab / 2062 Panipat
+#   jangladesh_area 512 Jangladesh / 4502 Merta / 4507 Churu / 2066 Nagaur
+#   用户原话「信德萨格尔」即 sind_sagar_area 一个区（非「信德」+「萨格尔」两区）；
+#   「禅伽罗」= jangladesh（Jangala-desa，拉贾斯坦「荒旱之地」）。
+#
+# 写法：宣称逐省给，hidden_effect 包住，面板只显示 custom_tooltip 那一句——
+#   24 条逐省「获得对 X 的永久宣称」会把奖励列表撑满（同 lixue_oir.9 的取舍）。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.12
+	title = lixue_oir.12.t
+	desc = lixue_oir.12.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# 选项一：西讨不庭——取印度西北六区之宣称，开西征线。
+	option = {
+		name = lixue_oir.12.a
+		custom_tooltip = lixue_oir_tt_xizheng_claims
+
+		set_country_flag = lixue_oir_xizheng
+
+		# 授予「外王之道」——外王（outwards）与「西讨不庭」同向。
+		# 原版形态：mng_inward_perfection 任务 effect（DOM_Chinese_Missions.txt:3225-3235）
+		#   先 set_country_flag = mng_outward_perfection_flag（特权 is_valid 需要它，
+		#   见 common/estate_privileges/09_eunuchs_privileges.txt:45-50），
+		#   再 set_estate_privilege = estate_eunuchs_outwards_perfection_privilege。
+		# 特权效果：厌战 −0.03、陆军传统 +0.5、造核 −0.1；代价 max_absolutism −5、
+		#   宦官影响 +0.05。
+		# 守卫：未持「内圣」特权才授外王（原版 can_select 同款，两者互斥）。
+		# 注：原版还配 50 年 mng_dragon_roars_modifier（可宣称州、伪造宣称 −25%），
+		#   用户未点名，未挂。
+		if = {
+			limit = {
+				has_estate = estate_eunuchs
+				NOT = { has_estate_privilege = estate_church_inwards_perfection }
+			}
+			set_country_flag = mng_outward_perfection_flag
+			set_estate_privilege = estate_eunuchs_outwards_perfection_privilege
+		}
+
+		hidden_effect = {
+			kashmir_area = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			sind_sagar_area = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			lahore_area = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			sirhind_area = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			upper_doab_area = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+			jangladesh_area = {
+				limit = { NOT = { owned_by = ROOT } }
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+
+	# 选项二：经营华夏——用户 2026-11-15：「选项2还没做」。只置 flag 占位。
+	#   2026-11-15 22:04 已把「外王之道」迁到选项一（见上）：外王 = outwards，
+	#   与「西讨不庭」同向；「经营华夏」是内圣一路，留给日后设计（原版内圣特权
+	#   estate_church_inwards_perfection 也仍可用，未被本 mod 改动）。
+	option = {
+		name = lixue_oir.12.b
+
+		set_country_flag = lixue_oir_jingying_huaxia
+	}
+}
+
+# ===========================================================================
+# 恒河立碑（lixue_oir.13）——任务「惩戒德里」（col3 slot 8 p1）完成时触发
+#
+# 用户 2026-11-15 21:55 原话：「惩戒德里：……效果：触发恒河立碑；文本自动生成；
+#   选项一个：天朝之大，非汝应窥。年度天命+0.1，每年威望+1」。
+#
+# 奖励挂永久修正 lixue_oir_henghe_libei（imperial_mandate = 0.1 / prestige = 1）。
+#   字段依据：原版 qng_subjugation_of_burma_modifier = { imperial_mandate = 0.1
+#   prestige = 0.5 }（common/event_modifiers/01_mission_modifiers.txt:8928-8931，
+#   「征服缅甸」任务奖励），与我们这两个值同构；`prestige` 即年度威望
+#   （原版无 monthly_prestige 字段，2026-11-15 核）。
+#
+# 史实底子（均早于 1444）：
+#   · 图格鲁克王朝穆罕默德·本·图格鲁克（1325–1351）确曾谋东征：为呼罗珊远征
+#     集骑兵于德里、散财一年而师不出；另遣军十万越雪山攻中国，1333 年因山道被断、
+#     康格拉王阻击而覆没。
+#   · 通好的一面：1341 元顺帝遣使至德里，赠锦缎等物；1342 德里遣伊本·白图泰随
+#     中国使团回访。故正文落「窥中国而自败」，不写成「德里向我宣战」。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.13
+	title = lixue_oir.13.t
+	desc = lixue_oir.13.d
+	picture = BUDDHA_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.13.a
+
+		add_country_modifier = {
+			name = lixue_oir_henghe_libei
+			duration = -1
+		}
+	}
+}
