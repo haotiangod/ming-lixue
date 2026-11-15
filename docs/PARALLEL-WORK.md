@@ -53,9 +53,9 @@
 |---|---|---|---|---|
 | **北线：瓦剌—西域** | `src/missions/missions/zz_lixue_missions_oir.txt`（614 行）<br>`src/court/events/zz_lixue_oir.txt`（709 行）<br>`src/court/common/event_modifiers/zz_lixue_oir.txt`（97 行 / 10 键）<br>`_local/zz_lixue_oir_l_english.yml`（89 键） | **6（col1）** | `lixue_oir.*` ／ `lixue_oir_*` | 8 节点 + 11 事件，未进游戏 |
 | **土木支**（北线的第二支，不是第四条线） | 待建四件：`court/events/zz_lixue_tumu.txt`、`court/common/event_modifiers/zz_lixue_tumu.txt`、`_local/zz_lixue_tumu_l_english.yml`、`missions/zz_lixue_missions_tumu.txt`（T2 才建） | **借 6（col1b）** | `lixue_tumu.*` ／ `lixue_tumu_*` | 未建；判别标签 `lixue_oir_tumu_fired` 只读（§3.4.1） |
-| **宗教层**（三派／六经／华夷／融合／灾难） | `src/religion/**` 21 个源（**除** `event_modifiers/zz_lixue_southwest.txt`，那 2 个键归西南线）<br>`src/religion/customizable_localization/`<br>`_local/zz_lixue_schools_l_english.yml`（280 键，混装 5 个命名空间）<br>`_local/zz_lixue_he_l_english.yml`（179 键）<br>`_local/zzzz_lixue_piety_l_english.yml` | 无 | `lixue.*` ／ `lixue_harmonized_*`、`lixue_fuse_*` ／ `harmonized_*`、变量 `lixue_yishi` 等 | 已实跑（D-0050～D-0052） |
-| **西南任务链** | `src/missions/missions/zz_lixue_missions_sw.txt`（301 行）<br>`src/court/events/zz_lixue_southwest.txt`（182 行）<br>`src/religion/common/event_modifiers/zz_lixue_southwest.txt`（16 行 / 2 键）<br>`_local` 里的 `lixue_sw*` | 1 ／ 2 | `lixue_sw.*` ／ `lixue_sw_*` | 4 条任务，未进游戏；卡 M3 名单 |
-| 内政 ／ 平衡 | `src/court/decisions/zz_lixue_balance_decisions.txt`、`src/court/events/zz_lixue_heir.txt` | 无 | `lixue_balance*`、`lixue_heir.*` | 已写 |
+| **宗教层**（三派／六经／华夷／融合／灾难） | `src/religion/**` 21 个源（**除** `event_modifiers/zz_lixue_southwest.txt`，那 2 个键归西南线）<br>`src/religion/customizable_localization/`<br>`_local/zz_lixue_religion_l_english.yml`（177 键，2026-11-15 拆出）<br>`_local/zz_lixue_schools_l_english.yml`（42 键，六经）<br>`_local/zz_lixue_he_l_english.yml`（179 键）<br>`_local/zzzz_lixue_piety_l_english.yml` | 无 | `lixue.*` ／ `lixue_harmonized_*`、`lixue_fuse_*` ／ `harmonized_*`、变量 `lixue_yishi` 等 | 已实跑（D-0050～D-0052） |
+| **西南任务链** | `src/missions/missions/zz_lixue_missions_sw.txt`（301 行）<br>`src/court/events/zz_lixue_southwest.txt`（182 行）<br>`src/religion/common/event_modifiers/zz_lixue_southwest.txt`（16 行 / 2 键）<br>`_local/zz_lixue_sw_l_english.yml`（38 键，2026-11-15 拆出） | 1 ／ 2 | `lixue_sw.*` ／ `lixue_sw_*` | 4 条任务，未进游戏；卡 M3 名单 |
+| 内政 ／ 平衡 | `src/court/decisions/zz_lixue_balance_decisions.txt`、`src/court/events/zz_lixue_heir.txt`<br>`_local/zz_lixue_heir_l_english.yml`（3 键）、`_local/zz_lixue_test_l_english.yml`（20 键，测试用） | 无 | `lixue_balance*`、`lixue_heir.*`、`lixue_test.*` | 已写 |
 | 地图 ／ 省份 | `tools/rebuild_han.py`、`tools/split_luchuan.py`、`mod/history`、`mod/map`、`_local/zzzz_lixue_provinces_l_english.yml` | 无 | 省名 ／ 形容词键 | 整份重生成，做时全员停 |
 | 全部线的 loc 编码 | `tools/build_loc.py`（只读 `_local/`、只写 `mod/localisation/`） | — | — | 幂等，人人可跑 |
 
@@ -76,7 +76,7 @@
 |---|---|---|
 | ~~`src/missions/missions/DOM_Chinese_Missions.txt`~~ | **2026-11-14 已解除**：西南链已拆到 `zz_lixue_missions_sw.txt`，该文件恢复为纯原版内容（7500 行），谁都不许往里加东西 | 新链一律新建 `zz_lixue_missions_<线>.txt` |
 | `src/religion/common/scripted_effects/zz_lixue_effects.txt` | 全库被 10 处引用，融合 / 虔诚 / 华夷都调它 | 同上 |
-| `_local/zz_lixue_schools_l_english.yml` | 现仍装 5 个命名空间（`lixue.*` / `lixue_jing_*` / `lixue_heir.*` / `lixue_test.*` / 术语页） | **新线一律新建自己的 loc 文件**；存量暂不拆，但要继续拆（见 §6） |
+| ~~`_local/zz_lixue_schools_l_english.yml`~~ | **2026-11-15 已解除**：按命名空间拆成 5 个源（religion 177 / schools 42 / sw 38 / heir 3 / test 20，见 §6），每线只碰自己那个 | 新线一律新建自己的 `zz_lixue_<线>_l_english.yml` |
 
 ### 3.4 任务链怎么并行（2026-11-14 实测后定）
 
@@ -118,7 +118,7 @@
 
 | 做法 | 怎么分 | 代价 | 什么时候用 |
 |---|---|---|---|
-| **T1 单写者合入** | 土木支只写事件／修正／loc，另交一张**节点规格表**（节点名／前置／条件／奖励／触发事件／loc 键），北线贴进 `col1b` | 面板那 40 行串行；土木支看不到自己节点在面板上的样子 | slot 6 渲染未实测前的保底方案 |
+| **T1 单写者合入** | 土木支只写事件／修正／loc，另交一张**节点规格表**（节点名／前置／条件／奖励／触发事件／loc 键），北线贴进 `col1b` | 面板那 40 行串行；土木支看不到自己节点在面板上的样子 | **跨文件**同 slot 未验前的保底方案（slot 6 本身已实测可渲染，见上） |
 | **T2 各写各的文件** | 土木支新建 `zz_lixue_missions_tumu.txt`，写 `slot = 6` + `potential = { has_country_flag = lixue_oir_tumu_fired }` | 依赖「跨文件同 slot 被引擎接受」，未实测 | 判定通过后 |
 
 **T2 的先例**（实测，不是推断）：本仓库已有跨文件同 slot——`Chinese_Missions.txt:2` 与
@@ -188,7 +188,7 @@
 3. **删**旧键（全库 `grep` 0 引用才删）。
 
 任何一步停下，仓库都是可运行的。**直接改名 = 另一条线静默失效**，而日志不会说话。
-（自动化对账脚本 `tools/check_iface.py` 尚未写；在那之前由审阅清单 A9 人工 `grep` 兜。）
+（对账脚本已落地：`tools/check_iface.py`，交付前第 7 条命令，审阅清单 A9 用它；它只判「块定义被删仍被引用」与「同名键两处定义」，变量／flag／loc 键仍要看 diff。）
 
 #### 3.5.4 串行点清单：只有这五处
 
@@ -255,20 +255,22 @@
 
 ---
 
-## 6 待做：把 loc 按线拆干净
+## 6 loc 按线拆分（2026-11-15 已完成）
 
-本轮只拆了瓦剌（`lixue_oir.*`）。`_local/zz_lixue_schools_l_english.yml` 里还混着 4 个命名空间：
+原来 `_local/zz_lixue_schools_l_english.yml` 一个文件装 **280 个键、5 个命名空间**，
+两条线同时加字必然冲突。现按命名空间拆成 5 个源，键集合与拆分前**逐键一致**（无增无减，已校验）：
 
-| 命名空间 | 内容 | 该拆到 |
+| 源文件 | 键数 | 内容 |
 |---|---|---|
-| `lixue.*` | 宗教层事件（年度 / 虔诚 / 决议） | `zz_lixue_religion_l_english.yml` |
-| `lixue_jing_*` | 六经（含两档修正名） | `zz_lixue_jing_l_english.yml` |
-| `lixue_heir.*` | 皇嗣 | `zz_lixue_heir_l_english.yml` |
-| `lixue_test.*` | 测试事件 | `zz_lixue_test_l_english.yml` |
+| `_local/zz_lixue_religion_l_english.yml` | 177 | 宗教层（三派／华夷／合流／灾难／术语页） |
+| `_local/zz_lixue_schools_l_english.yml` | 42 | 六经（所尊之经、升级档、工具提示）——**保留原名**：六经即「学派」，文件名已经对得上 |
+| `_local/zz_lixue_sw_l_english.yml` | 38 | 西南线（四讨／石烂江枯／安抚缅甸／三宣六慰、属国类型、缅甸文化名） |
+| `_local/zz_lixue_test_l_english.yml` | 20 | 测试事件（交付前连同事件一起删） |
+| `_local/zz_lixue_heir_l_english.yml` | 3 | 皇嗣 |
 
-拆法与本轮瓦剌那次一样：整块切出 → `python tools/build_loc.py` 重编码 → `--check` 确认同步。
-**一次只拆一个命名空间**，中间跑一遍 `lint`。理由：loc 是全库唯一「多条线共用一个文件」的地方，
-不拆干净，并行永远要排队。
+拆法：按命名空间整块切出 → 新文件写 `l_english:` + 三行头（出处／命名空间／编码）→
+`python tools/build_loc.py` 重编码 → `--check` 确认同步 → `lint` 查重复键。
+**新线一律新建自己的 `zz_lixue_<线>_l_english.yml`，不再往别人的文件里加键。**
 
 **编码不再靠手跑**：2026-11-14 起用 `tools/build_loc.py`，它按文件名前缀把
 `_local/zz_*.yml` 送到 `mod/localisation/`、`_local/zzzz_*.yml` 送到 `mod/localisation/replace/`，

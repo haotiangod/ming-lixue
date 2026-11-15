@@ -389,9 +389,11 @@ python tools/lint.py                     # 3 语法 / 编码 / 重复键
 python tools/build_module.py --check     # 4 产物与源码逐字节一致
 python tools/check_canon.py              # 5 业务口径（单教融合 / 不拆原版组 / 年数 / 三向对账）
 python tools/check_scope.py --check --allow <本轮点名的每个文件>   # 6 范围对账
+python tools/check_iface.py --base origin/main   # 7 符号边界（块定义被删仍被引用 / 同名键两处定义）
 ```
 
-前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」。
+前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」，
+第 7 条管「名字有没有被改断」——引擎对不存在的修正名不报错，只静默失效（`PROGRESS.md` §3.2 #2）。
 口径的**出处**写在 `tools/check_canon.py` 每条函数的 docstring（`AUTHORITY` 原话 / `DECISIONS` 编号）；
 新增可机械判定的口径时，同一次提交里把断言加进那个脚本，否则口径只存在于人的记忆里。
 独立审阅（push 前、worktree 合并前）按 `docs/REVIEW-CHECKLIST.md` 执行。

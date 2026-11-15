@@ -21,6 +21,7 @@
    python tools/build_module.py --check
    python tools/check_canon.py
    python tools/check_scope.py --check --allow <本轮点名的每个文件>
+   python tools/check_iface.py --base origin/main --worktree
    ```
 3. **读 diff**：`git diff`（未暂存）+ `git diff --cached`（已暂存）+ `git log origin/main..HEAD`
    （看会不会连带推上去别人的提交）。**逐 hunk 读，不抽样。**
@@ -41,18 +42,19 @@
 | A6 | **编码** | 源码 UTF-8；`.yml` 带 BOM；产物是 `eu4_loc` 转义码（**验证必须 `python tools/eu4_loc.py decode`**，直接 grep 会看到乱码，不是文件坏） | 用 grep 判产物中文「乱码」；漏 BOM |
 | A7 | **产物一致** | `build_module --check` 全部一致；loc 8 源无过期；`check_canon` 全 PASS | 只跑 `--all` 不跑 `--check`；`mod/` 手改过 |
 | A8 | **待办透明** | 「发现但未动」有清单，且没混进本次 diff | 发现的问题被顺手改了（违反 A1），或发现后不报 |
-| A9 | **符号边界** | diff 里**删除或改名**的 `lixue_*` / `harmonized_*` 键、事件 id、loc 键，全库是否还有引用；新增的键是否落在本线命名空间（`PARALLEL-WORK.md` §3.1 命名空间列） | 删了 `lixue_oir_qianjin` 而任务里还在引用（引擎不报错、奖励静默归零）；土木支写了 `lixue_oir_*` 前缀 |
+| A9 | **符号边界** | `tools/check_iface.py` 通过（断链 0、双定义 0）；它只覆盖「块定义被删仍被引用」与「同名键两处定义」，变量 / flag / loc 键不在其内（边界写在脚本头注释） | 删了 `lixue_oir_qianjin` 而任务里还在引用（引擎不报错、奖励静默归零）；土木支写了 `lixue_oir_*` 前缀 |
 
-**A9 怎么跑**（把 `<base>` 换成本轮起点 commit；输出非空即 FAIL）：
+**A9 怎么跑**（把 `<base>` 换成本轮起点 commit；退出码非 0 即 FAIL）：
 
 ```bash
-git diff <base>..HEAD | grep '^-' | grep -oE '(lixue|harmonized)_[a-z_0-9]+' | sort -u \
-  | while read -r k; do n=$(grep -rc "$k" src/ 2>/dev/null | awk -F: '{s+=$2} END{print s+0}'); \
-      [ "$n" -gt 0 ] && echo "仍被引用 $n 处：$k"; done
+python tools/check_iface.py --base <base> --worktree
+python tools/check_iface.py --base <base> --worktree --json   # 需要机器可读时
 ```
 
-行首只取被删行里的键名，再全库反查；剩下有命中的，必须逐条确认是「同一次改动里已迁移」
-还是「真漏」。**脚本 `tools/check_iface.py` 尚未写，这一项目前靠人工跑上面这段。**
+脚本判 FAIL 的两件事：① 某名字在基准版本有 `名字 = {` 块定义，本轮被删/改名，全库已无该定义
+但仍有引用；② 本轮新增的名字在 `src/` 里有两处以上 `名字 = {` 定义（后加载者静默覆盖）。
+**它不判**变量（`which = lixue_x`）、flag（`set_country_flag = lixue_x`）与 loc 键——
+那三类要看 diff 本身：改名的同时有没有把每一处引用一起改掉。
 
 ---
 
@@ -73,7 +75,7 @@ A5 单一真相  PASS/FAIL
 A6 编码      PASS/FAIL —— decode 抽验结果
 A7 产物一致  PASS/FAIL
 A8 待办      PASS/FAIL
-A9 符号边界  PASS/FAIL —— 被删/改名的键 <列表>；反查命中 <N 处，逐条判已迁移/真漏>
+A9 符号边界  PASS/FAIL —— check_iface 输出：断链 <N> 处 / 双定义 <M> 处（贴符号与 文件:行）
 
 结论        可提交 / 需修改（列必改项，按严重度排序）
 疑问（不判）  <列出需要用户裁决的点，不下结论>
@@ -103,10 +105,10 @@ A9 符号边界  PASS/FAIL —— 被删/改名的键 <列表>；反查命中 <N
 按 docs/REVIEW-CHECKLIST.md 执行：
 1) 先读 ~/.workbuddy/AGENTS.md、~/.workbuddy/skills/scope-guard/SKILL.md、项目 AGENTS.md、
    docs/AUTHORITY.md、docs/PROGRESS.md，报三份规则的行数/字节/sha256 前 8 位。
-2) 跑清单第一节第 2 步的六条命令，结果原样贴。
+2) 跑清单第一节第 2 步的七条命令，结果原样贴（含 check_iface 的删/改与新增计数）。
 3) 逐 hunk 读 git diff + git diff --cached + git log origin/main..HEAD。
 4) 按九项清单逐条给 PASS/FAIL，每条必须带「文件:行」证据；无证据按 FAIL 记。
-   A9 请把第二节那段 grep 原样跑一遍，贴被删键名与反查命中数。
+   A9 以 tools/check_iface.py 的输出为准；它判不了的三类（变量 / flag / loc 键）另看 diff。
 5) 输出第三节模板的审阅单，不要写建议以外的代码，不要改文件。
 
 不要替开发者解释动机；发现「同一件事写两处」「拿一条证据下结论」「顺手改了没点名的文件」
