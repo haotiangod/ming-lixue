@@ -639,6 +639,149 @@ lixue_oir_col2 = {
 
 			# 前两条修正由引擎自动成文；本句只补引擎说不出的一项（诗经升级）。
 			custom_tooltip = lixue_oir_tt_wanghua_rewards
+
+			# 用户 2026-11-15：「给确立王化后加个事件。天下之大」——
+			# 四海既定后的路线分叉（西讨不庭／经营华夏），由本任务完成时拉起。
+			country_event = { id = lixue_oir.12 }
+		}
+
+		ai_weight = {
+			factor = 100
+		}
+	}
+}
+
+# ===========================================================================
+# col3：惩戒德里（独立 series，slot 8）
+#
+# 用户 2026-11-15 21:55 原话：「惩戒德里：以下条件必须满足一个：德里不存在／
+#   德里是明的属国；以下条件必须全部满足：上一个任务的宣称全部属于明或其属国
+#   （不是朝贡国）。效果：触发恒河立碑……」
+#
+# 为什么单开 series：同一 series 只排一列（ENGINE-FACTS「任务树结构」），要与
+#   确立王化并排必须换 slot。6/7 已被 col1、col1b、col2 占用，8 是第一个空位；
+#   后续「西海雪耻」「广德之难」按同法接 9、10。
+#
+# potential 带 lixue_oir_xizheng：该 flag 由 lixue_oir.12 选项一「西讨不庭」置位。
+#   选「经营华夏」的玩家不该看到西征任务——这是选项分叉的语义（用户 2026-11-15
+#   第一轮：「选项1即其余用任务数」）。
+#
+# 条件的两个口径，按用户原话分别处理：
+#   · 第一段「德里是明的属国」——按 AGENTS §10.1，属国默认含朝贡，未额外排除。
+#   · 第二段「不是朝贡国」——显式 NOT = { is_subject_of_type = tributary_state }。
+#
+# 【待实测】slot 8 是否渲染（6、7 已由用户截图证实）。
+# ===========================================================================
+lixue_oir_col3 = {
+	slot = 8
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
+		has_country_flag = lixue_oir_xizheng
+	}
+	has_country_shield = yes
+
+	# =================================================================
+	# 惩戒德里（用户 2026-11-15 21:55）
+	#
+	# 条件 = A 且 B：
+	#   A 德里已亡，或为明属国（含朝贡）；
+	#   B 天下之大选项一所许的六区（24 省）全部由明或明的**非朝贡**属国领有。
+	# 效果 = 触发 lixue_oir.13「恒河立碑」；奖励（天命 +0.1／年、威望 +1／年）
+	#   写在该事件的永久修正里，任务面板只显示「触发『恒河立碑』事件」。
+	# =================================================================
+	lixue_chengjie_deli = {
+		icon = mission_indian_soldier_elephant
+		position = 1
+		required_missions = { lixue_queli_wanghua }
+
+		# 六区尚未归明的省——本任务要的就是这一片。
+		provinces_to_highlight = {
+			area = kashmir_area
+			area = sind_sagar_area
+			area = lahore_area
+			area = sirhind_area
+			area = upper_doab_area
+			area = jangladesh_area
+			NOT = { owned_by = ROOT }
+		}
+
+		trigger = {
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_condition
+				AND = {
+					OR = {
+						NOT = { exists = DLH }
+						DLH = { is_subject_of = ROOT }
+					}
+					kashmir_area = {
+						type = all
+						OR = {
+							owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_subject_of_type = tributary_state }
+							}
+						}
+					}
+					sind_sagar_area = {
+						type = all
+						OR = {
+							owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_subject_of_type = tributary_state }
+							}
+						}
+					}
+					lahore_area = {
+						type = all
+						OR = {
+							owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_subject_of_type = tributary_state }
+							}
+						}
+					}
+					sirhind_area = {
+						type = all
+						OR = {
+							owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_subject_of_type = tributary_state }
+							}
+						}
+					}
+					upper_doab_area = {
+						type = all
+						OR = {
+							owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_subject_of_type = tributary_state }
+							}
+						}
+					}
+					jangladesh_area = {
+						type = all
+						OR = {
+							owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+								NOT = { is_subject_of_type = tributary_state }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			country_event = { id = lixue_oir.13 }
 		}
 
 		ai_weight = {

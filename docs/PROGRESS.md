@@ -23,8 +23,8 @@
 开局实测大明 **221 省 / dev 2450**，多出的是 8 个名单外的辽东与河套边省），
 麓川本土另由 `split_luchuan.py` 切成干崖司/陇川司/孟卯三块（西双版纳归明），
 area 重划为 56 个（2–7 省一区）；上一版的「逐块切分 243 省」已停用，见 `DECISIONS.md` D-0015；
-`events/` 现 **69 个** `country_event`（2026-11-15 实测 `grep -c '^country_event = {' src/*/events/*.txt`：
-`lixue.` 49 + `lixue_oir.` 11 + `lixue_heir.` 1 + `lixue_sw.` 3 + `lixue_test.` 5），
+`events/` 现 **71 个** `country_event`（2026-11-15 实测 `grep -c '^country_event = {' src/*/events/*.txt`：
+`lixue.` 49 + `lixue_oir.` 13 + `lixue_heir.` 1 + `lixue_sw.` 3 + `lixue_test.` 5），
 静态校验全绿；宗教主线已在游戏内实跑，北线（瓦剌—西域）与西南线仍以加载期检查为主。
 **当前重点是按 §5 把剩余事件链点通**，不是继续加内容。
 
@@ -106,7 +106,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 被删 area 的忽略层（止血） | `tools/make_area_stubs.py` → `src/missions/common/scripted_{effects,triggers}/zz_lixue_removed_areas.txt` | 地图重建删了 20 个旧大区名，原版脚本仍以作用域形式引用（`NAME_area = { … }`），报 `Unknown effect/trigger type` 后解析器失步、**整份文件后续内容被丢弃**。脚本按「原版 area.txt − mod area.txt」求差集，给其中真被作用域引用过的 12 个写同名空 scripted effect / 恒假 scripted trigger。**这是止血不是修复**：原版任务条件恒假、效果空转，要真生效得逐处改成新 area/region |
 | 关掉大明的通用任务 | `tools/make_generic_missions_blank.py` → `src/missions/missions/00_Generic_missions.txt` | 原版通用任务占 slot 2/3/4，`generic = yes` 有 potential 为真就显示；大明只写 `slot = 1` 的西南链，其余槽位被军事/外交/内政三条通用任务占满，看着像「我们的任务书没显示全」。整份复制原版 `00_Generic_missions.txt`，三条 series 的 potential 各加 `NOT = { tag = MNG }` |
 | 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5051 干崖司 / 5052 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 改名「孟养」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心）——**注意孟养与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
-| 北线（瓦剌—西域） | `src/missions/missions/zz_lixue_missions_oir.txt` + `src/court/events/zz_lixue_oir.txt` + `src/court/common/event_modifiers/zz_lixue_oir.txt` | **8 个任务节点**：col1（slot 6）征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5（slot 6）／确立王化 p5（slot 7，单开一列并列）；col1b（同 slot 6，靠 `lixue_oir_tumu_fired` 与 col1 互斥）土木之变 p1 → 周公称王 p2。**11 个事件** `lixue_oir.1–.11`（声罪西讨 = 原「夷灭瘸跛」，与任务撞名后改名；重返中亚；明使到来）。只过 `lint.py` 与 `build_module --check`，**未进游戏** |
+| 北线（瓦剌—西域） | `src/missions/missions/zz_lixue_missions_oir.txt` + `src/court/events/zz_lixue_oir.txt` + `src/court/common/event_modifiers/zz_lixue_oir.txt` | **9 个任务节点**：col1（slot 6）征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5（slot 6）／确立王化 p5（slot 7，单开一列并列）；col3（slot 8）惩戒德里 p1（req 确立王化，potential 判 `lixue_oir_xizheng`）；col1b（同 slot 6，靠 `lixue_oir_tumu_fired` 与 col1 互斥）土木之变 p1 → 周公称王 p2。**13 个事件** `lixue_oir.1–.13`（声罪西讨 = 原「夷灭瘸跛」，与任务撞名后改名；重返中亚；明使到来；天下之大 = 确立王化完成后拉起的路线分叉，选项一给印度西北六区宣称、选项二授「外王之道」特权；恒河立碑 = 惩戒德里完成后立碑，天命 +0.1／年、威望 +1／年）。只过 `lint.py` 与 `build_module --check`，**未进游戏** |
 
 **id 是位置号，不是固定编号**（2026-11-10 发现）：脚本按 `id_start` 起、按 plan 里 `splits` 的
 顺序逐块发号。**前面任何一条 plan 增删一块，后面所有新省 id 全部顺移**——第六批跑完后
@@ -503,4 +503,6 @@ M1 做实验，M2 做契合（含经学），它是宗教层的一部分。
 |---|---|---|---|
 | 2026-11-12 | 三宣六慰奖励提示改成可读文本：把引擎自动生成的「（13 国）：把卑谬变成附庸」换成两句人话（诸国改附庸 / 不占外交关系）；华夷第四档键名 `lixue_huayi_tier4` → `lixue_huayi_yingfang`（定名「应防」） | 「tier4叫应防，关于缅甸区域就是全部变为属国…提示我们能不能想办法改成能读的语言：把[xxx,xxx]变为属国。同时任务奖励加一条描述，所有缅甸区域国家将不会占用外交关系。」 | `src/missions/missions/DOM_Chinese_Missions.txt`（三宣 effect）、`src/religion/common/event_modifiers/zz_lixue_guoshi.txt`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`_local/zz_lixue_schools_l_english.yml` |
 | 2026-11-15 | 北线（瓦剌—西域）：西出阳关 / 夷灭瘸跛 / 确立王化 三个任务节点 + 声罪西讨（原名夷灭瘸跛，与任务撞名后改名）/ 重返中亚 / 明使到来 三个事件；新拓扑 JSON 原样入库；七处文案润色 | 「接下来写一个任务，一个事件：西出阳关……」（02:31）、「夷灭瘸跛：……效果：触发事件[重返中亚]」（02:49）、「确立王化：所有中亚地区属于明或者属国……」（02:49）、「7.lixue_oir.2.d……查明史」（03:03）、「提交……只改授权地方」（03:07）、「PROGRESS.md需要更新」（03:10） | `src/missions/missions/zz_lixue_missions_oir.txt`、`src/court/events/zz_lixue_oir.txt`、`src/court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`_local/zz_lixue_schools_l_english.yml`、`docs/EVENTS-INDEX.txt`（[45][46][47]）、`docs/AI-ERRORS.md`（P33）、`ref/mission-forge/project-2026-11-15.eu4tree.json`；提交 `20e2acd` |
+| 2026-11-15 | 北线事件「天下之大」（lixue_oir.12）：确立王化完成时拉起，两选项——西讨不庭（原名「不懈向西」；得克什米尔／信德萨格尔／拉合尔／西尔欣德／上河间地／禅伽罗六区 24 省永久宣称，置 flag `lixue_oir_xizheng`）／经营华夏（只置 flag，未设计） | 「给确立王化后加个事件。天下之大（初拟）……1选项还获得克什米尔、信德萨格尔，拉合尔，西尔欣德，上河间地，禅伽罗宣称」 | `src/court/events/zz_lixue_oir.txt`、`src/missions/missions/zz_lixue_missions_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`docs/EVENTS-INDEX.txt`（[48]） |
+| 2026-11-15 | 北线任务「惩戒德里」（col3 slot 8 p1）+ 事件「恒河立碑」（lixue_oir.13）：德里已亡或属明，且天下之大所许六区 24 省全归明或非朝贡属国 → 触发恒河立碑，唯一选项挂永久修正（天命 +0.1／年、威望 +1／年）。选项一「西讨不庭」另授原版特权「外王之道」（`estate_eunuchs_outwards_perfection_privilege`） | 「惩戒德里：……德里不存在／德里是明的属国……上一个任务的宣称全部属于明或其属国（不是朝贡国）。效果：触发恒河立碑……选项一个：天朝之大，非汝应窥。年度天命+0.1，每年威望+1」／「（授予特权，外王之道（原版有）」 | `src/missions/missions/zz_lixue_missions_oir.txt`（col3）、`src/court/events/zz_lixue_oir.txt`（.12.b 与 .13）、`src/court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`docs/EVENTS-INDEX.txt`（[49]） |
 

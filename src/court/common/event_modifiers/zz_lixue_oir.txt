@@ -95,3 +95,11 @@ lixue_oir_queli_wanghua = {
 	imperial_mandate = 0.1
 	monarch_power_tribute = 1
 }
+
+# 恒河立碑（lixue_oir.13 选项奖励，永久）
+#   数值依用户 2026-11-15 原话「年度天命+0.1，每年威望+1」；
+#   同构先例：原版 qng_subjugation_of_burma_modifier（01_mission_modifiers.txt:8928）。
+lixue_oir_henghe_libei = {
+	imperial_mandate = 0.1
+	prestige = 1
+}
