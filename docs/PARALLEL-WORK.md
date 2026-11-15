@@ -46,15 +46,18 @@
 
 ### 3.1 独占区：一条线的私有文件，别人不许碰
 
-| 开发线 | 私有文件 | 现状 |
-|---|---|---|
-| **瓦剌 / 北线** | `src/court/events/zz_lixue_oir.txt`（14 处瓦剌内容）<br>`src/court/common/event_modifiers/zz_lixue_oir.txt`（2 处）<br>`_local/zz_lixue_oir_l_english.yml`（2026-11-14 新拆出）<br>`mod/localisation/zz_lixue_oir_l_english.yml`（产物） | 已有 1 个事件（`lixue_oir.1`），命名空间 `lixue_oir.*` 归本线独占 |
-| 宗教层（三派 / 六经 / 华夷 / 融合 / 灾难） | `src/religion/**` 全部 19 个文件<br>`_local/zz_lixue_schools_l_english.yml`<br>`_local/zzzz_lixue_piety_l_english.yml` | 现存内容主要在这里 |
-| **西南任务链** | `src/missions/missions/zz_lixue_missions_sw.txt`（2026-11-14 新拆出，slot 1/2）<br>`src/court/events/zz_lixue_southwest.txt`<br>`_local` 里 `lixue_sw*` 与 `lixue.3/4` 之外的西南文案 | 已落地 4 条任务 |
-| **瓦剌任务链** | `src/missions/missions/zz_lixue_missions_oir.txt`（待建，slot 6/7）<br>`src/court/events/zz_lixue_oir.txt` | 事件已有 1 条，任务未写 |
-| 内政 / 平衡 | `src/court/decisions/zz_lixue_balance_decisions.txt`、`src/court/events/zz_lixue_heir.txt` | — |
-| 地图 / 省份 | `tools/rebuild_han.py`、`tools/split_luchuan.py`、`mod/history`、`mod/map`、`_local/zzzz_lixue_provinces_l_english.yml` | 整份重生成，天然独占（做的时候别的线都别动） |
-| 全部线的 loc 编码 | `tools/build_loc.py`（共享工具，人人可跑，只读 `_local/`、只写 `mod/localisation/`） | 无冲突：幂等，跑几次结果一样 |
+**一条线 = 一组文件 + 一个 slot + 一组符号前缀。三样都占住了才算独占**（2026-11-15 补两列，
+原来只有文件列，导致没人知道 slot 6 已被谁占）。
+
+| 开发线 | 私有文件 | 占 slot | 命名空间（事件 id ／ flag ／ 修正键） | 现状 |
+|---|---|---|---|---|
+| **北线：瓦剌—西域** | `src/missions/missions/zz_lixue_missions_oir.txt`（614 行）<br>`src/court/events/zz_lixue_oir.txt`（709 行）<br>`src/court/common/event_modifiers/zz_lixue_oir.txt`（97 行 / 10 键）<br>`_local/zz_lixue_oir_l_english.yml`（89 键） | **6（col1）** | `lixue_oir.*` ／ `lixue_oir_*` | 8 节点 + 11 事件，未进游戏 |
+| **土木支**（北线的第二支，不是第四条线） | 待建四件：`court/events/zz_lixue_tumu.txt`、`court/common/event_modifiers/zz_lixue_tumu.txt`、`_local/zz_lixue_tumu_l_english.yml`、`missions/zz_lixue_missions_tumu.txt`（T2 才建） | **借 6（col1b）** | `lixue_tumu.*` ／ `lixue_tumu_*` | 未建；判别标签 `lixue_oir_tumu_fired` 只读（§3.4.1） |
+| **宗教层**（三派／六经／华夷／融合／灾难） | `src/religion/**` 21 个源（**除** `event_modifiers/zz_lixue_southwest.txt`，那 2 个键归西南线）<br>`src/religion/customizable_localization/`<br>`_local/zz_lixue_schools_l_english.yml`（280 键，混装 5 个命名空间）<br>`_local/zz_lixue_he_l_english.yml`（179 键）<br>`_local/zzzz_lixue_piety_l_english.yml` | 无 | `lixue.*` ／ `lixue_harmonized_*`、`lixue_fuse_*` ／ `harmonized_*`、变量 `lixue_yishi` 等 | 已实跑（D-0050～D-0052） |
+| **西南任务链** | `src/missions/missions/zz_lixue_missions_sw.txt`（301 行）<br>`src/court/events/zz_lixue_southwest.txt`（182 行）<br>`src/religion/common/event_modifiers/zz_lixue_southwest.txt`（16 行 / 2 键）<br>`_local` 里的 `lixue_sw*` | 1 ／ 2 | `lixue_sw.*` ／ `lixue_sw_*` | 4 条任务，未进游戏；卡 M3 名单 |
+| 内政 ／ 平衡 | `src/court/decisions/zz_lixue_balance_decisions.txt`、`src/court/events/zz_lixue_heir.txt` | 无 | `lixue_balance*`、`lixue_heir.*` | 已写 |
+| 地图 ／ 省份 | `tools/rebuild_han.py`、`tools/split_luchuan.py`、`mod/history`、`mod/map`、`_local/zzzz_lixue_provinces_l_english.yml` | 无 | 省名 ／ 形容词键 | 整份重生成，做时全员停 |
+| 全部线的 loc 编码 | `tools/build_loc.py`（只读 `_local/`、只写 `mod/localisation/`） | — | — | 幂等，人人可跑 |
 
 ### 3.2 共享区：**只能追加，不能改写**
 
@@ -84,23 +87,19 @@
 
 **正确的切法是按 series（分支）切**，一条链一个 AI：
 
-| slot | 内容 | 归属 |
+| slot | 现在是谁 | 归属（文件:行） |
 |---|---|---|
-| 1 | 原版 `ming_missions_*` + 我们的 `lixue_sw_col1`（石烂江枯） | 西南线 |
-| 2 | 通用军事任务 + 我们的 `lixue_sw_col2`（四讨 / 安抚 / 三宣） | 西南线 |
-| 3 / 4 / 5 | 通用（外交 / 行政）+ `asian_missions` | 原版，别动 |
-| **6 / 7 / 8 / 9 / 10** | **空着** | 新链用这里 |
+| 1 | 原版 `Chinese_Missions` + 我们的 `lixue_sw_col1`（石烂江枯） | 西南线 `zz_lixue_missions_sw.txt:30` |
+| 2 | 原版通用军事 + 我们的 `lixue_sw_col2`（四讨／安抚／三宣） | 西南线 `:74` |
+| 3 / 4 / 5 | 原版通用（行政／外交）+ `asian_missions` | 原版，别动 |
+| **6** | **两支共用**：`col1` 瓦剌（`zz_lixue_missions_oir.txt:44`）／`col1b` 土木（`:540`），靠 `lixue_oir_tumu_fired` 互斥 | 北线独占 slot 号，写法见 §3.4.1 |
+| 7–10 | 空 | 新链用这里 |
 
-面板 gui 的 `max_slots_horizontal = 10`（`src/missions/interface/countrymissionsview.gui:327`），
-slot 1–5 已被原版占满，6–10 空着。所以：
+面板 gui 的 `max_slots_horizontal = 10`（`src/missions/interface/countrymissionsview.gui:327`）。
 
-- 瓦剌链用 `slot = 6/7`，不与西南链（1/2）冲突，也不覆盖原版通用任务。
-- 将来南洋链用 8/9，以此类推。
-
-> **待验证（一条，5 分钟）**：`ENGINE-FACTS.md` 只记录了「原版通用任务占 slot 2/3/4」，
-> **没有** slot > 5 的实测记录。引擎是否真认 6 以上，需进游戏看一眼：
-> 把某个 series 的 `slot` 临时改成 6，开游戏看任务面板是否多出第 6 列。
-> 认 → 按上表分配；不认 → 退回「与西南链共用 1/2 但 potential 互斥」的方案。
+> **仍待实测（一条，5 分钟）**：`ENGINE-FACTS.md` 没有 slot > 5 的进游戏记录。
+> slot 6 这一列是否真渲染、跨文件同 slot 是否被接受，都还要进游戏看一眼
+> （判定方法见 §3.4.1 末「30 秒判定」）。在这条通过前，不要按「slot 6 一定显示」去设计面板内容。
 
 **文件级隔离已做**（2026-11-14）：
 `src/missions/missions/zz_lixue_missions_sw.txt` 装着西南链两条 series（303 行），
@@ -109,6 +108,96 @@ slot 1–5 已被原版占满，6–10 空着。所以：
 > 注意：`required_missions` 可以在同一 series 内跨 slot 引用（`lixue_duhelibei` 在 slot 1
 > 依赖 slot 2 的 `lixue_siwailuchuan`），但**跨文件**引用未经实测。所以一条链的所有
 > series 要放在同一个文件里，别把同一条链拆成两个文件。
+
+#### 3.4.1 同一个 slot 的两支怎么写（土木 × 瓦剌，2026-11-15 定）
+
+分支任务不是「两条线」，是**一个 slot 的两种实现**，靠判别标签互斥：
+`slot6 = col1(瓦剌) | col1b(土木)`，标签 = `lixue_oir_tumu_fired`。
+所以它俩能一起写，但**只有一个写者能管 slot 声明和标签的写入**。
+
+| 做法 | 怎么分 | 代价 | 什么时候用 |
+|---|---|---|---|
+| **T1 单写者合入** | 土木支只写事件／修正／loc，另交一张**节点规格表**（节点名／前置／条件／奖励／触发事件／loc 键），北线贴进 `col1b` | 面板那 40 行串行；土木支看不到自己节点在面板上的样子 | slot 6 渲染未实测前的保底方案 |
+| **T2 各写各的文件** | 土木支新建 `zz_lixue_missions_tumu.txt`，写 `slot = 6` + `potential = { has_country_flag = lixue_oir_tumu_fired }` | 依赖「跨文件同 slot 被引擎接受」，未实测 | 判定通过后 |
+
+**T2 的先例**（实测，不是推断）：本仓库已有跨文件同 slot——`Chinese_Missions.txt:2` 与
+`DOM_Chinese_Missions.txt:2` 都写 `slot = 1`，加载期无报错；同文件内同 slot 更普遍
+（`DOM_Chinese_Missions.txt` 里 `slot = 1` 出现 6 次、`slot = 2` 出现 12 次）。
+
+**30 秒判定（第一个 commit 就做，别等写完）**：把 `col1b` 原样搬到新文件 →
+`python tools/build_module.py --all` → 进游戏看任务面板第 6 列是否还在、`error.log`
+有没有 mission 相关报错。绿了往下写两节点；红了退回 T1，损失十分钟。
+
+**T1／T2 都要守的两条**：
+
+1. `lixue_oir_tumu_fired` 的**写方只有一个**（`zz_lixue_oir.txt:178`，北线）；土木支只读，
+   开发期用控制台 `set_country_flag = lixue_oir_tumu_fired` 测自己那支。
+2. 土木支开工先建三大件（`events`／`event_modifiers`／`_local`）并登记 `data/modules.json`
+   与 `docs/EVENTS-INDEX.txt`，否则 `build_module --check` 与 `check_canon` 的 C7 会拦。
+
+### 3.5 跨线符号契约（2026-11-15 定）
+
+文件不重叠只解决第一层。真正会让奖励**静默消失**的是第二层——**符号**：flag、变量、修正键、
+`scripted_effect` 名、属国类型。引擎遇到不存在的修正名不报错，只是那一条没效果
+（`PROGRESS.md` §3.2 #2 已记两个实例），所以只能靠契约 + 对账，靠不了日志。
+
+三层耦合，处置各不相同：
+
+| 层 | 例子 | 能并行吗 | 手段 |
+|---|---|---|---|
+| 文件 | `src/court/events/zz_lixue_oir.txt` | 能 | worktree + §3.1 表 |
+| 引擎资源 | mission slot、事件 id 序列 | **不能** | §3.4 排号 + §3.4.1 |
+| 符号 | `lixue_yishi`、`harmonized_catholic`、`lixue_oir_qianjin` | 能，但**定义方唯一** | 本节 |
+
+#### 3.5.1 两类需求，判据一句
+
+**判据：这个键的「定义」在谁的文件里。** 在自己文件里 → 自己写；在别人文件里 → 走需求单。
+
+| | 甲类：自用（约九成） | 乙类：要动别人的系统 |
+|---|---|---|
+| 典型 | 任务给「+10% 人力恢复」 | 任务要「民心 +5」「融合年数 −5」「意识形态推到某档」 |
+| 做法 | 在自己线的 `event_modifiers` 里定义 `lixue_oir_*`，自己 `add_country_modifier` | 填需求单 → 定义方落键 → 自己只写引用 |
+| 要谁批 | 不需要 | 定义方回执键名 |
+| 现状 | 北线 10 个修正全这么写（`zz_lixue_oir.txt`） | 目前 0 个（任务线对宗教符号引用实测 = 0） |
+
+#### 3.5.2 需求单（六行，贴在本节下方即可）
+
+```text
+需方：<线>｜节点：<任务 id 或事件 id>
+要什么：<效果，不写键名>
+触发：<何时生效>
+期限：<合并前 / 可延后>
+键名：由定义方定（需方不自起名——两边各起一个就等于没合同）
+回执：<定义方填：已落 lixue_iface_xxx>
+```
+
+**键名由定义方定**是硬规则。需方自己起名、定义方另起一名，等于两份合同，
+静默失效就是这么来的。
+
+#### 3.5.3 冻结面：改它必须三步签字
+
+宗教线对外的**公共接口面**（2026-11-15 实测）：变量 5 个（`lixue_yishi`／`lixue_qiancheng`／
+`lixue_rigidity`／`lixue_gewu_count`／`lixue_fuse_left`）、`lixue_*` 修正 18 个、
+`scripted_effects` 13 个、`lixue_*` flag 约 80 个、属国类型定义。
+
+改这张表里的名字走 **expand–contract 三步**，不许一步改名：
+
+1. **加**新键（旧键不动），两条线都还能跑；
+2. **迁**引用（谁引用谁改，改完各跑一遍 §5 的六条命令）；
+3. **删**旧键（全库 `grep` 0 引用才删）。
+
+任何一步停下，仓库都是可运行的。**直接改名 = 另一条线静默失效**，而日志不会说话。
+（自动化对账脚本 `tools/check_iface.py` 尚未写；在那之前由审阅清单 A9 人工 `grep` 兜。）
+
+#### 3.5.4 串行点清单：只有这五处
+
+| # | 串行点 | 谁独占 |
+|---|---|---|
+| 1 | 同一 slot 的 series 声明 | slot 归属线（slot 6 = 北线） |
+| 2 | 判别标签的**写方**（`lixue_oir_tumu_fired`，`zz_lixue_oir.txt:178`） | 北线；土木支只读 |
+| 3 | 乙类键的定义 | 定义方（宗教线） |
+| 4 | `scripted_effects/zz_lixue_effects.txt` | `AGENTS.md` §16.2：一次一条线 |
+| 5 | 游戏实测窗口 | 主目录（`.mod` 只指一个目录，§8.2-1） |
 
 ---
 
@@ -273,7 +362,10 @@ cd ../ml-oir && pwd && git branch --show-current && git status --short
 
 并行不是技术问题，是**边界问题**：
 > **代码按模块分，loc 按线分，台账只追加，任务树排队。**
+> **符号归定义方，改键走三步（加—迁—删）。**
 
-做到这四条，你随时可以在我审阅的同时开另一个会话写瓦剌；做不到，多开几个也只是互相覆盖。
+做到这五条，你随时可以在我审阅的同时开另一个会话写瓦剌；做不到，多开几个也只是互相覆盖。
 
 > 2026-11-15 补：这四条之外还差一条执行——**每线一个 worktree + 分支**。
+> 2026-11-15 再补：第五条是**符号**（§3.5）——文件和 slot 都分干净了，仍会因为
+> 一个改名的修正键让别人的任务奖励静默归零。
