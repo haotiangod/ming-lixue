@@ -1,10 +1,0 @@
-﻿l_english:
- # [AI 2026-11-07] Piety axis = the two poles of the ideology. UTF-8 with BOM.
- # Names are [AI wording], taken from the four states the user gave.
- # Lub—R2NBSÿ2026-11-14 šRTÿÁ‰ DECISIONS D-0038 / D-0039	ÿÿ
- #   agh˜˜ÿ©s¶R0ågw0„vN‰	ÿ  CURRENT_PIETY      = ºNÃVNbT
- #   agÌ‘Åˆ„vpe<Pÿ0·ƒ—V 3 ¹p&0	ÿ lixue_qiancheng    = lÃV
- # …Qè.•N‹VN9eÿ9e.•‰¨RNŒvY,g0NXRchØSÏ‘O1YM‘	ÿ0
- CURRENT_PIETY:0 "ºNÃVNbT"
- positive_piety:0 "NS7Y'Y2–"
- negative_piety:0 "7YYRVN"

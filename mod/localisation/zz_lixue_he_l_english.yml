@@ -1,195 +1,0 @@
-﻿l_english:
- # ===== D-0050 TAmib¹RÿŸSHrvQYO 21 Ye =====
- # Ïk*N—RYeNag°‹UV0NýNVY±R0N*NUSYej•ÏPÄuÿN 6 Ye„v.•RVXR>eÿAGENTS.md §16.2	ÿ
- lixue.3.vajrayana:0 "‡Ñ‘RXNiOYe"
- lixue.3.catholic:0 "‡)YINYe"
- lixue.3.anglican:0 "‡1WlQ—R"
- lixue.3.hussite:0 "‡áw¯e>m"
- lixue.3.protestant:0 "‡°eYe"
- lixue.3.reformed:0 "‡9ei——R"
- lixue.3.orthodox:0 "‡NckYe"
- lixue.3.coptic:0 "‡ÑynfyrckYe"
- lixue.3.shiite:0 "‡ÀNöS>m"
- lixue.3.ibadi:0 "‡OôT·V>m"
- lixue.3.sikhism:0 "‡!•KQYe"
- lixue.3.shamanism:0 "‡ÜbirYe"
- lixue.3.totemism:0 "‡þVŒTÜb"
- lixue.3.inti:0 "‡àV‚„TÜb"
- lixue.3.nahuatl:0 "‡³uætyrS—RYe"
- lixue.3.mesoamerican_religion:0 "‡›sÅ–—RYe"
- lixue.3.norse_pagan_reformed:0 "‡ú‹¯eáOðN"
- lixue.3.tengri_pagan_reformed:0 "‡Œ<hÌ‘"
- lixue.3.dreamtime:0 "‡¦hR^yÝ‹"
- lixue.3.jewish:0 "‡¹r*YYe"
- lixue.3.zoroastrian:0 "‡FyYe"
- lixue.65.d.vajrayana:0 "0Ñ‘RXNiOYe"
- lixue.65.d.catholic:0 "0)YINYe"
- lixue.65.d.anglican:0 "01WlQ—R"
- lixue.65.d.hussite:0 "0áw¯e>m"
- lixue.65.d.protestant:0 "0°eYe"
- lixue.65.d.reformed:0 "09ei——R"
- lixue.65.d.orthodox:0 "0NckYe"
- lixue.65.d.coptic:0 "0ÑynfyrckYe"
- lixue.65.d.shiite:0 "0ÀNöS>m"
- lixue.65.d.ibadi:0 "0OôT·V>m"
- lixue.65.d.sikhism:0 "0!•KQYe"
- lixue.65.d.shamanism:0 "0ÜbirYe"
- lixue.65.d.totemism:0 "0þVŒTÜb"
- lixue.65.d.inti:0 "0àV‚„TÜb"
- lixue.65.d.nahuatl:0 "0³uætyrS—RYe"
- lixue.65.d.mesoamerican_religion:0 "0›sÅ–—RYe"
- lixue.65.d.norse_pagan_reformed:0 "0ú‹¯eáOðN"
- lixue.65.d.tengri_pagan_reformed:0 "0Œ<hÌ‘"
- lixue.65.d.dreamtime:0 "0¦hR^yÝ‹"
- lixue.65.d.jewish:0 "0¹r*YYe"
- lixue.65.d.zoroastrian:0 "0FyYe"
-
- # ===== [(u7b 2026-11-15 03:12] –™agÿYe^gMRNMRb—„vYe*gTAm	ÿN&^˜÷Sÿ1u defined_text ÌS`	ÖS =====
- lixue.65.d.f.vajrayana:0 "Ñ‘RXNiOYe"
- lixue.65.d.f.catholic:0 ")YINYe"
- lixue.65.d.f.anglican:0 "1WlQ—R"
- lixue.65.d.f.hussite:0 "áw¯e>m"
- lixue.65.d.f.protestant:0 "°eYe"
- lixue.65.d.f.reformed:0 "9ei——R"
- lixue.65.d.f.orthodox:0 "NckYe"
- lixue.65.d.f.coptic:0 "ÑynfyrckYe"
- lixue.65.d.f.shiite:0 "ÀNöS>m"
- lixue.65.d.f.ibadi:0 "OôT·V>m"
- lixue.65.d.f.sikhism:0 "!•KQYe"
- lixue.65.d.f.shamanism:0 "ÜbirYe"
- lixue.65.d.f.totemism:0 "þVŒTÜb"
- lixue.65.d.f.inti:0 "àV‚„TÜb"
- lixue.65.d.f.nahuatl:0 "³uætyrS—RYe"
- lixue.65.d.f.mesoamerican_religion:0 "›sÅ–—RYe"
- lixue.65.d.f.norse_pagan_reformed:0 "ú‹¯eáOðN"
- lixue.65.d.f.tengri_pagan_reformed:0 "Œ<hÌ‘"
- lixue.65.d.f.dreamtime:0 "¦hR^yÝ‹"
- lixue.65.d.f.jewish:0 "¹r*YYe"
- lixue.65.d.f.zoroastrian:0 "FyYe"
- lixue_state_fuse_vajrayana:0 "ck(WTAmÿÑ‘RXNiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_catholic:0 "ck(WTAmÿ)YINYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_anglican:0 "ck(WTAmÿ1WlQ—RÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_hussite:0 "ck(WTAmÿáw¯e>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_protestant:0 "ck(WTAmÿ°eYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_reformed:0 "ck(WTAmÿ9ei——RÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_orthodox:0 "ck(WTAmÿNckYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_coptic:0 "ck(WTAmÿÑynfyrckYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_shiite:0 "ck(WTAmÿÀNöS>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_ibadi:0 "ck(WTAmÿOôT·V>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_sikhism:0 "ck(WTAmÿ!•KQYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_shamanism:0 "ck(WTAmÿÜbirYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_totemism:0 "ck(WTAmÿþVŒTÜbÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_inti:0 "ck(WTAmÿàV‚„TÜbÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_nahuatl:0 "ck(WTAmÿ³uætyrS—RYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_mesoamerican_religion:0 "ck(WTAmÿ›sÅ–—RYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_norse_pagan_reformed:0 "ck(WTAmÿú‹¯eáOðNÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_tengri_pagan_reformed:0 "ck(WTAmÿŒ<hÌ‘ÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_dreamtime:0 "ck(WTAmÿ¦hR^yÝ‹ÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_jewish:0 "ck(WTAmÿ¹r*YYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_zoroastrian:0 "ck(WTAmÿFyYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_he_vajrayana:0 "Ñ‘RXNiOYe"
- lixue_he_vajrayana_group:0 "Ñ‘RXNiOYe·TAm"
- lixue_he_catholic:0 ")YINYe"
- lixue_he_catholic_group:0 ")YINYe·TAm"
- lixue_he_anglican:0 "1WlQ—R"
- lixue_he_anglican_group:0 "1WlQ—R·TAm"
- lixue_he_hussite:0 "áw¯e>m"
- lixue_he_hussite_group:0 "áw¯e>m·TAm"
- lixue_he_protestant:0 "°eYe"
- lixue_he_protestant_group:0 "°eYe·TAm"
- lixue_he_reformed:0 "9ei——R"
- lixue_he_reformed_group:0 "9ei——R·TAm"
- lixue_he_orthodox:0 "NckYe"
- lixue_he_orthodox_group:0 "NckYe·TAm"
- lixue_he_coptic:0 "ÑynfyrckYe"
- lixue_he_coptic_group:0 "ÑynfyrckYe·TAm"
- lixue_he_shiite:0 "ÀNöS>m"
- lixue_he_shiite_group:0 "ÀNöS>m·TAm"
- lixue_he_ibadi:0 "OôT·V>m"
- lixue_he_ibadi_group:0 "OôT·V>m·TAm"
- lixue_he_sikhism:0 "!•KQYe"
- lixue_he_sikhism_group:0 "!•KQYe·TAm"
- lixue_he_shamanism:0 "ÜbirYe"
- lixue_he_shamanism_group:0 "ÜbirYe·TAm"
- lixue_he_totemism:0 "þVŒTÜb"
- lixue_he_totemism_group:0 "þVŒTÜb·TAm"
- lixue_he_inti:0 "àV‚„TÜb"
- lixue_he_inti_group:0 "àV‚„TÜb·TAm"
- lixue_he_nahuatl:0 "³uætyrS—RYe"
- lixue_he_nahuatl_group:0 "³uætyrS—RYe·TAm"
- lixue_he_mesoamerican_religion:0 "›sÅ–—RYe"
- lixue_he_mesoamerican_religion_group:0 "›sÅ–—RYe·TAm"
- lixue_he_norse_pagan_reformed:0 "ú‹¯eáOðN"
- lixue_he_norse_pagan_reformed_group:0 "ú‹¯eáOðN·TAm"
- lixue_he_tengri_pagan_reformed:0 "Œ<hÌ‘"
- lixue_he_tengri_pagan_reformed_group:0 "Œ<hÌ‘·TAm"
- lixue_he_dreamtime:0 "¦hR^yÝ‹"
- lixue_he_dreamtime_group:0 "¦hR^yÝ‹·TAm"
- lixue_he_jewish:0 "¹r*YYe"
- lixue_he_jewish_group:0 "¹r*YYe·TAm"
- lixue_he_zoroastrian:0 "FyYe"
- lixue_he_zoroastrian_group:0 "FyYe·TAm"
-
- # ===== [(u7b 2026-11-15 00:46] ‡TŒRb¹pûQHeœgÿNåSÝ‹+buff =====
- # VÎdùR add_harmonized_religion / change_religion „vê¨RåSÿòTb:NñT¹eINAm—RYeßu»lwmNS9eáO	ÿ
- # =flxx‡e,g0,g0WSNïS†‰ÖvÿŒRb‹NöNÌ‘òTŠbwžRHeœgSÛ hidden_effectÿ9e>fNb—„vêšRINåS0
- lixue_fuse_tt_buddhism:0 "Nµ^èiOYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_mahayana:0 "'YXNiOYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_shinto:0 "^ySYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_animism:0 "Ûlupº‹òTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_hinduism:0 "pS¦^YeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_sunni:0 "<S>mòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_vajrayana:0 "Ñ‘RXNiOYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_catholic:0 ")YINYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_anglican:0 "1WlQ—RòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_hussite:0 "áw¯e>mòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_protestant:0 "°eYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_reformed:0 "9ei——RòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_orthodox:0 "NckYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_coptic:0 "ÑynfyrckYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_shiite:0 "ÀNöS>mòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_ibadi:0 "OôT·V>mòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_sikhism:0 "!•KQYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_shamanism:0 "ÜbirYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_totemism:0 "þVŒTÜbòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_inti:0 "àV‚„TÜbòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_nahuatl:0 "³uætyrS—RYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_mesoamerican_religion:0 "›sÅ–—RYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_norse_pagan_reformed:0 "ú‹¯eáOðNòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_tengri_pagan_reformed:0 "Œ<hÌ‘òTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_dreamtime:0 "¦hR^yÝ‹òTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_jewish:0 "¹r*YYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
- lixue_fuse_tt_zoroastrian:0 "FyYeòTb:N‡TáOðNÿvQwýNÆ‰TckáO0"
-
- # ===== [AI 2026-11-15] USYeTAmVY±RîOp™TÿŸSHrêS	gÄuµu.•ÿharmonized_pagan/dharmic/muslim Ir	ÿÿ
- # Ù›NUSYe.•dkMRàeûÑ‹0VY±R tooltip O>f:yŸSËY.•T0‹TT¿l(uŸSHr-N‡e0TAmXáOðN0V0
- harmonized_animism:0 "TAmÛlupº‹áOðN"
- harmonized_hinduism:0 "TAmpS¦^YeáOðN"
- harmonized_sunni:0 "TAm<S>máOðN"
- harmonized_catholic:0 "TAm)YINYeáOðN"
- harmonized_anglican:0 "TAm1WlQ—RáOðN"
- harmonized_hussite:0 "TAmáw¯e>máOðN"
- harmonized_protestant:0 "TAm°eYeáOðN"
- harmonized_reformed:0 "TAm9ei——RáOðN"
- harmonized_orthodox:0 "TAmNckYeáOðN"
- harmonized_coptic:0 "TAmÑynfyrckYeáOðN"
- harmonized_sikhism:0 "TAm!•KQYeáOðN"
- harmonized_jewish:0 "TAm¹r*YYeáOðN"
- harmonized_shiite:0 "TAmÀNöS>máOðN"
- harmonized_ibadi:0 "TAmOôT·V>máOðN"
- harmonized_shamanism:0 "TAmÜbirYeáOðN"
- harmonized_totemism:0 "TAmþVŒTÜbáOðN"
- harmonized_inti:0 "TAmàV‚„TÜbáOðN"
- harmonized_nahuatl:0 "TAm³uætyrS—RYeáOðN"
- harmonized_mesoamerican_religion:0 "TAm›sÅ–—RYeáOðN"
- harmonized_norse_pagan_reformed:0 "TAmú‹¯eáOðN"
- harmonized_tengri_pagan_reformed:0 "TAmŒ<hÌ‘áOðN"
- harmonized_dreamtime:0 "TAm¦hR^yÝ‹áOðN"
- harmonized_zoroastrian:0 "TAmFyYeáOðN"
-
- # ===== [(u7b 2026-11-14 01:48 / 2026-11-15 02:58] TAmø‹ïzck‡eÿdefined_text YeÖSåSüb¥cÿ‚fNRLˆ	ÿ=====
- # VÎdùR‹NöNYµk desc êS2nÓg,rN*N9SM‘WWÿEeck‡e(uUS.• + customizable_localization 2N¥cÿ
- # empty =f*gTAmöe„vzz2NjQ•^ÿwikiÿêS™QV÷SsS>f:y:Nzz	ÿ0
- lixue.65.d.list:0 "[Root.GetLixueHE_prefix][Root.GetLixueHE_none][Root.GetLixueHE_buddhism][Root.GetLixueHE_mahayana][Root.GetLixueHE_shinto][Root.GetLixueHE_animism][Root.GetLixueHE_hinduism][Root.GetLixueHE_sunni][Root.GetLixueHE_vajrayana][Root.GetLixueHE_catholic][Root.GetLixueHE_anglican][Root.GetLixueHE_hussite][Root.GetLixueHE_protestant][Root.GetLixueHE_reformed][Root.GetLixueHE_orthodox][Root.GetLixueHE_coptic][Root.GetLixueHE_shiite][Root.GetLixueHE_ibadi][Root.GetLixueHE_sikhism][Root.GetLixueHE_shamanism][Root.GetLixueHE_totemism][Root.GetLixueHE_inti][Root.GetLixueHE_nahuatl][Root.GetLixueHE_mesoamerican_religion][Root.GetLixueHE_norse_pagan_reformed][Root.GetLixueHE_tengri_pagan_reformed][Root.GetLixueHE_dreamtime][Root.GetLixueHE_jewish][Root.GetLixueHE_zoroastrian]0"
- lixue.65.d.prefix:0 "òTTAmÿ"
- lixue.65.d.empty:0 ""

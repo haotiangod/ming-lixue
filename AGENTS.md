@@ -839,11 +839,13 @@ grep -rn "\[用户 2026" --include=*.md --include=*.txt . | grep -v "docs/AUTHOR
 ### 16.2 四条硬规矩
 
 - **loc 按线分文件**：每条开发线有自己的 `_local/zz_lixue_<线>_l_english.yml`，
-  **不许**往 `zz_lixue_schools_l_english.yml` 里塞新内容（那文件仍装着 4 个命名空间，待拆）。
+  **不许**往 `zz_lixue_schools_l_english.yml` 里塞新内容——该文件 2026-11-15 已按命名空间
+  拆开，只剩六经 42 键（`PARALLEL-WORK.md §6`、D-0055）。
 - **台账只追加**：新决策先在 `DECISIONS.md` 末尾占号（`## D-00NN（占位，<线名>）`），
   `EVENTS-INDEX.txt` 的表头总数由**收口方**改一次，不许两条线各改。
 - **任务链各占一个文件**：西南 = `zz_lixue_missions_sw.txt`，瓦剌 = `zz_lixue_missions_oir.txt`，
-  新链从 `slot = 6` 起用。`DOM_Chinese_Missions.txt` 是纯原版内容，不许往里加东西。
+  新链从 `slot = 8` 起用（1–5 原版；6 = 北线 col1/col1b 互斥；7 = 北线 col2；
+  现状表见 `PARALLEL-WORK.md §3.4`）。`DOM_Chinese_Missions.txt` 是纯原版内容，不许往里加东西。
   一条链的**上下游必须同一个 AI 连写**，不许按上下游拆给两个人（耦合最强，接口一动双边返工）。
 - **共享脚本仍要排队**：`src/religion/common/scripted_effects/zz_lixue_effects.txt` 一个时间只允许一条线动。
 - **loc 编码只走脚本**：`python tools/build_loc.py`（`--check` 验同步、`--verify` 验无损），

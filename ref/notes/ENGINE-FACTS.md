@@ -41,7 +41,7 @@
 | 原版通用任务占 **slot 2/3/4**（`military_missions` / `diplomatic_missions` / `administrative_missions`），`generic = yes` 的 series 只要 potential 为真就显示 | `missions/00_Generic_missions.txt:5-8`、`:193`、`:430`；原版注释原文「if a mission without generic = yes wants this slot then it overrides this」 | `generic = no` 只说明「本系列不是通用任务」，不具排他作用。另有一条 `Asian_Missions.txt`（`asian_missions`，slot 5，`generic = yes`，potential 只要求首都在亚洲）——同样要单独关 |
 | 面板宽度受 gui 里三处硬上限约束：`countrymissionsview_missions_gridbox_listbox` 的 `size.x`、`maxWidth`、`max_slots_horizontal` | 原版 `interface/countrymissionsview.gui` | 只改窗口 `size.x` 而不动这三处，窗口变宽但任务仍挤在一列 / 文字被截断 |
 | 本 mod 版本 `supported_version = "1.37.*"`，与原版 `launcher-settings.json` 的 `v1.37.5.0` 一致 | `mod/descriptor.mod` | 引用原版 UI 文件时要对版本，1.37 与 1.38 的 gui 不通用 |
-| **`slot` 可以大于 5，引擎照列渲染**：本 mod 把北线 series 放在 slot 6，进游戏后该列正常显示 | 2026-11-15 用户进游戏开任务面板：右列 征伐瓦剌 → 斡难河源 → 罢黜伪元 成列显示，左列 slot 1/2 的西南链（四讨麓川、石烂江枯/安抚缅甸、三宣六慰）同时在列；slot 3/4/5 因通用任务对 MNG 关闭而空 | 跨文件同 slot 仍未测（本线两个 series 同文件，不需要）；slot 7–10 亦未测，但按同机制推定可用 |
+| **`slot` 可以大于 5，引擎照列渲染**：本 mod 把北线 series 放在 slot 6，进游戏后该列正常显示 | 2026-11-15 用户进游戏开任务面板：右列 征伐瓦剌 → 斡难河源 → 罢黜伪元 成列显示，左列 slot 1/2 的西南链（四讨麓川、石烂江枯/安抚缅甸、三宣六慰）同时在列；slot 3/4/5 因通用任务对 MNG 关闭而空 | **slot 7 亦已实测**（2026-11-15 同日截图：col2 的 确立王化 与 col1 的 夷灭瘸跛 并排同一行）；slot 8–10 未测，按同机制推定可用；**跨文件**同 slot 仍未测（本线两个 series 同文件，不需要） |
 
 ## 已核（2026-11-11，on_action 覆盖语义）
 

@@ -93,7 +93,8 @@
 | 2 | 原版通用军事 + 我们的 `lixue_sw_col2`（四讨／安抚／三宣） | 西南线 `:74` |
 | 3 / 4 / 5 | 原版通用（行政／外交）+ `asian_missions` | 原版，别动 |
 | **6** | **两支共用**：`col1` 瓦剌（`zz_lixue_missions_oir.txt:44`）／`col1b` 土木（`:540`），靠 `lixue_oir_tumu_fired` 互斥 | 北线独占 slot 号，写法见 §3.4.1 |
-| 7–10 | 空 | 新链用这里 |
+| **7** | **北线 `col2`**：确立王化（`zz_lixue_missions_oir.txt` 末段），与 col1 的 p5 同行并列；与 col1 同 potential（土木一来一起撤下） | 北线；2026-11-15 实测渲染 |
+| 8–10 | 空 | 新链用这里 |
 
 面板 gui 的 `max_slots_horizontal = 10`（`src/missions/interface/countrymissionsview.gui:327`）。
 
