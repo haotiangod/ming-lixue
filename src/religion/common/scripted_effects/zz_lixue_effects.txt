@@ -633,12 +633,13 @@ lixue_drift_qiancheng = {
 #   先跑通，日后好调」
 #
 # 用法：任务 / 事件里写一行 `lixue_upgrade_jing = yes`。
-# 它按当前尊的经挂对应升级修正（定义在 event_modifiers/zz_lixue_jing_upgrades.txt），
+# 它按当前尊的经置 flag 并换成对应进阶版 deity（personal_deities/zz_lixue_jing.txt 末尾），
 # 每经只升一阶，flag 防重复；没选学说时什么也不做。
 #
-# 已知取舍（先跑通，未处理）：升级修正一旦挂上就是永久的，换学说不会带走。
-# 若日后要「跟着学说走」，在 personal_deities 各块的 removed_effect 里
-# remove_country_modifier 同名的升级修正即可，届时再定。
+# 实现（2026-11-15 改）：本 effect 置 flag lixue_up_<经>_1（永久，表示「该经已升过一阶」），
+# 并把当前所尊**直接切到进阶版** deity（lixue_jing_<经>_up）。进阶版数值 = 基础档 + 一阶升级档，
+# 效果由 deity 自身给出、面板直接显示，不再挂 country_modifier、也不需手写 tooltip。
+# 换尊别的经后再换回本经时，由 lixue_sync_jing_upgrades 切回进阶版——升级本身不可逆。
 # ===========================================================================
 lixue_upgrade_jing = {
 	if = {
@@ -646,48 +647,48 @@ lixue_upgrade_jing = {
 			has_personal_deity = lixue_jing_chunqiu
 			NOT = { has_country_flag = lixue_up_chunqiu_1 }
 		}
-		add_country_modifier = { name = lixue_jing_up_chunqiu_1 duration = -1 }
 		set_country_flag = lixue_up_chunqiu_1
+		change_personal_deity = lixue_jing_chunqiu_up
 	}
 	if = {
 		limit = {
 			has_personal_deity = lixue_jing_li
 			NOT = { has_country_flag = lixue_up_li_1 }
 		}
-		add_country_modifier = { name = lixue_jing_up_li_1 duration = -1 }
 		set_country_flag = lixue_up_li_1
+		change_personal_deity = lixue_jing_li_up
 	}
 	if = {
 		limit = {
 			has_personal_deity = lixue_jing_shu
 			NOT = { has_country_flag = lixue_up_shu_1 }
 		}
-		add_country_modifier = { name = lixue_jing_up_shu_1 duration = -1 }
 		set_country_flag = lixue_up_shu_1
+		change_personal_deity = lixue_jing_shu_up
 	}
 	if = {
 		limit = {
 			has_personal_deity = lixue_jing_shi
 			NOT = { has_country_flag = lixue_up_shi_1 }
 		}
-		add_country_modifier = { name = lixue_jing_up_shi_1 duration = -1 }
 		set_country_flag = lixue_up_shi_1
+		change_personal_deity = lixue_jing_shi_up
 	}
 	if = {
 		limit = {
 			has_personal_deity = lixue_jing_yi
 			NOT = { has_country_flag = lixue_up_yi_1 }
 		}
-		add_country_modifier = { name = lixue_jing_up_yi_1 duration = -1 }
 		set_country_flag = lixue_up_yi_1
+		change_personal_deity = lixue_jing_yi_up
 	}
 	if = {
 		limit = {
 			has_personal_deity = lixue_jing_bupian
 			NOT = { has_country_flag = lixue_up_bupian_1 }
 		}
-		add_country_modifier = { name = lixue_jing_up_bupian_1 duration = -1 }
 		set_country_flag = lixue_up_bupian_1
+		change_personal_deity = lixue_jing_bupian_up
 	}
 }
 
@@ -914,5 +915,80 @@ lixue_sync_he_provinces = {
 			limit = { religion = zoroastrian }
 			change_religion = lixue_he_zoroastrian
 		}
+	}
+}
+
+# ===========================================================================
+# 2026-11-15 03:52：六经「升级档」跟随当前所尊
+#
+# [用户 2026-11-15 03:52]「设计意图，应该是遵从诗经时，获得这个效果。」
+#
+# 原实现的取舍（lixue_upgrade_jing 头注释 639-641 行已记）：升级修正挂上即永久，
+# 换学说不带走；先尊别经再改尊诗也不会补挂。现按用户口径改成「跟随所尊」：
+#   flag lixue_up_<经>_1 仍表示「该经已升过一阶」（永久，不因换经消失）；
+#   修正是否挂着由本 effect 决定——flag 在、且当前尊该经 → 挂着；否则摘掉。
+#
+# 调用点（覆盖全部换神入口）：
+#   1. events/zz_lixue_yearly.txt 的 lixue.5 / lixue.6 共 12 个 option（换完即时同步）
+#   2. on_actions/zz_lixue_on_actions.txt 的 on_new_monarch（换君恢复所尊后同步）
+#   3. on_actions 的 on_monthly_pulse（兜底：任何别的方式换神，一月内纠正）
+#
+# 为什么不用 deity 的 effect / removed_effect（lixue_upgrade_jing 原注释建议的那条路）：
+#   引擎未记录这两个字段的触发时机——wiki「Religion modding」两处写
+#   "Please add some documentation here"；原版 00_hindu_deities.txt / 00_norse_deities.txt
+#   里全部是空的 effect = {} / removed_effect = {}，无非空先例。未实测前不押注，
+#   改用显式调用；待实跑确认 deity effect 确实执行，可再简化。
+# ===========================================================================
+# ===========================================================================
+# lixue_sync_jing_upgrades（2026-11-15）
+#
+# [用户 2026-11-15 04:12]「这个是永久升级啊，诗经的效果这个任务后直接替换为这个」
+# 语义：该经已升过一阶（flag 在）且当前尊的是**基础版** → 切到进阶版。
+#   已尊进阶版、或尊的是别的经时不动作。
+# 调用点：events/zz_lixue_yearly.txt 的 lixue.5 / lixue.6 共 12 个 option、
+#   on_actions 的 on_new_monarch（换君恢复所尊后）、on_monthly_pulse（兜底）。
+# ===========================================================================
+lixue_sync_jing_upgrades = {
+	if = {
+		limit = {
+			has_country_flag = lixue_up_chunqiu_1
+			has_personal_deity = lixue_jing_chunqiu
+		}
+		change_personal_deity = lixue_jing_chunqiu_up
+	}
+	if = {
+		limit = {
+			has_country_flag = lixue_up_li_1
+			has_personal_deity = lixue_jing_li
+		}
+		change_personal_deity = lixue_jing_li_up
+	}
+	if = {
+		limit = {
+			has_country_flag = lixue_up_shu_1
+			has_personal_deity = lixue_jing_shu
+		}
+		change_personal_deity = lixue_jing_shu_up
+	}
+	if = {
+		limit = {
+			has_country_flag = lixue_up_shi_1
+			has_personal_deity = lixue_jing_shi
+		}
+		change_personal_deity = lixue_jing_shi_up
+	}
+	if = {
+		limit = {
+			has_country_flag = lixue_up_yi_1
+			has_personal_deity = lixue_jing_yi
+		}
+		change_personal_deity = lixue_jing_yi_up
+	}
+	if = {
+		limit = {
+			has_country_flag = lixue_up_bupian_1
+			has_personal_deity = lixue_jing_bupian
+		}
+		change_personal_deity = lixue_jing_bupian_up
 	}
 }

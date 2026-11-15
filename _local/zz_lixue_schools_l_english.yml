@@ -1,221 +1,25 @@
 ﻿l_english:
- # [AI 2026-11-07] EU4 double-byte patch encoding (EU4dll / EU4SpecialEscape).
- # File layer = UTF-8 with BOM; each BMP char >= U+0100 is stored as
- # [0x10..0x13][low byte][high byte] with the escape rule, see tools/eu4_loc.py.
- # Never write raw UTF-8 Chinese here: the engine reports
- # "Couldn't find Latin1 character" and the value shows as question marks.
- # Contents: six schools, three decisions, events lixue.1/3/4/5/6.
- # No Yue-jing (Book of Music): keep six options only.
+ # [AI 2026-11-15] 从 zz_lixue_schools_l_english.yml 拆出（D-0055／PARALLEL-WORK §6）。
+ # 命名空间：六经（所尊之经、升级档、工具提示）——本文件保留原名，六经即「学派」。
+ # 编码：本文件是 UTF-8 带 BOM 的明文源；产物由 tools/build_loc.py 转义后写入
+ # mod/localisation/，不要直接改产物（改产物会在下次构建被覆盖）。
 
- # religion group name: lixue_group was removed on 2026-11-14 (the three
- # schools now live in the vanilla eastern group), so no lixue_group entry here.
-
- # ---------- schools (names shown in the religion panel) ----------
  lixue_school_bupian:0 "不偏不移"
  lixue_school_chunqiu:0 "遵从春秋"
  lixue_school_yi:0 "遵从易"
  lixue_school_shu:0 "遵从书"
  lixue_school_shi:0 "遵从诗"
  lixue_school_li:0 "遵从礼"
-
- # ---------- decision 1: reform pressure ----------
- lixue_state_title:0 "理学状态"
- lixue_state_desc:0 "总览本朝理学：僵化之声、华夷之向、合流之教，点开分项查看。"
- lixue_state_value:0 "理学僵化：[Root.lixue_rigidity.GetValue]"
-
- # ---------- decision 2: Hua-Yi alignment ----------
- lixue_huayi_title:0 "华夷偏向"
- lixue_huayi_desc:0 "察本朝意识形态所在：夷夏归一、蛮夷有礼、华夷有别、华夷大防。"
  lixue_current_school_bupian:0 "本朝所尊：不偏不移"
  lixue_current_school_chunqiu:0 "本朝所尊：遵从春秋"
  lixue_current_school_yi:0 "本朝所尊：遵从易"
  lixue_current_school_shu:0 "本朝所尊：遵从书"
  lixue_current_school_shi:0 "本朝所尊：遵从诗"
  lixue_current_school_li:0 "本朝所尊：遵从礼"
- lixue_huayi_state_yixia:0 "意识形态：夷夏归一"
- lixue_huayi_state_manyi:0 "意识形态：蛮夷有礼"
- lixue_huayi_state_youbie:0 "意识形态：华夷有别"
- lixue_huayi_state_dafang:0 "意识形态：华夷大防"
- lixue_fused_buddhism:0 "已相融：上座部佛教"
- lixue_fused_mahayana:0 "已相融：大乘佛教"
- lixue_fused_shinto:0 "已相融：神道教"
- lixue_fused_animism:0 "已相融：泛灵论"
- lixue_fused_hinduism:0 "已相融：印度教"
- lixue_fused_sunni:0 "已相融：逊尼派"
-
- # ---------- four ideology modifiers (shown in modifier list) ----------
- lixue_huayi_yixia:0 "华夷意识形态：夷夏归一"
- lixue_huayi_manyi:0 "华夷意识形态：蛮夷有礼"
- lixue_huayi_youbie:0 "华夷意识形态：华夷有别"
- lixue_huayi_dafang:0 "华夷意识形态：华夷大防"
 
  # ---------- decision 3: re-establish the venerated classic ----------
  lixue_change_jing_title:0 "重尊经学"
  lixue_change_jing_desc:0 "重议本朝所尊之经，于五经中择一。行之十年，可再议。"
-
- # ---------- event lixue.1: yearly bookkeeping (hidden) ----------
- lixue.1.t:0 "岁计"
- lixue.1.d:0 "岁计。"
-
- # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
- lixue.3.t:0 "夷夏归一"
- lixue.3.d:0 "民心已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
- lixue.3.a:0 "融上座部佛教"
- lixue.3.b:0 "融大乘佛教"
- lixue.3.c:0 "融神道教"
- lixue.3.dd:0 "融泛灵论"
- lixue.3.e:0 "融印度教"
- lixue.3.f:0 "融逊尼派"
- lixue.3.g:0 "暂缓"
-
- # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
- lixue.4.t:0 "用夏变夷"
- lixue.4.d:0 "民心已至极高，可推夏礼于接壤之地。"
- lixue.4.a:0 "行之于接壤诸省，耗民心五十"
- lixue.4.b:0 "暂缓"
-
- # ---------- event lixue.5: choose the classic at start ----------
- lixue.5.t:0 "本朝经学"
- lixue.5.d:0 "经各有其用。本朝取士，当先定所尊，以正学术。"
- lixue.5.a:0 "不偏不移"
- lixue.5.b:0 "遵从春秋"
- lixue.5.c:0 "遵从易"
- lixue.5.dd:0 "遵从书"
- lixue.5.e:0 "遵从诗"
- lixue.5.f:0 "遵从礼"
-
- # ---------- event lixue.6: re-establish the classic ----------
- lixue.6.t:0 "重尊经学"
- lixue.6.d:0 "朝廷重议经学所尊。择一而定，以正学术。"
- lixue.6.a:0 "不偏不移"
- lixue.6.b:0 "遵从春秋"
- lixue.6.c:0 "遵从易"
- lixue.6.dd:0 "遵从书"
- lixue.6.e:0 "遵从诗"
- lixue.6.f:0 "遵从礼"
-
- # ---------- disaster: li zai he fang ----------
- lixue_li_zai_hefang:0 "理在何方"
- lixue_li_zai_hefang_disaster:0 "理在何方"
- lixue_li_zai_hefang_desc:0 "心学既行，士林惟言心性，不复问外物。或守心即理，或返注疏，或谓理在事物、当实测以求之。朝廷不能无所从，而天下学术将由是而定。"
- lixue.10.t:0 "心学"
- lixue.10.d:0 "本朝理学行之已久，士林惟求诸内，不复措意外物。积久遂有倡「心即宇宙」者，谓天下之理皆备于吾心，不待外求。其说简捷，学者翕然从之。今讲学之所已立，士人争赴其门。"
- lixue.10.a:0 "其说可行"
- lixue.10.b:0 "返于注疏"
- lixue.10.c:0 "格物致知"
- lixue.11.t:0 "士林之争"
- lixue.11.d:0 "讲学之士与守经者相攻不已，朝廷不可不察。"
- lixue.11.a:0 "禁其讲学"
- lixue.11.b:0 "听其自论"
- lixue.19.t:0 "学术既定"
- lixue.19.d:0 "本朝学术既定，境内无他学派，士心得一。"
- lixue.19.a:0 "甚善"
- lixue.20.t:0 "经学复起"
- lixue.20.d:0 "心学既行十年，士有返而治经者。其说以训诂为先，谓不读书则理无由明。"
- lixue.20.a:0 "从经学"
- lixue.20.b:0 "仍主心学"
- lixue.21.t:0 "实学"
- lixue.21.d:0 "本朝既命人实测事物，积岁有得。士有专以格物为学者，谓理在事物，可验而知。朝廷既许其说，实学遂立，然仍附于理学，不别为宗。"
- lixue.21.a:0 "甚善"
- lixue.30.t:0 "格物之议"
- lixue.30.d:0 "有言：理在事物，当实测以求之。亦有言：理在心，求诸外者非是。"
- lixue.30.a:0 "命人实测"
- lixue.30.b:0 "仍以经义为先"
-
- # ---------- li zai he fang rewrite ----------
- lixue.2.t:0 "岁计"
- lixue.2.d:0 "岁计。"
- lixue.12.t:0 "理在何方"
- lixue.12.d:0 "心学既行，士林分立。有言心即是理，不必求诸外者；有言当返注疏，以经为断者；亦有言理在事物，当实测以求之者。朝廷将安所从？"
- lixue.12.a:0 "言之有理"
- lixue.12.b:0 "返于注疏"
- lixue.12.c:0 "异端学说"
- lixue.31.t:0 "尝试"
- lixue.31.d:0 "有进言者：某物之理，可试而验之。"
- lixue.31.a:0 "试之"
- lixue.31.b:0 "不必"
- lixue_gewu_expand_title:0 "加强向外探索"
- lixue_gewu_expand_desc:0 "命人实测事物，以求其理。耗行政点数五十，得格物之积。心学既起，士始肯从事于此。"
-
- # ---------- three religions ----------
- xinxue:0 "心学"
- jingxue:0 "经学"
- lixue_path_yiduan:0 "心学为异端"
- lixue_path_lixue:0 "理学正道"
- lixue_shixue:0 "实学"
-
- # ---------- test event (piety / 民心) ----------
- lixue_test.1.t:0 " "
- lixue_test.1.d:0 " "
- lixue_test.1.a:0 "民心 +100"
- lixue_test.1.b:0 "民心 -100"
-
- # ---------- test event (ideology capacity / 意识形态容量) ----------
- lixue_test.2.t:0 " "
- lixue_test.2.d:0 " "
- lixue_test.2.a:0 "意识形态上限放宽 30"
- lixue_test.2.b:0 "意识形态下限放宽 30"
-
- # ---------- test event (ideology lean / 意识形态倾向) ----------
- lixue_test.3.t:0 " "
- lixue_test.3.d:0 " "
- lixue_test.3.a:0 "意识形态倾向 +100"
- lixue_test.3.b:0 "意识形态倾向 -100"
-
- # ---------- test event (ideology capacity +/-100) ----------
- lixue_test.4.t:0 " "
- lixue_test.4.d:0 " "
- lixue_test.4.a:0 "意识形态容量上限 +100"
- lixue_test.4.b:0 "意识形态容量下限 -100"
-
- # ---------- test event (ideology lean +/-200) ----------
- lixue_test.5.t:0 " "
- lixue_test.5.d:0 " "
- lixue_test.5.a:0 "意识形态 +200"
- lixue_test.5.b:0 "意识形态 -200"
-
- # ---------- huayi panel ----------
- lixue.41.t:0 "华夷偏向"
- lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合需要 3 年、融合速度 +566.67%、禁传教、传教 −1、异教容忍 +6、外交声望 +2、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合需要 10 年、融合速度 +100%、转教 2 省、异教容忍 +3、顾问费 −10%、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合需要 200 年、融合速度 −90%、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.a:0 "知道了"
- lixue_convert_now_title:0 "用夏变夷"
- lixue_convert_now_desc:0 "命边地改奉本朝之教。§Y民心至少 +75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之耗民心五十，按意识形态档位转接壤省份。未达门槛时本卡仍显示，只不可点。"
-
- # ---------- ideology layer ----------
- lixue.50.t:0 "合流既成"
- lixue.50.d:0 "本朝与之相处既久，其教渐合于理学，不复为异。"
- lixue.50.a:0 "甚善"
-
- # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合需要 40 年、融合速度 −50%、转教 6 省、异端容忍 −2、异教容忍 −1、外交声望 −1、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
-
- # ---------- fuse countdown ----------
- lixue_state_fuse_buddhism:0 "正在合流：上座部佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
- lixue_state_fuse_mahayana:0 "正在合流：大乘佛教，还需 [Root.lixue_fuse_left.GetValue] 年"
- lixue_state_fuse_shinto:0 "正在合流：神道教，还需 [Root.lixue_fuse_left.GetValue] 年"
- lixue_state_fuse_animism:0 "正在合流：泛灵论，还需 [Root.lixue_fuse_left.GetValue] 年"
- lixue_state_fuse_hinduism:0 "正在合流：印度教，还需 [Root.lixue_fuse_left.GetValue] 年"
- lixue_state_fuse_sunni:0 "正在合流：逊尼派，还需 [Root.lixue_fuse_left.GetValue] 年"
-
- # ---------- 已合流完成（决议里查，对应 has_harmonized_with）----------
- lixue_fused_done_buddhism:0 "已相融：上座部佛教"
- lixue_fused_done_mahayana:0 "已相融：大乘佛教"
- lixue_fused_done_shinto:0 "已相融：神道教"
- lixue_fused_done_animism:0 "已相融：泛灵论"
- lixue_fused_done_hinduism:0 "已相融：印度教"
- lixue_fused_done_sunni:0 "已相融：逊尼派"
-
- # ---------- heir event（1447 补皇嗣）----------
- # 初名见深（《明英宗实录》正统十四年立太子诏作「见深」）；1457 年复立时改名见濡。
- # 《明史》「初名见濬」与《实录》相反，视为形近之误。详见 zz_lixue_heir.txt 头注。
- lixue_heir.1.t:0 "皇嗣"
- lixue_heir.1.d:0 "上即位已久，中宫未有所出，国本悬而未定。礼部具疏，请早建东宫，以系天下之心。"
- lixue_heir.1.a:0 "立皇子见深为皇太子"
  # ---------- 六经「学说」：个人主神（personal_deity）----------
  # 键名必须等于 common/personal_deities 里的 deity 标签，否则面板上显示原始键名。
  lixue_jing_chunqiu:0 "春秋"
@@ -242,158 +46,24 @@
  lixue_jing_shi_desc:0 "本朝《诗》用朱熹集传。诗以道志，温柔敦厚；诵之者使于四方，能专对。故声誉日起，邻邦易附。"
  lixue_jing_li_desc:0 "本朝《礼记》用陈澔集说。其解《王制》曰：修其教，不易其俗；齐其政，不易其宜。导之以礼而不迫，故民不思乱、异端异教皆可容；教化既行，则设官治地不以为难。"
 
- # ---------- event lixue.62（每月·民心摆动，hidden）----------
- lixue.62.t:0 "民心月变"
- lixue.62.d:0 "月已更，朝野向背随经学所尊而移。"
+ # ---------- 六经进阶版（任务「确立王化」升级后替换，见 personal_deities/zz_lixue_jing.txt 末尾）----------
+ # 效果由 deity 自身给出，面板直接显示；这里只给名字与一句由来。
+ lixue_jing_chunqiu_up:0 "春秋（进阶）"
+ lixue_jing_bupian_up:0 "不偏不倚（进阶）"
+ lixue_jing_yi_up:0 "易（进阶）"
+ lixue_jing_shu_up:0 "书（进阶）"
+ lixue_jing_shi_up:0 "诗（进阶）"
+ lixue_jing_li_up:0 "礼（进阶）"
+ lixue_jing_chunqiu_up_desc:0 "本朝《春秋》之学既立于学官，复以胡氏之传断狱决事，故征伐之权、索地之价益重于旧。"
+ lixue_jing_bupian_up_desc:0 "五经既备，复不专一经，学有定本而益精，故理念之省倍于旧。"
+ lixue_jing_yi_up_desc:0 "《易》学既明，复以象数决大事，故临事愈不惑，谋士亦愈易致。"
+ lixue_jing_shu_up_desc:0 "《尚书》既治，复以《禹贡》疆理天下，故政令所及愈广，工程之费愈省。"
+ lixue_jing_shi_up_desc:0 "《诗》教既行，复遣使四方、诵诗专对，故声誉益起，邻邦益易附。"
+ lixue_jing_li_up_desc:0 "《礼记》既明，复以王制齐政，故民愈不思乱，异端异教愈可容。"
 
  # ---------- 六经学说：两条不是修正的效果，要用 tooltip 说明 ----------
  lixue_jing_chunqiu_tt:0 "每年意识形态 +1（朝华夷大防方向）；到容量上限即止。"
  lixue_jing_bupian_tt:0 "民心的月涨落翻倍。"
  lixue_jing_li_tt:0 "每年意识形态 -1（往夷夏归一方向）；到容量下限即止。"
-
- # ---------- 六经学说：任务升级档（country_modifier 显示名）----------
- # 名字是纯标记（「进阶一」），不含世界观命名；等用户给正式名再换。
- lixue_jing_up_chunqiu_1:0 "春秋（进阶一）"
- lixue_jing_up_li_1:0 "礼（进阶一）"
- lixue_jing_up_shu_1:0 "书（进阶一）"
- lixue_jing_up_shi_1:0 "诗（进阶一）"
- lixue_jing_up_yi_1:0 "易（进阶一）"
- lixue_jing_up_bupian_1:0 "不偏不移（进阶一）"
-
- # ---------- event lixue.63（理学状态总览，三个选项）----------
- lixue.63.t:0 "理学状态"
- lixue.63.d:0 "本朝理学，纲目有三：一曰僵化之声，二曰华夷之向，三曰合流之教。择一观之。"
- lixue.63.a:0 "查看改革呼声"
- lixue.63.b:0 "查看华夷状态"
- lixue.63.c:0 "查看合流状态"
-
- # ---------- 决议：夷夏归一（手动融合）----------
- lixue_fuse_now_title:0 "夷夏归一"
- lixue_fuse_now_desc:0 "以德怀远，择一异教相融之。§Y民心须不高于 -75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之得民心五十，之后逐年倒计时，归零方成。未达门槛时本卡仍显示，只不可点。"
-
- # ---------- 决议：mod 介绍（只读，点决议弹 lixue.64）----------
- lixue_mod_intro_title:0 "Mod 介绍"
- lixue_mod_intro_desc:0 "本 mod 以理学重做明朝的宗教与世界观。点开可看历史依据与玩法机制。"
-
- # --- lixue.64（入口，择一进 66 / 67）---
- lixue.64.t:0 "Mod 介绍"
- lixue.64.d:0 "本 mod 以理学重做明朝的宗教与世界观。分两处讲：一曰历史史料，言机制从何而来；二曰游戏机制，言四端如何运行。"
- lixue.64.a:0 "历史史料"
- lixue.64.b:0 "游戏机制"
-
- # --- lixue.66（历史史料）---
- lixue.66.t:0 "历史史料"
- lixue.66.a:0 "知道了"
- lixue.66.d:0 "本 mod 的骨架取自明朝科举旧制。永乐《五经大全》（1415 成书）定五经用传：春秋用胡安国《春秋传》（胡氏主「尊王攘夷」，曰「中国而夷狄则狄之，夷狄猾夏则膺之」）、书用蔡沈《书集传》、诗用朱熹《诗集传》、礼记用陈澔《礼记集说》、易用程颐《易传》并朱熹《本义》；四书用朱熹《章句集注》。\n科举「五经取一、四书齐全」，故四书之效并入学理本身，五经择一为专经、各补一块短板。\n程朱「格物穷理」愈走愈内向、注疏愈繁而实学愈疏，此「理学僵化」的史实依据；王阳明心学「向内求心」，正是僵化极处爆发的「心学」。"
-
- # --- lixue.67（游戏机制）---
- lixue.67.t:0 "游戏机制"
- lixue.67.a:0 "知道了"
- lixue.67.d:0 "§G理学僵化§!：逐年上涨；过百每月掷骰，满一百二十必发「心学」。心学传播后爆灾难「理在何方」，灾难中四选一。\n\n§G华夷§!：意识形态 −100 ~ +100，分五档（夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷应防 / 华夷大防）。\n\n§G人心所向§!：宗教面板上那条即是，标题写明「人心所向」；条内装的数值称§Y民心§!（−100 ~ +100），随意识形态逐月涨落。民心 ≥ +75 可发「用夏变夷」，≤ −75 可发「夷夏归一」；两端各挂一个常态修正（向化 / 怀远）。\n\n§G合流§!：夷夏归一端择一异教相融（上座部佛教、大乘佛教、神道教、泛灵论、印度教、逊尼派），逐年倒计时，归零而成；已相融之教不再视为异端。\n\n§G心学与格物§!：心学成后可「加强向外探索」积格物，格物满则格物学立。\n\n§G术语§!：标记为「属国」即默认包含朝贡国；不含朝贡或其余情形，会在该处单独说明。"
-
- # ---------- 变量显示名（让 set_variable 等效果的 tooltip 显示中文而非变量名）----------
- # 官方 wiki Variables 条目：给变量名配 localisation key，即可在 tooltip 显示中文。
-lixue_qiancheng:0 "民心"
-lixue_yishi:0 "意识形态"
-lixue_yishi_max:0 "意识形态上限"
-lixue_yishi_min:0 "意识形态下限"
-lixue_rigidity:0 "理学僵化"
- lixue_fuse_left:0 "合流剩余年数"
- lixue_qiancheng_zheng:0 "理学：向化（民心 ≥ +75）"
- lixue_qiancheng_fu:0 "理学：怀远（民心 ≤ −75）"
- lixue_gewu_count:0 "格物"
 # 重尊经学冷却 flag（lixue_change_jing）：has/had_country_flag tooltip 显示名
 lixue_jing_cd:0 "经学已定"
-
- # ---------- lixue.65（合流详情，点进去看）----------
- lixue.65.t:0 "合流诸端"
- # event text is assembled from conditional desc blocks (one line per fused religion)
- lixue.65.d.none:0 "本朝尚未与外教合流"
- lixue.65.d.buddhism:0 "、上座部佛教"
- lixue.65.d.mahayana:0 "、大乘佛教"
- lixue.65.d.shinto:0 "、神道教"
- lixue.65.d.animism:0 "、泛灵论"
- lixue.65.d.hinduism:0 "、印度教"
- lixue.65.d.sunni:0 "、逊尼派"
-
- # ===== [用户 2026-11-15 03:12] 首条（教序最前且前面的教未合流）不带顿号，由 defined_text 双态选取 =====
- lixue.65.d.f.buddhism:0 "上座部佛教"
- lixue.65.d.f.mahayana:0 "大乘佛教"
- lixue.65.d.f.shinto:0 "神道教"
- lixue.65.d.f.animism:0 "泛灵论"
- lixue.65.d.f.hinduism:0 "印度教"
- lixue.65.d.f.sunni:0 "逊尼派"
- lixue.65.a:0 "知道了"
-
- # ---------- 西南任务链（四讨麓川 / 渡河立碑 / 安抚缅甸 / 三宣六慰）----------
- # 名字 2–6 字；描述只讲「为什么」，不讲「怎么做」「给什么」（AGENTS §9.3）。
- lixue_siwailuchuan_title:0 "四讨麓川"
- lixue_siwailuchuan_desc:0 "麓川者，孟卯也，世据滇西，负隅自固，屡犯边境。祖宗既平云南，思氏阳顺阴逆，今当兴师问罪，以安西南。"
- lixue_duhelibei_title:0 "石烂江枯"
- lixue_duhelibei_desc:0 "昔者汉人未尝渡大金沙江。今我王师既渡，直捣巢穴，当立石江畔，刻誓为界，曰「石烂江枯，尔乃得渡」，使蛮夷永不敢北顾。"
- lixue_anfumian_title:0 "安抚缅甸"
- lixue_anfumian_desc:0 "麓川既平，西南诸夷震恐。缅甸、木邦、八百大甸之属，皆我藩篱，当恩威并施，使六慰之地尽归王化。"
- lixue_sanxuanliuwei_title:0 "三宣六慰"
- lixue_sanxuanliuwei_desc:0 "南甸、干崖、陇川三宣，车里、缅甸、木邦、八百大甸、孟养、老挝六慰。设官建制，羁縻滇边，永固南疆。"
-
- # ---------- 西南事件 ----------
- lixue_sw_start_title:0 "讨伐麓川"
- lixue_sw_start_desc:0 "麓川平缅宣慰使思氏，世据孟卯，侵夺邻境，占干崖、南甸、腾越、潞江诸地，形同叛逆，叛形已著。当如何处置？"
- lixue_sw_start_war:0 "平定麓川，以安西南"
- lixue_sw_start_peace:0 "安抚即可"
- lixue_sw_yunnan_title:0 "经营云南"
- lixue_sw_yunnan_desc:0 "麓川既灭，滇西荡平。然缅甸诸夷环伺于外，若处置失当，恐生后患。当思长策，以固南疆。"
- lixue_sw_yunnan_1:0 "遣使四方，建立秩序"
- lixue_sw_yunnan_2:0 "此地于我，利益无多"
- lixue_sw_yunnan_3:0 "蛮夷之邦，不配有其土"
- lixue_sw_burma_title:0 "大明压境"
- lixue_sw_burma_desc:0 "天朝大军既平麓川，兵锋直指缅甸。诸土司若不并力同心，恐皆为大明所并。"
- lixue_sw_burma_1:0 "歃血为盟，共御大明"
- lixue_sw_burma_production:0 "三宣六慰之制"
-
- # 任务条件 tooltip（2026-11-11）
- # 内核是蕴含式（all_country 无法限定范围），但文字一律写成正面的限定表述，
- # 不把「首都不在缅甸区域」这种否定从句暴露给玩家：
- # 条件写成「所有 X 的国家（明除外）：以下条件至少满足一个：…」
- # 换行用 \n；§Y…§! 是金色高亮，与原版 tooltip 一致。
- lixue_sw_burma_states_friendly:0 "所有首都在缅甸区域的国家（明除外）：\n    以下条件至少满足一个：\n        对明好感至少 §Y150§!\n        是明的属国（含朝贡国）"
- lixue_sw_burma_states_loyal:0 "所有首都在缅甸区域的国家（明除外）：\n    皆为明的属国，且信任至少 §Y80§!、对明好感至少 §Y150§!"
- lixue_sw_burma_provinces_calm:0 "明所领的缅甸区域省份：\n    皆无分离主义，且自治度不高于最低值"
- lixue_sw_tt_ming_army_dominant:0 "明之陆军：\n    不少于十万，且多于缅甸区域任何一国"
-
- # ---------- 西南文化（汉化）----------
- burmese_new:0 "缅甸"
-
- # 自定义属国类型 lixue_vassal（附庸，不占外交关系槽）。
- # 键名格式照天朝日不落的自定义 subject_type：<类型>、_title、_title_plural、_overlord_title。
- lixue_vassal:0 "附庸"
- lixue_vassal_title:0 "附庸"
- lixue_vassal_title_plural:0 "附庸"
- lixue_vassal_overlord_title:0 "宗主"
-
- # 西南事件的好感修正（原来写的 opinion_favorable / opinion_hostile 原版不存在）
- lixue_sw_opinion_favor:0 "遣使四方"
- lixue_sw_opinion_hostile:0 "蛮夷之邦"
- lixue_sw_opinion_burma:0 "歃血为盟"
- # 同盟占用外交关系的补偿修正
- lixue_sw_burma_relations:0 "缅甸诸部归附"
- desc_lixue_sw_burma_relations:0 "缅甸诸部畏威怀德，愿与大明天子共守西南。其盟约与朝聘之费，由朝廷一并支应。"
- # 华夷观上限 +5（替换 change_variable 的原始键名显示）
- lixue_sw_tt_yishi_max:0 "华夷观上限 §G+5§!"
- # 三宣六慰：替换 create_subject 自动生成的「把$WHO$变成附庸」（只取最后一国，读不通）
- lixue_sw_tt_burma_all_subject:0 "缅甸区域诸国（含原朝贡国）一律改为明的附庸。"
- lixue_sw_tt_burma_no_slot:0 "所有缅甸区域国家将不会占用外交关系。"
-
- # ===== D-0045 合流镜像宗教：显示原名，玩家侧与原教无差别 =====
- lixue_he_buddhism:0 "上座部佛教"
- lixue_he_buddhism_group:0 "上座部佛教·合流"
- lixue_he_mahayana:0 "大乘佛教"
- lixue_he_mahayana_group:0 "大乘佛教·合流"
- lixue_he_shinto:0 "神道教"
- lixue_he_shinto_group:0 "神道教·合流"
- lixue_he_animism:0 "泛灵论"
- lixue_he_animism_group:0 "泛灵论·合流"
- lixue_he_hinduism:0 "印度教"
- lixue_he_hinduism_group:0 "印度教·合流"
- lixue_he_sunni:0 "逊尼派"
- lixue_he_sunni_group:0 "逊尼派·合流"

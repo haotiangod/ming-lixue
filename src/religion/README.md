@@ -15,7 +15,6 @@
 | `common/religions/00_religion.txt` | 三派宗教块定义；`uses_harmony = yes`（勿删，融合依赖它）、`personal_deity = yes` |
 | `common/personal_deities/zz_lixue_jing.txt` | 六经「学说」= 印度教主神；设计意图写在本文件头部大段注释 |
 | `common/event_modifiers/zz_lixue_guoshi.txt` | 华夷四档（意识形态）永久修正 |
-| `common/event_modifiers/zz_lixue_jing_upgrades.txt` | 六经「学说」升级档（任务奖励层） |
 | `common/event_modifiers/zz_lixue_paths.txt` | 「理在何方」四条出路的永久修正 |
 | `common/static_modifiers/zzz_lixue_static_modifiers.txt` | 原版和谐度奖励/惩罚**完全不用**（见头部注释） |
 | `common/scripted_effects/zz_lixue_effects.txt` | 纯函数内核（数值层）；虔诚/华夷/融合的漂移逻辑 |

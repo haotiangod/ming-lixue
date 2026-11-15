@@ -1,0 +1,36 @@
+﻿l_english:
+ # [AI 2026-11-15] ÎN zz_lixue_schools_l_english.yml ÆbúQÿD-0055ÿPARALLEL-WORK §6	ÿ0
+ # ‹TTzzô•ÿKmÕ‹‹NöNÿ²NØNMRÞT‹NöNNw.R	ÿ0
+ # xÿ,g‡eöN=f UTF-8 &^ BOM „vf‡enÿµNir1u tools/build_loc.py lINT™QeQ
+ # mod/localisation/ÿN‰ôv¥c9eµNirÿ9eµNirO(WN!k„gú^«ˆ†‰Öv	ÿ0
+
+
+ # ---------- test event (piety / lÃV) ----------
+ lixue_test.1.t:0 " "
+ lixue_test.1.d:0 " "
+ lixue_test.1.a:0 "lÃV +100"
+ lixue_test.1.b:0 "lÃV -100"
+
+ # ---------- test event (ideology capacity / aÆ‹bV`¹RÏ‘) ----------
+ lixue_test.2.t:0 " "
+ lixue_test.2.d:0 " "
+ lixue_test.2.a:0 "aÆ‹bV`NP–>eËR 30"
+ lixue_test.2.b:0 "aÆ‹bV`NP–>eËR 30"
+
+ # ---------- test event (ideology lean / aÆ‹bV`>PT) ----------
+ lixue_test.3.t:0 " "
+ lixue_test.3.d:0 " "
+ lixue_test.3.a:0 "aÆ‹bV`>PT +100"
+ lixue_test.3.b:0 "aÆ‹bV`>PT -100"
+
+ # ---------- test event (ideology capacity +/-100) ----------
+ lixue_test.4.t:0 " "
+ lixue_test.4.d:0 " "
+ lixue_test.4.a:0 "aÆ‹bV`¹RÏ‘NP– +100"
+ lixue_test.4.b:0 "aÆ‹bV`¹RÏ‘NP– -100"
+
+ # ---------- test event (ideology lean +/-200) ----------
+ lixue_test.5.t:0 " "
+ lixue_test.5.d:0 " "
+ lixue_test.5.a:0 "aÆ‹bV` +200"
+ lixue_test.5.b:0 "aÆ‹bV` -200"

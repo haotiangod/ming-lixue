@@ -1,221 +1,25 @@
 ﻿l_english:
- # [AI 2026-11-07] EU4 double-byte patch encoding (EU4dll / EU4SpecialEscape).
- # File layer = UTF-8 with BOM; each BMP char >= U+0100 is stored as
- # [0x10..0x13][low byte][high byte] with the escape rule, see tools/eu4_loc.py.
- # Never write raw UTF-8 Chinese here: the engine reports
- # "Couldn't find Latin1 character" and the value shows as question marks.
- # Contents: six schools, three decisions, events lixue.1/3/4/5/6.
- # No Yue-jing (Book of Music): keep six options only.
+ # [AI 2026-11-15] ÎN zz_lixue_schools_l_english.yml ÆbúQÿD-0055ÿPARALLEL-WORK §6	ÿ0
+ # ‹TTzzô•ÿmQÏuÿNbSKNÏu0GSµuch0åTwQÐc:y	ÿ,g‡eöNÝOYuŸSTÿmQÏusS0fR>m00
+ # xÿ,g‡eöN=f UTF-8 &^ BOM „vf‡enÿµNir1u tools/build_loc.py lINT™QeQ
+ # mod/localisation/ÿN‰ôv¥c9eµNirÿ9eµNirO(WN!k„gú^«ˆ†‰Öv	ÿ0
 
- # religion group name: lixue_group was removed on 2026-11-14 (the three
- # schools now live in the vanilla eastern group), so no lixue_group entry here.
-
- # ---------- schools (names shown in the religion panel) ----------
  lixue_school_bupian:0 "NOPNûy"
  lixue_school_chunqiu:0 "uÎN%fËy"
  lixue_school_yi:0 "uÎNf"
  lixue_school_shu:0 "uÎNfN"
  lixue_school_shi:0 "uÎN×‹"
  lixue_school_li:0 "uÎN<y"
-
- # ---------- decision 1: reform pressure ----------
- lixue_state_title:0 "tfR¶r`"
- lixue_state_desc:0 "I`È‰,ggtfRÿõPSKNðX0NS7YKNT0TAmKNYeÿ¹pVRy˜ågw0"
- lixue_state_value:0 "tfRõPSÿ[Root.lixue_rigidity.GetValue]"
-
- # ---------- decision 2: Hua-Yi alignment ----------
- lixue_huayi_title:0 "NS7YOPT"
- lixue_huayi_desc:0 "ßR,ggaÆ‹bV`Nb(Wÿ7YYRVN0î†7Y	g<y0NS7Y	g+R0NS7Y'Y2–0"
  lixue_current_school_bupian:0 ",ggNbSÿNOPNûy"
  lixue_current_school_chunqiu:0 ",ggNbSÿuÎN%fËy"
  lixue_current_school_yi:0 ",ggNbSÿuÎNf"
  lixue_current_school_shu:0 ",ggNbSÿuÎNfN"
  lixue_current_school_shi:0 ",ggNbSÿuÎN×‹"
  lixue_current_school_li:0 ",ggNbSÿuÎN<y"
- lixue_huayi_state_yixia:0 "aÆ‹bV`ÿ7YYRVN"
- lixue_huayi_state_manyi:0 "aÆ‹bV`ÿî†7Y	g<y"
- lixue_huayi_state_youbie:0 "aÆ‹bV`ÿNS7Y	g+R"
- lixue_huayi_state_dafang:0 "aÆ‹bV`ÿNS7Y'Y2–"
- lixue_fused_buddhism:0 "òTøv‡ÿNµ^èiOYe"
- lixue_fused_mahayana:0 "òTøv‡ÿ'YXNiOYe"
- lixue_fused_shinto:0 "òTøv‡ÿ^ySYe"
- lixue_fused_animism:0 "òTøv‡ÿÛlupº‹"
- lixue_fused_hinduism:0 "òTøv‡ÿpS¦^Ye"
- lixue_fused_sunni:0 "òTøv‡ÿ<S>m"
-
- # ---------- four ideology modifiers (shown in modifier list) ----------
- lixue_huayi_yixia:0 "NS7YaÆ‹bV`ÿ7YYRVN"
- lixue_huayi_manyi:0 "NS7YaÆ‹bV`ÿî†7Y	g<y"
- lixue_huayi_youbie:0 "NS7YaÆ‹bV`ÿNS7Y	g+R"
- lixue_huayi_dafang:0 "NS7YaÆ‹bV`ÿNS7Y'Y2–"
 
  # ---------- decision 3: re-establish the venerated classic ----------
  lixue_change_jing_title:0 "Í‘SÏufR"
  lixue_change_jing_desc:0 "Í‘®‹,ggNbSKNÏuÿŽN”NÏu-NébN0LˆKNASt^ÿïSQ®‹0"
-
- # ---------- event lixue.1: yearly bookkeeping (hidden) ----------
- lixue.1.t:0 "S¡‹"
- lixue.1.d:0 "S¡‹0"
-
- # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
- lixue.3.t:0 "7YYRVN"
- lixue.3.d:0 "lÃVòTógNOÿ7YYKNLuïSïl0ébNYewøv‡ÿ)YNqQ1udkS0"
- lixue.3.a:0 "‡Nµ^èiOYe"
- lixue.3.b:0 "‡'YXNiOYe"
- lixue.3.c:0 "‡^ySYe"
- lixue.3.dd:0 "‡Ûlupº‹"
- lixue.3.e:0 "‡pS¦^Ye"
- lixue.3.f:0 "‡<S>m"
- lixue.3.g:0 "‚f"
-
- # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
- lixue.4.t:0 "(uYØS7Y"
- lixue.4.d:0 "lÃVòTógØšÿïS¨cY<yŽN¥cäXKN0W0"
- lixue.4.a:0 "LˆKNŽN¥cäXø‹wÿwlÃV”NAS"
- lixue.4.b:0 "‚f"
-
- # ---------- event lixue.5: choose the classic at start ----------
- lixue.5.t:0 ",ggÏufR"
- lixue.5.d:0 "ÏuT	gvQ(u0,ggÖSëXÿSVHQšRNbSÿåNckfR=g0"
- lixue.5.a:0 "NOPNûy"
- lixue.5.b:0 "uÎN%fËy"
- lixue.5.c:0 "uÎNf"
- lixue.5.dd:0 "uÎNfN"
- lixue.5.e:0 "uÎN×‹"
- lixue.5.f:0 "uÎN<y"
-
- # ---------- event lixue.6: re-establish the classic ----------
- lixue.6.t:0 "Í‘SÏufR"
- lixue.6.d:0 "g÷^Í‘®‹ÏufRNbS0ébNwšRÿåNckfR=g0"
- lixue.6.a:0 "NOPNûy"
- lixue.6.b:0 "uÎN%fËy"
- lixue.6.c:0 "uÎNf"
- lixue.6.dd:0 "uÎNfN"
- lixue.6.e:0 "uÎN×‹"
- lixue.6.f:0 "uÎN<y"
-
- # ---------- disaster: li zai he fang ----------
- lixue_li_zai_hefang:0 "t(WUO¹e"
- lixue_li_zai_hefang_disaster:0 "t(WUO¹e"
- lixue_li_zai_hefang_desc:0 "ÃVfRâeLˆÿëX—gß`ŠÃV'`ÿNYî•Yir0bˆRÃVsStÿbÔèluÿbŒt(W‹Nir0SVžRKmåNBlKN0g÷^NýwàeNbÎNÿw)YNfR=gS1u=fwšR0"
- lixue.10.t:0 "ÃVfR"
- lixue.10.d:0 ",ggtfRLˆKNòTENÿëX—gß`Blø‹…QÿNYªcaYir0ïyENB	g!P0ÃVsS‡R™R0wÿŒ)YNKNt†vYŽN>TÃVÿN…VYBl0vQô‹ŽrwcÿfRwÕ6qÎNKN0ÊN²‹fRKNNbòTËzÿëXºN‰NtvQè•0"
- lixue.10.a:0 "vQô‹ïSLˆ"
- lixue.10.b:0 "ÔŽNèlu"
- lixue.10.c:0 "<hirôåw"
- lixue.11.t:0 "ëX—gKN‰N"
- lixue.11.d:0 "²‹fRKNëXNˆRÏuwøvIeNòTÿg÷^NïSNßR0"
- lixue.11.a:0 "yvQ²‹fR"
- lixue.11.b:0 ",TvQêº‹"
- lixue.19.t:0 "fR=gâešR"
- lixue.19.d:0 ",ggfR=gâešRÿƒX…QàeÖNfR>mÿëXÃV—VN0"
- lixue.19.a:0 "u„U"
- lixue.20.t:0 "ÏufRYw"
- lixue.20.d:0 "ÃVfRâeLˆASt^ÿëX	gÔw»lÏuw0vQô‹åN­‹Â‹:NHQÿŒNû‹fNRtàe1uf0"
- lixue.20.a:0 "ÎNÏufR"
- lixue.20.b:0 "ÍNINÃVfR"
- lixue.21.t:0 "žRfR"
- lixue.21.d:0 ",ggâe‹TºNžRKm‹NirÿïyS	g—V0ëX	gNåN<hir:NfRwÿŒt(W‹NirÿïSŒšwåw0g÷^âe¸‹vQô‹ÿžRfRBËzÿ6qÍND–ŽNtfRÿN+R:N—R0"
- lixue.21.a:0 "u„U"
- lixue.30.t:0 "<hirKN®‹"
- lixue.30.d:0 "	gŠÿt(W‹NirÿSVžRKmåNBlKN0¦N	gŠÿt(WÃVÿBlø‹Yw^—=f0"
- lixue.30.a:0 "‹TºNžRKm"
- lixue.30.b:0 "ÍNåNÏuIN:NHQ"
-
- # ---------- li zai he fang rewrite ----------
- lixue.2.t:0 "S¡‹"
- lixue.2.d:0 "S¡‹0"
- lixue.12.t:0 "t(WUO¹e"
- lixue.12.d:0 "ÃVfRâeLˆÿëX—gRËz0	gŠÃVsS=ftÿNÅVBlø‹Ywÿ	gŠSVÔèluÿåNÏu:N­ewÿ¦N	gŠt(W‹NirÿSVžRKmåNBlKNw0g÷^S‰RNbÎNÿ"
- lixue.12.a:0 "ŠKN	gt"
- lixue.12.b:0 "ÔŽNèlu"
- lixue.12.c:0 "VïzfRô‹"
- lixue.31.t:0 "SÕ‹"
- lixue.31.d:0 "	gÛŠwÿÐgirKNtÿïSÕ‹wŒšKN0"
- lixue.31.a:0 "Õ‹KN"
- lixue.31.b:0 "NÅV"
- lixue_gewu_expand_title:0 " R:VTY¢c0t"
- lixue_gewu_expand_desc:0 "‹TºNžRKm‹NirÿåNBlvQt0wLˆ?e¹ppe”NASÿ—V<hirKNïy0ÃVfRâewÿëXËY¯wÎN‹NŽNdk0"
-
- # ---------- three religions ----------
- xinxue:0 "ÃVfR"
- jingxue:0 "ÏufR"
- lixue_path_yiduan:0 "ÃVfR:NVïz"
- lixue_path_lixue:0 "tfRckS"
- lixue_shixue:0 "žRfR"
-
- # ---------- test event (piety / lÃV) ----------
- lixue_test.1.t:0 " "
- lixue_test.1.d:0 " "
- lixue_test.1.a:0 "lÃV +100"
- lixue_test.1.b:0 "lÃV -100"
-
- # ---------- test event (ideology capacity / aÆ‹bV`¹RÏ‘) ----------
- lixue_test.2.t:0 " "
- lixue_test.2.d:0 " "
- lixue_test.2.a:0 "aÆ‹bV`NP–>eËR 30"
- lixue_test.2.b:0 "aÆ‹bV`NP–>eËR 30"
-
- # ---------- test event (ideology lean / aÆ‹bV`>PT) ----------
- lixue_test.3.t:0 " "
- lixue_test.3.d:0 " "
- lixue_test.3.a:0 "aÆ‹bV`>PT +100"
- lixue_test.3.b:0 "aÆ‹bV`>PT -100"
-
- # ---------- test event (ideology capacity +/-100) ----------
- lixue_test.4.t:0 " "
- lixue_test.4.d:0 " "
- lixue_test.4.a:0 "aÆ‹bV`¹RÏ‘NP– +100"
- lixue_test.4.b:0 "aÆ‹bV`¹RÏ‘NP– -100"
-
- # ---------- test event (ideology lean +/-200) ----------
- lixue_test.5.t:0 " "
- lixue_test.5.d:0 " "
- lixue_test.5.a:0 "aÆ‹bV` +200"
- lixue_test.5.b:0 "aÆ‹bV` -200"
-
- # ---------- huayi panel ----------
- lixue.41.t:0 "NS7YOPT"
- lixue.41.d.yixia:0 ",gg7YYRVN0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ100 ~ 60	ÿÿ‡T—‰ 3 t^0‡T¦^ +566.67%0y.OYe0.OYe 10VYe¹RÍV +60Y²NðXg +20lÃV [Root.lixue_qiancheng_mag.GetValue]/g0"
- lixue.41.d.manyi:0 ",ggî†7Y	g<y0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ60 ~ 20	ÿÿ‡T—‰ 10 t^0‡T¦^ +100%0lYe 2 w0VYe¹RÍV +30Œ˜î•9 10%0lÃV [Root.lixue_qiancheng_mag.GetValue]/g0"
- lixue.41.d.youbie_fu:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ20 ~ 0	ÿÿ‡T—‰ 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0lÃV [Root.lixue_qiancheng_mag.GetValue]/g0"
- lixue.41.d.youbie_zheng:0 ",ggNS7Y	g+R0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ0 ~ +20	ÿÿ‡T—‰ 20 t^0lYe 4 w0Y²NðXg +10Œ˜î•9 5%0lÃV +[Root.lixue_qiancheng_mag.GetValue]/g0"
- lixue.41.d.dafang:0 ",ggNS7Y'Y2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+60 ~ +100	ÿÿ‡T—‰ 200 t^0‡T¦^ 90%0lYe 10 w0.OYe +10.OYe:V¦^ +3%0Vïz¹RÍV 50VYe¹RÍV 40¨RqN +10Y²NðXg 20lÃV +[Root.lixue_qiancheng_mag.GetValue]/g0"
- lixue.41.a:0 "åwS†N"
- lixue_convert_now_title:0 "(uYØS7Y"
- lixue_convert_now_desc:0 "‹T¹0W9eIY,ggKNYe0§YlÃVóS +75§!ÿSVMR [Root.lixue_qiancheng.GetValue]	ÿÿLˆKNwlÃV”NASÿ	caÆ‹bV`chMOl¥cäXwýN0*g¾è•Ûiöe,gaSÍN>f:yÿêSNïS¹p0"
-
- # ---------- ideology layer ----------
- lixue.50.t:0 "TAmâeb"
- lixue.50.d:0 ",ggNKNøvYâeENÿvQYenTŽNtfRÿNY:NV0"
- lixue.50.a:0 "u„U"
-
- # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 ",ggNS7Y”^2–0aÆ‹bV` [Root.lixue_yishi.GetValue]ÿ+20 ~ +60	ÿÿ‡T—‰ 40 t^0‡T¦^ 50%0lYe 6 w0Vïz¹RÍV 20VYe¹RÍV 10Y²NðXg 10lÃV +[Root.lixue_qiancheng_mag.GetValue]/g0"
- lixue_huayi_yingfang:0 "NS7YaÆ‹bV`ÿNS7Y”^2–"
-
- # ---------- fuse countdown ----------
- lixue_state_fuse_buddhism:0 "ck(WTAmÿNµ^èiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_mahayana:0 "ck(WTAmÿ'YXNiOYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_shinto:0 "ck(WTAmÿ^ySYeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_animism:0 "ck(WTAmÿÛlupº‹ÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_hinduism:0 "ck(WTAmÿpS¦^YeÿØ— [Root.lixue_fuse_left.GetValue] t^"
- lixue_state_fuse_sunni:0 "ck(WTAmÿ<S>mÿØ— [Root.lixue_fuse_left.GetValue] t^"
-
- # ---------- òTTAmŒRbÿ³Q®‹Ì‘ågÿùR”^ has_harmonized_with	ÿ----------
- lixue_fused_done_buddhism:0 "òTøv‡ÿNµ^èiOYe"
- lixue_fused_done_mahayana:0 "òTøv‡ÿ'YXNiOYe"
- lixue_fused_done_shinto:0 "òTøv‡ÿ^ySYe"
- lixue_fused_done_animism:0 "òTøv‡ÿÛlupº‹"
- lixue_fused_done_hinduism:0 "òTøv‡ÿpS¦^Ye"
- lixue_fused_done_sunni:0 "òTøv‡ÿ<S>m"
-
- # ---------- heir eventÿ1447 eˆ‡vãU	ÿ----------
- # RTÁ‰ñmÿ0fñ‚—RžRUV0ckßuASÛVt^Ëz*YPRÏ‹jO0Á‰ñm0	ÿÿ1457 t^YËzöe9eTÁ‰áo0
- # 0fòS00RTÁ‰ìo0N0žRUV0øvÍSÿÆ‰:NbVÑKNï‹0æ‹Á‰ zz_lixue_heir.txt 4Yèl0
- lixue_heir.1.t:0 "‡vãU"
- lixue_heir.1.d:0 "NsSMOòTENÿ-N«R*g	gNbúQÿýV,g¬`w*gšR0<yèwQuÿ÷‹éeú^N«RÿåNû|)YNKNÃV0"
- lixue_heir.1.a:0 "Ëz‡vPRÁ‰ñm:N‡v*YPR"
  # ---------- mQÏu0fRô‹0ÿ*NºNIN^yÿpersonal_deity	ÿ----------
  # .•TÅV‰˜IrŽN common/personal_deities Ì‘„v deity hŒrÿ&TRb—gN>f:yŸSËY.•T0
  lixue_jing_chunqiu:0 "%fËy"
@@ -242,158 +46,24 @@
  lixue_jing_shi_desc:0 ",gg0×‹0(u1g¹qÆ–.O0×‹åNS×Vÿ)nÔgfešSÿõ‹KNwOŽNÛV¹eÿýwNùR0EeðX‰Šåewÿ»¦fD–0"
  lixue_jing_li_desc:0 ",gg0<y°‹0(uH–”oÆ–ô‹0vQã‰0‹s6R0ðfÿîOvQYeÿNfvQ×OÿPŸvQ?eÿNfvQœR0üRKNåN<ywNëÿEelN`qN0VïzVYe†vïS¹RÿYeSâeLˆÿR¾‹˜R»l0WNåN:N¾–0"
 
- # ---------- event lixue.62ÿÏkg·lÃVFd¨Rÿhidden	ÿ----------
- lixue.62.t:0 "lÃVgØS"
- lixue.62.d:0 "gòTôfÿgÎ‘TÌw–ÏufRNbSwûy0"
+ # ---------- mQÏuÛ6–HrÿûN¡R0nxËz‹sS0GSµuTÿfbcÿÁ‰ personal_deities/zz_lixue_jing.txt +g>S	ÿ----------
+ # Heœg1u deity ê«ŽÙuúQÿb—gôv¥c>f:yÿÙÌ‘êSÙuTWRNNåS1ueg0
+ lixue_jing_chunqiu_up:0 "%fËyÿÛ6–	ÿ"
+ lixue_jing_bupian_up:0 "NOPNPÿÛ6–	ÿ"
+ lixue_jing_yi_up:0 "fÿÛ6–	ÿ"
+ lixue_jing_shu_up:0 "fNÿÛ6–	ÿ"
+ lixue_jing_shi_up:0 "×‹ÿÛ6–	ÿ"
+ lixue_jing_li_up:0 "<yÿÛ6–	ÿ"
+ lixue_jing_chunqiu_up_desc:0 ",gg0%fËy0KNfRâeËzŽNfR˜RÿYåNáwlKN.O­eñr³Q‹NÿEeVOKNCg00t0WKN÷NÊvÍ‘ŽNçe0"
+ lixue_jing_bupian_up_desc:0 "”NÏuâeYÿYNNNÏuÿfR	gšR,gwÊv¾|ÿEetõVKNwPŽNçe0"
+ lixue_jing_yi_up_desc:0 "0f0fRâefÿYåNaŒpe³Q'Y‹NÿEe4N‹NaNÑ`ÿŒëX¦Nafô0"
+ lixue_jing_shu_up_desc:0 "0SfN0âe»lÿYåN0¹y!0†ut)YNÿEe?eäNNbÊSa^ÿåTzKN9aw0"
+ lixue_jing_shi_up_desc:0 "0×‹0YeâeLˆÿYcOÛV¹e0õ‹×‹NùRÿEeðX‰ŠÊvwÿ»¦ÊvfD–0"
+ lixue_jing_li_up_desc:0 "0<y°‹0âefÿYåN‹s6RPŸ?eÿEelaN`qNÿVïzVYeaïS¹R0"
 
  # ---------- mQÏufRô‹ÿ2NagN=fîOck„vHeœgÿ‰(u tooltip ô‹f ----------
  lixue_jing_chunqiu_tt:0 "Ïkt^aÆ‹bV` +1ÿgNS7Y'Y2–¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
  lixue_jing_bupian_tt:0 "lÃV„vg¨mK„ûP0"
  lixue_jing_li_tt:0 "Ïkt^aÆ‹bV` -1ÿŽV7YYRVN¹eT	ÿÿ0R¹RÏ‘NP–sSbk0"
-
- # ---------- mQÏufRô‹ÿûN¡RGSµuchÿcountry_modifier >f:yT	ÿ----------
- # TWR=f¯uh°‹ÿ0Û6–N0	ÿÿN+TNLuÂ‰‹TTÿIr(u7bÙuckVTQbc0
- lixue_jing_up_chunqiu_1:0 "%fËyÿÛ6–N	ÿ"
- lixue_jing_up_li_1:0 "<yÿÛ6–N	ÿ"
- lixue_jing_up_shu_1:0 "fNÿÛ6–N	ÿ"
- lixue_jing_up_shi_1:0 "×‹ÿÛ6–N	ÿ"
- lixue_jing_up_yi_1:0 "fÿÛ6–N	ÿ"
- lixue_jing_up_bupian_1:0 "NOPNûyÿÛ6–N	ÿ"
-
- # ---------- event lixue.63ÿtfR¶r`I`È‰ÿ	N*N	y˜	ÿ----------
- lixue.63.t:0 "tfR¶r`"
- lixue.63.d:0 ",ggtfRÿ²uîv	g	NÿNðfõPSKNðXÿŒNðfNS7YKNTÿ	NðfTAmKNYe0ébNÂ‰KN0"
- lixue.63.a:0 "ågw9ei—|TðX"
- lixue.63.b:0 "ågwNS7Y¶r`"
- lixue.63.c:0 "ågwTAm¶r`"
-
- # ---------- ³Q®‹ÿ7YYRVNÿKb¨R‡T	ÿ----------
- lixue_fuse_now_title:0 "7YYRVN"
- lixue_fuse_now_desc:0 "åN·V`ÜÿébNVYeøv‡KN0§YlÃV‰˜NØšŽN -75§!ÿSVMR [Root.lixue_qiancheng.GetValue]	ÿÿLˆKN—VlÃV”NASÿKNTt^P¡‹öeÿRVö–¹eb0*g¾è•Ûiöe,gaSÍN>f:yÿêSNïS¹p0"
-
- # ---------- ³Q®‹ÿmod ËNÍuÿêSû‹ÿ¹p³Q®‹9V lixue.64	ÿ----------
- lixue_mod_intro_title:0 "Mod ËNÍu"
- lixue_mod_intro_desc:0 ",g mod åNtfRÍ‘ZPfg„v—RYeNNLuÂ‰0¹pVïSw†SòSOncN©sÕl:g6R0"
-
- # --- lixue.64ÿeQãSÿébNÛ 66 / 67	ÿ---
- lixue.64.t:0 "Mod ËNÍu"
- lixue.64.d:0 ",g mod åNtfRÍ‘ZPfg„v—RYeNNLuÂ‰0R2NY²‹ÿNðf†SòSòS™eÿŠ:g6RÎNUOwegÿŒNðf8nb:g6RÿŠÛVïz‚YUOÐLˆ0"
- lixue.64.a:0 "†SòSòS™e"
- lixue.64.b:0 "8nb:g6R"
-
- # --- lixue.66ÿ†SòSòS™e	ÿ---
- lixue.66.t:0 "†SòSòS™e"
- lixue.66.a:0 "åwS†N"
- lixue.66.d:0 ",g mod „v¨š¶gÖSêfgÑy>Nçe6R08lPN0”NÏu'YhQ0ÿ1415 bfN	ÿšR”NÏu(u.Oÿ%fËy(uáw‰RýV0%fËy.O0ÿáwlIN0S‹se7Y0ÿðf0-NýVw7YÄrRÄrKNÿ7YÄr>sYRºKN0	ÿ0fN(u!…ˆl0fNÆ–.O00×‹(u1g¹q0×‹Æ–.O00<y°‹(uH–”o0<y°‹Æ–ô‹00f(uz˜0f.O0v^1g¹q0,gIN0ÿÛVfN(u1g¹q0àzåSÆ–èl00\nÑy>N0”NÏuÖSN0ÛVfNPŸhQ0ÿEeÛVfNKNHev^eQfRt,g«Žÿ”NÏuébN:NNÏu0TeˆNWWíwg0\nz1g0<hirwzt0apa…QT0èluaAuwžRfRauÿdk0tfRõPS0„vòSžROncÿ‹s3–fÃVfR0T…QBlÃV0ÿck=fõPSgYrÑS„v0ÃVfR00"
-
- # --- lixue.67ÿ8nb:g6R	ÿ---
- lixue.67.t:0 "8nb:g6R"
- lixue.67.a:0 "åwS†N"
- lixue.67.d:0 "§GtfRõPS§!ÿt^N¨mÿÇŒvÏkg·c°šÿánNŒvŒNASÅVÑS0ÃVfR00ÃVfR.O­dTrŒp¾–0t(WUO¹e0ÿŒp¾–-NÛV	N0\n\n§GNS7Y§!ÿaÆ‹bV` 100 ~ +100ÿR”Nchÿ7YYRVN / î†7Y	g<y / NS7Y	g+R / NS7Y”^2– / NS7Y'Y2–	ÿ0\n\n§GºNÃVNbT§!ÿ—RYeb—gN±agsS=fÿh˜˜™Qf0ºNÃVNbT0ÿag…QÅˆ„vpe<Pðy§YlÃV§!ÿ100 ~ +100	ÿÿ–aÆ‹bV`g¨mK„0lÃV e +75 ïSÑS0(uYØS7Y0ÿd 75 ïSÑS07YYRVN0ÿ2NïzTcN*N8^`îOckÿTS / `Ü	ÿ0\n\n§GTAm§!ÿ7YYRVNïzébNVYeøv‡ÿNµ^èiOYe0'YXNiOYe0^ySYe0Ûlupº‹0pS¦^Ye0<S>m	ÿÿt^P¡‹öeÿRVö–wbÿòTøv‡KNYeNQÆ‰:NVïz0\n\n§GÃVfRN<hir§!ÿÃVfRbTïS0 R:VTY¢c0t0ïy<hirÿ<hiránR<hirfRËz0\n\n§G=gí‹§!ÿh°‹:N0^SýV0sSØž²‹S+Tg!ýVÿN+Tg!bvQYOÅ`bVÿO(Wå‹YUSìrô‹f0"
-
- # ---------- ØSÏ‘>f:yTÿ©‹ set_variable IrHeœg„v tooltip >f:y-N‡ew^—ØSÏ‘T	ÿ----------
- # ˜R¹e wiki Variables agîvÿÙuØSÏ‘TM‘ localisation keyÿsSïS(W tooltip >f:y-N‡e0
-lixue_qiancheng:0 "lÃV"
-lixue_yishi:0 "aÆ‹bV`"
-lixue_yishi_max:0 "aÆ‹bV`NP–"
-lixue_yishi_min:0 "aÆ‹bV`NP–"
-lixue_rigidity:0 "tfRõPS"
- lixue_fuse_left:0 "TAmiRYOt^pe"
- lixue_qiancheng_zheng:0 "tfRÿTSÿlÃV e +75	ÿ"
- lixue_qiancheng_fu:0 "tfRÿ`ÜÿlÃV d 75	ÿ"
- lixue_gewu_count:0 "<hir"
 # Í‘SÏufR·QtS flagÿlixue_change_jing	ÿÿhas/had_country_flag tooltip >f:yT
 lixue_jing_cd:0 "ÏufRòTšR"
-
- # ---------- lixue.65ÿTAmæ‹Å`ÿ¹pÛ»Sw	ÿ----------
- lixue.65.t:0 "TAmø‹ïz"
- # event text is assembled from conditional desc blocks (one line per fused religion)
- lixue.65.d.none:0 ",ggS*gNYYeTAm"
- lixue.65.d.buddhism:0 "0Nµ^èiOYe"
- lixue.65.d.mahayana:0 "0'YXNiOYe"
- lixue.65.d.shinto:0 "0^ySYe"
- lixue.65.d.animism:0 "0Ûlupº‹"
- lixue.65.d.hinduism:0 "0pS¦^Ye"
- lixue.65.d.sunni:0 "0<S>m"
-
- # ===== [(u7b 2026-11-15 03:12] –™agÿYe^gMRNMRb—„vYe*gTAm	ÿN&^˜÷Sÿ1u defined_text ÌS`	ÖS =====
- lixue.65.d.f.buddhism:0 "Nµ^èiOYe"
- lixue.65.d.f.mahayana:0 "'YXNiOYe"
- lixue.65.d.f.shinto:0 "^ySYe"
- lixue.65.d.f.animism:0 "Ûlupº‹"
- lixue.65.d.f.hinduism:0 "pS¦^Ye"
- lixue.65.d.f.sunni:0 "<S>m"
- lixue.65.a:0 "åwS†N"
-
- # ---------- ‰WSûN¡Rþ”ÿÛV¨‹“žÝT / !n³lËz‘x / ‰Ršb8u / 	N±RmQpa	ÿ----------
- # TWR 26 WRÿÏcðêS²‹0:NÀNHN0ÿN²‹0`HNZP00ÙuÀNHN0ÿAGENTS §9.3	ÿ0
- lixue_siwailuchuan_title:0 "ÛV¨‹“žÝT"
- lixue_siwailuchuan_desc:0 "“žÝTwÿmRoSmNÿNncÇn‰ÿ…–êúVÿaS¯r¹ƒX0Vy—Râes^‘NWSÿ`l3–z˜4–ÿÊNSVtQ^î•jÿåN‰R‰WS0"
- lixue_duhelibei_title:0 "ówÂpml¯g"
- lixue_duhelibei_desc:0 "fwIlºN*gS!n'YÑ‘™lml0ÊNb‹s^âe!nÿôvccâTtzÿSVËzówmlTuÿIR“Š:NLuÿðf0ówÂpml¯gÿSCN—V!n0ÿOî†7Y8lNbeSŒ˜0"
- lixue_anfumian_title:0 "‰Ršb8u"
- lixue_anfumian_desc:0 "“žÝTâes^ÿ‰WSø‹7Y—P`08u0(g¦0kQŒv'Y8uKN^Sÿ†vbé…ñrÿSVi`Zv^ËeÿOmQpaKN0WKSRV‹sS0"
- lixue_sanxuanliuwei_title:0 "	N±RmQpa"
- lixue_sanxuanliuwei_desc:0 "WS8u0r^T0G–ÝT	N±RÿfÌ‘08u0(g¦0kQŒv'Y8u0mR‰Q0wcmQpa0¾‹˜Rú^6RÿIuÇn¹ÿ8lúVWS†u0"
-
- # ---------- ‰WS‹NöN ----------
- lixue_sw_start_title:0 "¨‹O“žÝT"
- lixue_sw_start_desc:0 "“žÝTs^±RpaO`lÿNncmRoSÿµO:Y»ƒXÿ`Sr^T0WS8u0ŒŠ0^omlø‹0WÿbVTÛSÿÛSbVòTW„0SV‚YUOYnÿ"
- lixue_sw_start_war:0 "s^šR“žÝTÿåN‰R‰WS"
- lixue_sw_start_peace:0 "‰RšbsSïS"
- lixue_sw_yunnan_title:0 "Ïu%„‘NWS"
- lixue_sw_yunnan_desc:0 "“žÝTâempÿÇn‰aƒs^06q8uø‹7Y¯s:OŽNYÿå‚Yn1YSVÿP`uT±`0SV`•VrÿåNúVWS†u0"
- lixue_sw_yunnan_1:0 "cOÛV¹eÿú^Ëzéy^"
- lixue_sw_yunnan_2:0 "dk0WŽNbÿ)RÊvàeY"
- lixue_sw_yunnan_3:0 "î†7YKN¦ÿNM‘	gvQW"
- lixue_sw_burma_title:0 "'Yf‹SƒX"
- lixue_sw_burma_desc:0 ")Yg'Y›Qâes^“žÝTÿuQ•ôvc8u0ø‹WøSå‚Nv^›RTÃVÿP`†v:N'YfNbv^0"
- lixue_sw_burma_1:0 "CkNˆ:NßvÿqQ¡V'Yf"
- lixue_sw_burma_production:0 "	N±RmQpaKN6R"
-
- # ûN¡RagöN tooltipÿ2026-11-11	ÿ
- # …Q8h=ft…+TVÿall_country àeÕlP–šRƒôV	ÿÿFO‡eWRN‹V™Qbckb—„vP–šRhˆðÿ
- # NŠb0–™ýN(W8u:SßW0ÙÍy&TšRÎNåS´f2—Ùu©s¶Rÿ
- # agöN™Qb0Nb	g X „výV¶Rÿfd–Y	ÿÿåNNagöNóSán³N*Nÿ&0
- # bcLˆ(u \nÿ§Y&§! =fÑ‘r‚Øš®NÿNŸSHr tooltip Nô0
- lixue_sw_burma_states_friendly:0 "Nb	g–™ý(W8u:SßW„výV¶Rÿfd–Y	ÿÿ\n    åNNagöNóSán³N*Nÿ\n        ùRf‹YaóS §Y150§!\n        =ff„v^SýVÿ+Tg!ýV	ÿ"
- lixue_sw_burma_states_loyal:0 "Nb	g–™ý(W8u:SßW„výV¶Rÿfd–Y	ÿÿ\n    †v:Nf„v^SýVÿNáOûNóS §Y80§!0ùRf‹YaóS §Y150§!"
- lixue_sw_burma_provinces_calm:0 "fNb†˜„v8u:SßWwýNÿ\n    †vàeR»yININÿNê»l¦^NØšŽNgNO<P"
- lixue_sw_tt_ming_army_dominant:0 "fKNF–›Qÿ\n    NSŽNASNÿNYŽN8u:SßWûNUONýV"
-
- # ---------- ‰WS‡eSÿIlS	ÿ----------
- burmese_new:0 "8u"
-
- # êšRIN^SýV‰|‹W lixue_vassalÿD–¸^ÿN`SY²NsQû|ýi	ÿ0
- # .•T<hVgq)YgåeNK„„vêšRIN subject_typeÿ<‰|‹W>0_title0_title_plural0_overlord_title0
- lixue_vassal:0 "D–¸^"
- lixue_vassal_title:0 "D–¸^"
- lixue_vassal_title_plural:0 "D–¸^"
- lixue_vassal_overlord_title:0 "—RIN"
-
- # ‰WS‹NöN„v‹YaîOckÿŸSeg™Q„v opinion_favorable / opinion_hostile ŸSHrNXR(W	ÿ
- lixue_sw_opinion_favor:0 "cOÛV¹e"
- lixue_sw_opinion_hostile:0 "î†7YKN¦"
- lixue_sw_opinion_burma:0 "CkNˆ:Nßv"
- # Tßv`S(uY²NsQû|„veˆPîOck
- lixue_sw_burma_relations:0 "8uø‹èRVD–"
- desc_lixue_sw_burma_relations:0 "8uø‹èOuZ`·Vÿ?aN'Yf)YPRqQˆR‰WS0vQßv¦uNgXwKN9ÿ1ug÷^Nv^=e”^0"
- # NS7YÂ‰NP– +5ÿÿfbc change_variable „vŸSËY.•T>f:y	ÿ
- lixue_sw_tt_yishi_max:0 "NS7YÂ‰NP– §G+5§!"
- # 	N±RmQpaÿÿfbc create_subject ê¨Rub„v0Šb$WHO$ØSbD–¸^0ÿêSÖSgTNýVÿû‹N	ÿ
- lixue_sw_tt_burma_all_subject:0 "8u:SßWø‹ýVÿ+TŸSg!ýV	ÿN‹V9e:Nf„vD–¸^0"
- lixue_sw_tt_burma_no_slot:0 "Nb	g8u:SßWýV¶RSNO`S(uY²NsQû|0"
-
- # ===== D-0045 TAmj•ÏP—RYeÿ>f:yŸSTÿ©s¶RµONŸSYeàeîT+R =====
- lixue_he_buddhism:0 "Nµ^èiOYe"
- lixue_he_buddhism_group:0 "Nµ^èiOYe·TAm"
- lixue_he_mahayana:0 "'YXNiOYe"
- lixue_he_mahayana_group:0 "'YXNiOYe·TAm"
- lixue_he_shinto:0 "^ySYe"
- lixue_he_shinto_group:0 "^ySYe·TAm"
- lixue_he_animism:0 "Ûlupº‹"
- lixue_he_animism_group:0 "Ûlupº‹·TAm"
- lixue_he_hinduism:0 "pS¦^Ye"
- lixue_he_hinduism_group:0 "pS¦^Ye·TAm"
- lixue_he_sunni:0 "<S>m"
- lixue_he_sunni_group:0 "<S>m·TAm"

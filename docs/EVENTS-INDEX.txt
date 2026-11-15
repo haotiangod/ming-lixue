@@ -364,7 +364,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             正文底子取《明史·兵志一》「简精锐，一号令，兵将相习」的十团营事。
 
 
-[39] lixue_oir.3「土木之变」        events/zz_lixue_oir.txt（.2 之后）
+[39] lixue_oir.3「京营尽没」        events/zz_lixue_oir.txt（.2 之后）
     触发    tag = MNG；原版把 mng_emperor_captured 置上（flavorOIR.txt:60）；MTTH 1 天；只触发一次
     选项    乘舆蒙尘（唯一选项）：挂 lixue_oir_org_collapse（陆军士气 −20%、募兵时间 +100%，
             至与瓦剌停战为止）+ 人力 −50k

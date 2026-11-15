@@ -482,31 +482,37 @@ country_event = {
 		name = lixue.5.a
 		change_personal_deity = lixue_jing_bupian
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.b
 		change_personal_deity = lixue_jing_chunqiu
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.c
 		change_personal_deity = lixue_jing_yi
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.dd
 		change_personal_deity = lixue_jing_shu
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.e
 		change_personal_deity = lixue_jing_shi
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.f
 		change_personal_deity = lixue_jing_li
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 }
 
@@ -524,31 +530,37 @@ country_event = {
 		name = lixue.6.a
 		change_personal_deity = lixue_jing_bupian
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.b
 		change_personal_deity = lixue_jing_chunqiu
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.c
 		change_personal_deity = lixue_jing_yi
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.dd
 		change_personal_deity = lixue_jing_shu
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.e
 		change_personal_deity = lixue_jing_shi
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.f
 		change_personal_deity = lixue_jing_li
 		set_country_flag = lixue_jing_chosen
+		lixue_sync_jing_upgrades = yes
 	}
 }
 

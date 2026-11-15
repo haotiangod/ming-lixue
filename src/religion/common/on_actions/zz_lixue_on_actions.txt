@@ -11,6 +11,8 @@ on_yearly_pulse_2 = {
 on_monthly_pulse = {
 	# [用户 2026-11-15 00:46] 已合流宗教省份改奉：月度兜底（战和/吞并另有实时钩子）。
 	lixue_sync_he_provinces = yes
+	# 六经升级档跟随当前所尊：兜底（任何方式换神，一月内纠正）
+	lixue_sync_jing_upgrades = yes
 	events = {
 		lixue.2
 		lixue.62
@@ -31,6 +33,8 @@ on_new_monarch = {
 		if = { limit = { has_country_flag = lixue_jing_shu_flag } change_personal_deity = lixue_jing_shu }
 		if = { limit = { has_country_flag = lixue_jing_shi_flag } change_personal_deity = lixue_jing_shi }
 		if = { limit = { has_country_flag = lixue_jing_li_flag } change_personal_deity = lixue_jing_li }
+		# 换君恢复所尊之后同步升级档（与月度兜底同效，此处即时）
+		lixue_sync_jing_upgrades = yes
 	}
 }
 

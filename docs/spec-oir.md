@@ -247,11 +247,13 @@ lixue_oir_col1b  slot = 6   potential = { tag = MNG  has_country_flag = lixue_oi
 `lixue_oir.7` 挂在 p1 任务上、点完分支第一条即弹；「南渡淮河？」的问号销项。
 「点蒙尘立刻弹」的只有 `lixue_oir.6` 郕王登基，两条不混。
 
-### 4.7 slot > 5 仍待验
+### 4.7 slot > 5 已验（2026-11-15）
 
-`ENGINE-FACTS.md` 没有 slot > 5 的实测记录（D-0041 记着同一条）。面板 gui 的
-`max_slots_horizontal = 10`（`src/missions/interface/countrymissionsview.gui:327`）只说明界面放得下。
-验法：进游戏看任务面板是否多出第 6 列；不认则退回「与西南链共用 1/2、potential 互斥」。
+引擎认 slot 6：用户 2026-11-15 进游戏开任务面板，本线 col1 在 slot 6 成列显示
+（征伐瓦剌 → 斡难河源 → 罢黜伪元），与西南链 slot 1/2 同时在列；slot 3/4/5 因通用任务
+对 MNG 关闭而空。面板 gui 的 `max_slots_horizontal = 10`
+（`src/missions/interface/countrymissionsview.gui:327`）即本节上限，无需再退回
+「与西南链共用 1/2、potential 互斥」的方案。记录见 `ENGINE-FACTS.md`「任务树结构」。
 
 ---
 

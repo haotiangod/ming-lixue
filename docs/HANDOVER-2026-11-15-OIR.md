@@ -1,6 +1,11 @@
 # 北线（瓦剌 / 土木线）交接 · 2026-11-15 凌晨
 
 > 本文件给**下一个并发 AI** 接手北线用。写于上下文将尽时，只记事实与待办，不写设计畅想。
+>
+> **仓库**：本地 `C:\Users\MI\WorkBuddy\2026-11-11-14-09-51\ming-lixue`
+> （GitHub `https://github.com/haotiangod/ming-lixue`，main 分支，本文写作时 HEAD = `35a7ade`）。
+> 本文档本身未入库未推送，仅存于 `C:\Users\MI\Desktop\eu4mod本地\`。
+>
 > 读前必读三份 L0：用户级 `~/.workbuddy/AGENTS.md`、`~/.workbuddy/skills/scope-guard/SKILL.md`、
 > `~/.workbuddy/DEEPSEEK.md`（用户 2026-11-14 定：任何模型进本仓库必须额外逐字读 `DEEPSEEK.md`，
 > 命中断言触发词先三次核查拿证据再交付），以及仓库根 `AGENTS.md` §0 P0。

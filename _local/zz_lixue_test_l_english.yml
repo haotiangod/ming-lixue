@@ -1,0 +1,36 @@
+﻿l_english:
+ # [AI 2026-11-15] 从 zz_lixue_schools_l_english.yml 拆出（D-0055／PARALLEL-WORK §6）。
+ # 命名空间：测试事件（交付前连同事件一起删）。
+ # 编码：本文件是 UTF-8 带 BOM 的明文源；产物由 tools/build_loc.py 转义后写入
+ # mod/localisation/，不要直接改产物（改产物会在下次构建被覆盖）。
+
+
+ # ---------- test event (piety / 民心) ----------
+ lixue_test.1.t:0 " "
+ lixue_test.1.d:0 " "
+ lixue_test.1.a:0 "民心 +100"
+ lixue_test.1.b:0 "民心 -100"
+
+ # ---------- test event (ideology capacity / 意识形态容量) ----------
+ lixue_test.2.t:0 " "
+ lixue_test.2.d:0 " "
+ lixue_test.2.a:0 "意识形态上限放宽 30"
+ lixue_test.2.b:0 "意识形态下限放宽 30"
+
+ # ---------- test event (ideology lean / 意识形态倾向) ----------
+ lixue_test.3.t:0 " "
+ lixue_test.3.d:0 " "
+ lixue_test.3.a:0 "意识形态倾向 +100"
+ lixue_test.3.b:0 "意识形态倾向 -100"
+
+ # ---------- test event (ideology capacity +/-100) ----------
+ lixue_test.4.t:0 " "
+ lixue_test.4.d:0 " "
+ lixue_test.4.a:0 "意识形态容量上限 +100"
+ lixue_test.4.b:0 "意识形态容量下限 -100"
+
+ # ---------- test event (ideology lean +/-200) ----------
+ lixue_test.5.t:0 " "
+ lixue_test.5.d:0 " "
+ lixue_test.5.a:0 "意识形态 +200"
+ lixue_test.5.b:0 "意识形态 -200"

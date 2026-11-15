@@ -88,9 +88,9 @@ lixue_oir_chongfan_zhongya = {
 #   ② 来自属国的朝贡点数 +1 —— monarch_power_tribute，原版大明本家
 #      01_mission_modifiers.txt:8675 mng_reformed_tributary_obligation_system_modifier
 #      = { monarch_power_tribute = 1 }（贡举改革任务给的修正），取同一个 1。
-#   ③ 诗经升级不写在这里：它挂的是既有升级档 lixue_jing_up_shi_1
-#      （religion 模块的 zz_lixue_jing_upgrades.txt），由任务 effect 调
-#      lixue_upgrade_jing 挂上，且只在尊诗时生效。
+#   ③ 诗经升级不写在这里：任务 effect 调 lixue_upgrade_jing，把所尊之经换成
+#      进阶版 deity lixue_jing_shi_up（personal_deities/zz_lixue_jing.txt 末尾），
+#      效果由该 deity 自身给出，且只在尊诗时生效。
 lixue_oir_queli_wanghua = {
 	imperial_mandate = 0.1
 	monarch_power_tribute = 1

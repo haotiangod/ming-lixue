@@ -97,9 +97,10 @@
 
 面板 gui 的 `max_slots_horizontal = 10`（`src/missions/interface/countrymissionsview.gui:327`）。
 
-> **仍待实测（一条，5 分钟）**：`ENGINE-FACTS.md` 没有 slot > 5 的进游戏记录。
-> slot 6 这一列是否真渲染、跨文件同 slot 是否被接受，都还要进游戏看一眼
-> （判定方法见 §3.4.1 末「30 秒判定」）。在这条通过前，不要按「slot 6 一定显示」去设计面板内容。
+> **已实测（2026-11-15）**：引擎认 slot 6。用户进游戏开任务面板，`zz_lixue_missions_oir.txt`
+> 的 col1 在 slot 6 成列显示（征伐瓦剌 → 斡难河源 → 罢黜伪元），与西南链 slot 1/2 同时在列；
+> slot 3/4/5 因通用任务对 MNG 关闭而空。见 `ENGINE-FACTS.md`「任务树结构」。
+> 仍余一条未验：**跨文件**同 slot 是否被接受——本线不需要（两个 series 同文件），暂不追。
 
 **文件级隔离已做**（2026-11-14）：
 `src/missions/missions/zz_lixue_missions_sw.txt` 装着西南链两条 series（303 行），

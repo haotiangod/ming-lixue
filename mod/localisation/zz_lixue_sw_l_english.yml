@@ -1,0 +1,65 @@
+﻿l_english:
+ # [AI 2026-11-15] ÎN zz_lixue_schools_l_english.yml ÆbúQÿD-0055ÿPARALLEL-WORK §6	ÿ0
+ # ‹TTzzô•ÿ‰WS¿uÿÛV¨‹ÿówÂpml¯gÿ‰Ršb8uÿ	N±RmQpa0^SýV‰|‹W08u‡eST	ÿ0
+ # xÿ,g‡eöN=f UTF-8 &^ BOM „vf‡enÿµNir1u tools/build_loc.py lINT™QeQ
+ # mod/localisation/ÿN‰ôv¥c9eµNirÿ9eµNirO(WN!k„gú^«ˆ†‰Öv	ÿ0
+
+
+ # ---------- ‰WSûN¡Rþ”ÿÛV¨‹“žÝT / !n³lËz‘x / ‰Ršb8u / 	N±RmQpa	ÿ----------
+ # TWR 26 WRÿÏcðêS²‹0:NÀNHN0ÿN²‹0`HNZP00ÙuÀNHN0ÿAGENTS §9.3	ÿ0
+ lixue_siwailuchuan_title:0 "ÛV¨‹“žÝT"
+ lixue_siwailuchuan_desc:0 "“žÝTwÿmRoSmNÿNncÇn‰ÿ…–êúVÿaS¯r¹ƒX0Vy—Râes^‘NWSÿ`l3–z˜4–ÿÊNSVtQ^î•jÿåN‰R‰WS0"
+ lixue_duhelibei_title:0 "ówÂpml¯g"
+ lixue_duhelibei_desc:0 "fwIlºN*gS!n'YÑ‘™lml0ÊNb‹s^âe!nÿôvccâTtzÿSVËzówmlTuÿIR“Š:NLuÿðf0ówÂpml¯gÿSCN—V!n0ÿOî†7Y8lNbeSŒ˜0"
+ lixue_anfumian_title:0 "‰Ršb8u"
+ lixue_anfumian_desc:0 "“žÝTâes^ÿ‰WSø‹7Y—P`08u0(g¦0kQŒv'Y8uKN^Sÿ†vbé…ñrÿSVi`Zv^ËeÿOmQpaKN0WKSRV‹sS0"
+ lixue_sanxuanliuwei_title:0 "	N±RmQpa"
+ lixue_sanxuanliuwei_desc:0 "WS8u0r^T0G–ÝT	N±RÿfÌ‘08u0(g¦0kQŒv'Y8u0mR‰Q0wcmQpa0¾‹˜Rú^6RÿIuÇn¹ÿ8lúVWS†u0"
+
+ # ---------- ‰WS‹NöN ----------
+ lixue_sw_start_title:0 "¨‹O“žÝT"
+ lixue_sw_start_desc:0 "“žÝTs^±RpaO`lÿNncmRoSÿµO:Y»ƒXÿ`Sr^T0WS8u0ŒŠ0^omlø‹0WÿbVTÛSÿÛSbVòTW„0SV‚YUOYnÿ"
+ lixue_sw_start_war:0 "s^šR“žÝTÿåN‰R‰WS"
+ lixue_sw_start_peace:0 "‰RšbsSïS"
+ lixue_sw_yunnan_title:0 "Ïu%„‘NWS"
+ lixue_sw_yunnan_desc:0 "“žÝTâempÿÇn‰aƒs^06q8uø‹7Y¯s:OŽNYÿå‚Yn1YSVÿP`uT±`0SV`•VrÿåNúVWS†u0"
+ lixue_sw_yunnan_1:0 "cOÛV¹eÿú^Ëzéy^"
+ lixue_sw_yunnan_2:0 "dk0WŽNbÿ)RÊvàeY"
+ lixue_sw_yunnan_3:0 "î†7YKN¦ÿNM‘	gvQW"
+ lixue_sw_burma_title:0 "'Yf‹SƒX"
+ lixue_sw_burma_desc:0 ")Yg'Y›Qâes^“žÝTÿuQ•ôvc8u0ø‹WøSå‚Nv^›RTÃVÿP`†v:N'YfNbv^0"
+ lixue_sw_burma_1:0 "CkNˆ:NßvÿqQ¡V'Yf"
+ lixue_sw_burma_production:0 "	N±RmQpaKN6R"
+
+ # ûN¡RagöN tooltipÿ2026-11-11	ÿ
+ # …Q8h=ft…+TVÿall_country àeÕlP–šRƒôV	ÿÿFO‡eWRN‹V™Qbckb—„vP–šRhˆðÿ
+ # NŠb0–™ýN(W8u:SßW0ÙÍy&TšRÎNåS´f2—Ùu©s¶Rÿ
+ # agöN™Qb0Nb	g X „výV¶Rÿfd–Y	ÿÿåNNagöNóSán³N*Nÿ&0
+ # bcLˆ(u \nÿ§Y&§! =fÑ‘r‚Øš®NÿNŸSHr tooltip Nô0
+ lixue_sw_burma_states_friendly:0 "Nb	g–™ý(W8u:SßW„výV¶Rÿfd–Y	ÿÿ\n    åNNagöNóSán³N*Nÿ\n        ùRf‹YaóS §Y150§!\n        =ff„v^SýVÿ+Tg!ýV	ÿ"
+ lixue_sw_burma_states_loyal:0 "Nb	g–™ý(W8u:SßW„výV¶Rÿfd–Y	ÿÿ\n    †v:Nf„v^SýVÿNáOûNóS §Y80§!0ùRf‹YaóS §Y150§!"
+ lixue_sw_burma_provinces_calm:0 "fNb†˜„v8u:SßWwýNÿ\n    †vàeR»yININÿNê»l¦^NØšŽNgNO<P"
+ lixue_sw_tt_ming_army_dominant:0 "fKNF–›Qÿ\n    NSŽNASNÿNYŽN8u:SßWûNUONýV"
+
+ # ---------- ‰WS‡eSÿIlS	ÿ----------
+ burmese_new:0 "8u"
+
+ # êšRIN^SýV‰|‹W lixue_vassalÿD–¸^ÿN`SY²NsQû|ýi	ÿ0
+ # .•T<hVgq)YgåeNK„„vêšRIN subject_typeÿ<‰|‹W>0_title0_title_plural0_overlord_title0
+ lixue_vassal:0 "D–¸^"
+ lixue_vassal_title:0 "D–¸^"
+ lixue_vassal_title_plural:0 "D–¸^"
+ lixue_vassal_overlord_title:0 "—RIN"
+
+ # ‰WS‹NöN„v‹YaîOckÿŸSeg™Q„v opinion_favorable / opinion_hostile ŸSHrNXR(W	ÿ
+ lixue_sw_opinion_favor:0 "cOÛV¹e"
+ lixue_sw_opinion_hostile:0 "î†7YKN¦"
+ lixue_sw_opinion_burma:0 "CkNˆ:Nßv"
+ # Tßv`S(uY²NsQû|„veˆPîOck
+ lixue_sw_burma_relations:0 "8uø‹èRVD–"
+ desc_lixue_sw_burma_relations:0 "8uø‹èOuZ`·Vÿ?aN'Yf)YPRqQˆR‰WS0vQßv¦uNgXwKN9ÿ1ug÷^Nv^=e”^0"
+ # NS7YÂ‰NP– +5ÿÿfbc change_variable „vŸSËY.•T>f:y	ÿ
+ lixue_sw_tt_yishi_max:0 "NS7YÂ‰NP– §G+5§!"
+ # 	N±RmQpaÿÿfbc create_subject ê¨Rub„v0Šb$WHO$ØSbD–¸^0ÿêSÖSgTNýVÿû‹N	ÿ
+ lixue_sw_tt_burma_all_subject:0 "8u:SßWø‹ýVÿ+TŸSg!ýV	ÿN‹V9e:Nf„vD–¸^0"
+ lixue_sw_tt_burma_no_slot:0 "Nb	g8u:SßWýV¶RSNO`S(uY²NsQû|0"

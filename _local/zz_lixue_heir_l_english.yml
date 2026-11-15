@@ -1,0 +1,13 @@
+﻿l_english:
+ # [AI 2026-11-15] 从 zz_lixue_schools_l_english.yml 拆出（D-0055／PARALLEL-WORK §6）。
+ # 命名空间：皇嗣。
+ # 编码：本文件是 UTF-8 带 BOM 的明文源；产物由 tools/build_loc.py 转义后写入
+ # mod/localisation/，不要直接改产物（改产物会在下次构建被覆盖）。
+
+
+ # ---------- heir event（1447 补皇嗣）----------
+ # 初名见深（《明英宗实录》正统十四年立太子诏作「见深」）；1457 年复立时改名见濡。
+ # 《明史》「初名见濬」与《实录》相反，视为形近之误。详见 zz_lixue_heir.txt 头注。
+ lixue_heir.1.t:0 "皇嗣"
+ lixue_heir.1.d:0 "上即位已久，中宫未有所出，国本悬而未定。礼部具疏，请早建东宫，以系天下之心。"
+ lixue_heir.1.a:0 "立皇子见深为皇太子"

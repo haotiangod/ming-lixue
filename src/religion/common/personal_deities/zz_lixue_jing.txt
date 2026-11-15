@@ -67,9 +67,9 @@
 #
 # [用户 2026-11-11 02:23]「之后我们任务可以升级他们，比如治黄河后可以升级，
 #   因此先靠近。先跑通，日后好调」
-#   → 本文件只写「基础档」（已经比上一版收窄）；任务升级走另一层叠加修正，
-#     见 common/event_modifiers/zz_lixue_jing_upgrades.txt 与 scripted_effects
-#     里的 lixue_upgrade_jing。基础档与升级档分开，日后调数值互不影响。
+#   → 本文件写「基础档」，并另写「进阶版」（本文件末尾 lixue_jing_*_up）；
+#     任务升级由 scripted_effects 的 lixue_upgrade_jing 把所尊之经换成进阶版。
+#     原「叠加 country_modifier」那套已于 2026-11-15 撤掉，数值并入进阶版。
 #
 # ===========================================================================
 # 现行定案（[用户 2026-11-13 23:38]，以本节为准，上面两版均为历史留档）
@@ -244,5 +244,168 @@ lixue_jing_li = {
 	ai_will_do = {
 		factor = 1
 		modifier = { factor = 2 personality = ai_balanced }
+	}
+}
+
+# ===========================================================================
+# 进阶版六经（2026-11-15）——任务「确立王化」升级后**直接替换**当前所尊
+#
+# [用户 2026-11-15 04:12]「这个是永久升级啊，诗经的效果这个任务后直接替换为这个，
+#   原版没有类似的写法吗」——原版形态即：主神用 potential 条件控制解锁。
+#   实例 common/personal_deities/00_hindu_deities.txt:6-13 的 buddha：
+#   potential = { religion = hinduism OR = { mission_completed = mnd_maj_candi_shrines ... } }
+#   即「任务完成后，这个神才出现在可选列表」。本 mod 用 has_country_flag 代替
+#   mission_completed（我们的升级由任务/事件置 flag，不是 mission_completed）。
+#
+# 与基础档的关系：
+#   · 数值 = 基础档 + 原一阶升级档之和，百分点型即翻倍，整数型（unrest / tolerance）
+#     按 +1 原值叠加。原升级档文件 2026-11-15 已撤，数值只剩这里一处。
+#   · 升级后由 lixue_upgrade_jing / lixue_sync_jing_upgrades 用 change_personal_deity
+#     把当前所尊切到进阶版；玩家之后换尊别的经，别的经没有进阶版（未升级），
+#     换回本经时 sync 会切回进阶版——升级本身不可逆（flag 永久）。
+#   · 面板效果由 deity 自身给出，引擎直接显示，不需要手写 tooltip 映射。
+
+lixue_jing_chunqiu_up = {
+	sprite = 13
+	potential = {
+		is_lixue_religion = yes
+		has_country_flag = lixue_up_chunqiu_1
+	}
+	trigger = { }
+	province_warscore_cost = -0.075
+	global_missionary_strength = 0.015
+
+	effect = {
+		set_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+lixue_jing_bupian_up = {
+	sprite = 18
+	potential = {
+		is_lixue_religion = yes
+		has_country_flag = lixue_up_bupian_1
+	}
+	trigger = { }
+	idea_cost = -0.075
+
+	effect = {
+		set_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+lixue_jing_yi_up = {
+	sprite = 14
+	potential = {
+		is_lixue_religion = yes
+		has_country_flag = lixue_up_yi_1
+	}
+	trigger = { }
+	stability_cost_modifier = -0.15
+	advisor_cost = -0.15
+
+	effect = {
+		set_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+lixue_jing_shu_up = {
+	sprite = 15
+	potential = {
+		is_lixue_religion = yes
+		has_country_flag = lixue_up_shu_1
+	}
+	trigger = { }
+	governing_capacity_modifier = 0.15
+	build_cost = -0.10
+
+	effect = {
+		set_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+lixue_jing_shi_up = {
+	sprite = 16
+	potential = {
+		is_lixue_religion = yes
+		has_country_flag = lixue_up_shi_1
+	}
+	trigger = { }
+	diplomatic_reputation = 2.0
+	diplomatic_annexation_cost = -0.10
+
+	effect = {
+		set_country_flag = lixue_jing_shi_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_li_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
+	}
+}
+
+lixue_jing_li_up = {
+	sprite = 17
+	potential = {
+		is_lixue_religion = yes
+		has_country_flag = lixue_up_li_1
+	}
+	trigger = { }
+	core_creation = -0.075
+	global_unrest = -2
+	tolerance_heretic = 2
+	tolerance_heathen = 2
+
+	effect = {
+		set_country_flag = lixue_jing_li_flag
+		clr_country_flag = lixue_jing_chunqiu_flag
+		clr_country_flag = lixue_jing_bupian_flag
+		clr_country_flag = lixue_jing_yi_flag
+		clr_country_flag = lixue_jing_shu_flag
+		clr_country_flag = lixue_jing_shi_flag
+	}
+	removed_effect = { }
+	ai_will_do = {
+		factor = 1
 	}
 }

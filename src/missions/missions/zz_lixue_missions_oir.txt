@@ -16,8 +16,9 @@
 #   slot 1-5 被原版占满，面板 max_slots_horizontal = 10
 #   （src/missions/interface/countrymissionsview.gui:327）。
 #
-# 【待验证】引擎是否认 slot > 5：ENGINE-FACTS 无实测记录（D-0041 记着同一条）。
-#   验法：进游戏看任务面板是否多出第 6 列。不认则退回「与西南链共用 1/2、potential 互斥」。
+# 【已实测 2026-11-15】引擎认 slot 6：用户进游戏开任务面板，本 series 的
+#   征伐瓦剌 → 斡难河源 → 罢黜伪元 在 slot 6 成列显示，与西南链 slot 1/2 同时在列。
+#   （ENGINE-FACTS「任务树结构」已补记。跨文件同 slot 仍未验，但本线不需要跨文件。）
 #
 # 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换；两段均已于 11-14 落地）：
 #   col1   slot 6  potential: tag = MNG  AND  NOT = { has_country_flag = lixue_oir_tumu_fired }
@@ -391,8 +392,6 @@ lixue_oir_col1 = {
 		}
 
 		effect = {
-			# country_event 不生成可读奖励文字，故补一条自定义提示写明事件给的赏格。
-			custom_tooltip = lixue_oir_tt_xichu_rewards
 			add_mandate = 10
 			country_event = { id = lixue_oir.9 }
 		}
@@ -470,17 +469,15 @@ lixue_oir_col1 = {
 	#      mng_reformed_tributary_obligation_system_modifier = { monarch_power_tribute = 1 }
 	#      （贡举改革任务给的修正），取同一个 1。
 	#   ③ 升级诗经：外交声誉 +2、吞并花费 −10%（用户注「即翻倍」）。
-	#      不另造数值：基础档 lixue_jing_shi 已是 diplomatic_reputation 1.0 +
-	#      diplomatic_annexation_cost −0.05（personal_deities/zz_lixue_jing.txt:199），
-	#      升级档 lixue_jing_up_shi_1 是同值一半一半的叠加（event_modifiers/
-	#      zz_lixue_jing_upgrades.txt:47），叠上去恰好 +2 / −10%，正是「翻倍」。
-	#      挂载走既有机制 lixue_upgrade_jing（scripted_effects，B7：升级层单独一套修正），
-	#      它按「当前尊哪一经」挂对应升级档，所以先判 has_personal_deity = lixue_jing_shi；
-	#      未尊诗者不升，面板用 custom_tooltip 写明。
+	#      做法是把**当前所尊之经直接换成进阶版** lixue_jing_shi_up
+	#      （personal_deities/zz_lixue_jing.txt 末尾；其 potential 带 flag
+	#      lixue_up_shi_1，原版形态见 00_hindu_deities.txt:6-13 的 buddha）。
+	#      进阶版数值 = 基础档 + 原一阶升级档，恰好 +2 / −10%。
+	#      切换由 lixue_upgrade_jing 完成；未尊诗者不升，面板用 custom_tooltip 写明。
 	# =================================================================
 	lixue_queli_wanghua = {
 		icon = mission_early_modern_university
-		position = 6
+		position = 5
 		required_missions = { lixue_xichu_yangguan }
 
 		provinces_to_highlight = {
@@ -502,7 +499,6 @@ lixue_oir_col1 = {
 		}
 
 		effect = {
-			custom_tooltip = lixue_oir_tt_wanghua_rewards
 			add_country_modifier = {
 				name = lixue_oir_queli_wanghua
 				duration = -1
@@ -511,6 +507,9 @@ lixue_oir_col1 = {
 				limit = { has_personal_deity = lixue_jing_shi }
 				lixue_upgrade_jing = yes
 			}
+			# 顺序即面板顺序：上面两条由引擎自动转成文本，本句只补引擎说不出的一项
+			# （诗经升级走 scripted_effect 内的 add_country_modifier，面板不展开）。
+			custom_tooltip = lixue_oir_tt_wanghua_rewards
 		}
 
 		ai_weight = {
