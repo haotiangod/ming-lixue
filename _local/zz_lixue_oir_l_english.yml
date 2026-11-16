@@ -228,6 +228,10 @@
  # ---------- 兴灭继绝用到的国号（override_country_name 键 + tag 本名）----------
  lixue_oir_bosi_name:0 "波斯都督府"
  lixue_oir_kangju_name:0 "康居都督府"
+ # override_country_name 的形容词由引擎取 <国名键>_ADJ；缺少该键会原样显示键名。
+ # 先例：原版 emperor_revolutions_l_english.yml:242-249（CHINA_STRING / _ADJ、REV_CHINA_STRING / _ADJ 成对）。
+ lixue_oir_bosi_name_ADJ:0 "波斯"
+ lixue_oir_kangju_name_ADJ:0 "康居"
  PBS:0 "波斯都督府"
  PBS_ADJ:0 "波斯"
  KJU:0 "康居都督府"
