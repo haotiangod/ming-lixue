@@ -438,6 +438,9 @@ lixue_oir_col1 = {
 					NOT = { exists = TIM }
 					AND = {
 						TIM = { is_subject_of = ROOT }
+						# 不含朝贡国：用户原话「帖木耳是明属国（不是朝贡国）」。
+						#   is_subject_of 含朝贡（ENGINE-FACTS.md:62），故须显式排除；
+						#   原版同写法见 AFR_Songhai_Missions.txt:301-303。
 						NOT = { TIM = { is_subject_of_type = tributary_state } }
 					}
 				}
@@ -446,6 +449,17 @@ lixue_oir_col1 = {
 
 		effect = {
 			country_event = { id = lixue_oir.10 }
+
+			# 帖木儿尚存且已为属国 → 再触发「兴灭继绝」，由大明（本任务执行国）
+			#   择一处置：`[用户 2026-11-16 00:51]`「如果帖木儿存在且是附庸」；
+			#   14:38「重建」。事件发给大明而非帖木儿，选项才对玩家可见。
+			if = {
+				limit = {
+					exists = TIM
+					TIM = { is_subject_of = ROOT }
+				}
+				country_event = { id = lixue_oir.14 days = 1 }
+			}
 		}
 
 		ai_weight = {
@@ -608,6 +622,8 @@ lixue_oir_col2 = {
 
 		provinces_to_highlight = {
 			region = central_asia_region
+			region = persia_region
+			region = khorasan_region
 			NOT = { owned_by = ROOT }
 		}
 
@@ -615,6 +631,20 @@ lixue_oir_col2 = {
 			custom_trigger_tooltip = {
 				tooltip = lixue_oir_tt_zhongya_held
 				central_asia_region = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = { is_subject_of = ROOT }
+					}
+				}
+				persia_region = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = { is_subject_of = ROOT }
+					}
+				}
+				khorasan_region = {
 					type = all
 					OR = {
 						owned_by = ROOT
@@ -652,28 +682,45 @@ lixue_oir_col2 = {
 }
 
 # ===========================================================================
-# col3：惩戒德里（独立 series，slot 8）
+# col3：惩戒德里（独立 series，slot 6 —— 2026-11-16 14:05 用户指令的排查位）
 #
 # 用户 2026-11-15 21:55 原话：「惩戒德里：以下条件必须满足一个：德里不存在／
 #   德里是明的属国；以下条件必须全部满足：上一个任务的宣称全部属于明或其属国
 #   （不是朝贡国）。效果：触发恒河立碑……」
 #
-# 为什么单开 series：同一 series 只排一列（ENGINE-FACTS「任务树结构」），要与
-#   确立王化并排必须换 slot。6/7 已被 col1、col1b、col2 占用，8 是第一个空位；
-#   后续「西海雪耻」「广德之难」按同法接 9、10。
+# 用户 2026-11-16 14:05 原话：「先放到slot6下，确立我们这个写法正确。（即单一变量
+#   先确保能刷新）」——故本 series 的 slot 由 8 改为 6，position 改为 6。
 #
-# potential 带 lixue_oir_xizheng：该 flag 由 lixue_oir.12 选项一「西讨不庭」置位。
+# 位置口径（2026-11-16 14:09 用户更正我上一版的错误描述）：本任务是在「确立王化
+#   之后」的下一行（row 6），逻辑前置 = 确立王化（required_missions = lixue_queli_wanghua），
+#   **不是**夷灭瘴跛的后续。列落在 slot 6，即确立王化所在 slot 7 的左邻。
+#   按此几何，它在画面上所处的一格是 slot 6 第 6 行——正上方是夷灭瘴跛（slot 6 第 5 行），
+#   这只是「列在 slot 6」的必然结果，不代表二者有前后继关系。
+#
+# 目的：把「刷新」作为唯一变量——slot 6 已由截图证实能渲染，若点完事件后本任务出现，
+#   就说明 flag + swap_non_generic_missions 这条写法成立；不出现则说明写法或刷新有问题，
+#   与 slot 是否渲染无关。
+#
+# 互斥口径（2026-11-16 14:09 用户说明）：西讨不庭／经营华夏 两个选项互斥（走外／走内
+#   互斥），分支列本就靠复用 slot 承载，这与原版不列颠两支「slot 1–5 全重、靠 flag 互斥」
+#   是同一做法。
+#   【但本文件当前不是纯互斥对】同一 slot 6 上还有 col1（征伐瓦剌链，potential 只判
+#   tag MNG 与土木，不判 xizheng），选定西讨不庭后 col1 与本 series 会同时为真。
+#   因此「同 slot 同时生效」仍是本次未覆盖、要靠实测回答的点——若引擎只按互斥复用
+#   处理，可能出现本列不渲染或顶掉 col1 的表现。退回一条命令：
+#   git checkout -- src/missions/missions/zz_lixue_missions_oir.txt
+#
+# potential 带 lixue_oir_xizheng：该 flag 由 lixue_oir.12 选项一「西讨不庭」置位，
+#   同选项内已加 swap_non_generic_missions = yes 触发刷新。
 #   选「经营华夏」的玩家不该看到西征任务——这是选项分叉的语义（用户 2026-11-15
 #   第一轮：「选项1即其余用任务数」）。
 #
 # 条件的两个口径，按用户原话分别处理：
 #   · 第一段「德里是明的属国」——按 AGENTS §10.1，属国默认含朝贡，未额外排除。
 #   · 第二段「不是朝贡国」——显式 NOT = { is_subject_of_type = tributary_state }。
-#
-# 【待实测】slot 8 是否渲染（6、7 已由用户截图证实）。
 # ===========================================================================
 lixue_oir_col3 = {
-	slot = 8
+	slot = 6
 	generic = no
 	ai = yes
 	potential = {
@@ -687,14 +734,16 @@ lixue_oir_col3 = {
 	# 惩戒德里（用户 2026-11-15 21:55）
 	#
 	# 条件 = A 且 B：
-	#   A 德里已亡，或为明属国（含朝贡）；
-	#   B 天下之大选项一所许的六区（24 省）全部由明或明的**非朝贡**属国领有。
+	#   A 德里已亡，或为明属国（按 AGENTS §10.1，属国默认含朝贡，此处不排除）；
+	#   B 天下之大选项一所许的六区（24 省）全部由明领有，或由明之属国领有
+	#     （**不含朝贡国**——朝贡只称臣、不割地，不计入版图；六区凡有朝贡属国
+	#     持有的省份，该区即视为未达成）。
 	# 效果 = 触发 lixue_oir.13「恒河立碑」；奖励（天命 +0.1／年、威望 +1／年）
 	#   写在该事件的永久修正里，任务面板只显示「触发『恒河立碑』事件」。
 	# =================================================================
 	lixue_chengjie_deli = {
 		icon = mission_indian_soldier_elephant
-		position = 1
+		position = 6
 		required_missions = { lixue_queli_wanghua }
 
 		# 六区尚未归明的省——本任务要的就是这一片。
@@ -709,71 +758,102 @@ lixue_oir_col3 = {
 		}
 
 		trigger = {
+			# 每区一条 custom_trigger_tooltip：悬停时逐区列出，能直接看出是哪一区
+			#   没达成（用户 2026-11-16 16:02 原话：「不要这样写，要写明，具体的
+			#   如克什米尔属于明」）。
 			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_condition
-				AND = {
+				tooltip = lixue_oir_tt_deli_dlh
+				OR = {
+					NOT = { exists = DLH }
+					DLH = { is_subject_of = ROOT }
+				}
+			}
+
+			# —— 以下六区口径一致 ——
+			# 「属明之属国」**不含朝贡国**（用户 2026-11-15 21:55「不是朝贡国」）：
+			#   朝贡只称臣、不割地，故不计入版图。is_subject_of 本身含朝贡
+			#   （ref/notes/ENGINE-FACTS.md:62），所以每处都要显式排除；原版同写法见
+			#   AFR_Songhai_Missions.txt:301-303、MND_Pegu_Missions.txt:272-274。
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_kashmir
+				kashmir_area = {
+					type = all
 					OR = {
-						NOT = { exists = DLH }
-						DLH = { is_subject_of = ROOT }
-					}
-					kashmir_area = {
-						type = all
-						OR = {
-							owned_by = ROOT
-							owner = {
-								is_subject_of = ROOT
-								NOT = { is_subject_of_type = tributary_state }
-							}
+						owned_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							# 不含朝贡国
+							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
-					sind_sagar_area = {
-						type = all
-						OR = {
-							owned_by = ROOT
-							owner = {
-								is_subject_of = ROOT
-								NOT = { is_subject_of_type = tributary_state }
-							}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_sind_sagar
+				sind_sagar_area = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							# 不含朝贡国
+							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
-					lahore_area = {
-						type = all
-						OR = {
-							owned_by = ROOT
-							owner = {
-								is_subject_of = ROOT
-								NOT = { is_subject_of_type = tributary_state }
-							}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_lahore
+				lahore_area = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							# 不含朝贡国
+							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
-					sirhind_area = {
-						type = all
-						OR = {
-							owned_by = ROOT
-							owner = {
-								is_subject_of = ROOT
-								NOT = { is_subject_of_type = tributary_state }
-							}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_sirhind
+				sirhind_area = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							# 不含朝贡国
+							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
-					upper_doab_area = {
-						type = all
-						OR = {
-							owned_by = ROOT
-							owner = {
-								is_subject_of = ROOT
-								NOT = { is_subject_of_type = tributary_state }
-							}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_upper_doab
+				upper_doab_area = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							# 不含朝贡国
+							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
-					jangladesh_area = {
-						type = all
-						OR = {
-							owned_by = ROOT
-							owner = {
-								is_subject_of = ROOT
-								NOT = { is_subject_of_type = tributary_state }
-							}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_deli_jangladesh
+				jangladesh_area = {
+					type = all
+					OR = {
+						owned_by = ROOT
+						owner = {
+							is_subject_of = ROOT
+							# 不含朝贡国
+							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
 				}

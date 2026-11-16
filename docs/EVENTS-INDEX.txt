@@ -410,10 +410,12 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     触发    仅由任务 lixue_bachu_weiyuan（col1 p3）完成时，对东察合台 CHG / 叶尔羌 KAS /
             哈密 HMI / 撒里畏兀儿 SYG 四国逐个 exists 判断后触发
             （用户 2026-11-15：「按国家写，就对这四个国家如果存在就触发事件」）
-    选项    屈从明使：AI 倾向基础 0；是朝贡国且独立倾向 <50 → 0.9；对大明好感
-            >150 → 1.0。效果：非朝贡国则 MNG create_subject tributary_state，
-            降独立倾向 -10、对大明好感 opinion_grateful
-            绝不：MNG 以 cb_annex（war_goal = annex_country，吞并战争）对 ROOT 宣战
+    选项    三选项（用户 2026-11-16 14:38 定），权重 factor = 1、互斥，命中者独占 100%：
+            维持现状：已是明属国（is_subject_of = MNG，含朝贡）→ 权重 1；无任何效果
+            屈从明使：非属国且对大明好感 >150（value = 151）→ 权重 1；
+                      MNG create_subject tributary_state，降独立倾向 −10、好感 opinion_grateful
+            拒绝：其余（非属国且好感 <=150）→ 权重 1；MNG 以 cb_annex
+                  （war_goal = annex_country，吞并战争）对 ROOT 宣战
     注      tag 实证：HMI = countries/Karadel.txt（00_countries.txt:603，capital 2122）；
             朝贡判定 is_subject_of_type = tributary_state（achievements.txt:1599）；
             create_subject 字段结构见 new_diplomatic_actions.txt:534、subject_type
@@ -438,24 +440,34 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 
 [46] lixue_oir.10「重返中亚」        events/zz_lixue_oir.txt（.9 之后）
     触发    仅由任务 lixue_yimie_queobo（夷灭瘸跛，col1 p5）完成触发；is_triggered_only
-    选项    遣使四方：波斯 / 呼罗珊 / 中亚三区之内每一国（首都在该区的）各触发一次
-            lixue_oir.11「明使到来」（days = 1）
+    选项    遣使四方：波斯 / 呼罗珊 / 中亚三区之内首都落在该区的每一国各触发一次
+            lixue_oir.11「明使到来」；写法照西南线已实跑成功的
+            src/court/events/zz_lixue_southwest.txt:117-125（limit 只放
+            capital_scope 一个条件、调用不带 days）
             蒙古余孽，尽当除之：挂 lixue_oir_chongfan_zhongya（省份战争分数花费 −10%，
             3650 天）；三区逐省 add_permanent_claim（跳过已属己有的省）
     注      用户 2026-11-15：「任务夷灭瘸跛触发重返中亚；重返中亚：自高仙芝败绩以来，
             中原之礼久不在此蛮荒之地……」；02:49 复述确认「明使到来只有选项 1 触发」。
             区域：persia_region（map/region.txt:363）/ khorasan_region（:380）/
             central_asia_region（:580），三区在 mod/map/region.txt 同名同位
-    【待实测】every_country + capital_scope 判区的覆盖是否与「所有」相符
-            （首都已迁出三区的国家不会收到；属国也会收到，选项一已做成幂等）
+    【待实测】every_country 的实际覆盖国数（按 1444 数据：首都落在三区的 19 国；
+            属国也会收到，由选项一「维持现状」兜住）。首都区外者不覆盖，
+            如东察合台 CHG（首都 2120 ∈ zungaria_area）、昔班 SHY（1075 ∈ ishim_area）
 
 [47] lixue_oir.11「明使到来」        events/zz_lixue_oir.txt（.10 之后）
     触发    仅由 lixue_oir.10 选项一「遣使四方」逐国触发；is_triggered_only；fire_only_once
-    选项    愿为藩臣：非朝贡国则 MNG create_subject tributary_state；随后
-            add_aggressive_expansion { who = MNG value = -1000 } 抹平对明 AE、
-            add_opinion opinion_grateful
-            拒绝！：MNG 得 add_casus_belli cb_force_tributary_mission months = 600
-            （50 年）target = ROOT
+    选项    三选项（用户 2026-11-16 14:38 定、14:50 补回首档），权重 factor = 1、互斥：
+            维持现状：已是明属国（is_subject_of = MNG，含朝贡）→ 1，无效果
+            愿为藩臣：非属国且发展度 <100 → 1；MNG create_subject tributary_state，
+                      add_aggressive_expansion { who = MNG value = -1000 }、
+                      add_opinion opinion_grateful
+                      非属国且发展度 >=100、陆军 <30k → 0.8（拒绝 0.2）
+                      非属国且发展度 >=100、陆军 >=30k → 0（拒绝 1）
+            拒绝！：与「愿为藩臣」互补；MNG 得 add_casus_belli
+                  cb_force_tributary_mission months = 600（50 年）target = ROOT
+    口径    发展度用 total_development（国家作用域）；development 是省份作用域触发器，
+            写在 option 的 ai_chance 里会报 wrong scope（logs/error.log 2026-11-16 14:23
+            连报 5 条），条件恒假、档位全部落空——2026-11-16 14:40 已全部换掉
     注      用户 2026-11-15：「成为明的朝贡国，清除所有对明的ae（如果可以实现）；
             拒绝！明获得对其强迫成为朝贡国宣战理由，持续50年」。选项一名按用户
             授权改拟为「愿为藩臣」。CB 见 cb_types:1498（is_triggered_only、
@@ -479,7 +491,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             命名    选项一原名「不懈向西」（用户 11-15 初拟），2026-11-15 22:07 用户定名
             「西讨不庭」——「不懈」修饰方向不合中文习惯（近俄语直译），改取《尚书》
             「四征不庭」，「不庭」即不来朝贡之国
-    待接    后续西征线：惩戒德里已落地（见 [49]，col3 slot 8，potential 判
+    待接    后续西征线：惩戒德里已落地（见 [49]，col3 slot 6 p6，potential 判
             flag lixue_oir_xizheng）；西海雪耻／广德之难未做——用户 2026-11-15：
             「这两个都说挂在确立王化下面的」，按同法接 col4／col5（slot 9／10）
     选项一  除六区宣称外，另授 estate_eunuchs_outwards_perfection_privilege
@@ -491,7 +503,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
             「选项2还没做」）
 
 [49] lixue_oir.13「恒河立碑」        events/zz_lixue_oir.txt（.12 之后）
-    触发    仅由任务 lixue_chengjie_deli（惩戒德里，col3 slot 8 p1）完成触发；
+    触发    仅由任务 lixue_chengjie_deli（惩戒德里，col3 slot 6 p6）完成触发；
             is_triggered_only；fire_only_once
     选项    天朝之大，非汝应窥（唯一选项）：挂 lixue_oir_henghe_libei
             （imperial_mandate 0.1 + prestige 1，duration = -1）
@@ -709,12 +721,41 @@ common/event_modifiers/
 ================================================================================
 
 --------------------------------------------------------------------------------
+【15.2】2026-11-16 重建「兴灭继绝」（lixue_oir.14）
+--------------------------------------------------------------------------------
+起因：该事件与其两个自建 tag 在 2026-11-16 早前的「撤销所有改动」中被
+  `git checkout -- .` 一并抹掉（当时未提交、从未进过 git 历史）。用户 14:38 令重建。
+
+  lixue_oir.14「兴灭继绝」  触发：任务 lixue_yimie_queobo 完成时，
+    若 exists = TIM 且 TIM = { is_subject_of = ROOT }，向大明弹本事件（days = 1）。
+    选项一 访萨珊之裔，册为波斯王：TIM 的 every_core_province 加 PBS 核心；
+      define_ruler Piruz／Sasan；change_tag = PBS；on_change_tag_effect；
+      override_country_name 波斯都督府；change_religion = zoroastrian。
+    选项二 置康居都督府，立魏国公徐氏：同上但 change_tag = KJU；
+      define_ruler 仅给 dynasty = "Xu"（名从 KJU 的 monarch_names 池随机）；
+      override_country_name 康居都督府；change_religion = confucianism。
+  新增 tag  PBS（圣火坛旗 gfx/flags/PBS.tga）、KJU（康居旗 gfx/flags/KJU.tga）；
+    country_tags 在 mod/common/country_tags/zz_lixue_country_tags.txt，
+    国家定义在 mod/common/countries/PBS.txt、KJU.txt（直接放 mod、由 git 跟踪）。
+  顺序坑：on_change_tag_effect 内部 restore_country_name，故 override_country_name
+    必须写在 change_tag 之后；define_ruler 在 change_tag 之前（原版
+    DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+
+  同批改动的同线事件（用户 14:38 定、14:50 补回首档）：lixue_oir.8 与 lixue_oir.11
+    各改三选项（维持现状／屈从明使或愿为藩臣／拒绝），权重 factor = 1、互斥；
+    lixue_oir.11 的「愿为藩臣」在非属国且发展度 >= 100 时按陆军规模分档：陆军 < 30k
+    为 0.8（拒绝 0.2），陆军 >= 30k 为 0（拒绝 1）。发展度判定用 total_development
+    （development 是省份作用域触发器，写在国家作用域会报 wrong scope，见
+    logs/error.log 2026-11-16 14:23 连报 5 条）。
+  以上只过 lint 与静态检查，**未实跑**。
+
+--------------------------------------------------------------------------------
 【16】机器对账（tools/lint.py 直接读这一段，改代码必须同步改这里）
 --------------------------------------------------------------------------------
 下面四行 `#@` 是给 lint 解析的，不是给人读的正文。任何一行与代码不一致，lint 直接报 ERROR。
 改事件/决议/宗教/中心时，同一次 commit 里把对应那行改掉。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

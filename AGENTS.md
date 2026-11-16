@@ -336,6 +336,7 @@ docs/                       # 规则、进展、验证、决策
   TEST-01.md                # 验证清单
   archive/                  # 已归档的旧设计稿，只读，不当依据
   images/                   # 文档用图
+  TRACE/                    # 交付留痕，按日一份：本轮 `文件:行` + 三段核查（check_scope 核）
 ref/                        # 参考资料：原版索引、其他 mod 笔记、史料、笔记层
   game/  mods/  sources/  notes/
 _local/                     # 本地镜像，不进 git（tools/mirror_ref.py 生成）
@@ -388,14 +389,26 @@ python tools/build_loc.py --check        # 2 本地化源是否过期
 python tools/lint.py                     # 3 语法 / 编码 / 重复键
 python tools/build_module.py --check     # 4 产物与源码逐字节一致
 python tools/check_canon.py              # 5 业务口径（单教融合 / 不拆原版组 / 年数 / 三向对账）
-python tools/check_scope.py --check --allow <本轮点名的每个文件>   # 6 范围对账
+python tools/check_scope.py --check --allow <本轮点名的每个文件>   # 6 范围对账 + 留痕对账
 python tools/check_iface.py --base origin/main   # 7 符号边界（块定义被删仍被引用 / 同名键两处定义）
 ```
 
-前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」，
+前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」**与「有没有留痕」**，
 第 7 条管「名字有没有被改断」——引擎对不存在的修正名不报错，只静默失效（`PROGRESS.md` §3.2 #2）。
 口径的**出处**写在 `tools/check_canon.py` 每条函数的 docstring（`AUTHORITY` 原话 / `DECISIONS` 编号）；
 新增可机械判定的口径时，同一次提交里把断言加进那个脚本，否则口径只存在于人的记忆里。
+
+**第 6 条的留痕要求**（用户 2026-11-16 16:11「同步现在规则」；细则在 `~/.workbuddy/AGENTS.md` §P0.2d）：
+交付前先把本轮 `文件:行` 与三段核查写进 `docs/TRACE/<YYYY-MM-DD>.md`。脚本会机械核四件事，
+任一不过即拒绝通过：
+
+1. diff（含未跟踪文件）涉及的**每个文件**必须在留痕里以 `文件:行` / `文件:起-止` 出现；
+2. 至少一个实际改动行落在声明的行区间内；
+3. 留痕里出现否定性断言时，`核查①/②/③` 三段齐全；
+4. 「核查②」之后 6 行内必须有代码块（` ``` ` 或 4 空格缩进）作为原始输出，
+   不接受「查过了」这类转述。
+
+`docs/TRACE/` 自身豁免（否则留痕文件要求被自己覆盖）。
 独立审阅（push 前、worktree 合并前）按 `docs/REVIEW-CHECKLIST.md` 执行。
 
 **任务树工作流（2026-11-11 起，做任何任务树先读）**：用户用 Mission Forge
@@ -701,7 +714,8 @@ lint 查不了文风。两条：① 提交前念一遍，这句话明代人说�
 ### 11.3 新增与清理（2026-11-09 加，起因：docs/ 涨到 44 个文件）
 
 - **新增文档前先说清楚：为什么不能改现有文件。** 说得出才新增；说不出去改现有文件。
-- `docs/` 根目录只放 L0–L2 的文件，**上限 12 个**（不含 `archive/`、`images/`）。
+- `docs/` 根目录只放 L0–L2 的文件，**上限 12 个**（不含 `archive/`、`images/`、`TRACE/`）。
+  `TRACE/` 与 `archive/`、`images/` 同类：子目录，按日增文件，不计入根目录上限。
 - **每种痕只有一个家**：状态 → `PROGRESS.md`；历史与决定 → `AUTHORITY.md` / `DECISIONS.md` /
   `AI-ERRORS.md` / git commit；引擎事实 → `ref/notes/ENGINE-FACTS.md`；草案 → `archive/`。
   同一个事实若要写在两处，第二处只能是指向第一处的链接。

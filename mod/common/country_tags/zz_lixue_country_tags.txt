@@ -1,0 +1,6 @@
+# 兴灭继绝（lixue_oir.14）用的两个自建 tag。
+# 占用核查：原版 common/country_tags/00_countries.txt 中 PBS、KJU 均无条目（制表符分隔实测），
+#   原版 gfx/flags/ 下无 PBS.tga / KJU.tga，localisation 无 PBS: / KJU: 键。
+# 旗帜：gfx/flags/PBS.tga（圣火坛）、gfx/flags/KJU.tga（康居都督府）。
+PBS	= "countries/PBS.txt"
+KJU	= "countries/KJU.txt"

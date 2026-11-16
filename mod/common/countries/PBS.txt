@@ -1,0 +1,65 @@
+# Country Name: 波斯都督府（PBS）
+# 兴灭继绝（lixue_oir.14）选项一「访萨珊之裔，册为波斯王」的 change_tag 目标。
+# 数据参照原版 common/countries/Persia.txt（muslimgfx、波斯兵种），
+# 君主名池按萨珊王族命名（卑路斯 Piruz、泥涅师 Narsieh、伊嗣俟 Yazdegerd 等）。
+
+graphical_culture = muslimgfx
+
+color = { 62  129  20 }
+
+revolutionary_colors = { 10  0  5 }
+
+historical_idea_groups = {
+	defensive_ideas
+	religious_ideas
+	offensive_ideas
+	trade_ideas
+	spy_ideas
+	economic_ideas
+	diplomatic_ideas
+	administrative_ideas
+}
+
+historical_units = {
+	persian_footsoldier
+	persian_cavalry_charge
+	persian_shamshir
+	qizilbash_cavalry_unit
+	tofongchis_musketeer
+	topchis_artillery
+	afsharid_reformed
+	afsharid_reformed_infantry
+	muslim_mass_infantry
+	muslim_dragoon
+	persian_rifle
+}
+
+monarch_names = {
+	"Piruz #0" = 30
+	"Narsieh #0" = 30
+	"Yazdegerd #0" = 20
+	"Bahram #0" = 20
+	"Khosrow #0" = 20
+	"Ardashir #0" = 20
+	"Shapur #0" = 20
+	"Hormizd #0" = 15
+	"Kavad #0" = 15
+	"Peroz #0" = 15
+	"Djamasp #0" = 10
+	"Vahram #0" = 10
+}
+
+leader_names = {
+	Sabiri
+	Jalili
+	Azizi
+	Shahy
+	Daei
+	Qazai
+	Dalwand
+	Ahrari
+	Baluch
+	Sistani
+	Khorasani
+	Parthawi
+}
