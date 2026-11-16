@@ -38,7 +38,7 @@ EU4 大明 mod：**重做一个王朝**——1444 年的明朝。理学是它的
 ## 当前状态
 
 **2026-11-09**：宗教三派、灾难、华夷五档、合流倒计时、实学 buff 全部写进代码；
-云贵完成第一批切省（10 → 23 省，新增 id 4942–4954）；事件共 24 个（其中 1 个测试事件）。
+云贵完成第一批切省（10 → 23 省，新增 id 4942–4954）；事件数以 `docs/EVENTS-INDEX.txt` 登记为准（会漂移，不写死）。
 **验证只到加载期**（读过一次 `logs/error.log`，无解析错误；4 类待修项见 `docs/PROGRESS.md` §3.2）。
 **玩法从未实跑。** 地图、事件数、dev 等会变的数字以 `docs/PROGRESS.md` 为准，本表不再重复。
 
@@ -50,7 +50,7 @@ EU4 大明 mod：**重做一个王朝**——1444 年的明朝。理学是它的
 | 第二时代 `can_start` 加心学 | 已写，未实跑 |
 | 实学 buff / 三条路线修正 | 已写，未实跑 |
 | 华夷五档、合流倒计时、转教按档位、经学七项、五条决议 | 已写，未实跑 |
-| 云贵/四川/湖广/江南/北方+江西 188 省 + area 两次重划 / 汉地 dev 见 `docs/PROGRESS.md` | 地图生成通过，游戏内未核新省形容词（81 条）与 state 划分 |
+| 云贵/四川/湖广/江南/北方+江西切省 + area 两次重划 / 汉地 dev（省数会漂移，见 `docs/PROGRESS.md`） | 地图生成通过，游戏内未核新省形容词（81 条）与 state 划分 |
 | 任务树（西南链 4 条：四讨麓川 / 石烂江枯 / 安抚缅甸 / 三宣六慰） | 已写，未实跑 |
 | 开局争议、宗室、终局 | 一行代码都没有 |
 
@@ -109,12 +109,12 @@ mod/                    # mod 本体。descriptor.mod 是唯一描述文件，in
   common/static_modifiers/  覆盖原版 low/high_harmony
   common/personal_deities/  六经学说（2026-11-11 起生效）
   decisions/                五条：查僵化、华夷面板、重定经学、加强向外探索、用夏变夷
-  events/                   24 个（1 个测试）：年度结算、心学/经学出现、灾难四选一、实学、合流、朱见深
+  events/                   事件数以 docs/EVENTS-INDEX.txt 为准（会漂移，不写死）：年度结算、心学/经学出现、灾难四选一、实学、合流、朱见深
   gfx/interface/            宗教图标图集 32 帧（理/心/经，其余原版）
   interface/                宗教面板 + 两份 gfx 覆盖（只为 noOfFrames = 32，必须无 BOM）
   localisation/             普通层
   localisation/replace/     覆盖层（盖汉化的宗教名、虔诚名、新省名）
-  history/provinces/        汉地 212 省（按 CHGIS 1820 府界重建，一府一省）
+  history/provinces/        汉地省数以 docs/PROGRESS.md 为准（按 CHGIS 1820 府界重建，一府一省）
   map/                      地图全套，不进 git，由 tools/build.sh（rebuild_han.py + split_luchuan.py）生成
   missions/                 清空原版中国任务树
 data/                   # 生成脚本的输入（ming_units.json 明代府州清单 / dev_targets.json）

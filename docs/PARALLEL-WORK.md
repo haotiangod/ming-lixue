@@ -244,12 +244,9 @@
   - 新事件一律用 lixue_oir.* 命名空间，起始 id 接着现有的排（现值 lixue_oir.1）
   - 新 loc 一律写 zz_lixue_oir_l_english.yml，不许写回 zz_lixue_schools
   - 引用数值前先查 DECISIONS 是否已定；未定就写进 ADJUDICATION 待判，不许自己拍
-【交付前必跑】
-  python tools/build_module.py --all
-  python tools/build_loc.py --check        # 产物是否与源同步；退出码非 0 说明你没编码
-  python tools/lint.py
-  python tools/build_module.py --check
-  四条退出码都是 0 才算绿（不是「看起来没报错」）
+【交付前必跑】命令列表见 `../AGENTS.md` §7.1（七条，唯一全文，此处不复述）。
+  其中 `build_loc.py --check` 是产物同步检查：退出码非 0 说明你没编码。
+  全部退出码都是 0 才算绿（不是「看起来没报错」）。
 ```
 
 **为什么瓦剌线现在就能开**：它需要的三样东西都齐了——
@@ -352,11 +349,13 @@ git -C ../ml-oir stash pop
 
    结论：**依赖装齐后，新 worktree 可以做地图重建与完整 lint**（跑一次 `rebuild_han.py` 全量即补上 `mod/history/` 219 个文件，lint 从 39 变 264）。
    但**实测仍回主目录**——`.mod` 一次只能指一个目录，与 §8.3-3 的实测窗口约定一致。
-3. **合并前跑四条命令 + 冲突处理**：台账类冲突（DECISIONS/AI-ERRORS/EVENTS-INDEX）保留双方条目按编号排序；
+3. **合并前跑 `../AGENTS.md` §7.1 七条 + 冲突处理**：台账类冲突（DECISIONS/AI-ERRORS/EVENTS-INDEX）保留双方条目按编号排序；
    `mod/**` 产物冲突一律重生成，不许手工合。
 
 ### 8.3 四条新增纪律
 
+0. **审阅后可自行 commit，push 仍要逐次指令**（`[用户 2026-11-17]` 拍板，见 `../AGENTS.md` §8.5）：
+   独立审阅 PASS 后，各 AI 在自己的分支／工作树自行提交；推送不在授权内，每次单独要指令。
 1. **push 前看历史**：`git log --oneline origin/main..HEAD` —— 有别人的提交就要先问一句再推。
 2. **编号占位扩展到所有带编号台账**：§4 只规定了 `DECISIONS` 占号，实际 `AI-ERRORS`（P 号）也会撞。
    凡 `D-` / `P-` 编号，开工先在末尾占一行。

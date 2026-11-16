@@ -55,6 +55,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 查「理学结构性撕裂」的史料与机制依据 | `HISTORY-LIXUE-TENSION.md` |
 | 查后期要做什么、史料底稿 | `../ref/notes/BACKLOG.md` |
 | 试过但没采用的路 | `../experiments/log.md` |
+| 查历史流水（已完成的日期条目、旧版本表、已完成临时排期） | `archive/CHANGELOG.md` |
 | 旧设计稿（**只读，不当依据**） | `archive/` |
 
 **不再有** `INDEX.md` / `PLAN.md` / `PRINCIPLES.md` / `PROJECT_RULES.md` / `STYLE-TEXT.md` /
@@ -108,110 +109,13 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5051 干崖司 / 5052 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 改名「孟养」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心）——**注意孟养与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
 | 北线（瓦剌—西域） | `src/missions/missions/zz_lixue_missions_oir.txt` + `src/court/events/zz_lixue_oir.txt` + `src/court/common/event_modifiers/zz_lixue_oir.txt` | **9 个任务节点**：col1（slot 6）征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5（slot 6）／确立王化 p5（slot 7，单开一列并列）；col3（slot 6）惩戒德里 p6（req 确立王化，potential 判 `lixue_oir_xizheng`）；col1b（同 slot 6，靠 `lixue_oir_tumu_fired` 与 col1 互斥）土木之变 p1 → 周公称王 p2。**14 个事件** `lixue_oir.1–.14`（声罪西讨 = 原「夷灭瘸跛」，与任务撞名后改名；重返中亚；明使到来；天下之大 = 确立王化完成后拉起的路线分叉，选项一给印度西北六区宣称、选项二授「外王之道」特权；恒河立碑 = 惩戒德里完成后立碑，天命 +0.1／年、威望 +1／年；兴灭继绝 = 夷灭瘸跛完成且帖木儿为属国时择一改 tag：PBS（波斯都督府／圣火坛旗／祆教／卑路斯·萨珊）或 KJU（康居都督府／康居旗／理学／徐氏随机名），核心随 tag 转授；明使前来（.8）与明使到来（.11）各三选项：维持现状／屈从明使或愿为藩臣／拒绝）。只过 `lint.py` 与 `build_module --check`，**未进游戏** |
 
-**id 是位置号，不是固定编号**（2026-11-10 发现）：脚本按 `id_start` 起、按 plan 里 `splits` 的
-顺序逐块发号。**前面任何一条 plan 增删一块，后面所有新省 id 全部顺移**——第六批跑完后
-广西平乐府一度是 5023，第七批加完变成 5032。所以上表各批次的「新增 id X–Y」只代表**当时的编号**，
-现在的号见 `mod/localisation/replace/zzzz_lixue_provinces_l_english.yml`。查某个府当前是几号，`grep` 那个名字最快。
-
-**更正（2026-11-10）**：§3.1 上表第九批那行写过「松潘/龙安/马湖落在横断山—岷山（不可通行省）与康区」，
-这句话是错的。当时没有反算投影，按外接矩形估的位置。实际做法是拿几个确定城市
-（顺天 1816、应天 1821、西安 700、济南 691、成都 679、重庆 680、汉中 689、兰州 699）
-的已知经纬度拟合出 `经度 = 0.0627×x − 173.53`、`纬度 = 80.647 − 0.056072×y`，
-残差 ≤ 0.4°（≈6 px）。按这条线反算：
-
-- **松潘（103.60E/32.65N）、龙安（104.53E/32.41N）、茂州（103.85E/31.68N）都落在 2170 这一块里**，
-  2170 的 `terrain_override` 属 `highlands`（`mod/map/terrain.txt` 第 379 行后的类别表），**可通行**。
-- 不可通行的是 4403 Hengduan Mountains（`terrain.bmp` 的 128,128,128 灰），它不在松潘的位置。
-- 2170 现在叫「顺庆府」，4977（102.1–104.9E / 32.8–34.1N）叫「蓬州」，两个名字的实际位置
-  都在东边盆地：顺庆（南充 106.08E/30.80N）应落在 2169 的南段，蓬州（蓬安 106.4E/31.0N）更靠东。
-  这条是 2026-11-10 才查出来的，**没有改名、没有切分**，等用户拍板。
-
-**共用随机数流的副作用（2026-11-10 记）**：`split_mask` 每次切分都从同一条 `rng` 取扰动值，
-所以**任何一条 plan 的块数变了，后面所有省的省界都会重新摆**。第十二批为切蓟州/代州/威海卫
-把三条从 2 块改成 3 块，结果下游 12 个省的界线移动超过 30%（如福州府 347→157 px、陕州 434→290 px），
-块数都对、没有省消失，只是形状换了。根治办法是让每条 plan 用 `source` 派生的独立种子，
-但那会一次性重排全部省界，`[AI 建议]` 未做。
-
-**省界弧度（2026-11-10 第二次修）**：`split_mask` 的扰动曲线原先没有任何约束，
-幅度一大切线就越出省界、整块被 `fix_connectivity` 并回邻居，所以窄省只能把 `wobble` 设 0，
-省界于是全是直线（用户在游戏里截图指出，见 `AI-ERRORS.md` P16）。
-现在先把每列的省界范围算出来、把曲线夹在范围以内，再按 1.0→0…0 逐档降幅重试，
-并同时校验 `min_pixels`。结果 82 条切分里满幅 80、降幅 2、直线 0；
-plan 里 10 条 `wobble` 覆写全部删除。省数、dev、像素总数都不变。
-生成器新增一行统计输出「省界弧度：满幅 X 条、降幅 Y 条、直线 Z 条」，以后能直接看出退化。
-
-**省界观感：与参考 mod 的量化对比（2026-11-10）**。用户问「参考别人的地图和历史绘制，怎么画好看些」。
-量了三项指标（面积 120–800 px 的省，中位数）：
-
-| 地图 | 省数 | 面积中位 | 周长/等周长（越大越曲折） | 长宽比 |
-|---|---|---|---|---|
-| 原版 | 2124 | 361 | 1.150 | 1.26 |
-| **我们** | **2303** | **357** | **1.160** | **1.28** |
-| 天朝日不落 | 2332 | 382 | 1.209 | 1.31 |
-| 风云世纪 | 2538 | 353 | 1.188 | 1.32 |
-| 万方景明 | 2680 | 355 | 1.389 | 1.32 |
-
-结论有两条，都与直觉不同：
-- **我们的曲折度只到原版水平**（1.160 vs 1.150），比参考 mod 低一档；万方景明高得多。
-- **分辨率不是主因**。参考 mod 的地图是 6400×2560，我们是 5632×2048，线性只差 1.14 倍；
-  按北京—南京、成都—重庆两段反算，我们的比例尺约 **6 km/px**，他们约 5.3 km/px。
-  差 13%，解释不了观感差距。
-
-真正的结构性限制：现在的切线是「每个纵列一个阈值」的函数图像（y = f(x)），
-只能画出一条不会回头的波浪，**画不出半岛、凹湾、飞地那种二维形状**，
-所以越长越宽的省越像被尺子推过。历史府界的原则是「随山川形便」，切线得跟着河谷与山脊走，
-这是函数式切分做不到的。
-
-已验的改进（原型，`--harmonics 3`，未入库）：把单尺度扰动换成三层波长
-（0.55/0.30/0.15 分摊幅度）。82 条切分全部满幅通过、不需要任何降幅，形状确实多了一层细节，
-但**提升有限**——因为限制不在幅度，而在「只能沿一个轴切」。
-
-四条可选路线，代价从小到大：
-
-| 路线 | 做法 | 代价 | 像历史地图的程度 |
-|---|---|---|---|
-| A 三尺度入库 | `--harmonics 3` 变默认 | 5 分钟，已验证 | 小改进 |
-| B 沿山川切 | 用 `rivers.bmp` + `terrain.bmp` 做代价场，多源 Dijkstra 分区，切线沿河谷山脊 | 半天到一天，全部省界重排 | 明显 |
-| C 手工挑切线 | 对着历史地图逐条改 plan 的 `axis` / `cuts` | 82 条逐条做，最慢 | 最高 |
-| D 换 6400×2560 底图 | 重做 heightmap/rivers/terrain/positions 等全套 | 大工程 | 只多 13% 细节，**不建议** |
-
-`[AI 判断]` 推荐 B 打底、C 补重点（南京、杭州、广州这类大城周边手工调）。等用户拍板。
-
-**B 已落地（2026-11-10 晚）**：`split_mask` 之外新增 `split_terrain`，plan 条目写 `"mode": "terrain"`
-就走它。做法与实测如下。
-
-流程（`tools/gen_province_map.py`）：
-
-1. 用 `split_mask(wobble=0)` 取一份**直线参考分段**，每段质心当种子——块序、份额、大致方位
-   沿用 plan 已经定好的东西，所以**地名不会错位**，只换边界形状。plan 写 `seeds` 时直接用给的。
-2. 建代价场：`1 + elev_w·z² + river_w·河 + noise_w·多尺度噪声`，其中
-   `z = 高程 / 块内 90 分位`（基准按块自适应，否则高原整片会被当成山）。
-   高程与河道读原版 `heightmap.bmp` / `rivers.bmp`，与 `provinces.bmp` 同为 5632×2048，坐标直对。
-3. 从种子做 8 邻域最短路扩张（对角按 √2 计步长；只用 4 邻域时最短路天然贴网格轴，
-   成排的水平/垂直段——那正是「线条太直」的来源之一）。先占 3×3 的核再竞争，
-   避免种子挨近时弱的那块还没扩张就被围死。
-4. 面积按 share 用 `_balance_area` 成批矫正（把超额块的相接像素划给欠额块）。
-
-实测（全量 82 条切分、136 个新省）：
-
-| 指标（新省中位） | 切线切法（原） | 地形分区（B） |
-|---|---|---|
-| 周长比（越大越曲折） | **1.350** | 1.198 |
-| 矩形度（越小越不规则） | 0.493 | 0.524 |
-| 长宽比（越小越不细长） | 1.53 | **1.30** |
-| 长直线段占比 | 5.0% | 4.9% |
-
-**结论要如实说**：B 改善的是「块被切成细长条」（长宽比 1.53→1.30），
-**没有**解决「线条太直」（长直线段 5.0%→4.9%，基本没动；周长比反而降了）。
-原因：均匀代价下的生长等价于欧氏 Voronoi，边界是等距双曲线，本身就很平滑；
-噪声能把边界扭弯，但扭不出原版海岸线那种小尺度碎边。
-
-保留问题：2145 镇江只有 223 px，地形分区切不出两块，这一条保留切线切法（plan 里不写 `mode`）。
-C（按府治经纬度指定种子）尚未做，`lonlat_to_px` 与 `seeds` 通道已就绪。
+> 以下历史细节（id 位置号、2026-11-10 更正／共用随机数流／省界弧度）已移至 `archive/CHANGELOG.md`，逐字搬运。
+> 省界观感量化对比、四条可选路线与 B（地形分区）落地（2026-11-10）已移至 `archive/CHANGELOG.md`，逐字搬运。
+> B 已落地的流程、实测数据与结论（2026-11-10）已移至 `archive/CHANGELOG.md`，逐字搬运。
 
 | area 重划（第一次） | `gen_province_map.py` + plan 的 `new_area_region` / `area_moves` | 7 个新 area（guizhou/diannan/chuandong/jianchang/jingxiang/xiangnan/nan_zhejiang），17 个 area 全部落到 3–7 省 |
 | 汉地 dev 重算 | `tools/gen_dev_rebalance.py` + `data/dev_targets.json` | 107 省等比 ×2.1983 → 合计 2350（`[AI 数值]`） |
-| 事件总表 | `docs/EVENTS-INDEX.txt` | 22 个事件分 A–H/Z 九档 + 决议/灾难/效果/flag 清单 |
+| 事件总表 | `docs/EVENTS-INDEX.txt` | 事件数以 EVENTS-INDEX 登记为准（会漂移，不写死），分 A–H/Z 九档 + 决议/灾难/效果/flag 清单 |
 | 清空原版中国任务树 | `missions/Chinese_Missions.txt`、`DOM_Chinese_Missions.txt` | 未验证；153 KB 整份副本是当前最大包袱 |
 
 ### 3.2 加载期验证（2026-11-09 02:34 那次运行，读 `logs/error.log`）
@@ -230,13 +134,7 @@ C（按府治经纬度指定种子）尚未做，`lonlat_to_px` 与 `seeds` 通�
 原版噪音（不要去修）：字体重复字符 410 行、`Two areas have the same name`、
 `Missing Icon 'remove_parliament'`、`localisation/replace` enumerate 报错（改前就有）。
 
-### 3.3 2026-11-09 修的三件（用户 03:07 报的 bug，**未实跑**）
-
-| # | 现象 | 根因 | 改了什么 |
-|---|---|---|---|
-| 1 | 心学没有传教中心 | 缺 `common/religious_conversions/` 的 `xinxue_center_of_reformation`（这个块决定地图图标与传播）；`add_reform_center` 只是挂了中心 | 新增 `zz_lixue_conversions.txt`（xinxue / jingxue 两块，图标复用原版新教那枚，先例：天朝日不落 yangmingism） |
-| 2 | 经学像没实装 | 同上 + `lixue.20` 根本没写 `add_reform_center`；且 `lixue.1/.2/.30/.31` 与五条决议都限 `religion = confucianism`，一改宗就整层停摆 | 补中心；四处 trigger 与五条决议 `potential` 改 `religion_group = lixue_group` |
-| 3 | 转教方向反 | `lixue_convert_one` 写死 `change_religion = confucianism` | 改成按 `root` 的宗教转，判定换 `has_owner_religion` |
+> §3.3 2026-11-09 修的三件已移至 `archive/CHANGELOG.md`，逐字搬运。
 
 ### 3.4 死代码 / 待清
 
@@ -245,89 +143,10 @@ C（按府治经纬度指定种子）尚未做，`lonlat_to_px` 与 `seeds` 通�
 | 个人神祇 | `common/personal_deities/zz_lixue_jing.txt` | 2026-11-11 起生效（三宗教块均 `personal_deity = yes`，六学说由它承载） |
 | 测试事件 | `events/zz_lixue_test.txt` | `lixue_test.1` 测虔诚用，交付前删（连同 loc 四条） |
 
----
-
-### 3.5 2026-11-10 晚：按府界重建（取代切分）
-
-**为什么换**：B+C（地形分区 + 手工种子）把细长条压下去了，但「长直线段」只从 5.0% 掉到 4.9%。
-刀口受原版色块形状约束，做不出府界随山川的走向。用户改口径为「还原历史」，拍板重建。
-
-**怎么做的**：`data/ming_units.json` 列 208 个明代府/直隶州/卫所 + 5 个切出的边镇，
-每个单元写明由哪些 CHGIS 1820 单元合并；`tools/rebuild_han.py` 把多边形栅格化、
-裁到汉地 103 个原版省的像素上、指派 id、重写全套地图文件。
-
-**结果**：
-
-| 项 | 数值 |
-|---|---|
-| 省数 | **219** = 108 个保留原版 id（汉地重建 103 + 边地土司 5：车里司 660、大宁卫 703、玉门 707、孟卯 2166、杰沙 4405）+ 111 个新 id（重建 109 个 4942–5050 + 麓川 2 个 5051/5052） |
-| id | 复用原版 108 个 + 新发 111 个；`ming_units.json` 记 212 个设计单元，小金川司在汉地无像素被丢弃 |
-| 像素覆盖 | 91464 / 91464，无空洞 |
-| area | 56 个（2 省 8 个、3 省 16 个、4 省 18 个、5 省 9 个、6 省 4 个、7 省 1 个） |
-| dev | 2415（2026-11-11 起按 `data/dev_table.json` 逐省定值，不再是按重叠比例摊） |
-| 校验 | `_local/verify_rebuild.py` 全绿；`tools/lint.py` 239 txt + 4 yml，0 错 |
-
-**形状指标**（同一套算法，`_local/teval.py` 的 `straight_ratio`）：
-
-| 指标 | 原版切分 | B 之后 | 重建后 |
-|---|---|---|---|
-| 周长比 | 1.350 | 1.198 | 1.307 |
-| 长宽比 | 1.53 | 1.30 | 1.32 |
-| 长直线段占比 | 5.0% | 4.9% | **7.2%** |
-
-长直线段反而升了。原因不是画法退化，是样本变了：新省大多是沿府界的窄块、海岸线占比高，
-而且华北平原的府界在史料里本来就是直的（按田赋/里甲划，不按地形）。
-江南、川黔、云贵看预览是明显随山川的。这个指标只能当参考，不能单独代表观感。
-
-**尚未验证**：没进游戏。加载期是否报错、省界在游戏里的观感、天命三都任务是否还通，
-都要实跑才知道。已知的观感风险是海岸锯齿——那是原版 5632×2048 分辨率的下限，
-参考 mod 用 6400×2560 所以更细。
-
----
-
-### 3.6 2026-11-10 深夜：行政容量 / 自治度 / 报表 / 代码隔离
-
-| 项 | 落点 | 状态 |
-|---|---|---|
-| 天朝行政容量 500 → 2000 | `mod/common/government_reforms/01_government_reforms_monarchies.txt:516` | 已改，未进游戏验证 |
-| 撤销原版开局 `flavor_mng.42` 的「最低自治度 +25%」 | `mod/history/countries/MNG - Ming.txt` 置 `mng_received_starting_event` | 已置（D-0017 更正，上一版删错了对象已回滚） |
-| 决议「平衡」：想恢复原版惩罚的玩家自己开关 | `mod/decisions/zz_lixue_balance_decisions.txt` | 已加，未进游戏验证 |
-| 发展度 / 自治度报表 | `tools/report_provinces.py` → `docs/PROVINCE-DEV.md`、`data/province_dev_autonomy.tsv` | 已生成 |
-| 地图代码失败隔离 | `tools/rebuild_han.py` 的 `emit()` + `--only/--skip` + `--list-groups` | 已加；`--only=history` 实测只写 212 个历史文件 |
-
-汉地设计 dev 合计 2415（开局实测大明总发展度 **2450** ＝ 名单内 213 省 2393 + 名单外 8 个边省 57）；单省中位 10、均值 11.4，原版全图中位 6、P90 12。
-**没进游戏**：三张决议是否能正常显示、`min_autonomy = 25` 是否按百分点生效、行政容量 2000 在
-gov 面板是否显示为 +2000，都要实跑。
-
----
-
-### 3.7 2026-11-11 凌晨：虔诚按月摆动 / 朱见深 / 发展度关系 / 六经改学说
-
-| 项 | 落点 | 状态 |
-|---|---|---|
-| 虔诚被动积累（按意识形态，每月） | `mod/events/zz_lixue_qiancheng.txt`（lixue.62）+ `on_monthly_pulse` | 已加，未进游戏 |
-| 朱见深 1447 事件（无继承人时 MTTH 1 月） | `mod/events/zz_lixue_heir.txt`（lixue_heir.1） | 已加，未进游戏 |
-| 发展度关系微调 6 处（2411→2414） | `data/dev_table.json` + 重写 212 个 history | 已重写 |
-| 六经改「个人主神」（印度主神式界面） | religions 加 personal_deity、`personal_deities/zz_lixue_jing.txt`、自制 18 格图标条带、gui 换 sprite | 已接，未进游戏 |
-| 四书说明 | `lixue_state` 决议加 `lixue_state_sishu` | 已加 |
-
-lint 246 txt + 5 yml **0 错 0 警告**。
-
----
-
-### 3.8 2026-11-15 宗教合流线收口（已实跑）
-
-| 项 | 落点 | 状态 |
-|---|---|---|
-| 27 教单教镜像组 | `common/religions/00_religion.txt` 末尾 27 个 `lixue_he_<教>_group` | **已实跑**：存档 `harmonized_religion_groups` 按单教记（如大乘记 10），同组其他教不受牵连（D-0050） |
-| 合流完成事件 | `lixue.68–88`（+ 原 `lixue.50–55` 保留） | 27 教各一；选项体包 `hidden_effect` + 前置 `custom_tooltip`，点完只显示「X已成为融合信仰」+ buff（D-0051） |
-| 开局预融大乘 | `lixue.1` immediate + `lixue.89` 次日补跑 | **已实跑**：1445.1.1 存档大乘省份已改奉镜像；on_startup 时点省份层静默无效，故补跑（D-0051） |
-| 省份实时改奉 | `zz_lixue_on_actions.txt` 5 个钩子 + `on_monthly_pulse` | **已实跑**：合流后新吃的省份签和约即改奉（用户实测确认） |
-| 合流诸端正文 | `customizable_localization/zz_lixue_he_list.txt` | **已实跑**（用户 1445.1.1 截图）：正文显示「已合流：大乘佛教、天主教、东正教。」；29 个 `defined_text`（prefix + 27 教 + none）+ 单键 `desc`（D-0052） |
-| 单教合流奖励 | `event_modifiers/zz_lixue_harmonized.txt`（27 个） | 已挂并补 23 条修饰名翻译；数值为 `[AI 数值]`，待用户调 |
-
-**已知边界**：旧存档里已写入的按组融合记录（如 `{3}`=东方组）引擎无移除效果，清不掉；新开局不受影响。
-
+> §3.5 2026-11-10 晚按府界重建已移至 `archive/CHANGELOG.md`，逐字搬运。
+> §3.6 2026-11-10 深夜行政容量／自治度等项已移至 `archive/CHANGELOG.md`，逐字搬运。
+> §3.7 2026-11-11 凌晨虔诚／朱见深等项已移至 `archive/CHANGELOG.md`，逐字搬运。
+> §3.8 2026-11-15 宗教合流线收口已移至 `archive/CHANGELOG.md`，逐字搬运；下方静态校验为当前状态。
 当前静态校验：`lint.py` 0 错 0 警告（**12 个 yml 源**；txt 数随并行线变动，以当轮输出为准）；`build_module --all/--check` 全部一致；`build_loc` 12 源全写入；`check_canon.py` **10/10 PASS**（C1 理学组 / C2 原版 7 组 / C3 27 教全链 / C5 年数 / C6 动态文本三向 / C7 事件 id）。交付前**七条**命令见 `AGENTS.md` §7.1（第 7 条 `check_iface.py` 查符号断链），审阅见 `docs/REVIEW-CHECKLIST.md`。
 
 ---
@@ -391,17 +210,7 @@ lint 246 txt + 5 yml **0 错 0 警告**。
 - `tools/lint.py` 跳过原版副本，减噪音
 
 ---
-
-## 6 已完成（可玩/可见）
-
-| 版本 | 内容 | 验证 |
-|---|---|---|
-| v0.1.1 | 决议列表、五档国是、乙轴漂移 | **进游戏跑通过** |
-| v0.1.2 | 宗教改名「理学」+ 图标 + 三派学说 | **进游戏看过** |
-| v0.1.3 | 清空原版中国任务树 + 宗教整份覆盖链路 | 未验证 |
-| 未打 tag | 三宗教 + 灾难 + 五档 + 合流倒计时 + 按府界重建汉地 212 省 + area 重划 56 个 | 仅加载期（`error.log`）验证 |
-
----
+> §6 已完成版本表（v0.1.1–v0.1.3）已移至 `archive/CHANGELOG.md`，逐字搬运。
 
 ## 7 里程碑 M1–M5
 
@@ -497,14 +306,5 @@ M1 做实验，M2 做契合（含经学），它是宗教层的一部分。
 | `countrymissionsview.gfx` 3 条 `transparencecheck` 解析错误（行 35/43/51） | 影响未知——用户 2026-11-13 实测任务面板正常 | 不崩：面板可用 | **M2 收尾**（改 `tools/widen_missions_view.py`，换 `alwaystransparent`） |
 | **111 个新省**的 `capital` 城市名是英文拼音（面板「黄州府」下写 Huangzhou）。旧版这里写「219 个」是把「省名键 219 条」当成了新省数，实测新省只有 111 个 | 城市名不随汉化；主汉化包与工坊补充包 1999055990 都覆盖不到我们的省 | 不崩：只影响显示。`capital` 不走本地化，只能在生成 history 时写转义编码中文 | **M2 收尾**（与形容词同批重跑；参考工坊 1999055990 的做法，但只做我们自己的省，不写整份补充包）。实测 111/111 全是拼音，一条中文化的都没有 |
 
-### 13.1 已完成（临时）
-
-| 日期 | 做什么 | 用户原话 | 落点 |
-|---|---|---|---|
-| 2026-11-12 | 三宣六慰奖励提示改成可读文本：把引擎自动生成的「（13 国）：把卑谬变成附庸」换成两句人话（诸国改附庸 / 不占外交关系）；华夷第四档键名 `lixue_huayi_tier4` → `lixue_huayi_yingfang`（定名「应防」） | 「tier4叫应防，关于缅甸区域就是全部变为属国…提示我们能不能想办法改成能读的语言：把[xxx,xxx]变为属国。同时任务奖励加一条描述，所有缅甸区域国家将不会占用外交关系。」 | `src/missions/missions/DOM_Chinese_Missions.txt`（三宣 effect）、`src/religion/common/event_modifiers/zz_lixue_guoshi.txt`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`_local/zz_lixue_schools_l_english.yml` |
-| 2026-11-15 | 北线（瓦剌—西域）：西出阳关 / 夷灭瘸跛 / 确立王化 三个任务节点 + 声罪西讨（原名夷灭瘸跛，与任务撞名后改名）/ 重返中亚 / 明使到来 三个事件；新拓扑 JSON 原样入库；七处文案润色 | 「接下来写一个任务，一个事件：西出阳关……」（02:31）、「夷灭瘸跛：……效果：触发事件[重返中亚]」（02:49）、「确立王化：所有中亚地区属于明或者属国……」（02:49）、「7.lixue_oir.2.d……查明史」（03:03）、「提交……只改授权地方」（03:07）、「PROGRESS.md需要更新」（03:10） | `src/missions/missions/zz_lixue_missions_oir.txt`、`src/court/events/zz_lixue_oir.txt`、`src/court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`_local/zz_lixue_schools_l_english.yml`、`docs/EVENTS-INDEX.txt`（[45][46][47]）、`docs/AI-ERRORS.md`（P33）、`ref/mission-forge/project-2026-11-15.eu4tree.json`；提交 `20e2acd` |
-| 2026-11-15 | 北线事件「天下之大」（lixue_oir.12）：确立王化完成时拉起，两选项——西讨不庭（原名「不懈向西」；得克什米尔／信德萨格尔／拉合尔／西尔欣德／上河间地／禅伽罗六区 24 省永久宣称，置 flag `lixue_oir_xizheng`）／经营华夏（只置 flag，未设计） | 「给确立王化后加个事件。天下之大（初拟）……1选项还获得克什米尔、信德萨格尔，拉合尔，西尔欣德，上河间地，禅伽罗宣称」 | `src/court/events/zz_lixue_oir.txt`、`src/missions/missions/zz_lixue_missions_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`docs/EVENTS-INDEX.txt`（[48]） |
-| 2026-11-15 | 北线任务「惩戒德里」（col3 slot 6 p6）+ 事件「恒河立碑」（lixue_oir.13）：德里已亡或属明，且天下之大所许六区 24 省全归明或非朝贡属国 → 触发恒河立碑，唯一选项挂永久修正（天命 +0.1／年、威望 +1／年）。选项一「西讨不庭」另授原版特权「外王之道」（`estate_eunuchs_outwards_perfection_privilege`） | 「惩戒德里：……德里不存在／德里是明的属国……上一个任务的宣称全部属于明或其属国（不是朝贡国）。效果：触发恒河立碑……选项一个：天朝之大，非汝应窥。年度天命+0.1，每年威望+1」／「（授予特权，外王之道（原版有）」 | `src/missions/missions/zz_lixue_missions_oir.txt`（col3）、`src/court/events/zz_lixue_oir.txt`（.12.b 与 .13）、`src/court/common/event_modifiers/zz_lixue_oir.txt`、`_local/zz_lixue_oir_l_english.yml`、`docs/EVENTS-INDEX.txt`（[49]） |
-| 2026-11-16 | 经营华夏：13 条直属州法令效果翻倍（flag 控制显隐，开局仍是原版数值）；不授予内圣特权；惩戒德里暂时撤掉西征 flag 分支属性 | 「允许A州法令效果翻倍（确保不是开局替换）……可以的话我们就走这条路不走别的」「不要给内圣特权……让玩家自己判断」「暂时撤掉确立王化分支任务属性，但要注明未来可能启用」「无Bug后允许提交」 | `tools/build_state_edicts.py`、`src/state/common/state_edicts/`（13 份）、`data/modules.json`、`_local/zz_lixue_oir_l_english.yml`、`src/court/events/zz_lixue_oir.txt`（.12.b）、`src/missions/missions/zz_lixue_missions_oir.txt`（col3 potential）、`docs/DECISIONS.md` D-0056、`ref/notes/eu4-interfaces.md` §8 |
-| 2026-11-16 21:07 | 「兴灭继绝」国名覆盖后，好感度修正因素提示里的 `lixue_oir_bosi_name_ADJ` 裸露：补两条 `<国名键>_ADJ` 本地化键（波斯／康居），重建产物；游戏内显示待复看 | 「变量名裸露修复」 | `_local/zz_lixue_oir_l_english.yml:231-234`、`docs/TRACE/2026-11-16.md`；未提交 |
+> §13.1 已完成（临时）已移至 `archive/CHANGELOG.md`，逐字搬运。
 

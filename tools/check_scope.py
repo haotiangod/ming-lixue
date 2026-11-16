@@ -18,6 +18,7 @@
   python tools/check_scope.py --check --allow src/foo.txt --allow src/bar.txt
   python tools/check_scope.py --check --allow-file .git/scope_allow.txt --msg-file .git/COMMIT_EDITMSG
   python tools/check_scope.py --check --allow X --trace docs/TRACE/2026-11-16.md
+  python tools/check_scope.py --check --tier light --allow docs/STYLE.md   # 轻量档（仅文档/数值）
   python tools/check_scope.py --self-test
   python tools/check_scope.py --install-hook      # 仅生成 hook 文件，需显式调用才发生
 
@@ -54,6 +55,14 @@ KEY_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_.]*)\s*=")
 TRACE_DIR = "docs/TRACE"
 TRACE_EXEMPT = (TRACE_DIR + "/",)   # 留痕文件自身不要求被自己覆盖，否则死锁
 TRACE_MARKS = ("核查①", "核查②", "核查③")
+# --- 轻量档（用户 2026-11-17 拍板）------------------------------------------
+# 原话：「轻量版豁免断言三行，因为没动逻辑不涉及断言等，但是需要另类说明，
+#        即只读用户要求的 xxx 地方，不发散。」
+# 语义：只改文档/数值、不写逻辑代码时，豁免「留痕里的断言三行 + 原始输出块」，
+#       但保留授权对账与 `文件:行` 覆盖（后者正是「只读用户要求的地方、不发散」的机械证据），
+#       并要求留痕里出现 LIGHT_MARK 作为另类说明的钩子。
+LIGHT_MARK = "[轻量档]"
+LIGHT_CODE_PREFIXES = ("src/", "tools/", "mod/", "data/", "_local/")
 # 留痕里的断言词：去掉过于泛化的「没有」（普通叙述里高频，会把正常句子判成断言），
 # 其余与 ASSERT_WORDS 一致。真实断言场景由「不存在／不生效／没触发／写错了」覆盖。
 TRACE_ASSERT_WORDS = tuple(w for w in ASSERT_WORDS if w != "没有")
@@ -195,11 +204,27 @@ def assertion_hits(msg: str) -> List[str]:
 def evaluate(files: Files, allow: Sequence[str], msg: str = "",
              trace_text: Optional[str] = None,
              changed_lines: Optional[Dict[str, set]] = None,
-             trace_rel: str = "", require_trace: bool = True) -> Tuple[int, List[str]]:
-    """纯函数：返回 (退出码, 报告行)。self-test 直接调它，不依赖 git。"""
+             trace_rel: str = "", require_trace: bool = True,
+             tier: str = "full") -> Tuple[int, List[str]]:
+    """纯函数：返回 (退出码, 报告行)。self-test 直接调它，不依赖 git。
+
+    tier=light（轻量档，用户 2026-11-17 拍板）：
+      - 前提：diff 里没有逻辑代码文件（src/tools/mod/data/_local）；有则用完整档；
+      - 豁免：留痕里出现断言词时不再强制 核查①/②/③ 三段 + 原始输出块；
+      - 保留：授权对账（--allow）与 `文件:行` 覆盖（"只读用户要求的地方、不发散"的机械证据）；
+      - 新增：留痕须出现 LIGHT_MARK 另类说明，否则不得用轻量档蒙混。
+    """
     report: List[str] = []
     if not allow:
         return 2, ["未提供本轮授权文件清单（--allow / --allow-file）；拒绝在无穷尽范围下通过"]
+    if tier not in ("full", "light"):
+        return 2, ["--tier 只接受 full / light；收到 %r" % tier]
+    if tier == "light":
+        code_hits = [p for p in files if p.startswith(LIGHT_CODE_PREFIXES)]
+        if code_hits:
+            return 2, [
+                "轻量档（--tier light）只用于文档/数值改动，本轮 diff 含逻辑代码文件：%s；"
+                "请改用完整档（默认）并补齐断言三行" % ", ".join(sorted(code_hits))]
 
     allow_set = {norm(a) for a in allow}
     unauthorized: List[str] = []
@@ -247,17 +272,25 @@ def evaluate(files: Files, allow: Sequence[str], msg: str = "",
                             label,
                         )
                     )
-            t_hits = [w for w in TRACE_ASSERT_WORDS if w in trace_text]
-            if t_hits:
-                missing = [m for m in TRACE_MARKS if m not in trace_text]
-                if missing:
+            if tier == "light":
+                # 轻量档：豁免断言三行，但需要另类说明（"只读用户要求的 xxx，不发散"）。
+                # 文件:行 覆盖已在上面照常判定——那正是"只读用户要求的地方"的机械证据。
+                if LIGHT_MARK not in (trace_text or ""):
                     bad_trace.append(
-                        "  [留痕断言缺核查行] 留痕里出现断言词 %s，缺 %s" % (
-                            ", ".join(t_hits), "、".join(missing)))
-                elif not has_raw_output(trace_text):
-                    bad_trace.append(
-                        "  [留痕缺原始输出] 「核查②」后 6 行内没有代码块（``` 或 4 空格缩进）；"
-                        "禁止只写「查过了」「已确认」这类转述")
+                        "  [轻量档缺另类说明] 轻量档须在留痕里写 `%s` 段，"
+                        "声明本轮只读用户点名的哪些文件、未发散读其它内容" % LIGHT_MARK)
+            else:
+                t_hits = [w for w in TRACE_ASSERT_WORDS if w in trace_text]
+                if t_hits:
+                    missing = [m for m in TRACE_MARKS if m not in trace_text]
+                    if missing:
+                        bad_trace.append(
+                            "  [留痕断言缺核查行] 留痕里出现断言词 %s，缺 %s" % (
+                                ", ".join(t_hits), "、".join(missing)))
+                    elif not has_raw_output(trace_text):
+                        bad_trace.append(
+                            "  [留痕缺原始输出] 「核查②」后 6 行内没有代码块（``` 或 4 空格缩进）；"
+                            "禁止只写「查过了」「已确认」这类转述")
     report.extend(bad_trace)
 
     return (1, report) if (unauthorized or hits or bad_trace) else (0, report)
@@ -419,6 +452,43 @@ diff --git a/src/b.txt b/src/b.txt
                        trace_rel="docs/TRACE/2026-11-16.md")
     cases.append(("留痕文件自身豁免覆盖要求 → 0", code == 0))
 
+    # --- 轻量档（light tier，用户 2026-11-17 拍板） -----------------------
+    docfiles = {"docs/STYLE.md": [("+", "## 9 文风")]}
+    doclines = {"docs/STYLE.md": {1}}
+    light_ok = "- 改 `docs/STYLE.md:1`\n\n%s 本轮只读用户点名的 docs/STYLE.md，未发散读其它文件。\n" % LIGHT_MARK
+    code, rep = evaluate(docfiles, ["docs/STYLE.md"], "",
+                         trace_text=light_ok, changed_lines=doclines,
+                         trace_rel="docs/TRACE/t.md", tier="light")
+    cases.append(("轻量档：有另类说明 + 文件行覆盖 → 0", code == 0))
+
+    no_mark = "- 改 `docs/STYLE.md:1`\n本轮判定：不生效（没写另类说明标记）。"
+    code, rep = evaluate(docfiles, ["docs/STYLE.md"], "",
+                         trace_text=no_mark, changed_lines=doclines,
+                         trace_rel="docs/TRACE/t.md", tier="light")
+    cases.append(("轻量档：缺 [轻量档] 另类说明 → 1",
+                  code == 1 and any("轻量档缺另类说明" in r for r in rep)))
+
+    code, rep = evaluate(docfiles, ["docs/STYLE.md"], "",
+                         trace_text=light_ok, changed_lines=doclines,
+                         trace_rel="docs/TRACE/t.md", tier="light")
+    cases.append(("轻量档：保留文件行覆盖（缺失则拒）", code == 0 and
+                  evaluate(docfiles, ["docs/STYLE.md"], "", trace_text=light_ok,
+                           changed_lines={"docs/STYLE.md": {999}},
+                           trace_rel="docs/TRACE/t.md", tier="light")[0] == 1))
+
+    codefiles = {"src/missions/missions/x.txt": [("+", "x = 1")]}
+    code, rep = evaluate(codefiles, ["src/missions/missions/x.txt"], "",
+                         trace_text=light_ok,
+                         changed_lines={"src/missions/missions/x.txt": {1}},
+                         trace_rel="docs/TRACE/t.md", tier="light")
+    cases.append(("轻量档：含逻辑代码改动 → 拒绝（rc=2）",
+                  code == 2 and any("逻辑代码" in r for r in rep)))
+
+    code, rep = evaluate(docfiles, ["docs/STYLE.md"], "",
+                         trace_text=light_ok, changed_lines=doclines,
+                         trace_rel="docs/TRACE/t.md", tier="full")
+    cases.append(("完整档：同样文档改动走 full 仍通过（不误伤）", code == 0))
+
     for name, ok in cases:
         print(("PASS  " if ok else "FAIL  ") + name)
     passed = sum(1 for _, ok in cases if ok)
@@ -436,6 +506,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--self-test", action="store_true", help="跑内置确定性用例")
     ap.add_argument("--install-hook", action="store_true", help="生成 commit-msg hook（不自动启用）")
     ap.add_argument("--trace", help="当轮留痕文件，默认 docs/TRACE/<今日>.md")
+    ap.add_argument("--tier", choices=("full", "light"), default="full",
+                    help="full=完整档（默认）；light=轻量档：仅文档/数值改动，豁免断言三行，"
+                         "保留授权对账与文件行覆盖，须写 [轻量档] 另类说明")
     ap.add_argument("--cwd", help="仓库根目录，默认自动探测")
     a = ap.parse_args(argv)
 
@@ -474,8 +547,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     trace_text = read_text(trace_abs) if os.path.isfile(trace_abs) else None
 
     code, report = evaluate(files, allow, msg, trace_text=trace_text,
-                            changed_lines=changed, trace_rel=trace_rel)
-    print("范围对账（%d 个文件，%d 项授权）" % (len(files), len(allow)))
+                            changed_lines=changed, trace_rel=trace_rel, tier=a.tier)
+    print("范围对账（%d 个文件，%d 项授权，%s档）" % (len(files), len(allow), a.tier))
     print("\n".join(report) if report else "  (无改动)")
     print("留痕：%s" % (trace_rel if trace_text is not None else trace_rel + "（未找到）"))
     if code == 2:

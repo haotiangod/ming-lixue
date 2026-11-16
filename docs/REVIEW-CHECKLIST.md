@@ -10,8 +10,9 @@
 
 ## 一、五步流程
 
-1. **加载规则**（不许跳过）：`~/.workbuddy/AGENTS.md`、`scope-guard/SKILL.md`、
-   项目 `AGENTS.md`、`docs/AUTHORITY.md`、`docs/PROGRESS.md`。报三份规则的
+1. **加载规则**（不许跳过）：仓库根 `AGENTS.md`、`DEEPSEEK.md`、
+   `docs/rules/GUARD-LOCAL.md`（用户级常设约束的仓库内副本）、
+   `docs/AUTHORITY.md`、`docs/PROGRESS.md`。报规则文件的
    `行数/字节/sha256 前 8 位`，未报指纹视为没读。
 2. **跑机械检查**（在仓库根目录，结果原样贴进审阅单）：
    ```bash
@@ -103,8 +104,8 @@ A9 符号边界  PASS/FAIL —— check_iface 输出：断链 <N> 处 / 双定�
 待审：<本轮提交/工作区改动；用户本轮点名的文件清单：...>
 
 按 docs/REVIEW-CHECKLIST.md 执行：
-1) 先读 ~/.workbuddy/AGENTS.md、~/.workbuddy/skills/scope-guard/SKILL.md、项目 AGENTS.md、
-   docs/AUTHORITY.md、docs/PROGRESS.md，报三份规则的行数/字节/sha256 前 8 位。
+1) 先读仓库根 AGENTS.md、DEEPSEEK.md、docs/rules/GUARD-LOCAL.md、
+   docs/AUTHORITY.md、docs/PROGRESS.md，报规则文件的行数/字节/sha256 前 8 位。
 2) 跑清单第一节第 2 步的七条命令，结果原样贴（含 check_iface 的删/改与新增计数）。
 3) 逐 hunk 读 git diff + git diff --cached + git log origin/main..HEAD。
 4) 按九项清单逐条给 PASS/FAIL，每条必须带「文件:行」证据；无证据按 FAIL 记。
