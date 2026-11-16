@@ -709,7 +709,7 @@ country_event = {
 	# 三个选项（`[用户 2026-11-16 14:38]`「也写三套这样干净」；14:50 补回首档：
 	#   「dev>100，军队小于30k，应该第二个选项80，第三个20……只有dev>100,军队大于30，
 	#    只会选拒绝」）：
-	#   1 维持现状 —— 已是大明属国（含朝贡）→ 1，什么都不动
+	#   1 维持现状 —— 已是大明属国 → 1，什么都不动
 	#   2 愿为藩臣 —— 非属国且发展度 < 100            → 1（拒绝 0）
 	#                 非属国且发展度 >= 100、陆军 < 30k  → 0.8（拒绝 0.2）
 	#                 非属国且发展度 >= 100、陆军 >= 30k → 0（拒绝 1）
@@ -910,12 +910,15 @@ country_event = {
 		}
 	}
 
-	# 选项二：经营华夏——用户 2026-11-15：「选项2还没做」。只置 flag 占位。
+	# 选项二：经营华夏——2026-11-16 20:38 用户定：直属州法令效果翻倍。
 	#   2026-11-15 22:04 已把「外王之道」迁到选项一（见上）：外王 = outwards，
-	#   与「西讨不庭」同向；「经营华夏」是内圣一路，留给日后设计（原版内圣特权
-	#   estate_church_inwards_perfection 也仍可用，未被本 mod 改动）。
+	#   与「西讨不庭」同向。内圣特权 estate_church_inwards_perfection 本 mod 不主动授予，
+	#   由玩家自行判断（用户 2026-11-16 20:38：「不要给内圣特权……让玩家自己判断」）。
+	#   法令翻倍由 flag 控制显隐：13 份原版同名文件由 tools/build_state_edicts.py 生成，
+	#   原条目加 NOT flag，翻倍条目加 flag，故开局仍是原版数值，不是开局替换。
 	option = {
 		name = lixue_oir.12.b
+		custom_tooltip = lixue_oir_tt_jingying_edict
 
 		set_country_flag = lixue_oir_jingying_huaxia
 	}
@@ -998,6 +1001,19 @@ country_event = {
 				add_core = PBS
 			}
 
+			# 继承人：原继承人仍是帖木儿家血统，先清空再按新朝姓氏随机生成
+			#   （用户 2026-11-16 19:49「清空原本的继承人，然后再随机生成一个」）。
+			#   原版成对写法：events/Bharat_Hindustan_Mission_events.txt:226-240
+			#   （kill_heir = { allow_new_heir = no } 之后重设君主）。
+			if = {
+				limit = { has_heir = yes }
+				kill_heir = { allow_new_heir = no }
+			}
+			define_heir = {
+				dynasty = "Sasan"
+				claim = 100
+			}
+
 			define_ruler = {
 				name = "Piruz"
 				dynasty = "Sasan"
@@ -1011,6 +1027,45 @@ country_event = {
 
 			override_country_name = lixue_oir_bosi_name
 			change_religion = zoroastrian
+
+			# 附庸类型改为「不占外交关系」（`[用户 2026-11-16 20:04]`：「这个作为不占
+			#   外交关系附庸」）。lixue_vassal = copy_from vassal + takes_diplo_slot = no，
+			#   与西南线三宣六慰同一类型（src/missions/common/subject_types/
+			#   zz_lixue_subject_types.txt）。change_subject_type 的 scope 是属国自身，
+			#   原版用例 events/ColonialNation.txt:4679。
+			if = {
+				limit = { is_subject_of = MNG }
+				change_subject_type = {
+					subject_type = lixue_vassal
+				}
+			}
+
+			add_country_modifier = {
+				name = lixue_oir_bosi_dudufu
+				duration = -1
+			}
+
+			# 历史友邦：双向各加一次（原版成对写法 events/FlavorFRA.txt:2924-2925）。
+			#   引擎没有静态的 historical_friends 定义文件，只能由 effect 建。
+			add_historical_friend = MNG
+			MNG = { add_historical_friend = PBS }
+
+			# 清空双方 AE（`[用户 2026-11-16 20:04]`「检查能不能清空双方 ae」）。
+			#   add_aggressive_expansion 的 who 是「对谁」、作用域是「谁记这笔账」，
+			#   原版 events/Incident_UniversalEmpire.txt:61-65（who = ROOT / value = 25
+			#   / apply_calc = no）。负值可清零，.11.b 已有 -1000 的成例。
+			add_aggressive_expansion = {
+				who = MNG
+				value = -1000
+				apply_calc = no
+			}
+			MNG = {
+				add_aggressive_expansion = {
+					who = PBS
+					value = -1000
+					apply_calc = no
+				}
+			}
 		}
 	}
 
@@ -1026,6 +1081,16 @@ country_event = {
 				add_core = KJU
 			}
 
+			# 继承人：同上，先清空帖木儿家的继承人，再按徐氏随机生成。
+			if = {
+				limit = { has_heir = yes }
+				kill_heir = { allow_new_heir = no }
+			}
+			define_heir = {
+				dynasty = "Xu"
+				claim = 100
+			}
+
 			define_ruler = {
 				dynasty = "Xu"
 			}
@@ -1035,6 +1100,37 @@ country_event = {
 
 			override_country_name = lixue_oir_kangju_name
 			change_religion = confucianism
+
+			# 同选项一：改为不占外交关系的附庸。
+			if = {
+				limit = { is_subject_of = MNG }
+				change_subject_type = {
+					subject_type = lixue_vassal
+				}
+			}
+
+			add_country_modifier = {
+				name = lixue_oir_kangju_dudufu
+				duration = -1
+			}
+
+			# 历史友邦：双向各加一次，同选项一。
+			add_historical_friend = MNG
+			MNG = { add_historical_friend = KJU }
+
+			# 清空双方 AE，同选项一。
+			add_aggressive_expansion = {
+				who = MNG
+				value = -1000
+				apply_calc = no
+			}
+			MNG = {
+				add_aggressive_expansion = {
+					who = KJU
+					value = -1000
+					apply_calc = no
+				}
+			}
 		}
 	}
 }

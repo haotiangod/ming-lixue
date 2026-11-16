@@ -57,7 +57,20 @@
         "common/defines/zz_lixue_defines.lua",
         "interface/countryview.gfx",
         "interface/ledger.gfx",
-        "history/countries/MNG - Ming.txt"
+        "history/countries/MNG - Ming.txt",
+        "common/state_edicts/advancement_effort.txt",
+        "common/state_edicts/centralisation_edict.txt",
+        "common/state_edicts/defensive_edict.txt",
+        "common/state_edicts/edict_of_absolutism.txt",
+        "common/state_edicts/edict_of_governance.txt",
+        "common/state_edicts/encourage_development.txt",
+        "common/state_edicts/feudal_de_jure_law.txt",
+        "common/state_edicts/french_road_network.txt",
+        "common/state_edicts/promote_military_recruitment.txt",
+        "common/state_edicts/protect_trade.txt",
+        "common/state_edicts/protect_trade_empowered.txt",
+        "common/state_edicts/religion_enforced_edict.txt",
+        "common/state_edicts/religious_unity.txt"
       ]
     },
     "court": {

@@ -33,10 +33,10 @@
  lixue_zhengfa_wala_desc:0 "太祖起江淮，逐胡元于朔漠；太宗五出塞，犁其庭而后还。自是元嗣北徙，天命归我有明。\n\n瓦剌者，本漠北散部。永乐初来附，受封爵，为西藩。乃乘间并诸部，西收哈密，东胁兀良哈；其酋也先，恃强而骄，岁遣使入贡，动称数千，赏赉稍薄，辄以骑入塞。\n\n今其骑屡犯边垣，掠我丁口，杀掠之报岁不绝书。此而不讨，何以示天下后世？"
  # 条件提示：把两个 flag 合成一句，别让面板露出原始键名（AGENTS §9.4：≤20 字）
  lixue_oir_tt_koubian_south_first:0 "瓦剌寇边已发，且择「南事方殷」"
- # 判词是 country_or_non_sovereign_subject_holds（非主权属国），本条判据不含朝贡国。
- #   原写「蒙古诸省尽属国朝或藩属」——「藩属」在中文里含朝贡，与代码不符，
- #   按 AGENTS §10.1「判定确实不含朝贡时须显式写出」改为括注（用户 2026-11-16 16:11 追问）。
- lixue_oir_tt_mongolia_held:0 "蒙古诸省尽归明或明之属国（不含朝贡）"
+ # 判词是 country_or_non_sovereign_subject_holds（非主权属国）。
+ #   术语（用户 2026-11-16 19:49 定）：「属国」含朝贡国；不含朝贡者一律称
+ #   「藩属（不含朝贡）」。本条判据属后者。
+ lixue_oir_tt_mongolia_held:0 "蒙古诸省尽归明或其藩属（不含朝贡）"
  # 任务奖励提示：引擎只会显示 else 里的「获得 100 金币」，这里补写各条完成路径的赏格。
  lixue_oir_tt_zhengfa_rewards:0 "如果以与瓦剌交战达成，获得 100 金币；\n如果以瓦剌灭亡、蒙古全境归我达成，获得 100 金币；\n如果以寇边后选择「南事方殷」、兵备已足达成，触发「兵甲已足」事件：陆军士气 +5%、行政 +1 或 100 行政点、获激励三军之特质、即得对瓦剌之宣战理由。"
 
@@ -140,7 +140,7 @@
  lixue_yimie_queobo_title:0 "夷灭瘸跛"
  lixue_yimie_queobo_desc:0 "天兵既西出，河中震恐。帖木儿之众或已散亡，或已削号称臣、入为藩附；「瘸跛」之号，不复称于西域。\n\n然其部众散处诸城，旧染未除；僭号之酋虽伏，而凶嗣不可复立。\n\n夫讨有罪者，罪止其身；然僭窃名号以惑众者，不夷其号、不绝其嗣，西土终不安。故夷其号、绝其嗣，而后西土安。"
  # 条件提示：一句话说清两种达成路径（AGENTS §9.4：≤20 字）
- lixue_oir_tt_tim_gone:0 "帖木儿已亡，或已为属国（非朝贡）"
+ lixue_oir_tt_tim_gone:0 "帖木儿已亡，或已为藩属（不含朝贡）"
 
  # ---------- 任务：确立王化（slot 6 position 6）----------
  # 口径：从「有土地」进到「有教化」——置驿、颁历、设官，落点是天命与朝贡，不是疆土。
@@ -181,7 +181,7 @@
  lixue_oir_chongfan_zhongya:0 "重返中亚"
  desc_lixue_oir_chongfan_zhongya:0 "省份战争分数花费 −10%，持续十年。"
  lixue_oir_queli_wanghua:0 "确立王化"
- desc_lixue_oir_queli_wanghua:0 "每月天命 +0.1，来自属国的朝贡点数 +1。"
+ desc_lixue_oir_queli_wanghua:0 "每月天命 +0.1，来自属国的朝贡点数 +1，贸易效率 +10%，贸易引导 +5%。"
 
  # ---------- 天下之大（lixue_oir.12，任务「确立王化」完成时触发）----------
  # 口径：明廷视角，只叙事不议政。两派并陈（蒙古西征之例／赵宋守内之失），不下断语，
@@ -198,12 +198,12 @@
  lixue_chengjie_deli_title:0 "惩戒德里"
  lixue_chengjie_deli_desc:0 "德里苏丹据恒河上流，自谓承蒙古余烈。图格鲁克之世，尝聚骑兵于呼罗珊，声言取我云南；遣兵十万逾雪山，未及境而尽没于险隘。其志大而力不副。\n\n今六区之地尽入版图，或列藩服；恒河上下，皆我斥候所及。而德里犹据上河间，僭号称尊。\n\n天朝之大，非汝应窥。宜正其罪，以一军临之。"
  lixue_oir_tt_deli_dlh:0 "德里已亡，或为明之属国"
- lixue_oir_tt_deli_kashmir:0 "克什米尔全境属明，或为明之属国（不含朝贡国）"
- lixue_oir_tt_deli_sind_sagar:0 "信德萨格尔全境属明，或为明之属国（不含朝贡国）"
- lixue_oir_tt_deli_lahore:0 "拉合尔全境属明，或为明之属国（不含朝贡国）"
- lixue_oir_tt_deli_sirhind:0 "西尔欣德全境属明，或为明之属国（不含朝贡国）"
- lixue_oir_tt_deli_upper_doab:0 "上河间地全境属明，或为明之属国（不含朝贡国）"
- lixue_oir_tt_deli_jangladesh:0 "禅伽罗全境属明，或为明之属国（不含朝贡国）"
+ lixue_oir_tt_deli_kashmir:0 "克什米尔全境属明，或为明之藩属（不含朝贡）"
+ lixue_oir_tt_deli_sind_sagar:0 "信德萨格尔全境属明，或为明之藩属（不含朝贡）"
+ lixue_oir_tt_deli_lahore:0 "拉合尔全境属明，或为明之藩属（不含朝贡）"
+ lixue_oir_tt_deli_sirhind:0 "西尔欣德全境属明，或为明之藩属（不含朝贡）"
+ lixue_oir_tt_deli_upper_doab:0 "上河间地全境属明，或为明之藩属（不含朝贡）"
+ lixue_oir_tt_deli_jangladesh:0 "禅伽罗全境属明，或为明之藩属（不含朝贡）"
 
  # ---------- 恒河立碑（lixue_oir.13，任务「惩戒德里」完成时触发）----------
  lixue_oir.13.t:0 "恒河立碑"
@@ -222,8 +222,8 @@
  lixue_oir.14.d:0 "瘸跛僭号既夷，撒马儿罕诸城无主。或谓：西域不可一日无君，当访先朝之裔而立之；或谓：其地本唐之故壤，宜置府设官，一以汉制从事。\n\n昔唐龙朔元年，波斯王卑路斯以大食见逼，奏请救兵；诏王名远即疾陵城置波斯都督府，授卑路斯为都督，明年册为波斯王。其后卑路斯入朝长安，醴泉坊为之立祆祠；子泥涅师由裴行俭护送西归，至碎叶而还，寄寓吐火罗者二十余年。\n\n自萨珊之亡，于今七百九十余年。河中之民久习大食之教，而旧王之裔、旧火之祀，犹有传于故老者。二者惟上裁之。"
  lixue_oir.14.a:0 "访萨珊之裔，册为波斯王"
  lixue_oir.14.b:0 "置康居都督府，立魏国公徐氏"
- lixue_oir_tt_xingmie_a:0 "易国号为「波斯都督府」，挂圣火坛旗；更立萨珊之裔卑路斯为波斯王，改奉祆教。帖木儿原有核心尽转新国，属国关系一仍其旧。"
- lixue_oir_tt_xingmie_b:0 "易国号为「康居都督府」，挂康居都督府旗；立魏国公徐氏为康居都督，改奉理学。帖木儿原有核心尽转新国，属国关系一仍其旧。"
+ lixue_oir_tt_xingmie_a:0 "易国号为「波斯都督府」，挂圣火坛旗；更立萨珊之裔卑路斯为波斯王，继承人亦改萨珊氏，改奉祆教。帖木儿原有核心尽转新国；另得修正「波斯都督府」（外交声誉 +1、贸易效率 +10%），与明结为历史友邦，并改列为明之不占外交关系的附庸。"
+ lixue_oir_tt_xingmie_b:0 "易国号为「康居都督府」，挂康居都督府旗；立魏国公徐氏为康居都督，继承人亦改徐氏，改奉理学。帖木儿原有核心尽转新国；另得修正「康居都督府」（税收 +5%、陆军士气 +5%），与明结为历史友邦，并改列为明之不占外交关系的附庸。"
 
  # ---------- 兴灭继绝用到的国号（override_country_name 键 + tag 本名）----------
  lixue_oir_bosi_name:0 "波斯都督府"
@@ -232,3 +232,29 @@
  PBS_ADJ:0 "波斯"
  KJU:0 "康居都督府"
  KJU_ADJ:0 "康居"
+
+ # ---------- 兴灭继绝（lixue_oir.14）两选项的永久修正 ----------
+ lixue_oir_bosi_dudufu:0 "波斯都督府"
+ desc_lixue_oir_bosi_dudufu:0 "外交声誉 +1，贸易效率 +10%。"
+ lixue_oir_kangju_dudufu:0 "康居都督府"
+ desc_lixue_oir_kangju_dudufu:0 "税收 +5%，陆军士气 +5%。"
+ lixue_oir_yimie_shaqi:0 "夷灭瘸跛"
+ desc_lixue_oir_yimie_shaqi:0 "陆军士气 +10%。"
+
+ # ---------- 经营华夏：直属州法令效果翻倍（lixue_oir.12 选项二）----------
+ # 十三份原版同名法令由 tools/build_state_edicts.py 整份覆盖生成：
+ # 未置 flag 时只显示原版条目；置位后原条目隐去，下列翻倍条目出现。
+ lixue_oir_edict_advancement_effort:0 "促进进步（倍）"
+ lixue_oir_edict_centralization_effort:0 "集权统治（倍）"
+ lixue_oir_edict_defensive_edict:0 "防御法令（倍）"
+ lixue_oir_edict_of_absolutism:0 "专制主义法令（倍）"
+ lixue_oir_edict_of_governance:0 "治理法令（倍）"
+ lixue_oir_edict_encourage_development:0 "鼓励开发（倍）"
+ lixue_oir_edict_feudal_de_jure_law:0 "封建法理法（倍）"
+ lixue_oir_french_infrastructure_network:0 "驿路网络（倍）"
+ lixue_oir_edict_promote_military_recruitment:0 "增加征兵（倍）"
+ lixue_oir_edict_protect_trade:0 "保护贸易（倍）"
+ lixue_oir_protect_trade_empowered:0 "强化保护贸易（倍）"
+ lixue_oir_edict_religion_enforced:0 "宗教强制令（倍）"
+ lixue_oir_edict_religious_unity:0 "强迫宗教统一（倍）"
+ lixue_oir_tt_jingying_edict:0 "直属州法令效果翻倍（征兵、贸易、开发、防御等）。"

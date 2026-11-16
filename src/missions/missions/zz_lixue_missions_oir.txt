@@ -108,7 +108,7 @@ lixue_oir_col1 = {
 					}
 				}
 
-				# A3 瓦剌已亡，且蒙古诸省尽入版图（明或其非朝贡属国持有）
+				# A3 瓦剌已亡，且蒙古诸省尽入版图（明或其藩属（不含朝贡）持有）
 				AND = {
 					NOT = { OIR = { exists = yes } }
 					custom_trigger_tooltip = {
@@ -209,7 +209,7 @@ lixue_oir_col1 = {
 					}
 				}
 
-				# A2 瓦剌已亡、蒙古全收（明或其非朝贡属国持有）
+				# A2 瓦剌已亡、蒙古全收（明或其藩属（不含朝贡）持有）
 				AND = {
 					NOT = { OIR = { exists = yes } }
 					custom_trigger_tooltip = {
@@ -269,7 +269,7 @@ lixue_oir_col1 = {
 	#
 	# 三条全须成立：瓦剌不存在（OIR 灭）、蒙古不存在（KHA 灭）、蒙古全境归明。
 	#   第三条用引擎内置的 country_or_non_sovereign_subject_holds —— 「非主权属国」
-	#   天然不含朝贡国（朝贡是主权国家），正合用户「属国可以，朝贡国不算」的口径。
+	#   即「藩属（不含朝贡）」——朝贡是主权国家，正合用户「属国可以，朝贡国不算」的口径。
 	#   原版用例：events/flavorTIM.txt:670、AlcheringaEvents.txt:18。
 	#
 	# 效果：
@@ -438,7 +438,7 @@ lixue_oir_col1 = {
 					NOT = { exists = TIM }
 					AND = {
 						TIM = { is_subject_of = ROOT }
-						# 不含朝贡国：用户原话「帖木耳是明属国（不是朝贡国）」。
+						# 藩属（不含朝贡）：用户原话「帖木耳是明属国（不是朝贡国）」。
 						#   is_subject_of 含朝贡（ENGINE-FACTS.md:62），故须显式排除；
 						#   原版同写法见 AFR_Songhai_Missions.txt:301-303。
 						NOT = { TIM = { is_subject_of_type = tributary_state } }
@@ -449,6 +449,14 @@ lixue_oir_col1 = {
 
 		effect = {
 			country_event = { id = lixue_oir.10 }
+
+			# 无条件奖励：陆军士气永久 +10%（`[用户 2026-11-16 20:04]`
+			#   「夷灭追加buff:陆军士气永久+10%（这个是无条件buff）」）。
+			#   放在 if 之前，三条完成路径都会拿到。
+			add_country_modifier = {
+				name = lixue_oir_yimie_shaqi
+				duration = -1
+			}
 
 			# 帖木儿尚存且已为属国 → 再触发「兴灭继绝」，由大明（本任务执行国）
 			#   择一处置：`[用户 2026-11-16 00:51]`「如果帖木儿存在且是附庸」；
@@ -701,19 +709,15 @@ lixue_oir_col2 = {
 #   就说明 flag + swap_non_generic_missions 这条写法成立；不出现则说明写法或刷新有问题，
 #   与 slot 是否渲染无关。
 #
-# 互斥口径（2026-11-16 14:09 用户说明）：西讨不庭／经营华夏 两个选项互斥（走外／走内
-#   互斥），分支列本就靠复用 slot 承载，这与原版不列颠两支「slot 1–5 全重、靠 flag 互斥」
-#   是同一做法。
-#   【但本文件当前不是纯互斥对】同一 slot 6 上还有 col1（征伐瓦剌链，potential 只判
-#   tag MNG 与土木，不判 xizheng），选定西讨不庭后 col1 与本 series 会同时为真。
-#   因此「同 slot 同时生效」仍是本次未覆盖、要靠实测回答的点——若引擎只按互斥复用
-#   处理，可能出现本列不渲染或顶掉 col1 的表现。退回一条命令：
-#   git checkout -- src/missions/missions/zz_lixue_missions_oir.txt
+# 分支属性现状（2026-11-16 20:38 用户原话：「暂时撤掉确立王化分支任务属性，但要注明
+#   未来可能启用」）：本 series 的 potential 已移除 has_country_flag = lixue_oir_xizheng，
+#   即西讨不庭／经营华夏两条路都能看到惩戒德里，不再靠 flag 分列。
+#   该 flag 仍由 lixue_oir.12 选项一置位、同选项仍调用 swap_non_generic_missions = yes；
+#   未来若要恢复分支互斥，只需把 has_country_flag = lixue_oir_xizheng 加回本 potential。
 #
-# potential 带 lixue_oir_xizheng：该 flag 由 lixue_oir.12 选项一「西讨不庭」置位，
-#   同选项内已加 swap_non_generic_missions = yes 触发刷新。
-#   选「经营华夏」的玩家不该看到西征任务——这是选项分叉的语义（用户 2026-11-15
-#   第一轮：「选项1即其余用任务数」）。
+# 历史口径（2026-11-16 14:09）：当时为单一变量验证 slot 6 刷新，曾靠该 flag 把本列
+#   与 col1（征伐瓦剌链，potential 只判 tag MNG 与土木）错开。同一 slot 两套 series
+#   可同时生效这一点后来已实测通过，不再需要靠 flag 让位。
 #
 # 条件的两个口径，按用户原话分别处理：
 #   · 第一段「德里是明的属国」——按 AGENTS §10.1，属国默认含朝贡，未额外排除。
@@ -726,7 +730,8 @@ lixue_oir_col3 = {
 	potential = {
 		tag = MNG
 		NOT = { has_country_flag = lixue_oir_tumu_fired }
-		has_country_flag = lixue_oir_xizheng
+		# 2026-11-16 20:38 暂时撤掉分支属性（未来可能启用）：
+		# has_country_flag = lixue_oir_xizheng
 	}
 	has_country_shield = yes
 
@@ -736,7 +741,7 @@ lixue_oir_col3 = {
 	# 条件 = A 且 B：
 	#   A 德里已亡，或为明属国（按 AGENTS §10.1，属国默认含朝贡，此处不排除）；
 	#   B 天下之大选项一所许的六区（24 省）全部由明领有，或由明之属国领有
-	#     （**不含朝贡国**——朝贡只称臣、不割地，不计入版图；六区凡有朝贡属国
+	#     （**藩属（不含朝贡）**——朝贡只称臣、不割地，不计入版图；六区凡有朝贡属国
 	#     持有的省份，该区即视为未达成）。
 	# 效果 = 触发 lixue_oir.13「恒河立碑」；奖励（天命 +0.1／年、威望 +1／年）
 	#   写在该事件的永久修正里，任务面板只显示「触发『恒河立碑』事件」。
@@ -770,7 +775,7 @@ lixue_oir_col3 = {
 			}
 
 			# —— 以下六区口径一致 ——
-			# 「属明之属国」**不含朝贡国**（用户 2026-11-15 21:55「不是朝贡国」）：
+			# 「藩属（不含朝贡）」（用户 2026-11-15 21:55「不是朝贡国」）：
 			#   朝贡只称臣、不割地，故不计入版图。is_subject_of 本身含朝贡
 			#   （ref/notes/ENGINE-FACTS.md:62），所以每处都要显式排除；原版同写法见
 			#   AFR_Songhai_Missions.txt:301-303、MND_Pegu_Missions.txt:272-274。
@@ -782,7 +787,7 @@ lixue_oir_col3 = {
 						owned_by = ROOT
 						owner = {
 							is_subject_of = ROOT
-							# 不含朝贡国
+							# 藩属（不含朝贡）
 							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
@@ -796,7 +801,7 @@ lixue_oir_col3 = {
 						owned_by = ROOT
 						owner = {
 							is_subject_of = ROOT
-							# 不含朝贡国
+							# 藩属（不含朝贡）
 							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
@@ -810,7 +815,7 @@ lixue_oir_col3 = {
 						owned_by = ROOT
 						owner = {
 							is_subject_of = ROOT
-							# 不含朝贡国
+							# 藩属（不含朝贡）
 							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
@@ -824,7 +829,7 @@ lixue_oir_col3 = {
 						owned_by = ROOT
 						owner = {
 							is_subject_of = ROOT
-							# 不含朝贡国
+							# 藩属（不含朝贡）
 							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
@@ -838,7 +843,7 @@ lixue_oir_col3 = {
 						owned_by = ROOT
 						owner = {
 							is_subject_of = ROOT
-							# 不含朝贡国
+							# 藩属（不含朝贡）
 							NOT = { is_subject_of_type = tributary_state }
 						}
 					}
@@ -852,7 +857,7 @@ lixue_oir_col3 = {
 						owned_by = ROOT
 						owner = {
 							is_subject_of = ROOT
-							# 不含朝贡国
+							# 藩属（不含朝贡）
 							NOT = { is_subject_of_type = tributary_state }
 						}
 					}

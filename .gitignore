@@ -51,6 +51,20 @@ mod/common/on_actions/zz_lixue_on_actions.txt
 mod/common/personal_deities/zz_lixue_jing.txt
 mod/common/religions/00_religion.txt
 mod/common/religious_conversions/zz_lixue_conversions.txt
+# 经营华夏：13 份州法令整份覆盖（tools/build_state_edicts.py 生成，不进 git）
+mod/common/state_edicts/advancement_effort.txt
+mod/common/state_edicts/centralisation_edict.txt
+mod/common/state_edicts/defensive_edict.txt
+mod/common/state_edicts/edict_of_absolutism.txt
+mod/common/state_edicts/edict_of_governance.txt
+mod/common/state_edicts/encourage_development.txt
+mod/common/state_edicts/feudal_de_jure_law.txt
+mod/common/state_edicts/french_road_network.txt
+mod/common/state_edicts/promote_military_recruitment.txt
+mod/common/state_edicts/protect_trade.txt
+mod/common/state_edicts/protect_trade_empowered.txt
+mod/common/state_edicts/religion_enforced_edict.txt
+mod/common/state_edicts/religious_unity.txt
 mod/common/scripted_effects/zz_lixue_effects.txt
 mod/common/scripted_effects/zz_lixue_removed_areas.txt
 mod/common/scripted_triggers/zz_lixue_removed_areas.txt

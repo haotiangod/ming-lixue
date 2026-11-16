@@ -1,0 +1,53 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+edict_encourage_development = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		always = yes		#we support "potential" if modders want to have lots and just show some.
+	}
+	
+	allow = {
+		always = yes
+	}
+	
+	years_to_notify = 3 #specifies how many years an edict needs to be active to show an alert
+
+	modifier = {
+		local_development_cost = -0.1
+	}
+	
+	color = {  244 184 12  }
+	
+	
+	ai_will_do = {
+		factor = 0
+	}
+	
+}
+
+
+lixue_oir_edict_encourage_development = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		always = yes		#we support "potential" if modders want to have lots and just show some.
+	}
+	
+	allow = {
+		always = yes
+	}
+	
+	years_to_notify = 3 #specifies how many years an edict needs to be active to show an alert
+
+	modifier = {
+		local_development_cost = -0.2
+	}
+	
+	color = {  244 184 12  }
+	
+	
+	ai_will_do = {
+		factor = 0
+	}
+	
+}

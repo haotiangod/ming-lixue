@@ -1,0 +1,55 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+edict_religion_enforced = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		current_age = age_of_reformation
+	}
+	
+	allow = {
+		custom_trigger_tooltip = {
+			tooltip =edict_religion_enforced_tooltip
+			has_country_flag = religion_enforced_edict
+		}
+		current_age = age_of_reformation
+	}
+	
+	modifier = {
+		local_religious_conversion_resistance = 1.0
+	}
+	
+	color = {  116 198 240  }
+	
+	
+	ai_will_do = {
+		factor = 0
+	}
+}
+
+
+lixue_oir_edict_religion_enforced = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		current_age = age_of_reformation
+	}
+	
+	allow = {
+		custom_trigger_tooltip = {
+			tooltip =edict_religion_enforced_tooltip
+			has_country_flag = religion_enforced_edict
+		}
+		current_age = age_of_reformation
+	}
+	
+	modifier = {
+		local_religious_conversion_resistance = 2.0
+	}
+	
+	color = {  116 198 240  }
+	
+	
+	ai_will_do = {
+		factor = 0
+	}
+}

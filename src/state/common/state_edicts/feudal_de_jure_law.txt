@@ -1,0 +1,177 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+edict_feudal_de_jure_law = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		current_age = age_of_discovery
+	}
+	
+	allow = {
+		custom_trigger_tooltip = {
+			tooltip = edict_feudal_de_jure_law_tooltip
+			has_country_flag = feudal_de_jure_law
+		}
+		current_age = age_of_discovery
+	}
+	
+	modifier = { # OBS: Modify AI accordingly if this is changed
+		local_unrest = -5
+	}
+	
+	color = {  116 198 240  }
+	
+	
+	ai_will_do = {
+		factor = 100
+		modifier = {
+			factor = 0
+			OR = {
+				AND = {
+					NOT = {
+						has_state_edict = edict_feudal_de_jure_law
+					}
+					all_province_in_state = {
+						NOT = { unrest = 1 }
+					}
+				}
+				AND = {
+					has_state_edict = edict_feudal_de_jure_law
+					
+					all_province_in_state = {
+						NOT = { unrest = 1 }
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 5
+			
+			AND = {
+				NOT = {
+					has_state_edict = edict_feudal_de_jure_law
+				}
+				all_province_in_state = {
+					unrest = 1
+					NOT = { unrest = 5 }
+				}
+			}
+		}
+		modifier = {
+			factor = 3
+			AND = {
+				NOT = {
+					has_state_edict = edict_feudal_de_jure_law
+				}
+				all_province_in_state = {
+					unrest = 1
+				}
+			}
+		}
+		modifier = {
+			factor = 5
+			OR = {
+				AND = {
+					NOT = {
+						has_state_edict = edict_feudal_de_jure_law
+					}
+					any_province_in_state = {
+						unrest = 1
+						NOT = { unrest = 5 }
+					}
+				}
+				
+				has_state_edict = edict_feudal_de_jure_law
+			}
+		}
+	}
+	
+}
+
+
+lixue_oir_edict_feudal_de_jure_law = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		current_age = age_of_discovery
+	}
+	
+	allow = {
+		custom_trigger_tooltip = {
+			tooltip = edict_feudal_de_jure_law_tooltip
+			has_country_flag = feudal_de_jure_law
+		}
+		current_age = age_of_discovery
+	}
+	
+	modifier = { # OBS: Modify AI accordingly if this is changed
+		local_unrest = -10
+	}
+	
+	color = {  116 198 240  }
+	
+	
+	ai_will_do = {
+		factor = 100
+		modifier = {
+			factor = 0
+			OR = {
+				AND = {
+					NOT = {
+						has_state_edict = edict_feudal_de_jure_law
+					}
+					all_province_in_state = {
+						NOT = { unrest = 1 }
+					}
+				}
+				AND = {
+					has_state_edict = edict_feudal_de_jure_law
+					
+					all_province_in_state = {
+						NOT = { unrest = 1 }
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 5
+			
+			AND = {
+				NOT = {
+					has_state_edict = edict_feudal_de_jure_law
+				}
+				all_province_in_state = {
+					unrest = 1
+					NOT = { unrest = 5 }
+				}
+			}
+		}
+		modifier = {
+			factor = 3
+			AND = {
+				NOT = {
+					has_state_edict = edict_feudal_de_jure_law
+				}
+				all_province_in_state = {
+					unrest = 1
+				}
+			}
+		}
+		modifier = {
+			factor = 5
+			OR = {
+				AND = {
+					NOT = {
+						has_state_edict = edict_feudal_de_jure_law
+					}
+					any_province_in_state = {
+						unrest = 1
+						NOT = { unrest = 5 }
+					}
+				}
+				
+				has_state_edict = edict_feudal_de_jure_law
+			}
+		}
+	}
+	
+}

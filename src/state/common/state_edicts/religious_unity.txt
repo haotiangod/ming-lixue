@@ -1,0 +1,87 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+edict_religious_unity = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		always = yes		#we support "potential" if modders want to have lots and just show some.
+	}
+	
+	allow = {
+		always = yes
+	}
+	
+	modifier = {
+		local_missionary_strength = 0.01
+	}
+
+	#ROOT - Country, FROM - Province, if all provinces in a state, that are owned by the country,
+	#	meet this requirement, the alert will appear.
+	
+	notify_trigger = {
+		FROM = {
+			has_owner_religion = yes
+		}
+	}
+	
+	color = { 117 38 143 }
+	
+	ai_will_do = {
+		factor = 100
+		modifier = {
+			factor = 0
+			all_province_in_state = {
+				has_missionary = no
+			}
+		}
+		modifier = {
+			factor = 3
+			any_province_in_state = {
+				has_missionary = yes
+			}
+		}
+	}
+}
+
+
+lixue_oir_edict_religious_unity = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		always = yes		#we support "potential" if modders want to have lots and just show some.
+	}
+	
+	allow = {
+		always = yes
+	}
+	
+	modifier = {
+		local_missionary_strength = 0.02
+	}
+
+	#ROOT - Country, FROM - Province, if all provinces in a state, that are owned by the country,
+	#	meet this requirement, the alert will appear.
+	
+	notify_trigger = {
+		FROM = {
+			has_owner_religion = yes
+		}
+	}
+	
+	color = { 117 38 143 }
+	
+	ai_will_do = {
+		factor = 100
+		modifier = {
+			factor = 0
+			all_province_in_state = {
+				has_missionary = no
+			}
+		}
+		modifier = {
+			factor = 3
+			any_province_in_state = {
+				has_missionary = yes
+			}
+		}
+	}
+}

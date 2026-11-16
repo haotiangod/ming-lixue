@@ -94,6 +94,16 @@ lixue_oir_chongfan_zhongya = {
 lixue_oir_queli_wanghua = {
 	imperial_mandate = 0.1
 	monarch_power_tribute = 1
+	# `[用户 2026-11-16 20:04]`「给确立王化追加贸易效率+10%，贸易引导+5%」。
+	#   原版同名字段见 00_event_modifiers.txt:226（trade_steering = 0.1）等。
+	trade_efficiency = 0.10
+	trade_steering = 0.05
+}
+
+# 夷灭瘸跛任务完成的无条件奖励（`[用户 2026-11-16 20:04]`：「陆军士气永久+10%，
+#   这个是无条件buff」）——不走分支、不留期限，任务一完成就挂。
+lixue_oir_yimie_shaqi = {
+	land_morale = 0.10
 }
 
 # 恒河立碑（lixue_oir.13 选项奖励，永久）
@@ -102,4 +112,19 @@ lixue_oir_queli_wanghua = {
 lixue_oir_henghe_libei = {
 	imperial_mandate = 0.1
 	prestige = 1
+}
+
+# 兴灭继绝（lixue_oir.14）两选项给的永久修正。
+#   用户 2026-11-16 19:49「给波斯都督府康区都督府添加 buff」，未给数值；
+#   下面四项是 [AI 建议] 的温和值，与「都督府 = 羁縻机构」的定位相称，可直接改。
+#   波斯都督府：名分（外交声誉）+ 丝路贸易（贸易效率）
+lixue_oir_bosi_dudufu = {
+	diplomatic_reputation = 1
+	trade_efficiency = 0.10
+}
+
+#   康居都督府：汉制郡县（税收）+ 边军（陆军士气）
+lixue_oir_kangju_dudufu = {
+	global_tax_modifier = 0.05
+	land_morale = 0.05
 }

@@ -1,0 +1,45 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+edict_of_governance = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		has_country_flag = hab_prosperity_edict
+	}
+	
+	allow = {
+		has_country_flag = hab_prosperity_edict
+	}
+	
+	modifier = {
+		local_governing_cost = -0.05
+	}
+	
+	color = { 69 122 232 }
+	
+	ai_will_do = {
+		factor = 5
+	}
+}
+
+
+lixue_oir_edict_of_governance = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		has_country_flag = hab_prosperity_edict
+	}
+	
+	allow = {
+		has_country_flag = hab_prosperity_edict
+	}
+	
+	modifier = {
+		local_governing_cost = -0.10
+	}
+	
+	color = { 69 122 232 }
+	
+	ai_will_do = {
+		factor = 5
+	}
+}

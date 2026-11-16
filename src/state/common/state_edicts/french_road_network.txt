@@ -1,0 +1,51 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+french_infrastructure_network = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		custom_trigger_tooltip = {
+			tooltip = unlocked_if_tt
+			has_country_flag = fra_enable_infrastructure_network_flag
+		}
+	}
+	
+	allow = { }
+	
+	modifier = {
+		local_friendly_movement_speed = 0.2
+	}
+	
+	color = { 51 93 159 }
+	
+	
+	ai_will_do = {
+		factor = 0
+	}
+	
+}
+
+
+lixue_oir_french_infrastructure_network = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		custom_trigger_tooltip = {
+			tooltip = unlocked_if_tt
+			has_country_flag = fra_enable_infrastructure_network_flag
+		}
+	}
+	
+	allow = { }
+	
+	modifier = {
+		local_friendly_movement_speed = 0.4
+	}
+	
+	color = { 51 93 159 }
+	
+	
+	ai_will_do = {
+		factor = 0
+	}
+	
+}

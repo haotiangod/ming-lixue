@@ -36,7 +36,7 @@
  # 不把「首都不在缅甸区域」这种否定从句暴露给玩家：
  # 条件写成「所有 X 的国家（明除外）：以下条件至少满足一个：…」
  # 换行用 \n；§Y…§! 是金色高亮，与原版 tooltip 一致。
- lixue_sw_burma_states_friendly:0 "所有首都在缅甸区域的国家（明除外）：\n    以下条件至少满足一个：\n        对明好感至少 §Y150§!\n        是明的属国（含朝贡国）"
+ lixue_sw_burma_states_friendly:0 "所有首都在缅甸区域的国家（明除外）：\n    以下条件至少满足一个：\n        对明好感至少 §Y150§!\n        是明的属国"
  lixue_sw_burma_states_loyal:0 "所有首都在缅甸区域的国家（明除外）：\n    皆为明的属国，且信任至少 §Y80§!、对明好感至少 §Y150§!"
  lixue_sw_burma_provinces_calm:0 "明所领的缅甸区域省份：\n    皆无分离主义，且自治度不高于最低值"
  lixue_sw_tt_ming_army_dominant:0 "明之陆军：\n    不少于十万，且多于缅甸区域任何一国"

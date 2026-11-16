@@ -1,0 +1,83 @@
+# 由 tools/build_state_edicts.py 从原版同名文件生成，勿手改（项目 AGENTS §8.3）。
+# 原键在 lixue_oir_jingying_huaxia 未置时保持原版数值；置位后由下方的翻倍条目替代。
+# 翻倍条目键名 lixue_oir_<原键>，仅 modifier 内数值翻倍，其余字段照抄原版。
+edict_protect_trade = {
+	potential = {
+		NOT = { has_country_flag = lixue_oir_jingying_huaxia }
+		NOT = { has_country_flag = fra_improve_trade_power_state_edict_flag } 
+	}
+	
+	allow = {
+		always = yes
+	}
+	
+	modifier = {
+		province_trade_power_modifier = 0.50
+	}
+	
+	color = {  113 11 43 }
+	
+	
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0
+			all_province_in_state = {
+				NOT = { province_trade_power = 25 }
+			}
+		}
+		modifier = {
+			factor = 4
+			any_province_in_state = {
+				province_trade_power = 60
+			}
+		}
+		modifier = {
+			factor = 4
+			all_province_in_state = {
+				province_trade_power = 25
+			}
+		}
+	}
+}
+
+
+lixue_oir_edict_protect_trade = {
+	potential = {
+		has_country_flag = lixue_oir_jingying_huaxia
+		NOT = { has_country_flag = fra_improve_trade_power_state_edict_flag } 
+	}
+	
+	allow = {
+		always = yes
+	}
+	
+	modifier = {
+		province_trade_power_modifier = 1.00
+	}
+	
+	color = {  113 11 43 }
+	
+	
+	ai_will_do = {
+		factor = 10
+		modifier = {
+			factor = 0
+			all_province_in_state = {
+				NOT = { province_trade_power = 25 }
+			}
+		}
+		modifier = {
+			factor = 4
+			any_province_in_state = {
+				province_trade_power = 60
+			}
+		}
+		modifier = {
+			factor = 4
+			all_province_in_state = {
+				province_trade_power = 25
+			}
+		}
+	}
+}

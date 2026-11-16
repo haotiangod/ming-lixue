@@ -84,3 +84,11 @@ Documents/Paradox Interactive/Europa Universalis IV/mod/
 ```
 
 `.mod` 必备字段：`version` / `tags` / `name` / `supported_version="1.37.*"` / `path`。参考本机已装 mod 的实际写法（`Documents\...\mod\ugc_3035058405.mod`）。
+
+## 8 直属州法令的整份覆盖（2026-11-16）
+
+- 覆盖对象：`common/state_edicts/` 下 13 条原版法令，文件名与原版同名（`advancement_effort.txt` 等），原版行数 18–84 行不等，共 591 行（含 5 条 `zzz_` 第三方文件，未动）。
+- 为什么整份覆盖：州法令没有「只改一条 modifier」的机制；要让原条目在 flag 未置时原样显示、置位后换成翻倍版，必须在同一顶层块内改 `potential`，并把翻倍条目写进同一文件。
+- 生成脚本：`tools/build_state_edicts.py`（读取原版目录，逐条插入 flag 判定、只把第一个直接子块 `modifier` 的数值 ×2，`--check` 比对产物）。产物在 `src/state/common/state_edicts/`，路径由 `data/modules.json` 的 state 模块登记。
+- 可覆盖性的反例（先例）：工坊 `2152606065/common/state_edicts/01_advancement_effort.txt:1` 用不同文件名重定义 `edict_advancement_effort`；同目录 `advancement_effort.txt:1` 只有一行注释 `# this file is required to be here to disable vanilla state edicts`。`has_country_flag` 控显隐见原版 `edict_of_governance.txt:3`。
+- 未实跑部分：翻倍条目在游戏内州面板的实际数值显示与显隐切换，本轮未进游戏，只做了静态产物审计；用户实测后再回填。
