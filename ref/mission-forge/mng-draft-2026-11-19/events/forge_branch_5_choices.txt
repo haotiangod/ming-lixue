@@ -1,0 +1,29 @@
+namespace = forge_branch_5
+
+country_event = {
+ id = forge_branch_5.1
+ title = forge_branch_5_event_title
+ desc = forge_branch_5_event_desc
+ is_triggered_only = yes
+ option = {
+  name = forge_branch_5_option_1
+  clr_country_flag = forge_branch_5_route_2
+  clr_country_flag = forge_branch_5_route_3
+  set_country_flag = forge_branch_5_route_1
+  swap_non_generic_missions = yes
+ }
+ option = {
+  name = forge_branch_5_option_2
+  clr_country_flag = forge_branch_5_route_1
+  clr_country_flag = forge_branch_5_route_3
+  set_country_flag = forge_branch_5_route_2
+  swap_non_generic_missions = yes
+ }
+ option = {
+  name = forge_branch_5_option_3
+  clr_country_flag = forge_branch_5_route_1
+  clr_country_flag = forge_branch_5_route_2
+  set_country_flag = forge_branch_5_route_3
+  swap_non_generic_missions = yes
+ }
+}
