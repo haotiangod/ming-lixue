@@ -1,0 +1,3351 @@
+# Exported by EU4 Mission Forge
+# 新的任务树
+
+forge_mng_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_12m1g9l = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { forge_task_1phtnty }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_19xavyp = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = { forge_task_99ao84 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_ox9hcc = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_19xavyp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1jba9af = {
+		icon = mission_assemble_an_army
+		position = 12
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1kaea0 = {
+		icon = mission_assemble_an_army
+		position = 13
+		required_missions = { forge_task_1jba9af }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1orr70o = {
+		icon = mission_assemble_an_army
+		position = 14
+		required_missions = { forge_task_1kaea0 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_pdneyf = {
+		icon = mission_assemble_an_army
+		position = 17
+		required_missions = { forge_task_prf54x }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1ocwh5g = {
+		icon = mission_assemble_an_army
+		position = 18
+		required_missions = { forge_task_pdneyf forge_task_hdwl1y forge_task_zfc8nt }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1e55oja = {
+		icon = mission_assemble_an_army
+		position = 20
+		required_missions = { forge_task_10p2aww }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_2_1
+forge_mng_1_forge_2_1 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_1phtnty = {
+		icon = mission_assemble_an_army
+		position = 1
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1xunsxb = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { forge_task_1phtnty }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1hrxowo = {
+		icon = mission_assemble_an_army
+		position = 3
+		required_missions = { forge_task_12m1g9l forge_task_1xunsxb forge_task_1kvvbk7 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_8hz7ev = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = { forge_task_99ao84 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_qv94xj = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_8hz7ev }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1vz6xml = {
+		icon = mission_assemble_an_army
+		position = 10
+		required_missions = { forge_task_qv94xj }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1k0h20e = {
+		icon = mission_assemble_an_army
+		position = 11
+		required_missions = { forge_task_1vz6xml }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_hdwl1y = {
+		icon = mission_assemble_an_army
+		position = 17
+		required_missions = { forge_task_prf54x }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_10p2aww = {
+		icon = mission_assemble_an_army
+		position = 19
+		required_missions = { forge_task_1ocwh5g forge_task_axzdt0 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_x98u1n = {
+		icon = mission_assemble_an_army
+		position = 20
+		required_missions = { forge_task_10p2aww }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_4_2
+forge_mng_1_forge_4_2 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_1itp5jp = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { forge_task_1w3bsnt }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_pdrwn4 = {
+		icon = mission_assemble_an_army
+		position = 3
+		required_missions = { forge_task_1itp5jp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1ktdubu = {
+		icon = mission_assemble_an_army
+		position = 4
+		required_missions = { forge_task_pdrwn4 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_158gh15 = {
+		icon = mission_assemble_an_army
+		position = 6
+		required_missions = { forge_task_1rw21kb }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_laid07 = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = { forge_task_99ao84 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1iynzea = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_laid07 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_13lk8rw = {
+		icon = mission_assemble_an_army
+		position = 14
+		required_missions = { forge_task_byff9c }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_169ya0n = {
+		icon = mission_assemble_an_army
+		position = 18
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_6_3
+forge_mng_1_forge_6_3 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_rq402t = {
+		icon = mission_assemble_an_army
+		position = 4
+		required_missions = { forge_task_pdrwn4 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_gxasca = {
+		icon = mission_assemble_an_army
+		position = 5
+		required_missions = { forge_task_1botbzc forge_task_rq402t }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_l0tfvp = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = { forge_task_166d89v }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1akq43z = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_l0tfvp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1wr09da = {
+		icon = mission_assemble_an_army
+		position = 14
+		required_missions = { forge_task_byff9c }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_xrqr1e = {
+		icon = mission_assemble_an_army
+		position = 18
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_13yh61l = {
+		icon = mission_assemble_an_army
+		position = 19
+		required_missions = { forge_task_xrqr1e }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_34zb2t = {
+		icon = mission_assemble_an_army
+		position = 20
+		required_missions = { forge_task_10p2aww forge_task_bfveje forge_task_13yh61l forge_task_1c68y6e }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_3_4
+forge_mng_1_forge_3_4 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_1n95qn1 = {
+		icon = mission_assemble_an_army
+		position = 1
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1kvvbk7 = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { forge_task_1n95qn1 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_18e9z3s = {
+		icon = mission_assemble_an_army
+		position = 3
+		required_missions = { forge_task_1kvvbk7 forge_task_1itp5jp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_po = {
+		icon = mission_assemble_an_army
+		position = 5
+		required_missions = { forge_task_1ktdubu }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_gbdlzl = {
+		icon = mission_assemble_an_army
+		position = 6
+		required_missions = { forge_task_1rw21kb }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_99ao84 = {
+		icon = mission_assemble_an_army
+		position = 7
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_2bmju5 = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_8hz7ev }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_zfc8nt = {
+		icon = mission_assemble_an_army
+		position = 17
+		required_missions = { forge_task_prf54x }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_axzdt0 = {
+		icon = mission_assemble_an_army
+		position = 18
+		required_missions = { forge_task_pdneyf forge_task_hdwl1y forge_task_zfc8nt }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1qaudl4 = {
+		icon = mission_assemble_an_army
+		position = 20
+		required_missions = { forge_task_10p2aww }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_5_5
+forge_mng_1_forge_5_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_3gnxis = {
+		icon = mission_assemble_an_army
+		position = 3
+		required_missions = { forge_task_1itp5jp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_kwo9fr = {
+		icon = mission_assemble_an_army
+		position = 6
+		required_missions = { forge_task_1rw21kb forge_task_1botbzc }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1ke4vkx = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = { forge_task_99ao84 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1x6q5s2 = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_1ke4vkx forge_task_l0tfvp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_10gvyqz = {
+		icon = mission_assemble_an_army
+		position = 12
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_byff9c = {
+		icon = mission_assemble_an_army
+		position = 13
+		required_missions = { forge_task_10gvyqz }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1hqt07p = {
+		icon = mission_assemble_an_army
+		position = 14
+		required_missions = { forge_task_byff9c }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_7b6cpx = {
+		icon = mission_assemble_an_army
+		position = 15
+		required_missions = { forge_task_13lk8rw forge_task_1hqt07p forge_task_1wr09da }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_bfveje = {
+		icon = mission_assemble_an_army
+		position = 19
+		required_missions = { forge_task_xrqr1e }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_8_6
+forge_mng_1_forge_8_6 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_17as1sg = {
+		icon = mission_assemble_an_army
+		position = 1
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_ewbxqt = {
+		icon = mission_assemble_an_army
+		position = 2
+		required_missions = { forge_task_17as1sg }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_12ijacf = {
+		icon = mission_assemble_an_army
+		position = 3
+		required_missions = { forge_task_ewbxqt }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_u0gphp = {
+		icon = mission_assemble_an_army
+		position = 4
+		required_missions = { forge_task_12ijacf }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_127997u = {
+		icon = mission_assemble_an_army
+		position = 5
+		required_missions = { forge_task_u0gphp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1lfxql5 = {
+		icon = mission_assemble_an_army
+		position = 6
+		required_missions = { forge_task_127997u forge_task_1ni03h8 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_xhlt45 = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_lsp7od }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1i0jg74 = {
+		icon = mission_assemble_an_army
+		position = 10
+		required_missions = { forge_task_1ox0p9y forge_task_xhlt45 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_zwl10r = {
+		icon = mission_assemble_an_army
+		position = 11
+		required_missions = { forge_task_1i0jg74 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_osc2s1 = {
+		icon = mission_assemble_an_army
+		position = 13
+		required_missions = { forge_task_8lqlwn }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1y9fjog = {
+		icon = mission_assemble_an_army
+		position = 18
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1c68y6e = {
+		icon = mission_assemble_an_army
+		position = 19
+		required_missions = { forge_task_1y9fjog }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_7_7
+forge_mng_1_forge_7_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_1ni03h8 = {
+		icon = mission_assemble_an_army
+		position = 5
+		required_missions = { forge_task_u0gphp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_166d89v = {
+		icon = mission_assemble_an_army
+		position = 7
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_lsp7od = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = { forge_task_166d89v }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1ox0p9y = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_l0tfvp }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_19ety02 = {
+		icon = mission_assemble_an_army
+		position = 13
+		required_missions = { forge_task_8lqlwn }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_9_8
+forge_mng_1_forge_9_8 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_a9h0sv = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_lsp7od }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_8lqlwn = {
+		icon = mission_assemble_an_army
+		position = 12
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_13i8che = {
+		icon = mission_assemble_an_army
+		position = 13
+		required_missions = { forge_task_8lqlwn }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_22ind5 = {
+		icon = mission_assemble_an_army
+		position = 14
+		required_missions = { forge_task_13i8che forge_task_osc2s1 forge_task_19m0hnc }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_ylchuu = {
+		icon = mission_assemble_an_army
+		position = 15
+		required_missions = { forge_task_19ety02 forge_task_22ind5 }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+# @forge_group forge_mng_1_forge_10_9
+forge_mng_1_forge_10_9 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_1qp21iv = {
+		icon = mission_assemble_an_army
+		position = 8
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_1u0zk9n = {
+		icon = mission_assemble_an_army
+		position = 9
+		required_missions = { forge_task_1qp21iv }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_z3lo5v = {
+		icon = mission_assemble_an_army
+		position = 10
+		required_missions = { forge_task_1u0zk9n }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+
+	forge_task_19m0hnc = {
+		icon = mission_assemble_an_army
+		position = 13
+		required_missions = { forge_task_8lqlwn }
+		trigger = {
+
+		}
+		effect = {
+
+		}
+	}
+}
+
+forge_mng_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+# @forge_group forge_mng_2_forge_5_1
+forge_mng_2_forge_5_1 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+
+	forge_task_1botbzc = {
+		icon = mission_assemble_an_army
+		position = 4
+		required_missions = { forge_task_pdrwn4 }
+		trigger = {
+
+		}
+		effect = {
+			country_event = { id = forge_branch_3.1 }
+		}
+	}
+}
+
+forge_mng_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_mng_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = { tag = MNG }
+}
+
+forge_branch_1_0_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_0_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_1_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_1
+	NOT = { has_country_flag = forge_branch_1_route_2 }
+	}
+}
+
+forge_branch_1_2_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_1_2_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_1_route_2
+	NOT = { has_country_flag = forge_branch_1_route_1 }
+	}
+}
+
+forge_branch_2_0_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+# @forge_group forge_branch_2_0_5_forge_4_1
+forge_branch_2_0_5_forge_4_1 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+
+	forge_task_1w3bsnt = {
+		icon = mission_assemble_an_army
+		position = 1
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+			country_event = { id = forge_branch_1.1 }
+			country_event = { id = forge_branch_2.1 }
+		}
+	}
+}
+
+forge_branch_2_0_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_0_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_1_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_1
+	NOT = { has_country_flag = forge_branch_2_route_2 }
+	}
+}
+
+forge_branch_2_2_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_2_2_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_2_route_2
+	NOT = { has_country_flag = forge_branch_2_route_1 }
+	}
+}
+
+forge_branch_3_0_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_0_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_1_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_1
+	NOT = { has_country_flag = forge_branch_3_route_2 }
+	}
+}
+
+forge_branch_3_2_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_3_2_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_3_route_2
+	NOT = { has_country_flag = forge_branch_3_route_1 }
+	}
+}
+
+forge_branch_4_0_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+# @forge_group forge_branch_4_0_5_forge_4_1
+forge_branch_4_0_5_forge_4_1 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+
+	forge_task_1rw21kb = {
+		icon = mission_assemble_an_army
+		position = 5
+		required_missions = { forge_task_1ktdubu }
+		trigger = {
+
+		}
+		effect = {
+			country_event = { id = forge_branch_4.1 }
+		}
+	}
+}
+
+forge_branch_4_0_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_0_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_1_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_1
+	NOT = { has_country_flag = forge_branch_4_route_2 }
+	}
+}
+
+forge_branch_4_2_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_4_2_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_4_route_2
+	NOT = { has_country_flag = forge_branch_4_route_1 }
+	}
+}
+
+forge_branch_5_0_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+# @forge_group forge_branch_5_0_4_forge_2_1
+forge_branch_5_0_4_forge_2_1 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+
+	forge_task_prf54x = {
+		icon = mission_assemble_an_army
+		position = 16
+		required_missions = {  }
+		trigger = {
+
+		}
+		effect = {
+			country_event = { id = forge_branch_5.1 }
+		}
+	}
+}
+
+forge_branch_5_0_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_0_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_1_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_1
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_2_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_2
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_3 }
+	}
+}
+
+forge_branch_5_3_1 = {
+	slot = 1
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_2 = {
+	slot = 2
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_3 = {
+	slot = 3
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_4 = {
+	slot = 4
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_6 = {
+	slot = 6
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_7 = {
+	slot = 7
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_8 = {
+	slot = 8
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_9 = {
+	slot = 9
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+forge_branch_5_3_10 = {
+	slot = 10
+	generic = no
+	ai = yes
+	has_country_shield = yes
+	potential = {
+	tag = MNG
+	has_country_flag = forge_branch_5_route_3
+	NOT = { has_country_flag = forge_branch_5_route_1 }
+	NOT = { has_country_flag = forge_branch_5_route_2 }
+	}
+}
+
+# @forge_meta {"id":"forge_task_1phtnty","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_12m1g9l","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1xunsxb","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1hrxowo","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1w3bsnt","groupId":"forge_branch_2_0_5","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1itp5jp","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_pdrwn4","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1botbzc","groupId":"forge_mng_2","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1ktdubu","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_rq402t","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_po","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1rw21kb","groupId":"forge_branch_4_0_5","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_gbdlzl","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_158gh15","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1n95qn1","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1kvvbk7","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_18e9z3s","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_3gnxis","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1y9fjog","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_gxasca","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1c68y6e","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_kwo9fr","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_99ao84","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_166d89v","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_l0tfvp","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_19xavyp","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_lsp7od","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_a9h0sv","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1akq43z","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1ox0p9y","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_xhlt45","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1i0jg74","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_17as1sg","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_ewbxqt","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_12ijacf","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_u0gphp","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_127997u","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1lfxql5","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1qp21iv","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_laid07","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_8hz7ev","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_ox9hcc","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_qv94xj","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_2bmju5","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1vz6xml","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1ke4vkx","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1u0zk9n","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_prf54x","groupId":"forge_branch_5_0_4","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_pdneyf","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_hdwl1y","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_zfc8nt","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1ocwh5g","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_axzdt0","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1k0h20e","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_169ya0n","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1iynzea","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1x6q5s2","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_zwl10r","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_8lqlwn","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_19ety02","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_13i8che","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_19m0hnc","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_22ind5","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_ylchuu","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_10p2aww","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1e55oja","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_x98u1n","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1qaudl4","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_osc2s1","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1jba9af","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1kaea0","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1orr70o","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_10gvyqz","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1wr09da","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_13lk8rw","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1hqt07p","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_7b6cpx","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_byff9c","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_z3lo5v","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_xrqr1e","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_bfveje","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_13yh61l","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_34zb2t","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_1ni03h8","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_project_meta {"viewProfile":{"tag":"MNG","showHidden":true,"flags":{},"dlcs":{},"facts":{},"preferredGroups":[]},"branchSets":[{"id":"forge_branch_1","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_1_0_1","forge_branch_1_0_2","forge_branch_1_0_3","forge_branch_1_0_4","forge_branch_1_0_5","forge_branch_1_0_6","forge_branch_1_0_7","forge_branch_1_0_8","forge_branch_1_0_9","forge_branch_1_0_10"]},{"name":"路线 A","flag":"forge_branch_1_route_1","groups":["forge_branch_1_1_1","forge_branch_1_1_2","forge_branch_1_1_3","forge_branch_1_1_4","forge_branch_1_1_5","forge_branch_1_1_6","forge_branch_1_1_7","forge_branch_1_1_8","forge_branch_1_1_9","forge_branch_1_1_10"]},{"name":"路线 B","flag":"forge_branch_1_route_2","groups":["forge_branch_1_2_1","forge_branch_1_2_2","forge_branch_1_2_3","forge_branch_1_2_4","forge_branch_1_2_5","forge_branch_1_2_6","forge_branch_1_2_7","forge_branch_1_2_8","forge_branch_1_2_9","forge_branch_1_2_10"]}],"eventId":"forge_branch_1.1"},{"id":"forge_branch_2","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_2_0_1","forge_branch_2_0_2","forge_branch_2_0_3","forge_branch_2_0_4","forge_branch_2_0_5","forge_branch_2_0_6","forge_branch_2_0_7","forge_branch_2_0_8","forge_branch_2_0_9","forge_branch_2_0_10"]},{"name":"路线 A","flag":"forge_branch_2_route_1","groups":["forge_branch_2_1_1","forge_branch_2_1_2","forge_branch_2_1_3","forge_branch_2_1_4","forge_branch_2_1_5","forge_branch_2_1_6","forge_branch_2_1_7","forge_branch_2_1_8","forge_branch_2_1_9","forge_branch_2_1_10"]},{"name":"路线 B","flag":"forge_branch_2_route_2","groups":["forge_branch_2_2_1","forge_branch_2_2_2","forge_branch_2_2_3","forge_branch_2_2_4","forge_branch_2_2_5","forge_branch_2_2_6","forge_branch_2_2_7","forge_branch_2_2_8","forge_branch_2_2_9","forge_branch_2_2_10"]}],"eventId":"forge_branch_2.1"},{"id":"forge_branch_3","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_3_0_1","forge_branch_3_0_2","forge_branch_3_0_3","forge_branch_3_0_4","forge_branch_3_0_5","forge_branch_3_0_6","forge_branch_3_0_7","forge_branch_3_0_8","forge_branch_3_0_9","forge_branch_3_0_10"]},{"name":"路线 A","flag":"forge_branch_3_route_1","groups":["forge_branch_3_1_1","forge_branch_3_1_2","forge_branch_3_1_3","forge_branch_3_1_4","forge_branch_3_1_5","forge_branch_3_1_6","forge_branch_3_1_7","forge_branch_3_1_8","forge_branch_3_1_9","forge_branch_3_1_10"]},{"name":"路线 B","flag":"forge_branch_3_route_2","groups":["forge_branch_3_2_1","forge_branch_3_2_2","forge_branch_3_2_3","forge_branch_3_2_4","forge_branch_3_2_5","forge_branch_3_2_6","forge_branch_3_2_7","forge_branch_3_2_8","forge_branch_3_2_9","forge_branch_3_2_10"]}],"eventId":"forge_branch_3.1"},{"id":"forge_branch_4","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_4_0_1","forge_branch_4_0_2","forge_branch_4_0_3","forge_branch_4_0_4","forge_branch_4_0_5","forge_branch_4_0_6","forge_branch_4_0_7","forge_branch_4_0_8","forge_branch_4_0_9","forge_branch_4_0_10"]},{"name":"路线 A","flag":"forge_branch_4_route_1","groups":["forge_branch_4_1_1","forge_branch_4_1_2","forge_branch_4_1_3","forge_branch_4_1_4","forge_branch_4_1_5","forge_branch_4_1_6","forge_branch_4_1_7","forge_branch_4_1_8","forge_branch_4_1_9","forge_branch_4_1_10"]},{"name":"路线 B","flag":"forge_branch_4_route_2","groups":["forge_branch_4_2_1","forge_branch_4_2_2","forge_branch_4_2_3","forge_branch_4_2_4","forge_branch_4_2_5","forge_branch_4_2_6","forge_branch_4_2_7","forge_branch_4_2_8","forge_branch_4_2_9","forge_branch_4_2_10"]}],"eventId":"forge_branch_4.1"},{"id":"forge_branch_5","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_5_0_1","forge_branch_5_0_2","forge_branch_5_0_3","forge_branch_5_0_4","forge_branch_5_0_5","forge_branch_5_0_6","forge_branch_5_0_7","forge_branch_5_0_8","forge_branch_5_0_9","forge_branch_5_0_10"]},{"name":"路线 A","flag":"forge_branch_5_route_1","groups":["forge_branch_5_1_1","forge_branch_5_1_2","forge_branch_5_1_3","forge_branch_5_1_4","forge_branch_5_1_5","forge_branch_5_1_6","forge_branch_5_1_7","forge_branch_5_1_8","forge_branch_5_1_9","forge_branch_5_1_10"]},{"name":"路线 B","flag":"forge_branch_5_route_2","groups":["forge_branch_5_2_1","forge_branch_5_2_2","forge_branch_5_2_3","forge_branch_5_2_4","forge_branch_5_2_5","forge_branch_5_2_6","forge_branch_5_2_7","forge_branch_5_2_8","forge_branch_5_2_9","forge_branch_5_2_10"]},{"name":"路线 C","flag":"forge_branch_5_route_3","groups":["forge_branch_5_3_1","forge_branch_5_3_2","forge_branch_5_3_3","forge_branch_5_3_4","forge_branch_5_3_5","forge_branch_5_3_6","forge_branch_5_3_7","forge_branch_5_3_8","forge_branch_5_3_9","forge_branch_5_3_10"]}],"eventId":"forge_branch_5.1"}],"scriptFiles":{"events/forge_branch_1_choices.txt":"namespace = forge_branch_1\n\ncountry_event = {\n id = forge_branch_1.1\n title = forge_branch_1_event_title\n desc = forge_branch_1_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_1_option_1\n  clr_country_flag = forge_branch_1_route_2\n  set_country_flag = forge_branch_1_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_1_option_2\n  clr_country_flag = forge_branch_1_route_1\n  set_country_flag = forge_branch_1_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_2_choices.txt":"namespace = forge_branch_2\n\ncountry_event = {\n id = forge_branch_2.1\n title = forge_branch_2_event_title\n desc = forge_branch_2_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_2_option_1\n  clr_country_flag = forge_branch_2_route_2\n  set_country_flag = forge_branch_2_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_2_option_2\n  clr_country_flag = forge_branch_2_route_1\n  set_country_flag = forge_branch_2_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_3_choices.txt":"namespace = forge_branch_3\n\ncountry_event = {\n id = forge_branch_3.1\n title = forge_branch_3_event_title\n desc = forge_branch_3_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_3_option_1\n  clr_country_flag = forge_branch_3_route_2\n  set_country_flag = forge_branch_3_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_3_option_2\n  clr_country_flag = forge_branch_3_route_1\n  set_country_flag = forge_branch_3_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_4_choices.txt":"namespace = forge_branch_4\n\ncountry_event = {\n id = forge_branch_4.1\n title = forge_branch_4_event_title\n desc = forge_branch_4_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_4_option_1\n  clr_country_flag = forge_branch_4_route_2\n  set_country_flag = forge_branch_4_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_4_option_2\n  clr_country_flag = forge_branch_4_route_1\n  set_country_flag = forge_branch_4_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_5_choices.txt":"namespace = forge_branch_5\n\ncountry_event = {\n id = forge_branch_5.1\n title = forge_branch_5_event_title\n desc = forge_branch_5_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_5_option_1\n  clr_country_flag = forge_branch_5_route_2\n  clr_country_flag = forge_branch_5_route_3\n  set_country_flag = forge_branch_5_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_5_option_2\n  clr_country_flag = forge_branch_5_route_1\n  clr_country_flag = forge_branch_5_route_3\n  set_country_flag = forge_branch_5_route_2\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_5_option_3\n  clr_country_flag = forge_branch_5_route_1\n  clr_country_flag = forge_branch_5_route_2\n  set_country_flag = forge_branch_5_route_3\n  swap_non_generic_missions = yes\n }\n}\n"}}
