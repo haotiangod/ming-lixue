@@ -25,7 +25,10 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 
 ## 1 通用模板
 
-复制后替换 5 处：`⟨线名⟩`、`⟨ml-x⟩`、`⟨feat/xxx⟩`、`⟨文件前缀⟩`、`⟨节点表⟩`。
+复制后替换 4 处：`⟨线名⟩`、`⟨ml-x⟩`、`⟨feat/xxx⟩`、`⟨文件前缀⟩`。
+**节点表不要问、不要粘贴**：拓扑从 §【拓扑与条件】指定的参考 JSON 读 col/row/requires 机械转换，
+条件与效果由用户逐节点以自然语言给出（「X 节点条件是…效果是…」）后再转成 EU4 语言。
+能从文档或 JSON 自取的值一律自取，不许为此中止或反复提问。
 
 ```text
 【身份】
@@ -60,8 +63,16 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
   没有现成动作的：写进汇报「需要什么效果」，由收口填 docs/IFACE-REQUESTS.md，
   你不要自起键名，也不要改别人文件。
 
-【节点表】
-⟨粘贴：节点名 / 前置 / 条件 / 效果 / 备注⟩
+【拓扑与条件】（不要向用户索要，从文件自取）
+  拓扑：docs/M1-CONTRACT.md 指定的参考 JSON（ref/mission-forge/mng-draft-2026-11-20b/
+    project.eu4tree.json，只读）。逐节点机械转换：
+      col       -> series 的 slot（列）；同 col 不同 row 是同一列往下排，不是冲突
+      row       -> 任务的 position（同列的行号）
+      requires  -> required_missions（前置任务 id；换成自己的 lixue_<前缀>_<slug>）
+      name      -> 任务 id 的 slug 与 loc 的 <id>_title / <id>_desc
+  用户逐节点给出自然语言条件/效果时，再转成 EU4 trigger/effect 语言；
+  未给条件的节点，trigger/effect 留空，不填占位判词、不为此提问。
+  跨区 buff 见【跨区 buff 怎么处理】，不自起键名。
 
 【命名】
   任务 id：lixue_⟨文件前缀⟩_<slug>
@@ -70,7 +81,8 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 
 【先交骨架，等验列】
   第一批只写：series 声明 + slot + potential + 1 个节点 + 该节点 loc +
-  data/modules.json 登记。提交后停下，回报「骨架已提交 <commit>」。
+  data/modules.json 登记。slot 取参考 JSON 里该节点的 col（机械转换），不要问、不要用「临时 slot」。
+  提交后停下，回报「骨架已提交 <commit>」。
   等我进游戏确认该列出现、节点可点、error.log 无 lixue 报错，再写其余节点。
   骨架未过就继续写，等于把返工量放大到整包。
 
@@ -98,10 +110,13 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 | `AI-东北` | 东北·日本 | `ml-e` | `feat/p10-northeast` | `northeast` |
 | `AI-河漕` | 河漕＋养老 | `ml-a` | `feat/p1-canal` | `canal` |
 | `AI-思想` | 理学＋礼制 | `ml-c` | `feat/p3-daoxue` | `daoxue`（礼制换分支后用 `rite`） |
+| `AI-思想`（P3+P9 合并，2026-11-20 用户当场选） | 思想礼法 | `ml-c` | `feat/p39-sixiang` | `sixiang` |
 | `AI-军制` | 军制 | `ml-d` | `feat/p4-junzhi` | `junzhi` |
 
-`AI-思想` 一个会话写两条线：先 P3 用 `feat/p3-daoxue`、前缀 `daoxue`；P3 合并后
-`git checkout -B feat/p9-rite main`，前缀改 `rite`，其余照模板。
+`AI-思想` 有两种写法，开工时按用户当场指令选，不要自行改：
+- 分两条线：先 P3 用 `feat/p3-daoxue`、前缀 `daoxue`；P3 合并后
+  `git checkout -B feat/p9-rite main`，前缀改 `rite`，其余照模板。
+- P3+P9 合并成一条线（2026-11-20 用户选）：分支 `feat/p39-sixiang`、前缀 `sixiang`、工作树 `ml-c`。
 
 ## 3 收口提示词（主树）
 
