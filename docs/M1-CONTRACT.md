@@ -16,18 +16,28 @@
 
 ## 2 包表
 
-| 包 | 待写 | 任务文件（新建） | 分支 | 事件号段 | loc 文件 |
+**2026-11-23 流程变更（用户定）**：拓扑骨架已由主程序从参考包原样画进
+`src/missions/missions/zz_lixue_missions_forge.txt`（100 节点 / 10 列 / 5 分支组），
+写手不再新建 10 个任务文件，而是在这个共享模块里**只填三样**：
+① 替换 icon（从原版 963 个 `mission_*` 里选，不自起）；
+② 填 `<forge id>_title` / `_desc` 到 `_local/zz_forge_l_english.yml`（明文源）；
+③ 按用户给的条件/效果填 `trigger` / `effect`（字段名必须是引擎认的，见 AI-PROMPTS【字段名铁律】）。
+`series/slot/position/required_missions/节点 id/branch potential/节点归属` 由主程序维护，写手不改。
+
+下表保留包的划分与分支号段，任务文件列统一改为共享模块；事件/loc 前缀保留各线命名空间。
+
+| 包 | 待写 | 任务文件（2026-11-23 起共享） | 分支 | 事件号段 | loc 文件 |
 |---|---|---|---|---|---|
-| P1 河漕＋养老 | 15 | `src/missions/missions/zz_lixue_missions_canal.txt` | `feat/p1-canal` | `lixue_canal.*` | `_local/zz_lixue_canal_l_english.yml` |
-| P2 北疆＋西陲＋河套 | 10 | `..._north.txt` | `feat/p2-north` | `lixue_north.*` | `..._north_l_english.yml` |
-| P3 理学 | 10 | `..._daoxue.txt` | `feat/p3-daoxue` | `lixue_daoxue.*` | `..._daoxue_l_english.yml` |
-| P4 军制 | 5 | `..._junzhi.txt` | `feat/p4-junzhi` | `lixue_junzhi.*` | `..._junzhi_l_english.yml` |
-| P5 内政＋宗室 | 10 | `..._court.txt` | `feat/p5-court` | `lixue_court.*` | `..._court_l_english.yml` |
-| P6 海外 | 10 | `..._sea.txt` | `feat/p6-sea` | `lixue_sea.*` | `..._sea_l_english.yml` |
-| P7 财赋 | 8 | `..._fiscal.txt` | `feat/p7-fiscal` | `lixue_fiscal.*` | `..._fiscal_l_english.yml` |
-| P8 科举 | 4 | `..._keju.txt` | `feat/p8-keju` | `lixue_keju.*` | `..._keju_l_english.yml` |
-| P9 礼制＋国本 | 9 | `..._rite.txt` | `feat/p9-rite` | `lixue_rite.*` | `..._rite_l_english.yml` |
-| P10 东北＋日本 | 8 | `..._northeast.txt` | `feat/p10-northeast` | `lixue_northeast.*` | `..._northeast_l_english.yml` |
+| P1 河漕＋养老 | 15 | `zz_lixue_missions_forge.txt`（共享） | `feat/p1-canal` | `lixue_canal.*` | `_local/zz_forge_l_english.yml`（共享，键按 `<forge id>`） |
+| P2 北疆＋西陲＋河套 | 10 | 同上 | `feat/p2-north` | `lixue_north.*` | 同上 |
+| P3 理学 | 10 | 同上 | `feat/p3-daoxue` | `lixue_daoxue.*` | 同上 |
+| P4 军制 | 5 | 同上 | `feat/p4-junzhi` | `lixue_junzhi.*` | 同上 |
+| P5 内政＋宗室 | 10 | 同上 | `feat/p5-court` | `lixue_court.*` | 同上 |
+| P6 海外 | 10 | 同上 | `feat/p6-sea` | `lixue_sea.*` | 同上 |
+| P7 财赋 | 8 | 同上 | `feat/p7-fiscal` | `lixue_fiscal.*` | 同上 |
+| P8 科举 | 4 | 同上 | `feat/p8-keju` | `lixue_keju.*` | 同上 |
+| P9 礼制＋国本 | 9 | 同上 | `feat/p9-rite` | `lixue_rite.*` | 同上 |
+| P10 东北＋日本 | 8 | 同上 | `feat/p10-northeast` | `lixue_northeast.*` | 同上 |
 
 ## 3 类型 → 树（固定）
 
@@ -129,29 +139,28 @@
 备注：卫所 5600 人一卫，军户世袭屯田
 ```
 
-写手把这段转成：
+写手在**已画好的节点块**里只填三样（`series/slot/position/required_missions/id` 保持主程序原样）：
 
 ```text
-lixue_junzhi_qingcha_weishuo = {
-    icon = mission_assemble_an_army
-    position = 1
-    required_missions = { }
-    trigger = { ... }
+forge_task_xxx = {              # id / position / required_missions 不动
+    icon = mission_<选一个原版图标>          # ① 替换图片（原版 963 个 mission_* 里选）
+    ...
+    trigger = { ... }           # ③ 条件：按上面「条件」段转成引擎认的 trigger
     effect = {
-        add_country_modifier = {
-            name = lixue_junzhi_qingcha
-            duration = -1
-        }
+        add_country_modifier = { name = lixue_junzhi_qingcha duration = -1 }
     }
 }
+# ② 文本描写：_local/zz_forge_l_english.yml 里填 forge_task_xxx_title / _desc（明文）
 ```
 
 要求：
 
-- 「条件」写成可判定的国家状态（省份数、建筑、国库、军队、关系、战争分）。
-- 「效果」写成修正或一次性数值；永久修正要标「永久」，限时的标年数。
-- 没有把握的条件写成「待定」，不收进骨架提交。
-- 一条线不必一次给全；先给 1 个节点做骨架提交，验过列再给其余。
+- ① icon 从原版已有图标选（见 `gfx/interface/mission_icons` 与原版 missions 里的 `icon = mission_*`），不自起名字。
+- ② 文本描写写明文中文到 loc 源，由 build_loc 编码；不要直接写已编码字节（会二次编码乱码）。
+- ③ 「条件」写成可判定的国家状态（省份数、建筑、国库、军队、关系、战争分）；「效果」写成修正或一次性数值；永久修正标「永久」，限时的标年数。
+- 字段名必须是引擎认的：`add_dip_power`（非 add_dip）、`add_opinion` 用 modifier、`add_trust = { who value }`、`every_owned_province`（非 all_province）。写完看 error.log。
+- 没有把握的条件写成「待定」，不收进提交；用户没给效果的节点保持原样。
+- 一条线不必一次给全；写完一个节点验一次 error.log 再给其余。
 
 ## 5 编号与文件规则
 

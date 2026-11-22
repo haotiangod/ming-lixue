@@ -21,8 +21,9 @@
 顺序（重要）
     tools/build.sh 先跑 rebuild_han.py —— 它拿原版 provinces.bmp 整张重画，
     本脚本的产物会被它抹掉。所以：rebuild_han.py → split_luchuan.py。
-    单独重跑本脚本会报错退出：它检查 definition.csv 里是否已经有 id_start 以上的 id，
-    有就说明这张图已经切过，必须整张重画。
+    单独重跑本脚本会报错退出：它检查 definition.csv 里是否已经有本脚本要用的
+    id 区间（id_start 起、按 parts 数顺排），有就说明这张图已经切过，必须整张重画。
+    该区间上方的 id（代表卫所）不归本脚本管，不影响检查。
 
 用法
     python tools/split_luchuan.py --dry-run
@@ -100,13 +101,18 @@ def main():
 
     by_id, by_rgb = load_def(def_path)
     used = set(by_rgb)
-    clash = sorted(i for i in by_id if i >= id_start)
+    # 只检查本脚本要占的 id 区间（id_start 起、按非 keep 的 parts 数顺排）。
+    # 2026-11-22：代表卫所的 id 会排在 5053 以上，不能再用「>= id_start」一刀切，
+    # 否则 rebuild_han 一产出卫所 id，本脚本就误判「已经切过」而拒绝运行。
+    need = sum(1 for sp in spec["splits"] for p in sp["parts"] if not p.get("keep"))
+    reserved = set(range(id_start, id_start + need))
+    clash = sorted(i for i in by_id if i in reserved)
     if clash:
         raise SystemExit(
-            "definition.csv 里已经有 id_start 以上的 id（%s…共 %d 个）。\n"
+            "definition.csv 里已经有本脚本要用的 id（%s…共 %d 个，区间 %d–%d）。\n"
             "说明这张图已经切过一轮，再切会把 2166 的残块又拆一次。\n"
             "先跑 tools/build.sh（rebuild_han.py 会用原版 bmp 整张重画），再跑本脚本。"
-            % (clash[:5], len(clash)))
+            % (clash[:5], len(clash), id_start, id_start + need - 1))
 
     arr = np.array(Image.open(bmp_path).convert("RGB"))
     H, W = arr.shape[:2]

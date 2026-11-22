@@ -338,7 +338,7 @@ mod/                        # 构建产物；游戏直接读这里（.mod 的 pa
   map/                      # 地图全套（不进 git，由 tools/build.sh 生成）
   missions/                 # 原版副本（生成脚本维护）
 tools/                      # 可重复执行的脚本，全部要能重跑
-data/                       # 生成脚本的输入与快照（province_plan.json / dev_targets.json）
+data/                       # 生成脚本的输入与快照（ming_units.json / dev_targets.json；切分方案已删）
 docs/                       # 规则、进展、验证、决策
   AGENTS.md 在仓库根        # 本文件
   PROGRESS.md               # 唯一现状文件（覆盖更新）
@@ -381,6 +381,12 @@ EU4 只认一个 mod 目录，文件位置由引擎定死（`common/`、`events/
 | 宗教 / 任务 / 国家 / 宫廷 / 实验 | `src/<模块>/**`（30 文件） | `mod/**` 同路径，已 gitignore |
 | 地图 | `tools/rebuild_han.py` + `tools/split_luchuan.py` + `data/*.json` | `mod/map`、`mod/history` |
 | 本地化 | `_local/*.yml`（明文源，UTF-8 带 BOM，可直接改中文） | `mod/localisation`（`tools/eu4_loc.py encode` 后） |
+
+**地图只有一条构建链：`bash tools/build.sh`**（rebuild_han → split_luchuan → build_module）。
+2026-11-21 已删除逐块切分方案（`gen_province_map.py` / `province_plan.json`）；
+任何"改省界/省名/河套归属"的需求一律改 `data/ming_units.json` 等源码后重跑 build.sh，
+**禁止用其它脚本或手工改写 `mod/map`、`mod/history` 来局部修地图**——产物不进 git，
+局部改写无法被版本控制发现，曾导致整张地图被错误的切分产物覆盖（见 `docs/TRACE/2026-11-21.md`）。
 
 **改代码一律改 `src/<模块>/…`，然后 `python tools/build_module.py --all`。**
 不要手改 `mod/` 下这 30 个路径：它们被 `.gitignore` 挡住，改了 git 看不到，

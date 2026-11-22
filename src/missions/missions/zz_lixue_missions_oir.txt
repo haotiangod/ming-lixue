@@ -45,7 +45,7 @@
 # 两段均已于 2026-11-14 16:00 写满，没有空壳任务；所有判词见 docs/spec-oir.md §4。
 
 lixue_oir_col1 = {
-	slot = 6
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -404,6 +404,18 @@ lixue_oir_col1 = {
 		}
 	}
 
+}
+
+lixue_oir_yimie_col = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
+	}
+	has_country_shield = yes
+
 	# =================================================================
 	# 夷灭瘸跛（用户 2026-11-15 第二版：由事件升为任务节点）
 	#
@@ -590,7 +602,7 @@ lixue_oir_col1b = {
 #   与确立王化（slot 7 p5）左右并排、同一行显示。并排只能靠换 slot，这条再次被证实。
 # ===========================================================================
 lixue_oir_col2 = {
-	slot = 7
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -724,7 +736,7 @@ lixue_oir_col2 = {
 #   · 第二段「不是朝贡国」——显式 NOT = { is_subject_of_type = tributary_state }。
 # ===========================================================================
 lixue_oir_col3 = {
-	slot = 6
+	slot = 4
 	generic = no
 	ai = yes
 	potential = {
@@ -872,5 +884,301 @@ lixue_oir_col3 = {
 		ai_weight = {
 			factor = 100
 		}
+	}
+}
+
+# =================================================================
+# 北疆第二组节点（用户 2026-11-21 文档）
+# 拓扑对齐：col -> slot, row -> position, requires -> required_missions
+#   三大法王    col3 row1  前置 无
+#   七世之仇    col3 row6  前置 确立王化
+#   河套复汉    col5 row3  前置 斡难河源
+#   元统之论    col5 row4  前置 罢黜伪元
+#   申明旧敕    col6 row3  前置 斡难河源
+# 属国口径：文档首行「属国均允许朝贡国，不允许会单独说明」——默认 is_subject_of 含朝贡，
+#   仅申明旧敕 A2 明写「明朝贡国」处用 is_subject_of_type = tributary_state。
+# 条件/效果原文见桌面文档；文本自动生成，loc 见 zz_lixue_oir_l_english.yml。
+# =================================================================
+
+lixue_oir_col_3b = {
+	slot = 3
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
+	}
+	has_country_shield = yes
+
+	# 三大法王（col3 row1）
+	lixue_sanda_fawang = {
+		icon = mission_buddhist_diplomacy
+		position = 1
+		required_missions = { }
+		provinces_to_highlight = {
+			region = tibet_region
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			AND = {
+				# A1 康（KAM）
+				OR = {
+					NOT = { exists = KAM }
+					KAM = { has_opinion = { who = ROOT value = 50 } }
+					KAM = { is_subject_of = ROOT }
+				}
+				# A2 藏（TIB）
+				OR = {
+					NOT = { exists = TIB }
+					TIB = { has_opinion = { who = ROOT value = 50 } }
+					TIB = { is_subject_of = ROOT }
+				}
+				# A3 卫（UTS）
+				OR = {
+					NOT = { exists = UTS }
+					UTS = { has_opinion = { who = ROOT value = 50 } }
+					UTS = { is_subject_of = ROOT }
+				}
+			}
+		}
+		effect = {
+			# 三国逐一：非属国且满足条件 -> 成为朝贡国；已是属国 -> +50好感 +10信任
+			if = {
+				limit = {
+					exists = KAM
+					OR = {
+						KAM = { has_opinion = { who = ROOT value = 50 } }
+						KAM = { is_subject_of = ROOT }
+					}
+					NOT = { KAM = { is_subject_of = ROOT } }
+				}
+				create_subject = { subject_type = tributary_state who = KAM }
+			}
+			if = {
+				limit = {
+					exists = KAM
+					KAM = { is_subject_of = ROOT }
+				}
+				KAM = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+				add_trust = { who = KAM value = 10 }
+			}
+			if = {
+				limit = {
+					exists = TIB
+					OR = {
+						TIB = { has_opinion = { who = ROOT value = 50 } }
+						TIB = { is_subject_of = ROOT }
+					}
+					NOT = { TIB = { is_subject_of = ROOT } }
+				}
+				create_subject = { subject_type = tributary_state who = TIB }
+			}
+			if = {
+				limit = {
+					exists = TIB
+					TIB = { is_subject_of = ROOT }
+				}
+				TIB = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+				add_trust = { who = TIB value = 10 }
+			}
+			if = {
+				limit = {
+					exists = UTS
+					OR = {
+						UTS = { has_opinion = { who = ROOT value = 50 } }
+						UTS = { is_subject_of = ROOT }
+					}
+					NOT = { UTS = { is_subject_of = ROOT } }
+				}
+				create_subject = { subject_type = tributary_state who = UTS }
+			}
+			if = {
+				limit = {
+					exists = UTS
+					UTS = { is_subject_of = ROOT }
+				}
+				UTS = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+				add_trust = { who = UTS value = 10 }
+			}
+			add_dip_power = 100
+		}
+		ai_weight = { factor = 100 }
+	}
+
+	# 七世之仇（col3 row6）—— 前置确立王化；触发事件「麦加的命运」(lixue_oir.17)
+	lixue_qishi_zhichou = {
+		icon = mission_crusade
+		position = 6
+		required_missions = { lixue_queli_wanghua }
+		provinces_to_highlight = {
+			OR = {
+				province_id = 361	# 开罗
+				province_id = 385	# 麦加
+				province_id = 384	# 麦地那
+			}
+			NOT = { owned_by = ROOT }
+		}
+		trigger = {
+			OR = {
+				NOT = { exists = MAM }
+				MAM = { is_subject_of = ROOT }
+				361 = { owned_by = ROOT }
+				385 = { owned_by = ROOT }
+				384 = { owned_by = ROOT }
+			}
+		}
+		effect = {
+			country_event = { id = lixue_oir.17 }
+		}
+		ai_weight = { factor = 100 }
+	}
+}
+
+lixue_oir_col_5 = {
+	slot = 5
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
+	}
+	has_country_shield = yes
+
+	# 河套复汉（col5 row3）—— 前置斡难河源
+	# 地图：宁夏卫(698) 应归鄂尔多斯（见 province_plan.json splits 修改）
+	lixue_hetao_fuhan = {
+		icon = mission_reclaim_the_holy_land
+		position = 3
+		required_missions = { lixue_wonanheyuan }
+		provinces_to_highlight = {
+			province_id = 701	# 鄂尔多斯
+		}
+		trigger = {
+			AND = {
+				701 = { owned_by = ROOT }			# A1 河套地区属明
+				NOT = { 701 = { unrest = 0 } }		# A2 叛乱度低于 0
+				# A3 河套地区所有省份发展度不低于 8
+				# all_province 是无过滤全称量词，限定地区只能写蕴含式（ENGINE-FACTS.md:15；原版 Aceh_Missions.txt:352-358）
+				all_province = {
+					OR = {
+						NOT = { area = ordos_area }
+						development = 8
+					}
+				}
+			}
+		}
+		effect = {
+			701 = {
+				change_culture = northwest_chinese
+				change_religion = lixue
+			}
+		}
+		ai_weight = { factor = 100 }
+	}
+
+	# 元统之论（col5 row4）—— 前置罢黜伪元；触发事件(lixue_oir.18)两选项
+	lixue_yuantong_zhi_lun = {
+		icon = mission_legitimacy
+		position = 4
+		required_missions = { lixue_bachu_weiyuan }
+		trigger = {
+			OR = {
+				NOT = { exists = YUA }
+				NOT = { exists = MNG }
+			}
+		}
+		effect = {
+			country_event = { id = lixue_oir.18 }
+		}
+		ai_weight = { factor = 100 }
+	}
+}
+
+lixue_oir_col_6b = {
+	slot = 6
+	generic = no
+	ai = yes
+	potential = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_oir_tumu_fired }
+	}
+	has_country_shield = yes
+
+	# 申明旧敕（col6 row3）—— 前置斡难河源
+	lixue_shenming_jiuchi = {
+		icon = mission_diplomatic_reform
+		position = 3
+		required_missions = { lixue_wonanheyuan }
+		trigger = {
+			OR = {
+				# A1 科尔沁不存在 + 北疆诸地黄明/明属国（不含朝贡）
+				AND = {
+					NOT = { exists = KRC }
+					xuanfu_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					chahar_area = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				# A2 科尔沁好感>=150、兵力<30k、信任>=75、且为明朝贡国
+				AND = {
+					KRC = { has_opinion = { who = ROOT value = 150 } }
+					KRC = { NOT = { army_size = 30 } }
+					KRC = { trust = { who = ROOT value = 75 } }
+					KRC = { is_subject_of_type = tributary_state }
+					KRC = { is_subject_of = ROOT }
+				}
+			}
+		}
+		effect = {
+			# A1：北疆诸地文化转直隶、宗教转理学
+			if = {
+				limit = {
+					NOT = { exists = KRC }
+				}
+				xuanfu_area = {
+					type = all
+					change_culture = zhili
+					change_religion = lixue
+				}
+				chahar_area = {
+					type = all
+					change_culture = zhili
+					change_religion = lixue
+				}
+			}
+			# A2：科尔沁割大宁卫(703)给明（若其拥有），转直隶/理学、明获核心，
+			#   科尔沁成明附庸（不占外交关系）。
+			# 省份 id 实证：definition.csv `703;…;Chengde`（703 为大宁卫 keep 源省）；
+			#   开平卫不在 CHGIS 1820 图内，5011 已是东川府，不得再引用。
+			#   条件割地先例：原版 flavorMNG.txt:1855-1860。
+			# 附庸不占外交关系用 tributary_state（本仓库 zz_lixue_oir.txt:455 已验证）。
+			if = {
+				limit = {
+					exists = KRC
+					KRC = { is_subject_of = ROOT }
+					703 = { owned_by = KRC }
+				}
+				703 = {
+					cede_province = ROOT
+					add_core = ROOT
+					change_culture = zhili
+					change_religion = lixue
+				}
+			}
+			if = {
+				limit = {
+					exists = KRC
+					NOT = { KRC = { is_subject_of = ROOT } }
+				}
+				KRC = {
+					create_subject = { subject_type = tributary_state subject = ROOT }
+				}
+			}
+		}
+		ai_weight = { factor = 100 }
 	}
 }

@@ -1,0 +1,40 @@
+# 汉化蒙古转为元（用户 2026-11-21 文档）
+# 由任务「元统之论」选项一（天命真人，起于沙漠）解锁 flag：lixue_allow_yuan_decision
+#
+# 条件照原版 decisions/YuanNation.txt `form_great_yuan` 的 allow 段（:69-110）：
+#   1) 无战争、稳定 >= 2（本 mod 走「完成任务」代替原版四项 owns_core_province；
+#      任务链路 确立王化→七世之仇 已覆盖旧都/北疆）
+#   2) 控制所有蒙古四文化省份：mongol / oirats / khalkha / chahar（不含中亚突厥语文化）
+#      写法与原版一致：NOT = { any_province = { culture = X NOT = { country_or_non_sovereign_subject_holds = ROOT } } }
+# 用户 2026-11-21 原话：「学原版，只换那四个」——只控这四个蒙古系文化，不是整个 altaic 组。
+country_decisions = {
+
+	lixue_hanhua_menggu_wei_yuan = {
+		major = yes
+		potential = {
+			tag = MNG
+			has_country_flag = lixue_allow_yuan_decision
+			NOT = { has_country_flag = lixue_yuan_done }
+		}
+		allow = {
+			is_at_war = no
+			stability = 2
+			custom_trigger_tooltip = {
+				tooltip = lixue_tt_all_mongols_subject
+				NOT = { any_province = { culture = mongol  NOT = { country_or_non_sovereign_subject_holds = ROOT } } }
+				NOT = { any_province = { culture = oirats  NOT = { country_or_non_sovereign_subject_holds = ROOT } } }
+				NOT = { any_province = { culture = khalkha NOT = { country_or_non_sovereign_subject_holds = ROOT } } }
+				NOT = { any_province = { culture = chahar  NOT = { country_or_non_sovereign_subject_holds = ROOT } } }
+			}
+		}
+		effect = {
+			set_country_flag = lixue_yuan_done
+			# 汉化：只转这四族文化省份（用户要求「只换那四个」）
+			every_owned_province = {
+				limit = { OR = { culture = mongol culture = oirats culture = khalkha culture = chahar } }
+				change_culture = zhili
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

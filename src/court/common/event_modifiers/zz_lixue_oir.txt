@@ -128,3 +128,22 @@ lixue_oir_kangju_dudufu = {
 	global_tax_modifier = 0.05
 	land_morale = 0.05
 }
+
+# ===== 北疆第二组 modifier（用户 2026-11-21 文档）=====
+lixue_oir_defend_caliphate = {
+	land_morale = 0.1
+}
+lixue_oir_mam_vassal_penalty = {
+	land_morale = -0.1
+	discipline = -0.05	# 训练度：引擎字段 discipline（原版 bad_discipline 00_event_modifiers.txt:966 同值）
+}
+lixue_oir_bao_qishichou = {
+	province_warscore_cost = -0.1
+}
+lixue_oir_tolerance = {
+	idea_cost = -0.1
+}
+lixue_oir_convert_bonus = {
+	culture_conversion_cost = -0.25
+	local_culture_conversion_time = -0.1
+}

@@ -1,90 +1,96 @@
 {
-  "_note": [
-    "模块归属清单。tools/build_module.py 按这里的划分做同步/校验。",
-    "规则：src/<模块>/<相对路径> 是源码，mod/<相对路径> 是产物。改源码，不手改产物。",
-    "地图模块不在此列：它的源码是 tools/rebuild_han.py + data/*.json，产物是 mod/map 与 mod/history，",
-    "已经是这条流水线，不用搬。",
-    "划分是本轮建议，[AI]，未经用户逐条确认；改这里的 files 数组即可调整，不用改代码。"
-  ],
-  "modules": {
-    "religion": {
-      "desc": "宗教：三派（理学/心学/经学）、六学说主神、华夷五档、虔诚与融合、灾难「理在何方」",
-      "files": [
-        "common/religions/00_religion.txt",
-        "common/cultures/zz_lixue_cultures.txt",
-        "common/personal_deities/zz_lixue_jing.txt",
-        "common/event_modifiers/zz_lixue_guoshi.txt",
-        "common/event_modifiers/zz_lixue_paths.txt",
-        "common/event_modifiers/zz_lixue_harmonized.txt",
-        "common/event_modifiers/zz_lixue_southwest.txt",
-        "common/static_modifiers/zzz_lixue_static_modifiers.txt",
-        "common/religious_conversions/zz_lixue_conversions.txt",
-        "common/disasters/zz_lixue_disasters.txt",
-        "common/scripted_effects/zz_lixue_effects.txt",
-        "common/scripted_triggers/zz_lixue_religion_triggers.txt",
-        "common/on_actions/zz_lixue_on_actions.txt",
-        "events/zz_lixue_qiancheng.txt",
-        "events/zz_lixue_yearly.txt",
-        "decisions/zz_lixue_schools_decisions.txt",
-        "interface/countryreligionview.gui",
-        "interface/zz_lixue_religion.gfx",
-        "gfx/interface/lixue_deities_strip.tga",
-        "customizable_localization/zz_lixue_he_list.txt"
-      ]
-    },
-    "missions": {
-      "desc": "任务树。原版 DOM_Chinese_Missions.txt 保留全文，我们的链各自独立成文件（西南=zz_lixue_missions_sw，瓦剌=zz_lixue_missions_oir），便于多条任务线并行开发",
-      "files": [
-        "missions/00_Generic_missions.txt",
-        "missions/Asian_Missions.txt",
-        "missions/Chinese_Missions.txt",
-        "missions/DOM_Chinese_Missions.txt",
-        "missions/zz_lixue_missions_sw.txt",
-        "missions/zz_lixue_missions_oir.txt",
-        "common/scripted_effects/zz_lixue_removed_areas.txt",
-        "common/scripted_triggers/zz_lixue_removed_areas.txt",
-        "common/subject_types/zz_lixue_subject_types.txt",
-        "interface/countrymissionsview.gui",
-        "interface/countrymissionsview.gfx"
-      ]
-    },
-    "state": {
-      "desc": "国家与政体：行政容量、时代、贸易节点、defines、国家面板",
-      "files": [
-        "common/government_reforms/01_government_reforms_monarchies.txt",
-        "common/ages/00_default.txt",
-        "common/tradenodes/00_tradenodes.txt",
-        "common/defines/zz_lixue_defines.lua",
-        "interface/countryview.gfx",
-        "interface/ledger.gfx",
-        "history/countries/MNG - Ming.txt",
-        "common/state_edicts/advancement_effort.txt",
-        "common/state_edicts/centralisation_edict.txt",
-        "common/state_edicts/defensive_edict.txt",
-        "common/state_edicts/edict_of_absolutism.txt",
-        "common/state_edicts/edict_of_governance.txt",
-        "common/state_edicts/encourage_development.txt",
-        "common/state_edicts/feudal_de_jure_law.txt",
-        "common/state_edicts/french_road_network.txt",
-        "common/state_edicts/promote_military_recruitment.txt",
-        "common/state_edicts/protect_trade.txt",
-        "common/state_edicts/protect_trade_empowered.txt",
-        "common/state_edicts/religion_enforced_edict.txt",
-        "common/state_edicts/religious_unity.txt"
-      ]
-    },
-    "court": {
-      "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件、西南任务链事件、瓦剌寇边",
-      "files": [
-        "events/zz_lixue_heir.txt",
-        "events/zz_lixue_test.txt",
-        "events/zz_lixue_southwest.txt",
-        "events/zz_lixue_oir.txt",
-        "decisions/zz_lixue_balance_decisions.txt",
-        "common/event_modifiers/zz_lixue_balance.txt",
-        "common/event_modifiers/zz_lixue_oir.txt",
-        "common/opinion_modifiers/zz_lixue_opinion.txt"
-      ]
-    }
+ "_note": [
+  "模块归属清单。tools/build_module.py 按这里的划分做同步/校验。",
+  "规则：src/<模块>/<相对路径> 是源码，mod/<相对路径> 是产物。改源码，不手改产物。",
+  "地图模块不在此列：它的源码是 tools/rebuild_han.py + data/*.json，产物是 mod/map 与 mod/history，",
+  "已经是这条流水线，不用搬。",
+  "划分是本轮建议，[AI]，未经用户逐条确认；改这里的 files 数组即可调整，不用改代码。"
+ ],
+ "modules": {
+  "religion": {
+   "desc": "宗教：三派（理学/心学/经学）、六学说主神、华夷五档、虔诚与融合、灾难「理在何方」",
+   "files": [
+    "common/religions/00_religion.txt",
+    "common/cultures/zz_lixue_cultures.txt",
+    "common/personal_deities/zz_lixue_jing.txt",
+    "common/event_modifiers/zz_lixue_guoshi.txt",
+    "common/event_modifiers/zz_lixue_paths.txt",
+    "common/event_modifiers/zz_lixue_harmonized.txt",
+    "common/event_modifiers/zz_lixue_southwest.txt",
+    "common/static_modifiers/zzz_lixue_static_modifiers.txt",
+    "common/religious_conversions/zz_lixue_conversions.txt",
+    "common/disasters/zz_lixue_disasters.txt",
+    "common/scripted_effects/zz_lixue_effects.txt",
+    "common/scripted_triggers/zz_lixue_religion_triggers.txt",
+    "common/on_actions/zz_lixue_on_actions.txt",
+    "events/zz_lixue_qiancheng.txt",
+    "events/zz_lixue_yearly.txt",
+    "decisions/zz_lixue_schools_decisions.txt",
+    "interface/countryreligionview.gui",
+    "interface/zz_lixue_religion.gfx",
+    "gfx/interface/lixue_deities_strip.tga",
+    "customizable_localization/zz_lixue_he_list.txt"
+   ]
+  },
+  "missions": {
+   "desc": "任务树。参考编译包 forge_mng_missions.txt 原样导入（100 节点/10 列+5 分支组），已实现 16 节点填充条件效果，其余写恒假 flag",
+   "files": [
+    "missions/00_Generic_missions.txt",
+    "missions/Asian_Missions.txt",
+    "missions/Chinese_Missions.txt",
+    "missions/DOM_Chinese_Missions.txt",
+    "common/scripted_effects/zz_lixue_removed_areas.txt",
+    "common/scripted_triggers/zz_lixue_removed_areas.txt",
+    "common/subject_types/zz_lixue_subject_types.txt",
+    "interface/countrymissionsview.gui",
+    "interface/countrymissionsview.gfx",
+    "missions/zz_lixue_missions_forge.txt"
+   ]
+  },
+  "state": {
+   "desc": "国家与政体：行政容量、时代、贸易节点、defines、国家面板",
+   "files": [
+    "common/government_reforms/01_government_reforms_monarchies.txt",
+    "common/ages/00_default.txt",
+    "common/tradenodes/00_tradenodes.txt",
+    "common/defines/zz_lixue_defines.lua",
+    "interface/countryview.gfx",
+    "interface/ledger.gfx",
+    "history/countries/MNG - Ming.txt",
+    "common/state_edicts/advancement_effort.txt",
+    "common/state_edicts/centralisation_edict.txt",
+    "common/state_edicts/defensive_edict.txt",
+    "common/state_edicts/edict_of_absolutism.txt",
+    "common/state_edicts/edict_of_governance.txt",
+    "common/state_edicts/encourage_development.txt",
+    "common/state_edicts/feudal_de_jure_law.txt",
+    "common/state_edicts/french_road_network.txt",
+    "common/state_edicts/promote_military_recruitment.txt",
+    "common/state_edicts/protect_trade.txt",
+    "common/state_edicts/protect_trade_empowered.txt",
+    "common/state_edicts/religion_enforced_edict.txt",
+    "common/state_edicts/religious_unity.txt"
+   ]
+  },
+  "court": {
+   "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件、西南任务链事件、瓦剌寇边",
+   "files": [
+    "events/zz_lixue_heir.txt",
+    "events/zz_lixue_test.txt",
+    "events/zz_lixue_southwest.txt",
+    "events/zz_lixue_oir.txt",
+    "decisions/zz_lixue_balance_decisions.txt",
+    "decisions/zz_lixue_yuan_decision.txt",
+    "common/event_modifiers/zz_lixue_balance.txt",
+    "common/event_modifiers/zz_lixue_oir.txt",
+    "common/opinion_modifiers/zz_lixue_opinion.txt",
+    "events/forge_branch_1_choices.txt",
+    "events/forge_branch_2_choices.txt",
+    "events/forge_branch_3_choices.txt",
+    "events/forge_branch_4_choices.txt",
+    "events/forge_branch_5_choices.txt",
+    "common/opinion_modifiers/zz_lixue_oir.txt"
+   ]
   }
+ }
 }

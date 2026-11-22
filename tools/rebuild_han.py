@@ -41,7 +41,6 @@ import sys
 import traceback
 import json
 import shutil
-import importlib.util
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -58,6 +57,8 @@ MOD = os.environ.get("LIXUE_MOD_DIR") or os.path.join(HERE, "mod")
 UNITS = os.path.join(HERE, "data", "ming_units.json")
 SHP = os.path.join(HERE, "_local", "chgis", "v6_1820_pref_pgn_utf.shp")
 TRASH = os.path.join(HERE, "_local", "trash_stale")
+AREA_OVERRIDES = os.path.join(HERE, "data", "area_overrides.json")
+PINS = os.path.join(HERE, "data", "pinned_ids.json")
 
 CRS = ("+proj=tmerc +lat_0=0 +lon_0=111 +k=1 +x_0=19500000 +y_0=0 "
        "+a=6378140 +b=6356755.2881575287 +units=m +no_defs")
@@ -76,11 +77,37 @@ PROV_REGION = {"北直隶": "north_china_region", "山东": "north_china_region"
 
 
 def load_helper():
-    spec = importlib.util.spec_from_file_location(
-        "gpm", os.path.join(HERE, "tools", "gen_province_map.py"))
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
+    # 切分方案（gen_province_map.py）已删除；这里只取它留下的纯解析函数。
+    import map_utils
+    return map_utils
+
+
+def load_area_overrides():
+    """名单外边省（如 703 大宁卫）的 area 归属覆盖；不改 id，只改 area.txt。"""
+    if not os.path.exists(AREA_OVERRIDES):
+        return {}
+    with open(AREA_OVERRIDES, encoding="utf-8") as f:
+        return {int(k): v for k, v in json.load(f).items()}
+
+
+def pin_key(u):
+    # type 也进键：carve 出来的卫所与母府常同名（大同府/大同卫 都是 Datong、同属山西），
+    # 只用 prov|en 会撞键，两个单元被钉到同一个 id。
+    return "%s|%s|%s" % (u["type"], u["prov"], u["en"])
+
+
+def load_pins():
+    """钉住既有单元的 id（data/pinned_ids.json），加新单元时不重排旧 id。
+
+    2026-11-22 立：optimal_ids 是按「像素重叠 + 英文同名」重算匈牙利指派的，
+    往清单里加任何单元都会改变指派结果——carve 出来的南京卫会抢走应天府的原版
+    id 1821，4942–5052 跟着整体漂移，任务/事件/loc 全断。所以先占住既有 id，
+    新单元从 id_start 顺排（跳过 meta.reserved_ids）。
+    """
+    if not os.path.exists(PINS):
+        return {}
+    with open(PINS, encoding="utf-8") as f:
+        return {k: int(v) for k, v in json.load(f).get("pins", {}).items()}
 
 
 G = load_helper()
@@ -376,6 +403,18 @@ def carve(lab, units, carves, H, W, land):
         if m.sum() < 25:
             print("  警告：%s 只切到 %d px，半径调大或放弃" % (c["name"], int(m.sum())))
             continue
+        # 切完母府若从 1 块裂成 2 块，就是「挖心」把母府切成了飞地，地图上很难看。
+        # 2026-11-22 实测：南京/杭州/福州/广州/南昌/云南六个治所按原半径会把母府切断，
+        # 落在这里提示，改 seat/radius 而不是事后手改产物。
+        before = lab == parent
+        lb, nb = ndimage.label(before)
+        rb, nr = ndimage.label(before & ~m)
+        nb_big = sum(1 for s in ndimage.sum(before, lb, range(1, nb + 1)) if s >= MIN_ISLET)
+        nr_big = sum(1 for s in ndimage.sum(before & ~m, rb, range(1, nr + 1))
+                     if s >= MIN_ISLET)
+        if nr_big > nb_big:
+            print("  警告：切出 %s 后母单元 %s 裂成 %d 块（原 %d 块）——治所或半径要调"
+                  % (c["name"], c["parent"], nr_big, nb_big))
         units.append({"name": c["name"], "en": c["en"], "type": c["type"],
                       "prov": c["prov"], "area": c["area"], "chgis": [],
                       "_carve": True, "_parent": c["parent"]})
@@ -404,7 +443,7 @@ def norm_name(x):
     return re.sub(r"[^a-z]", "", x.lower())
 
 
-def optimal_ids(pairs, n_units, han, id_start, units, by_id):
+def optimal_ids(pairs, n_units, han, id_start, units, by_id, pins=None, reserved=()):
     """匈牙利指派：保证 103 个原版 id 全部落到某个单元上，且重叠总量最大。
 
     贪心会让两个原版 id 抢同一个单元，输的那个变成没有像素的死省。
@@ -413,38 +452,62 @@ def optimal_ids(pairs, n_units, han, id_start, units, by_id):
     另外给「同名」加一个大额奖励：原版 684 叫 Hangzhou，重建后应该还是杭州府，
     否则任务里引用 684 会指到严州府去（真踩过）。重叠量最多一千多像素，
     奖励取 10000 足以压过重叠差，只在有重叠时才给。
+
+    2026-11-22：pins（data/pinned_ids.json）里的单元先占住自己的 id，不进入指派；
+    只对「没被钉住」的单元分配剩下的原版 id，再给它们顺排新 id。
+    不钉的话，加新单元会改变指派矩阵的列数，既有 id 整体漂移。
     """
     from scipy.optimize import linear_sum_assignment
     import difflib
-    vids = sorted(han)
+    pins = pins or {}
+    pin_of = {}
+    for i, u in enumerate(units, 1):
+        k = pin_key(u)
+        if k in pins:
+            pin_of[i] = pins[k]
+    missing = sorted(set(pins) - {pin_key(u) for u in units})
+    if missing:
+        raise SystemExit("pinned_ids.json 里有对不上的单元（改名/删除后要同步改键）：%s"
+                         % "、".join(missing[:5]))
+    if len(set(pin_of.values())) != len(pin_of):
+        raise SystemExit("pinned_ids.json 里 id 有重复")
+    taken = set(pin_of.values())
+    vids = [v for v in sorted(han) if v not in taken]
+    cols = [i for i in range(1, n_units + 1) if i not in pin_of]
+    pos = {i: k for k, i in enumerate(cols)}
     idx = {v: i for i, v in enumerate(vids)}
-    M = np.zeros((len(vids), n_units))
+    M = np.zeros((len(vids), len(cols)))
     for i, vid, n in pairs:
-        if vid in idx:
-            M[idx[vid], i - 1] += n
+        if vid in idx and i in pos:
+            M[idx[vid], pos[i]] += n
     vname = {v: norm_name(by_id[v][1]) for v in vids}
-    for i in range(1, n_units + 1):
+    for i in cols:
         un = norm_name(units[i - 1]["en"])
         if not un:
             continue
         for v in vids:
-            if M[idx[v], i - 1] <= 0 or not vname[v]:
+            if M[idx[v], pos[i]] <= 0 or not vname[v]:
                 continue
             if difflib.SequenceMatcher(None, un, vname[v]).ratio() >= 0.85:
-                M[idx[v], i - 1] += 10000
-    row, col = linear_sum_assignment(-M)
-    id_of = {}
-    for r, c in zip(row, col):
-        id_of[int(c) + 1] = vids[r]
+                M[idx[v], pos[i]] += 10000
+    id_of = dict(pin_of)
+    if vids and cols:
+        row, col = linear_sum_assignment(-M)
+        for r, c in zip(row, col):
+            id_of[cols[int(c)]] = vids[int(r)]
     used = set(id_of.values())
     nxt = id_start
+    reserved = set(int(x) for x in reserved)
     for i in range(1, n_units + 1):
         if i in id_of:
             continue
-        while nxt in used:
+        while nxt in used or nxt in reserved:
             nxt += 1
         id_of[i] = nxt
         used.add(nxt)
+    if len(set(id_of.values())) != n_units:
+        raise SystemExit("id 分配出现重复：%d 个单元只有 %d 个不同 id"
+                         % (n_units, len(set(id_of.values()))))
     return id_of
 
 
@@ -523,6 +586,7 @@ def main():
     units = [dict(u) for u in spec["units"]]
     carves = spec["carves"]
     id_start = int(spec["meta"].get("id_start", 4942))
+    reserved = [int(x) for x in spec["meta"].get("reserved_ids", [])]
     dev_total = int(spec["meta"].get("dev_total", 2366))
 
     by_id, by_rgb, arr, ids = load_vanilla()
@@ -572,7 +636,11 @@ def main():
 
     # ---- id ----
     pairs = overlap_matrix(lab, units, ids, han)
-    id_of = optimal_ids(pairs, K, han, id_start, units, by_id)
+    pins = load_pins()
+    id_of = optimal_ids(pairs, K, han, id_start, units, by_id, pins, reserved)
+    n_pin = sum(1 for u in units if pin_key(u) in pins)
+    print("钉住既有 id %d 个（新单元从 %d 起顺排，跳过 reserved %s）"
+          % (n_pin, id_start, reserved or "无"))
     used = set(id_of.values())
     n_new = sum(1 for v in used if v >= id_start)
     rng = np.random.default_rng(20261110)
@@ -804,6 +872,14 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         keep = [x for x in orig_areas.get(k, []) if x not in han]
         final[k] = keep + ids
 
+    # 名单外边省的 area 覆盖：从原 area 移除，挂到指定 area。
+    # 例：703 大宁卫原在 hebei_area（单省空悬），按用户 2026-11-22 指令归 xuanfu_area。
+    for pid, area_name in load_area_overrides().items():
+        for ids in final.values():
+            if pid in ids:
+                ids.remove(pid)
+        final.setdefault(area_name, []).append(pid)
+
     # 【2026-11-11 改】不再删空 area，改成保留成空块。
     #
     # 原因：原版 missions / events 里大量用「区域作用域」写法 `XXX_area = { ... }`
@@ -884,16 +960,29 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         return out
 
     all_ids = list(id_of.values())
+    # 切出来的卫所落在母单元内部，气候/洲必须跟母单元一致。按 tops 找源省会漏：
+    # 桂林府是 tropical，但它的主导原版省 1840 不在原版 climate.txt 里（那一条是重建时
+    # 补进去的），照 tops 找就会让桂林卫掉成「无气候」，在气候图上是个洞。
+    idx_by_name = {u["name"]: i for i, u in enumerate(units, 1)}
     for fname in ("climate.txt", "continent.txt"):
         text = strip_ids(open(os.path.join(SRC_MAP, fname), encoding="utf-8-sig").read(), all_ids)
         where = block_of_id(fname)
         by_block = {}
         lost = []
+        blk_of = {}
         for i in range(1, K + 1):
             pid = id_of[i]
-            blk = next((where[v] for v in tops[i][:6] if v in where), None)
+            u = units[i - 1]
+            blk = None
+            if u.get("_carve") and u.get("_parent") in idx_by_name:
+                # 母单元没有这一条（如开封府/云南府/贵阳府都不在 climate.txt），
+                # 卫所也照旧不写，不能回头去 tops 里捡一个邻省的气候。
+                blk = blk_of.get(idx_by_name[u["_parent"]])
+            else:
+                blk = next((where[v] for v in tops[i][:6] if v in where), None)
+            blk_of[i] = blk
             if not blk:
-                lost.append("%d(%s)" % (pid, units[i - 1]["name"]))
+                lost.append("%d(%s)" % (pid, u["name"]))
                 continue
             by_block.setdefault(blk, []).append(pid)
         for blk, pp in by_block.items():

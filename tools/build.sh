@@ -7,7 +7,8 @@
 #   2. tools/split_luchuan.py   麓川（孟卯 MMA）本土切分 + 西双版纳归明
 # 第 1 步会拿原版 provinces.bmp 整张重画，所以第 2 步的产物必须先被它清掉再重做；
 # 反过来先跑第 2 步再跑第 1 步，切分会被抹掉。
-# 2026-11-10 起取代原来的「逐块切分」（tools/gen_province_map.py，保留但不再调用）。
+# 2026-11-10 起取代逐块切分；2026-11-21 切分方案（gen_province_map.py / province_plan.json）已删除。
+# 唯一地图构建链就是本脚本三步，禁止调用其它脚本改写 mod/map。
 #
 # data/dev_targets.json 是「原版 103 个汉地省各自该有多少 dev」的中间产物，
 # 由 tools/gen_dev_rebalance.py 一次性算出并入库；正常构建不重跑它，

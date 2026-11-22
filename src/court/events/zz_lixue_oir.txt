@@ -1134,3 +1134,165 @@ country_event = {
 		}
 	}
 }
+
+# =================================================================
+# 北疆第二组事件（用户 2026-11-21 文档）
+#   lixue_oir.15 明使责问（发给马穆鲁克 MAM，由天下之大 lixue_oir.12 选项一西讨触发）
+#   lixue_oir.16 马穆鲁克的回应（发给明，由 .15 选项一触发，给大圣战flag+三地核心）
+#   lixue_oir.17 麦加的命运（由任务「七世之仇」触发）
+#   lixue_oir.18 元统之论（由任务触发，两选项）
+#   lixue_oir.19 摘大圣战flag（20年后，隐藏月度事件兜）
+# 文本按史料自动生成，见 zz_lixue_oir_l_english.yml。
+# =================================================================
+
+country_event = {
+	id = lixue_oir.15
+	title = lixue_oir.15.t
+	desc = lixue_oir.15.d
+	picture = diplomacy_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.15.a
+		ai_chance = { factor = 100 }
+		add_country_modifier = {
+			name = lixue_oir_defend_caliphate
+			duration = 18250	# 50 年
+		}
+		ROOT = {
+			country_event = { id = lixue_oir.16 days = 1 }
+		}
+	}
+	option = {
+		name = lixue_oir.15.b
+		ai_chance = { factor = 0 }
+		add_legitimacy = -100
+		add_stability = -6
+		ROOT = {
+			create_subject = { subject_type = tributary_state subject = MAM }
+		}
+		add_country_modifier = {
+			name = lixue_oir_mam_vassal_penalty
+			duration = -1
+		}
+	}
+}
+
+country_event = {
+	id = lixue_oir.16
+	title = lixue_oir.16.t
+	desc = lixue_oir.16.d
+	picture = diplomacy_eventPicture
+	hidden = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.16.a
+		# 七世之仇不可不报：大圣战宣战理由 20 年 + 开罗/麦加/麦地那核心
+		hidden_effect = { set_country_flag = enabled_great_holy_war_cb }
+		361 = { add_core = ROOT }	# 开罗
+		385 = { add_core = ROOT }	# 麦加
+		384 = { add_core = ROOT }	# 麦地那
+	}
+}
+
+country_event = {
+	id = lixue_oir.17
+	title = lixue_oir.17.t
+	desc = lixue_oir.17.d
+	picture = religion_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.17.a
+		# 摧毁麦加天房：kaaba 是原版伟大工程（common/great_projects/01_monuments.txt:9908，start = 385）
+		# destroy_great_project 先例：原版 events/ChineseFactions.txt:2503；工程系统属 Leviathan DLC，须判 DLC
+		hidden_effect = {
+			if = {
+				limit = { has_dlc = "Leviathan" }
+				destroy_great_project = { type = kaaba }
+			}
+		}
+		385 = { set_province_flag = kaaba_destroyed }
+		add_country_modifier = {
+			name = lixue_oir_bao_qishichou
+			duration = -1
+		}
+		custom_tooltip = lixue_oir_tt_yishi_max_10
+		hidden_effect = {
+			change_variable = { which = lixue_yishi_max value = 10 }
+		}
+	}
+	option = {
+		name = lixue_oir.17.b
+		# 保护麦加：统治者宽容特质 + 华夷观容量 -10 + 理念花费 -10%
+		add_country_modifier = {
+			name = lixue_oir_tolerance
+			duration = -1
+		}
+		custom_tooltip = lixue_oir_tt_yishi_max_minus10
+		hidden_effect = {
+			change_variable = { which = lixue_yishi_max value = -10 }
+		}
+	}
+}
+
+country_event = {
+	id = lixue_oir.18
+	title = lixue_oir.18.t
+	desc = lixue_oir.18.d
+	picture = government_eventPicture
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.18.a
+		# 天命真人起于沙漠：华夷观容量 -10 + 解锁「汉化蒙古转为元」决议
+		custom_tooltip = lixue_oir_tt_yishi_max_minus10
+		hidden_effect = {
+			change_variable = { which = lixue_yishi_max value = -10 }
+		}
+		set_country_flag = lixue_allow_yuan_decision
+	}
+	option = {
+		name = lixue_oir.18.b
+		# 夷狄之有君：华夷观容量 +10 + 蒙古文化组叛乱 +5
+		custom_tooltip = lixue_oir_tt_yishi_max_10
+		hidden_effect = {
+			change_variable = { which = lixue_yishi_max value = 10 }
+		}
+		# 蒙古文化组叛乱 +5：只对蒙古四文化（mongol/oirats/khalkha/chahar，学原版「只换那四个」），
+		#   用一次性 add_unrest：加完即止，省份转文化（→zhili）后不再属于这四族，自然不再加。
+		#   用户 2026-11-21：「一次性和永久有什么区别，这个是绑定文化的」「如果是这些文化就减即转文化后不加」。
+		every_owned_province = {
+			limit = {
+				OR = { culture = mongol  culture = oirats  culture = khalkha  culture = chahar }
+			}
+			add_unrest = 5
+		}
+		add_country_modifier = {
+			name = lixue_oir_convert_bonus
+			duration = -1
+		}
+	}
+}
+
+# 大圣战 flag 20 年后摘除（文档「持续20年」）
+country_event = {
+	id = lixue_oir.19
+	title = lixue_oir.19.t
+	desc = lixue_oir.19.d
+	picture = diplomacy_eventPicture
+	hidden = yes
+	trigger = {
+		has_country_flag = enabled_great_holy_war_cb
+		had_country_flag = { flag = enabled_great_holy_war_cb days = 7300 }
+	}
+	mean_time_to_happen = { months = 12 }
+	immediate = {
+		clr_country_flag = enabled_great_holy_war_cb
+	}
+	option = {
+		name = lixue_oir.19.a
+	}
+}

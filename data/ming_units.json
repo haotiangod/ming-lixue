@@ -1,10 +1,14 @@
 {
-  "_comment": "明代府/直隶州/卫所清单，用于按 CHGIS 1820 府界重建汉地省界。[AI 整理，待核] 口径：嘉靖—万历（见 docs/DECISIONS.md D-0012）。chgis 数组 = 该明代单元由哪些 1820 单元合并而成；清雍正以后升的直隶州/府/厅按《明史·地理志》并回原属府。carves = 从母单元切出的边镇卫所/直隶州，按治所坐标取半径内的像素。",
+  "_comment": "明代府/直隶州/卫所清单，用于按 CHGIS 1820 府界重建汉地省界。[AI 整理，待核] 口径：嘉靖—万历（见 docs/DECISIONS.md D-0012）。chgis 数组 = 该明代单元由哪些 1820 单元合并而成；清雍正以后升的直隶州/府/厅按《明史·地理志》并回原属府。carves = 从母单元切出的边镇卫所/直隶州，按治所坐标取半径内的像素。meta.reserved_ids = 留给 tools/split_luchuan.py 的 id（麓川切分按 5051 起顺排），rebuild_han 分配新 id 时必须跳过。",
   "meta": {
     "source": "ref/sources/chgis-1820.md",
     "chgis_year": 1820,
     "ming_reign": "嘉靖—万历",
     "id_start": 4942,
+    "reserved_ids": [
+      5051,
+      5052
+    ],
     "dev_total": 2366
   },
   "carves": [
@@ -72,6 +76,175 @@
         37.51
       ],
       "radius": 7
+    },
+    {
+      "name": "杭州卫",
+      "en": "Hangzhou",
+      "type": "卫",
+      "prov": "浙江",
+      "area": "hangjiahu_area",
+      "parent": "杭州府",
+      "seat": [
+        119.85,
+        30.1
+      ],
+      "radius": 5
+    },
+    {
+      "name": "福州卫",
+      "en": "Fuzhou",
+      "type": "卫",
+      "prov": "福建",
+      "area": "mindong_area",
+      "parent": "福州府",
+      "seat": [
+        119.05,
+        26.25
+      ],
+      "radius": 5
+    },
+    {
+      "name": "广州卫",
+      "en": "Guangzhou",
+      "type": "卫",
+      "prov": "广东",
+      "area": "guangzhou_area",
+      "parent": "广州府",
+      "seat": [
+        113.26,
+        23.23
+      ],
+      "radius": 5
+    },
+    {
+      "name": "武昌卫",
+      "en": "Wuchang",
+      "type": "卫",
+      "prov": "湖广",
+      "area": "wuchang_area",
+      "parent": "武昌府",
+      "seat": [
+        114.45,
+        30.4
+      ],
+      "radius": 6
+    },
+    {
+      "name": "固原卫",
+      "en": "Guyuan",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "parent": "平凉府",
+      "seat": [
+        106.24,
+        36.02
+      ],
+      "radius": 6
+    },
+    {
+      "name": "河州卫",
+      "en": "Hezhou",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "parent": "临洮府",
+      "seat": [
+        103.21,
+        35.6
+      ],
+      "radius": 6
+    },
+    {
+      "name": "洮州卫",
+      "en": "Taozhou",
+      "type": "卫",
+      "prov": "陕西",
+      "area": "longxi_area",
+      "parent": "巩昌府",
+      "seat": [
+        103.35,
+        34.69
+      ],
+      "radius": 6
+    },
+    {
+      "name": "大同卫",
+      "en": "Datong",
+      "type": "卫",
+      "prov": "山西",
+      "area": "datong_area",
+      "parent": "大同府",
+      "seat": [
+        113.3,
+        40.08
+      ],
+      "radius": 6
+    },
+    {
+      "name": "河南卫",
+      "en": "Kaifeng",
+      "type": "卫",
+      "prov": "河南",
+      "area": "kaifeng_area",
+      "parent": "开封府",
+      "seat": [
+        114.31,
+        34.8
+      ],
+      "radius": 6
+    },
+    {
+      "name": "南昌卫",
+      "en": "Nanchang",
+      "type": "卫",
+      "prov": "江西",
+      "area": "nanchang_area",
+      "parent": "南昌府",
+      "seat": [
+        115.89,
+        28.78
+      ],
+      "radius": 5
+    },
+    {
+      "name": "桂林卫",
+      "en": "Guilin",
+      "type": "卫",
+      "prov": "广西",
+      "area": "guilin_area",
+      "parent": "桂林府",
+      "seat": [
+        110.29,
+        25.27
+      ],
+      "radius": 6
+    },
+    {
+      "name": "云南卫",
+      "en": "Yunnan",
+      "type": "卫",
+      "prov": "云南",
+      "area": "dianzhong_area",
+      "parent": "云南府",
+      "seat": [
+        102.71,
+        24.99
+      ],
+      "radius": 5
+    },
+    {
+      "name": "贵州卫",
+      "en": "Guiyang",
+      "type": "卫",
+      "prov": "贵州",
+      "area": "qianzhong_area",
+      "parent": "贵阳府",
+      "seat": [
+        106.63,
+        26.65
+      ],
+      "radius": 6
     }
   ],
   "units": [
@@ -703,7 +876,7 @@
       "en": "Ningxia",
       "type": "卫",
       "prov": "陕西",
-      "area": "gansu_area",
+      "area": "ordos_area",
       "chgis": [
         "宁夏府"
       ]
@@ -2082,7 +2255,7 @@
       ]
     },
     {
-      "name": "太平府",
+      "name": "太平府（桂）",
       "en": "TaipingGuangxi",
       "type": "府",
       "prov": "广西",

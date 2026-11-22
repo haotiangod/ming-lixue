@@ -26,8 +26,19 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 ## 1 通用模板
 
 复制后替换 4 处：`⟨线名⟩`、`⟨ml-x⟩`、`⟨feat/xxx⟩`、`⟨文件前缀⟩`。
-**节点表不要问、不要粘贴**：拓扑从 §【拓扑与条件】指定的参考 JSON 读 col/row/requires 机械转换，
-条件与效果由用户逐节点以自然语言给出（「X 节点条件是…效果是…」）后再转成 EU4 语言。
+
+**2026-11-23 流程变更（用户定）：骨架已由主程序画好，写手只做三件事**
+1. **替换图片**：把节点 `icon = mission_assemble_an_army`（参考包占位图）换成对应原版图标名；
+   图标名必须从原版 `missions/*.txt` 已有的 963 个 `mission_*` 里选，不许自起。
+2. **文本描写**：填 `<forge id>_title` 与 `<forge id>_desc`（中文，史料/用户文档生成），
+   写进 `_local/zz_forge_l_english.yml` 明文源，由 build_loc 编码；不要直接写已编码字节。
+3. **写用户写的效果**：按用户逐节点给的条件/效果填 `trigger` / `effect`，字段名必须是引擎认的
+   （见【字段名铁律】）。用户没给效果的节点保持参考包原样（trigger 空/恒假），不自行设计。
+
+**写手不改的东西**：series、slot、position、required_missions、节点 id、branch potential、
+节点归属（主 series / branch series）——这些是主程序画好的拓扑，改了就会错位或断链。
+发现拓扑有问题（错位、前置断）写进汇报，由主程序修，写手自己不动。
+
 能从文档或 JSON 自取的值一律自取，不许为此中止或反复提问。
 
 ```text
@@ -45,17 +56,23 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
   docs/M1-CONTRACT.md
   ref/mission-forge/mng-draft-2026-11-20b/project.eu4tree.json（只读，不改）
 
-【只许改】
-  src/missions/missions/zz_lixue_missions_⟨文件前缀⟩.txt（新建）
-  src/court/events/zz_lixue_⟨文件前缀⟩.txt（新建，只置 flag）
-  src/court/common/event_modifiers/zz_lixue_⟨文件前缀⟩.txt（新建）
-  _local/zz_lixue_⟨文件前缀⟩_l_english.yml（新建）
-  data/modules.json（只加自己那几条）
+【只许改】（2026-11-23 起：模块由主程序画好，写手只填三样）
+  src/missions/missions/zz_lixue_missions_forge.txt —— 只改自己负责节点的
+    icon（第 1 步）、trigger/effect（第 3 步）；不改 series/slot/position/required_missions
+  _local/zz_forge_l_english.yml —— 只填自己节点的 <forge id>_title / _desc（第 2 步，明文）
+  src/court/events/zz_lixue_⟨文件前缀⟩.txt（新建，仅效果需要的事件）
+  src/court/common/event_modifiers/zz_lixue_⟨文件前缀⟩.txt（新建，仅效果需要的修正）
   docs/TRACE/<日期>.md（新建）
 
 【不许改】
-  src/religion/**、别人的 loc、ref/**、任务拓扑、docs/DECISIONS.md 既有条目、
-  其它线的 zz_lixue_*、根目录 README.md
+  series/slot/position/required_missions/节点 id/branch potential/节点归属（主程序画的拓扑）
+  src/religion/**、别人的 loc、ref/**、docs/DECISIONS.md 既有条目、根目录 README.md
+  别人的节点块（只碰本线节点）
+
+【字段名铁律】（2026-11-22 实测：lint 查不出、error.log 才报）
+  add_dip_power（不是 add_dip）；add_opinion = { who = X modifier = <定义的键> }（不接受 value）；
+  add_trust = { who = X value = N }（不在目标国 scope 内写 X = { add_trust = N }）；
+  every_owned_province（不是 all_province）。写完必须看 error.log 有无 Parsing Error。
 
 【跨区 buff 怎么处理】
   升级所尊之经：任务里写一行 lixue_upgrade_jing = yes，不改宗教文件。
@@ -63,16 +80,20 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
   没有现成动作的：写进汇报「需要什么效果」，由收口填 docs/IFACE-REQUESTS.md，
   你不要自起键名，也不要改别人文件。
 
-【拓扑与条件】（不要向用户索要，从文件自取）
-  拓扑：docs/M1-CONTRACT.md 指定的参考 JSON（ref/mission-forge/mng-draft-2026-11-20b/
-    project.eu4tree.json，只读）。逐节点机械转换：
-      col       -> series 的 slot（列）；同 col 不同 row 是同一列往下排，不是冲突
-      row       -> 任务的 position（同列的行号）
-      requires  -> required_missions（前置任务 id；换成自己的 lixue_<前缀>_<slug>）
-      name      -> 任务 id 的 slug 与 loc 的 <id>_title / <id>_desc
-  用户逐节点给出自然语言条件/效果时，再转成 EU4 trigger/effect 语言；
-  未给条件的节点，trigger/effect 留空，不填占位判词、不为此提问。
-  跨区 buff 见【跨区 buff 怎么处理】，不自起键名。
+【拓扑】（2026-11-23 起由主程序负责，写手只核对不改）
+  zz_lixue_missions_forge.txt 的 series/slot/position/required_missions 已由主程序按
+  参考包画好（100 节点 / 10 列 / 5 分支组 + 已修的 4 个错位节点）。写手只按【只许改】
+  填三样。发现以下情况写进汇报「发现但没动」，交主程序处理：
+    - 节点在 branch series 里却属于主 col（会堆叠错位）
+    - 前置引用跨文件断裂
+    - 同 slot 多个 series 导致位置偏移
+  col/row/requires 的取值不要问写手——参考 JSON 与 forge 文件已有答案。
+  已实现的布局在主树改；游戏 .mod 只指向主树 mod/ 产物，改 ml-x 工作树不进游戏。
+
+【收到节点指令时】
+  收到「节点名：条件…效果…」即视为开工：在该节点填 icon / title / desc / trigger / effect，
+  不停下回报方案、不等确认。用户没给效果的保持原样。
+  跨区需求（动地图、政府改革、宗教文件等）不自己改，写进汇报交主程序（见收口模板）。
 
 【命名】
   任务 id：lixue_⟨文件前缀⟩_<slug>
@@ -125,7 +146,7 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 你是 lixue mod 的收口，不写业务代码。主树：
 C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue，分支 main。
 
-【职责五件】
+【职责七件】（2026-11-23 加 6、7）
 1 冻契约：节点 id、前置 id、事件号段、loc 前缀、文件名，写进 docs/M1-CONTRACT.md。
 2 验骨架：每包第一个提交后 build → install → 进游戏，确认列出现、节点可点、
   error.log 无 lixue 报错；不过就退回写手改，不让它继续写。
@@ -133,6 +154,12 @@ C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue，分支 main。
   REVIEW-CHECKLIST A1–A9 → git merge --no-ff；失败 git revert -m 1，不用 reset。
 4 实测：主树唯一挂 .mod、唯一进游戏；每合两包进一次。
 5 台账：DECISIONS 占号、EVENTS-INDEX 表头、PROGRESS 里程碑行，只有你能改。
+6 **画模块（拓扑）**：参考包 forge_mng_missions.txt 原样搬，series/slot/position/
+  required_missions/branch 一律不动值；发现错位节点用 tools/_forge_fill.py 的 MOVES
+  移到主 series。写手只填 icon / 文本 / 效果，拓扑只有你能改。
+7 **跨区问题**：写手汇报的「需要动地图、政府改革、宗教文件」等由你处理——
+  地图走 tools/rebuild_han.py + build.sh 整份重生成，政府改革走 src/court/**，
+  不自起键名、不把跨区需求甩回写手。
 
 【合并顺序】
 P1 → P2 → P3 → P4 → P6 → P9 → P5 → P7 → P10 → P8

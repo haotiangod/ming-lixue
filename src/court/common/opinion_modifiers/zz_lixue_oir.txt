@@ -1,0 +1,4 @@
+# 三大法王任务：已为明属国时加 50 好感（永久）
+lixue_oir_three_dharma_king_favor = {
+	opinion = 50
+}
