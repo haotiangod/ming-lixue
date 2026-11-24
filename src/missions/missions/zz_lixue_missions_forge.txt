@@ -506,8 +506,29 @@ forge_mng_1_forge_4_2 = {
 			}
 		}
 		effect = {
-			country_event = { id = forge_branch_1.1 }
-			country_event = { id = forge_branch_2.1 }
+			# 引擎只会把 else 里的 add_treasury 自动生成「获得 100 金币」，读不出
+			# 三条完成路径各自的赏格，故补一条自定义提示写明各种可能性。
+			# 原版写法：00_Generic_missions.txt:26 custom_tooltip = claim_neighbor_province；
+			# 本仓库 src/missions/README.md:40-41 同口径。
+			custom_tooltip = lixue_oir_tt_zhengfa_rewards
+			# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
+			# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
+			if = {
+				limit = {
+					has_country_flag = lixue_oir_koubian_fired
+					has_country_flag = lixue_oir_south_first
+					manpower = 50
+					army_size = 150
+					OIR = {
+						exists = yes
+						has_been_insulted_by_root = yes
+					}
+				}
+				country_event = { id = lixue_oir.2 }
+			}
+			else = {
+				add_treasury = 100
+			}
 		}
 
 		provinces_to_highlight = {
@@ -562,7 +583,36 @@ forge_mng_1_forge_4_2 = {
 			}
 		}
 		effect = {
-
+			# 这两条路径都不会自动生成可读的奖励文字（country_event 不显示），
+			# 面板上便像「没写奖励」，故补一条自定义提示。
+			custom_tooltip = lixue_oir_tt_wonan_rewards
+			# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
+			# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
+			if = {
+				limit = {
+					war_with = OIR
+					2190 = { controlled_by = ROOT }
+					OIR = { capital_scope = { controlled_by = ROOT } }
+					KHA = {
+						exists = yes
+						capital_scope = { controlled_by = ROOT }
+					}
+				}
+				country_event = { id = lixue_oir.5 }
+			}
+			else = {
+				# 用户 2026-11-14 指定「蒙古地区分离主义 −10 年」。
+				# years_of_nationalism（本地化 = "Years of Separatism"）全库只有
+				# modifier 定义位用例——原版任务 01_mission_modifiers.txt:514 / :1352 /
+				# :1486 / :5816 均取 −10，人文主义理念 indirect_rule
+				# （00_basic_ideas.txt:1580）同值；没有 effect 位用例，
+				# add_separatism 已被 error.log:542 实证为未知效果。
+				# 故定义为 lixue_oir_menggu_anfu 修正后挂 1 年（365 天）。
+				add_country_modifier = {
+					name = lixue_oir_menggu_anfu
+					duration = 365
+				}
+			}
 		}
 
 		provinces_to_highlight = {
@@ -1034,13 +1084,13 @@ forge_mng_1_forge_6_3 = {
 				}
 				xuanfu_area = {
 					type = all
-					change_culture = zhili
-					change_religion = lixue
+					change_culture = chihan
+					change_religion = confucianism
 				}
 				chahar_area = {
 					type = all
-					change_culture = zhili
-					change_religion = lixue
+					change_culture = chihan
+					change_religion = confucianism
 				}
 			}
 			# A2：科尔沁割大宁卫(703)给明（若其拥有），转直隶/理学、明获核心，
@@ -1058,8 +1108,8 @@ forge_mng_1_forge_6_3 = {
 				703 = {
 					cede_province = ROOT
 					add_core = ROOT
-					change_culture = zhili
-					change_religion = lixue
+					change_culture = chihan
+					change_religion = confucianism
 				}
 			}
 			if = {
@@ -1549,28 +1599,27 @@ forge_mng_1_forge_5_6 = {
 		position = 3
 		required_missions = { forge_task_1itp5jp }
 		trigger = {
-			AND = {
-				701 = { owned_by = ROOT }			# A1 河套地区属明
-				NOT = { 701 = { unrest = 0 } }		# A2 叛乱度低于 0
-				# A3 河套地区所有省份发展度不低于 8
-				# all_province 是无过滤全称量词，限定地区只能写蕴含式（ENGINE-FACTS.md:15；原版 Aceh_Missions.txt:352-358）
-				all_province = {
-					OR = {
-						NOT = { area = ordos_area }
-						development = 8
-					}
-				}
+			# A1 河套全区属明 + A2 全区叛乱度低于 0 + A3 全区发展度不低于 8。
+			# area 内多省条件用 type = all；原版先例：
+			#   MND_Khmer_Missions.txt:242-246 cambodia_area = { type = all owned_by = ROOT development = 10 }
+			ordos_area = {
+				type = all
+				owned_by = ROOT
+				development = 8
+				NOT = { unrest = 0 }
 			}
 		}
 		effect = {
-			701 = {
-				change_culture = northwest_chinese
-				change_religion = lixue
+			# 用户 2026-11-24：「效果是所有河套地区文化和宗教变，不是鄂尔多斯」。
+			# area 作用域效果先例：SCA_Polish_Missions.txt:5540-5543 vorpommern_area = { change_culture = ROOT … }
+			ordos_area = {
+				change_culture = xibei
+				change_religion = confucianism
 			}
 		}
 
 		provinces_to_highlight = {
-			province_id = 701	# 鄂尔多斯
+			area = ordos_area	# 河套全区（用户 2026-11-24：「所有河套地区」，不再只点鄂尔多斯）
 		}
 
 		ai_weight = { factor = 100 }
