@@ -12,6 +12,12 @@
  lixue_northeast_tt_korea_held:0 "朝鲜全境归明"
  lixue_northeast_tt_korea_friendly:0 "朝鲜：好感至少 200、信任至少 100、保有历史友邦、天命至少 80"
 
+ # ---------- 任务奖励提示（条件奖励，引擎不自动出字，故各补一行）----------
+ # 三个节点的 effect 全部包在 if 里，limit 未成立时引擎不生成提示，任务面板奖励区为空。
+ lixue_northeast_tt_reward_fenxi:0 "满洲诸国遣使来朝；满洲全境归明或藩属时获 100 行政点"
+ lixue_northeast_tt_reward_nur:0 "以沈阳中卫建奴儿干都司，满洲全境入其版籍；全境绥靖后改俗归理"
+ lixue_northeast_tt_reward_korea:0 "朝鲜全境归明则改其俗为朝鲜（中华）；朝鲜亲明则受册为藩，失 50 天命"
+
  # ---------- 永久修正：沈阳中卫城防 ----------
  lixue_northeast_shenyang_fort:0 "沈阳中卫城防"
  desc_lixue_northeast_shenyang_fort:0 "本地防御效率 +100%，要塞等级 +1。"

@@ -1775,6 +1775,10 @@ forge_mng_1_forge_9_7 = {
 			}
 		}
 		effect = {
+			# 奖励预览：本块效果全在 if 内，而引擎的 if 语义是「limit 不成立则该块无提示」
+			#   （欧陆 wiki Scopes「if」条：if they are unfulfilled, the if statement will have
+			#   no tooltip），条件未达时任务面板奖励区为空。故补一行无条件提示兜底。
+			custom_tooltip = lixue_northeast_tt_reward_fenxi
 			# A 路：所有首都位于满洲地区的国家触发「明使前来」（lixue_northeast.1）。
 			# 条件在 effect 里重写，缘由同北线征伐瓦剌：trigger 是 OR，取反写不出来。
 			if = {
@@ -1857,6 +1861,8 @@ forge_mng_1_forge_9_7 = {
 			}
 		}
 		effect = {
+			# 奖励预览：同「分而治之」，效果全在 if 内，补无条件提示兜底。
+			custom_tooltip = lixue_northeast_tt_reward_nur
 			# A 路：虚空造国「奴儿干都司」（NUR）+ 满洲全境核心 + 对满洲诸国发「并入都司？」。
 			# NUR tag/国家定义/旗帜/loc 由主程序 2026-11-24 落（见 TRACE）。
 			# 用户 2026-11-25 拍板：起始地沈阳中卫 726（开局属明）；满洲全境核心给 NUR；
@@ -1962,6 +1968,8 @@ forge_mng_1_forge_9_7 = {
 			}
 		}
 		effect = {
+			# 奖励预览：同「分而治之」，效果全在 if 内，补无条件提示兜底。
+			custom_tooltip = lixue_northeast_tt_reward_korea
 			# A1 路：朝鲜全境归明 → 朝鲜地区文化转「朝鲜（中华）」＝原版 korean_new。
 			#   键出处：原版 common/cultures/00_cultures.txt:6443（Sino-Korean）；
 			#   原版明任务 missions/Chinese_Missions.txt:10 已用 primary_culture = korean_new 判定。
