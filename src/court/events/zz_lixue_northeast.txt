@@ -152,9 +152,37 @@ country_event = {
 			}
 		}
 
-		every_province = {
-			limit = { owned_by = ROOT }
-			cede_province = NUR
+		# 并入即建国／并入即割让（用户 2026-11-25「不用释放逻辑用 change_tag」）：
+		#   照北疆 lixue_oir.24（`zz_lixue_oir.txt:1500-1522`）——都司尚未立时，
+		#   本选项由首个接受并入者原地 change_tag 为 NUR，保留其领土；
+		#   都司已立则割让全部省份。
+		#   原版先例 events/FlavorBUR.txt:592-600（尼德兰统一：cede 归拢后 change_tag）。
+		if = {
+			limit = { NOT = { exists = NUR } }
+			# define_ruler 必须在 change_tag 之前（zz_lixue_oir.txt:981-983）。
+			define_ruler = {
+				name = "Kang Wang"
+				adm = 3
+				dip = 3
+				mil = 4
+			}
+			change_tag = NUR
+			NUR = {
+				change_government = republic
+				add_government_reform = lixue_dusi_reform
+				change_primary_culture = manchu_new
+				change_religion = confucianism
+				set_country_flag = lixue_nur_court_appointed
+			}
+			manchuria_region = {
+				add_core = NUR
+			}
+		}
+		else = {
+			every_province = {
+				limit = { owned_by = ROOT }
+				cede_province = NUR
+			}
 		}
 	}
 
@@ -234,7 +262,14 @@ country_event = {
 			}
 		}
 
-		# 朝鲜侧弹「受明册封」。
+		# 诸夏之亲：外交声誉+1、思潮传播+20%，只要朝鲜仍为明属国就保留
+		#   （用户 2026-11-25）。移除由 lixue_northeast.6 月度检查事件负责。
+		add_country_modifier = {
+			name = lixue_northeast_zhuxia_qin
+			duration = -1
+		}
+
+		# 朝鲜侧弹「愿为诸夏」。
 		KOR = {
 			country_event = { id = lixue_northeast.4 days = 1 }
 		}
@@ -272,5 +307,35 @@ country_event = {
 
 		# 主流文化转「朝鲜（中华）」＝原版 korean_new（出处同 .3 的 change_culture）。
 		change_primary_culture = korean_new
+	}
+}
+
+# ===========================================================================
+# 诸夏之亲·失（lixue_northeast.6）——朝鲜不再为明属国时移除修正
+#
+# 用户 2026-11-25：「只要朝鲜还是我们属国就有这个修正」。
+# 实现：MTTH 条件事件（is_triggered_only = no）——条件成立（持有修正、但朝鲜已非
+#   本国的属国）时当月触发，单选项移除修正。先例：原版 Anglican_events.txt:43-48
+#   （has_country_modifier 作 trigger + mean_time_to_happen { days = 1 }）。
+# .5 号留空：曾拟作「死后简任」，2026-11-25 改走原版选举链（elections.800 nepotism），作废。
+# ===========================================================================
+country_event = {
+	id = lixue_northeast.6
+	title = lixue_northeast.6.t
+	desc = lixue_northeast.6.d
+	picture = DIPLOMACY_eventPicture
+
+	trigger = {
+		has_country_modifier = lixue_northeast_zhuxia_qin
+		NOT = { KOR = { is_subject_of = ROOT } }
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	option = {
+		name = lixue_northeast.6.a
+		remove_country_modifier = lixue_northeast_zhuxia_qin
 	}
 }

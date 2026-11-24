@@ -27,6 +27,17 @@ lixue_northeast_remove_fake_emperor = {
 	culture_conversion_time = -0.1
 }
 
+# 诸夏之亲：任务「朝日鲜明」A2 路册封朝鲜后的条件修正（用户 2026-11-25）——
+#   「外交声誉+1，省份思潮传播速度+20%，只要朝鲜还是我们属国就有这个修正」。
+#   由 .3「册封朝鲜」选项挂给明（duration = -1），朝鲜不再是明属国时由
+#   lixue_northeast.6 月度检查事件移除（MTTH 条件事件，见事件文件）。
+#   字段先例：diplomatic_reputation 见 01_mission_modifiers.txt:35；
+#   global_institution_spread = 0.2 见 00_event_modifiers.txt:1798（freetrade_modifier）。
+lixue_northeast_zhuxia_qin = {
+	diplomatic_reputation = 1
+	global_institution_spread = 0.2
+}
+
 # 海道既通：任务「整饬倭寇」奖励——「登录时间 -25%，持续到游戏结束」。
 #   按用户 2026-11-24 口径「我方登陆更快」：登陆速度 +25%。
 #   先例 common/custom_ideas/07_lotn_custom_ideas.txt:274-275（regiment_disembark_speed = 0.25）。

@@ -15,9 +15,10 @@
 
  # ---------- 任务奖励提示（条件奖励，引擎不自动出字，故各补一行）----------
  # 三个节点的 effect 全部包在 if 里，limit 未成立时引擎不生成提示，任务面板奖励区为空。
- lixue_northeast_tt_reward_fenxi:0 "满洲诸国遣使来朝；满洲全境归明或藩属时获 100 行政点"
- lixue_northeast_tt_reward_nur:0 "以沈阳中卫建奴儿干都司，满洲全境入其版籍；全境绥靖后改俗归理"
- lixue_northeast_tt_reward_korea:0 "朝鲜全境归明则改其俗为朝鲜（中华）；朝鲜亲明则受册为藩，失 50 天命"
+ lixue_northeast_tt_reward_fenxi:0 "以理念组完成：满洲诸国遣使来朝。以满洲全境归明或藩属完成：获 100 行政点。"
+ lixue_northeast_tt_reward_nur:0 "以理念组、罢黜伪元、置理藩院完成：海西诸部内附，建奴儿干都司，满洲全境入其版籍。以满洲全境归明或藩属完成：满洲改俗为满洲，归理学。"
+ lixue_northeast_tt_reward_korea:0 "以朝鲜全境归明完成：朝鲜之俗改为朝鲜（中华）。以朝鲜亲明完成：受册为藩，失 50 天命。"
+ lixue_northeast_tt_annex_terms:0 "满洲诸国若为我朝之朝贡国，且对我好感不低于 150、独立倾向低于 30、信任不低于 80；或为我朝之附庸，且对我好感不低于 100、独立倾向低于 50，则愿并入都司，其地尽归奴儿干都司。"
 
  # ---------- 日本四节点（保护琉球／整饬倭寇／摧毁神风／伪号僭越）----------
  # 一个条件一行（用户 2026-11-24 截图口径）。
@@ -45,6 +46,10 @@
  lixue_northeast_shenyang_fort:0 "沈阳中卫城防"
  desc_lixue_northeast_shenyang_fort:0 "本地防御效率 +100%，要塞等级 +1。"
 
+ # ---------- 修正：诸夏之亲（朝鲜为属国期间）----------
+ lixue_northeast_zhuxia_qin:0 "诸夏之亲"
+ desc_lixue_northeast_zhuxia_qin:0 "外交声誉 +1，思潮传播速度 +20%。"
+
  # ---------- 事件：明使前来（lixue_northeast.1）----------
  lixue_northeast.1.t:0 "明使前来"
  lixue_northeast.1.d:0 "明使持节至$CAPITAL$，赍诏谕$MONARCH$：天朝复安东陲，诸部宜奉正朔、岁修职贡。顺者抚之，逆者讨之，其审所从。"
@@ -60,13 +65,18 @@
 
  # ---------- 事件：册封朝鲜（lixue_northeast.3）----------
  lixue_northeast.3.t:0 "册封朝鲜"
- lixue_northeast.3.d:0 "朝鲜国王奉表称藩，请受册命。礼部议：宜遣使赍金印往册，以固东藩。"
- lixue_northeast.3.a:0 "遣使册封"
+ lixue_northeast.3.d:0 "朝鲜之地，本箕子之封；自汉置玄菟、乐浪，声教相通千余年。前元肆虐，荼毒其民；我朝龙兴，抚之以礼，朝聘不绝。今朝鲜国王奉表称藩，请受册命。礼部议：宜遣使赍金印往册，以固东藩。"
+ lixue_northeast.3.a:0 "派遣使节"
 
- # ---------- 事件：受明册封（lixue_northeast.4）----------
- lixue_northeast.4.t:0 "受明册封"
- lixue_northeast.4.d:0 "明使赍金印、诰命至$CAPITAL$，册$MONARCH$为朝鲜国王。朝鲜世为东藩，今受天朝册命，宜永奉正朔，与诸夏并列。"
- lixue_northeast.4.a:0 "受册"
+ # ---------- 事件：愿为诸夏（lixue_northeast.4）----------
+ lixue_northeast.4.t:0 "愿为诸夏"
+ lixue_northeast.4.d:0 "明使赍金印、诰命至$CAPITAL$，册$MONARCH$为朝鲜国王。朝鲜世为东藩，衣冠文物同于中华；前元肆虐时，赖天朝再造。今受明册命，愿与诸夏并列，永奉正朔。"
+ lixue_northeast.4.a:0 "愿为诸夏"
+
+ # ---------- 事件：诸夏之亲·失（lixue_northeast.6）----------
+ lixue_northeast.6.t:0 "诸夏之亲·失"
+ lixue_northeast.6.d:0 "朝鲜已不复为我朝之藩。昔者册封之谊、诸夏之亲，今俱往矣。"
+ lixue_northeast.6.a:0 "知道了"
 
  # ---------- 国名：朝鲜（中华）----------
  lixue_northeast_korea_name:0 "朝鲜（中华）"

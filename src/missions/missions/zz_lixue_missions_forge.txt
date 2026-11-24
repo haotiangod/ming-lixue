@@ -1863,10 +1863,21 @@ forge_mng_1_forge_9_7 = {
 		effect = {
 			# 奖励预览：同「分而治之」，效果全在 if 内，补无条件提示兜底。
 			custom_tooltip = lixue_northeast_tt_reward_nur
-			# A 路：虚空造国「奴儿干都司」（NUR）+ 满洲全境核心 + 对满洲诸国发「并入都司？」。
-			# NUR tag/国家定义/旗帜/loc 由主程序 2026-11-24 落（见 TRACE）。
-			# 用户 2026-11-25 拍板：起始地沈阳中卫 726（开局属明）；满洲全境核心给 NUR；
-			#   用 release 建国（如原版尼德兰 FlavorBUR.txt:184-201），不 change_tag 转化现有国。
+			# 并入条件提示（用户 2026-11-25「同样都司要写并入的条件提示玩家」）；
+			#   文案与 .2 的 ai_chance 同值，仿北疆 lixue_oir_tt_annex_terms（zz_lixue_oir_l_english.yml:44）。
+			custom_tooltip = lixue_northeast_tt_annex_terms
+			# A 路：并入即建国——按序 change_tag「奴儿干都司」（NUR）+ 满洲全境核心 + 其余诸国问去就。
+			# 用户 2026-11-25 拍板：「不用释放逻辑用 change_tag 逻辑，看看北疆线的写法，
+			#   先确保在吉林（是海西女真）一个个换」；顺序「海西起，科尔沁除外」；
+			#   条件「等价接受并入的条件」。
+			# 北疆同构写法：`zz_lixue_oir.txt:1481-1545`（lixue_oir.24）/ 主树 forge「雪耻渭桥」段——
+			#   按序检索，首个满足条件者原地 change_tag，保留领土与君主
+			#   （原版先例 events/FlavorBUR.txt:592-600 尼德兰统一）。
+			# 顺序：海西 MHX（含吉林 730）→ 建州 MJZ → 北山女真 NHX → 东建州 EJZ
+			#       → 索伦 SOL → 野人 MYR → 尼夫赫 NVK；不含科尔沁 KHA、阿努钦 ANU。
+			# 条件与 `.2` 的 ai_chance 同值：朝贡 好感>=151 且 独立<30 且 信任>=80；
+			#   附庸（非朝贡）好感>=101 且 独立<50。注意用 liberty_desire：
+			#   北疆用的 independence_desire 在原版全库 0 命中，属无效键（已在汇报列出，不改它）。
 			if = {
 				limit = {
 					OR = {
@@ -1876,43 +1887,316 @@ forge_mng_1_forge_9_7 = {
 					mission_completed = lixue_bachu_weiyuan
 					empire_of_china_reform_passed = military_governors_decision
 				}
-				# 满洲全境加 NUR 核心（用户拍板「核心给 NUR」）；区域作用域写法同
-				#   lixue_oir.5（前进）给永久宣称。
-				manchuria_region = {
-					add_core = NUR
-				}
-				# 起始地沈阳中卫 726 已在上述区域核心内；release 需在明拥有的核心省上建。
-				#   先例 FlavorBUR.txt:184-201（尼德兰）：add_core → release → 建国后处置。
-				release = NUR
-				# 政体＝官僚制共和（用户 2026-11-24 拍板）：共和外壳、无继承人、
-				#   不任期选举；死后由原版选举链走「立至亲」选项（nepotism），不另写事件。
-				#   都司政府改革 lixue_dusi_reform 由主程序 2026-11-24 落
-				#   （src/state/common/government_reforms/zz_lixue_dusi.txt:23）：带
-				#   lottery_election / election_on_death / enables_nepotism，使 701 选举
-				#   改走 elections.800 的「选先君至亲」，即用户拍板的「立其子嗣」。
-				NUR = {
-					change_government = republic
-					add_government_reform = lixue_dusi_reform
-					# 首任都司由朝廷简任（define_ruler 不写 dynasty＝无王朝、无继承人）。
-					#   君主名池已在 NUR.txt（康旺/佟答剌哈/王肇舟/康福/亦失哈）。
-					define_ruler = {
-						name = "Kang Wang"
-						adm = 3
-						dip = 3
-						mil = 4
-					}
-					# 明侧记「本任由朝廷简任」旗，供死后指派事件判定（on_new_monarch）。
-					set_country_flag = lixue_nur_court_appointed
-				}
-				# 对满洲地区国家逐国触发「并入都司？」；建国后 NUR 不再在列表内（tag 排除）。
-				every_country = {
+				# ---- 一、按序检索，首个满足并入条件者原地 change_tag 为 NUR ----
+				if = {
 					limit = {
-						NOT = { tag = ROOT }
-						NOT = { tag = NUR }
-						capital_scope = { region = manchuria_region }
+						exists = MHX
+						MHX = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
 					}
-					country_event = { id = lixue_northeast.2 days = 1 }
+					MHX = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
 				}
+				else_if = {
+					limit = {
+						exists = MJZ
+						MJZ = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
+					}
+					MJZ = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = NHX
+						NHX = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
+					}
+					NHX = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = EJZ
+						EJZ = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
+					}
+					EJZ = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = SOL
+						SOL = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
+					}
+					SOL = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = MYR
+						MYR = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
+					}
+					MYR = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						exists = NVK
+						NVK = {
+							OR = {
+								AND = {
+									is_subject_of_type = tributary_state
+									has_opinion = { who = ROOT value = 151 }
+									NOT = { liberty_desire = 30 }
+									trust = { who = ROOT value = 80 }
+								}
+								AND = {
+									NOT = { is_subject_of_type = tributary_state }
+									has_opinion = { who = ROOT value = 101 }
+									NOT = { liberty_desire = 50 }
+								}
+							}
+						}
+					}
+					NVK = {
+						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+						define_ruler = {
+							name = "Kang Wang"
+							adm = 3
+							dip = 3
+							mil = 4
+						}
+						change_tag = NUR
+						NUR = {
+							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+							change_government = republic
+							add_government_reform = lixue_dusi_reform
+							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+							change_primary_culture = manchu_new
+							change_religion = confucianism
+							set_country_flag = lixue_nur_court_appointed
+						}
+					}
+				}
+				# ---- 二、全满洲核心归都司 ----
+				if = {
+					limit = { exists = NUR }
+					manchuria_region = {
+						add_core = NUR
+					}
+				}
+				# ---- 三、其余诸国逐个问去就；已 change_tag 者 tag 已不存在，自动跳过 ----
+				if = { limit = { exists = MHX } MHX = { country_event = { id = lixue_northeast.2 days = 1 } } }
+				if = { limit = { exists = MJZ } MJZ = { country_event = { id = lixue_northeast.2 days = 2 } } }
+				if = { limit = { exists = NHX } NHX = { country_event = { id = lixue_northeast.2 days = 3 } } }
+				if = { limit = { exists = EJZ } EJZ = { country_event = { id = lixue_northeast.2 days = 4 } } }
+				if = { limit = { exists = SOL } SOL = { country_event = { id = lixue_northeast.2 days = 5 } } }
+				if = { limit = { exists = MYR } MYR = { country_event = { id = lixue_northeast.2 days = 6 } } }
+				if = { limit = { exists = NVK } NVK = { country_event = { id = lixue_northeast.2 days = 7 } } }
 			}
 			# B 路：满洲文化变满洲、宗教变理学（理学沿用 confucianism 键，
 			#   见 src/religion/common/religions/00_religion.txt:2633）。
