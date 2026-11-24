@@ -122,15 +122,15 @@ lixue_oir_col1 = {
 			}
 		}
 
-	effect = {
-		# 引擎只会把 else 里的 add_treasury 自动生成「获得 100 金币」，读不出
-		# 三条完成路径各自的赏格，故补一条自定义提示写明各种可能性。
-		# 原版写法：00_Generic_missions.txt:26 custom_tooltip = claim_neighbor_province；
-		# 本仓库 src/missions/README.md:40-41 同口径。
-		custom_tooltip = lixue_oir_tt_zhengfa_rewards
-		# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
-		# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
-		if = {
+		effect = {
+			# 引擎只会把 else 里的 add_treasury 自动生成「获得 100 金币」，读不出
+			# 三条完成路径各自的赏格，故补一条自定义提示写明各种可能性。
+			# 原版写法：00_Generic_missions.txt:26 custom_tooltip = claim_neighbor_province；
+			# 本仓库 src/missions/README.md:40-41 同口径。
+			custom_tooltip = lixue_oir_tt_zhengfa_rewards
+			# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
+			# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
+			if = {
 				limit = {
 					has_country_flag = lixue_oir_koubian_fired
 					has_country_flag = lixue_oir_south_first
@@ -223,13 +223,13 @@ lixue_oir_col1 = {
 			}
 		}
 
-	effect = {
-		# 这两条路径都不会自动生成可读的奖励文字（country_event 不显示），
-		# 面板上便像「没写奖励」，故补一条自定义提示。
-		custom_tooltip = lixue_oir_tt_wonan_rewards
-		# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
-		# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
-		if = {
+		effect = {
+			# 这两条路径都不会自动生成可读的奖励文字（country_event 不显示），
+			# 面板上便像「没写奖励」，故补一条自定义提示。
+			custom_tooltip = lixue_oir_tt_wonan_rewards
+			# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
+			# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
+			if = {
 				limit = {
 					war_with = OIR
 					2190 = { controlled_by = ROOT }
@@ -1051,26 +1051,25 @@ lixue_oir_col_5 = {
 		position = 3
 		required_missions = { lixue_wonanheyuan }
 		provinces_to_highlight = {
-			province_id = 701	# 鄂尔多斯
+			area = ordos_area	# 河套全区（用户 2026-11-24：「所有河套地区」，不再只点鄂尔多斯）
 		}
 		trigger = {
-			AND = {
-				701 = { owned_by = ROOT }			# A1 河套地区属明
-				NOT = { 701 = { unrest = 0 } }		# A2 叛乱度低于 0
-				# A3 河套地区所有省份发展度不低于 8
-				# all_province 是无过滤全称量词，限定地区只能写蕴含式（ENGINE-FACTS.md:15；原版 Aceh_Missions.txt:352-358）
-				all_province = {
-					OR = {
-						NOT = { area = ordos_area }
-						development = 8
-					}
-				}
+			# A1 河套全区属明 + A2 全区叛乱度低于 0 + A3 全区发展度不低于 8。
+			# area 内多省条件用 type = all；原版先例：
+			#   MND_Khmer_Missions.txt:242-246 cambodia_area = { type = all owned_by = ROOT development = 10 }
+			ordos_area = {
+				type = all
+				owned_by = ROOT
+				development = 8
+				NOT = { unrest = 0 }
 			}
 		}
 		effect = {
-			701 = {
-				change_culture = northwest_chinese
-				change_religion = lixue
+			# 用户 2026-11-24：「效果是所有河套地区文化和宗教变，不是鄂尔多斯」。
+			# area 作用域效果先例：SCA_Polish_Missions.txt:5540-5543 vorpommern_area = { change_culture = ROOT … }
+			ordos_area = {
+				change_culture = xibei
+				change_religion = confucianism
 			}
 		}
 		ai_weight = { factor = 100 }
@@ -1081,13 +1080,39 @@ lixue_oir_col_5 = {
 		icon = mission_legitimacy
 		position = 4
 		required_missions = { lixue_bachu_weiyuan }
+		# 用户 2026-11-24：条件为元/蒙古/瓦剌三者都不存在（AND，不是 OR）。
+		# tag：YUA=元(GreatYuan)、KHA=蒙古(MongolKhanate)、OIR=瓦剌(OiratHorde)；
+		# 原写法 MNG=明(Ming)，是笔误，截图显示"明不存在"。
 		trigger = {
-			OR = {
-				NOT = { exists = YUA }
-				NOT = { exists = MNG }
-			}
+			NOT = { exists = YUA }
+			NOT = { exists = KHA }
+			NOT = { exists = OIR }
 		}
 		effect = {
+			# 对大帐(GOL=GreatHorde)、金帐(GLH=GoldenHorde)、诺盖(NOG=Nogai)、喀山(KAZ=Kazan)的强迫朝贡理由，各 50 年。任务直接给，事件 .18 不动。
+			# 原版先例：missions/99_Hansa_Missions.txt:1872（任务 effect 内 add_casus_belli）；
+			#   cb_force_tributary_mission 定义 common/cb_types/00_cb_types.txt:1498（months=300 基准，
+			#   此处按用户要求 50 年 = 600 月）。
+			add_casus_belli = {
+				type = cb_force_tributary_mission
+				target = GOL
+				months = 600
+			}
+			add_casus_belli = {
+				type = cb_force_tributary_mission
+				target = GLH
+				months = 600
+			}
+			add_casus_belli = {
+				type = cb_force_tributary_mission
+				target = NOG
+				months = 600
+			}
+			add_casus_belli = {
+				type = cb_force_tributary_mission
+				target = KAZ
+				months = 600
+			}
 			country_event = { id = lixue_oir.18 }
 		}
 		ai_weight = { factor = 100 }
@@ -1141,13 +1166,13 @@ lixue_oir_col_6b = {
 				}
 				xuanfu_area = {
 					type = all
-					change_culture = zhili
-					change_religion = lixue
+					change_culture = chihan
+					change_religion = confucianism
 				}
 				chahar_area = {
 					type = all
-					change_culture = zhili
-					change_religion = lixue
+					change_culture = chihan
+					change_religion = confucianism
 				}
 			}
 			# A2：科尔沁割大宁卫(703)给明（若其拥有），转直隶/理学、明获核心，
@@ -1165,8 +1190,8 @@ lixue_oir_col_6b = {
 				703 = {
 					cede_province = ROOT
 					add_core = ROOT
-					change_culture = zhili
-					change_religion = lixue
+					change_culture = chihan
+					change_religion = confucianism
 				}
 			}
 			if = {
