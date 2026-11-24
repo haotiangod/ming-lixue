@@ -147,3 +147,49 @@ lixue_oir_convert_bonus = {
 	culture_conversion_cost = -0.25
 	local_culture_conversion_time = -0.1
 }
+
+# ---------- 第二阶段：前宋之亡 / 元之儒臣 / 再起茶马（[用户 2026-11-25]）----------
+# 前宋之亡 · 选项一「宋不修兵」：陆路行军 +10%、军事战术 +0.2
+lixue_oir_song_bu_xiu_bing = {
+	land_movement_speed = 0.1
+	military_tactics = 0.2
+}
+# 前宋之亡 · 选项二「德行衰也」：岁入贤能 +1.5、顾问 -10%、发展 -10%
+lixue_oir_song_de_xing_shuai = {
+	meritocracy = 1.5
+	advisor_cost = -0.1
+	development_cost = -0.1
+}
+# 元之儒臣 · 选项一「传道有功」：异教容忍 +1
+lixue_oir_yuan_ru_xiang = {
+	tolerance_heathen = 1
+}
+# 元之儒臣 · 选项二「何功之有」：正统容忍 +2
+lixue_oir_yuan_ru_ju = {
+	tolerance_own = 2
+}
+# 再起茶马 · 产茶四府：本地商品产出 +1（省份修正）
+lixue_oir_chama_tea = {
+	trade_goods_size = 1
+}
+# 再起茶马 · 徽州批验所在（汉中府）：本地商品产出 +2（省份修正）
+lixue_oir_huizhou_goods = {
+	trade_goods_size = 2
+}
+# 再起茶马 · 沿途诸省：本地商品产出 +10%
+lixue_oir_chama_trade = {
+	trade_goods_size = 0.1
+}
+
+# 终议蒙古 · 礼记翻倍（与 lixue_jing_li 同数再加一份）
+lixue_oir_liji_double = {
+	core_creation = -0.05
+	global_unrest = -1
+	tolerance_heretic = 1
+	tolerance_heathen = 1
+}
+# 终议蒙古 · 春秋翻倍（与 lixue_jing_chunqiu 同数再加一份）
+lixue_oir_chunqiu_double = {
+	province_warscore_cost = -0.05
+	global_missionary_strength = 0.01
+}

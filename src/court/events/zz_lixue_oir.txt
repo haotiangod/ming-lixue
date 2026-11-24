@@ -1417,3 +1417,165 @@ country_event = {
 		}
 	}
 }
+
+
+# ===========================================================================
+# 宋亡之辩（lixue_oir.22）—— 任务「前宋之亡」完成时触发
+#   [用户 2026-11-25] 第二阶段第 1 条：一罪其不修兵，一罪其德衰。
+#   编号避让：lixue_oir.20/21 已为哈密、瓦剌线占用。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.22
+	title = lixue_oir.22.t
+	desc = lixue_oir.22.d
+	picture = CHINESE_GENERAL_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.22.a
+		custom_tooltip = lixue_oir_22_a_tt
+		add_country_modifier = { name = lixue_oir_song_bu_xiu_bing duration = -1 }
+	}
+	option = {
+		name = lixue_oir.22.b
+		custom_tooltip = lixue_oir_22_b_tt
+		add_country_modifier = { name = lixue_oir_song_de_xing_shuai duration = -1 }
+	}
+}
+
+# ===========================================================================
+# 元之儒臣（lixue_oir.23）—— 任务「元之儒臣」完成时触发
+#   华夷观 = 变量 lixue_yishi（上下限 lixue_yishi_min/max），写法同本文件 1230-1265。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.23
+	title = lixue_oir.23.t
+	desc = lixue_oir.23.d
+	picture = religion_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.23.a
+		custom_tooltip = lixue_oir_23_a_tt
+		hidden_effect = {
+			change_variable = { which = lixue_yishi value = -10 }
+		}
+		add_country_modifier = { name = lixue_oir_yuan_ru_xiang duration = -1 }
+	}
+	option = {
+		name = lixue_oir.23.b
+		custom_tooltip = lixue_oir_23_b_tt
+		hidden_effect = {
+			change_variable = { which = lixue_yishi value = 10 }
+		}
+		add_country_modifier = { name = lixue_oir_yuan_ru_ju duration = -1 }
+	}
+}
+
+
+# ===========================================================================
+# 并入都司（lixue_oir.24）—— 「雪耻渭桥」完成后发给藏区诸国
+#   [用户 2026-11-25 拍板]「用 A（change_tag 建国），我推翻之前做法」：
+#   首个接受并入者原地 change_tag 为乌斯藏都司（UTD），保留领土与君主，
+#   首都随其原首都（乌斯藏先答则落拉萨 677）；UTD 已立后，其余并入走割让。
+#   选项二：绝不，明以 cb_core 对其宣战。
+#   AI 倾向按用户给的阈值（对明好感，不是尚不存在的 UTD）：
+#   朝贡国好感>=150/独立<30/信任>=80；附庸好感>=100/独立<50。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.24
+	title = lixue_oir.24.t
+	desc = lixue_oir.24.d
+	picture = BUDDHA_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.24.a
+		# 并入即建国：照原版尼德兰统一（events/FlavorBUR.txt:592-600：
+		#   cede 归拢后 change_tag），不割明地、不预设核心。
+		#   政体/宗教/文化建国时一次定死——国家层 change_religion /
+		#   change_primary_culture 先例 events/FlavorGBR.txt:745-757（EIC）。
+		if = {
+			limit = { NOT = { exists = UTD } }
+			change_tag = UTD
+			UTD = {
+				change_government = republic
+				add_government_reform = lixue_dusi_reform
+				change_religion = confucianism
+				change_primary_culture = tibetan
+			}
+			tibet_region = {
+				add_core = UTD
+			}
+		}
+		else = {
+			every_owned_province = {
+				cede_province = UTD
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_subject_of_type = tributary_state
+				OR = {
+					NOT = { has_opinion = { who = MNG value = 150 } }
+					independence_desire = 30
+					NOT = { trust = { who = MNG value = 80 } }
+				}
+			}
+			modifier = {
+				factor = 0
+				NOT = { is_subject_of_type = tributary_state }
+				OR = {
+					NOT = { has_opinion = { who = MNG value = 100 } }
+					independence_desire = 50
+				}
+			}
+		}
+	}
+	option = {
+		name = lixue_oir.24.b
+		ai_chance = { factor = 0 }
+		MNG = {
+			add_casus_belli = {
+				type = cb_core
+				target = ROOT
+				months = 600
+			}
+		}
+	}
+}
+
+# ===========================================================================
+# 终议蒙古（lixue_oir.25）—— 「远征金帐」完成时触发
+#   两选项各把所尊之经的效果再加一份（即翻倍）：
+#   礼记 = core_creation -0.05 / global_unrest -1 / tolerance_heretic +1 / tolerance_heathen +1
+#   春秋 = province_warscore_cost -0.05 / global_missionary_strength +0.01
+#   数值取自 src/religion/common/personal_deities/zz_lixue_jing.txt:108-233。
+# ===========================================================================
+country_event = {
+	id = lixue_oir.25
+	title = lixue_oir.25.t
+	desc = lixue_oir.25.d
+	picture = MONGOL_BANNERS_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_oir.25.a
+		custom_tooltip = lixue_oir_25_a_tt
+		add_country_modifier = { name = lixue_oir_liji_double duration = -1 }
+	}
+	option = {
+		name = lixue_oir.25.b
+		custom_tooltip = lixue_oir_25_b_tt
+		add_country_modifier = { name = lixue_oir_chunqiu_double duration = -1 }
+	}
+}

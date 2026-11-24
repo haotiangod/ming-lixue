@@ -641,6 +641,7 @@ forge_mng_1_forge_4_2 = {
 			}
 		}
 		effect = {
+			set_country_flag = lixue_pichu_weiyuan_done
 			# 西域归附（用户 2026-11-15 追加）：任务完成后，东察合台/叶尔羌/
 			# 哈密/撒里畏兀儿四国「只要存在就触发事件」明使前来（lixue_oir.8）。
 			# exists 判断保证国已灭亡时不发空事件（用户原话「如果存在就触发」）。
@@ -1127,27 +1128,39 @@ forge_mng_1_forge_6_3 = {
 	}
 
 	forge_task_rq402t = {
-		icon = mission_assemble_an_army
+		# 前宋之亡（用户 2026-11-25「第二阶段」第 1 条）
+		icon = mission_scholar_officials
 		position = 4
 		required_missions = { forge_task_pdrwn4 }
 		trigger = {
-
+			# A1 贤能值 ≥ 100（天朝专用；meritocracy 触发器原版用例
+			#   DOM_Chinese_Missions.txt:808 先判 is_emperor_of_china，MNG 恒为帝，故直写）
+			meritocracy = 100
+			# A2 元统之论已完成。任务树无「已完成某任务」触发器，用任务 effect 落的旗标判。
+			has_country_flag = lixue_yuantong_done
+			# A3 稳定度 ≥ 3
+			stability = 3
 		}
 		effect = {
-
+			country_event = { id = lixue_oir.22 }
 		}
+
+		ai_weight = { factor = 100 }
 	}
 
 	forge_task_gxasca = {
-		icon = mission_assemble_an_army
+		# 元之儒臣（第二阶段第 2 条）。无额外条件：前置既满，即当议其功罪。
+		icon = mission_early_modern_university
 		position = 5
 		required_missions = { forge_task_1botbzc forge_task_rq402t }
 		trigger = {
 
 		}
 		effect = {
-
+			country_event = { id = lixue_oir.23 }
 		}
+
+		ai_weight = { factor = 100 }
 	}
 
 	forge_task_l0tfvp = {
@@ -1304,27 +1317,204 @@ forge_mng_1_forge_3_4 = {
 	}
 
 	forge_task_1kvvbk7 = {
-		icon = mission_assemble_an_army
+		# 再起茶马（第二阶段第 3 条）
+		# 徽州（今甘肃徽县）是巩昌府属州，非安徽徽州，也非汉中府属；
+		# 地图上无独立省，故其批验、市易条件并入巩昌府 2183 一并判。
+		icon = mission_market_place_with_asian_traders
 		position = 2
 		required_missions = { forge_task_1n95qn1 }
 		trigger = {
-
+			# 产茶四府：基础生产 ≥ 5，且设有市易之所
+			4965 = {
+				base_production = 5
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+			2169 = {
+				base_production = 5
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+			5053 = {
+				base_production = 5
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+			689 = {
+				base_production = 5
+				OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange }
+			}
+			# 转运与换马诸处：只须市易之所
+			699 = { OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+			5059 = { OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+			2184 = { OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+			2183 = { OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+			5060 = { OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
+			5004 = { OR = { has_building = marketplace has_building = trade_depot has_building = stock_exchange } }
 		}
 		effect = {
+			# 一、巩昌、洮州、龙安：入番孔道，宗教转理学、文化转藏
+			2183 = { change_religion = confucianism change_culture = tibetan_new }
+			5060 = { change_religion = confucianism change_culture = tibetan_new }
+			5004 = { change_religion = confucianism change_culture = tibetan_new }
 
+			# 二、产茶四府：商品产出 +1；无工厂者建厂，已有工厂者基础生产 +2
+			every_province = {
+				limit = {
+					OR = {
+						province_id = 4965
+						province_id = 2169
+						province_id = 689
+						province_id = 5053
+					}
+				}
+				add_province_modifier = { name = lixue_oir_chama_tea duration = -1 }
+				if = {
+					limit = { NOT = { has_building = manufactory } }
+					add_building = manufactory
+				}
+				else = {
+					base_production = 2
+				}
+			}
+
+			# 三、巩昌府（徽州批验所在）：市政厅；已有市政厅者加税与产出
+			2183 = {
+				if = {
+					limit = { has_building = courthouse }
+					remove_building = courthouse
+					add_building = town_hall
+				}
+				else_if = {
+					limit = { NOT = { has_building = town_hall } }
+					add_building = town_hall
+				}
+				else = {
+					base_tax = 3
+					add_province_modifier = { name = lixue_oir_huizhou_goods duration = -1 }
+				}
+			}
+
+			# 四、凡被提及者，商品产出 +10%
+			every_province = {
+				limit = {
+					OR = {
+						province_id = 4965
+						province_id = 2169
+						province_id = 689
+						province_id = 5053
+						province_id = 699
+						province_id = 5059
+						province_id = 2184
+						province_id = 2183
+						province_id = 5060
+						province_id = 5004
+					}
+				}
+				add_province_modifier = { name = lixue_oir_chama_trade duration = -1 }
+			}
+
+			# 五、明获西藏地区全部宣称（[用户 2026-11-25 追加]）
+			#   区域作用域写法同 lixue_oir.5（前进）：central_asia_region = { add_permanent_claim = ROOT }。
+			tibet_region = {
+				add_permanent_claim = ROOT
+			}
 		}
+
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4965
+				province_id = 2169
+				province_id = 689
+				province_id = 5053
+				province_id = 699
+				province_id = 5059
+				province_id = 2184
+				province_id = 2183
+				province_id = 5060
+				province_id = 5004
+			}
+			NOT = { owned_by = ROOT }
+		}
+
+		ai_weight = { factor = 100 }
 	}
 
 	forge_task_18e9z3s = {
-		icon = mission_assemble_an_army
+		# 雪耻渭桥（第二阶段第 4 条）
+		icon = mission_kowtow
 		position = 3
 		required_missions = { forge_task_1kvvbk7 forge_task_1itp5jp }
 		trigger = {
-
+			OR = {
+				# A 组：兵备既修、名分既正、藏地尽附
+				AND = {
+					# A1 完成外交或影响理念组（判末条理念 = 全组点满）
+					OR = {
+						has_idea = diplomatic_corps
+						has_idea = marcher_lords
+					}
+					# A2 罢黜伪元已完成（任务树无「已完成」触发器，用旗标）
+					has_country_flag = lixue_pichu_weiyuan_done
+					# A3 全藏属明或其属国（含朝贡）
+					tibet_region = {
+						type = all
+						country_or_subject_holds = ROOT
+					}
+				}
+				# B 组：不劳兵而藏地自服
+				AND = {
+					tibet_region = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					tibet_region = {
+						type = all
+						local_autonomy = 0
+					}
+					# 「叛乱度、分离主义低于 0」：引擎二者下限为 0，
+					#   [用户 2026-11-25 拍板] 按「等于 0」落。
+					tibet_region = {
+						type = all
+						NOT = { unrest = 1 }
+					}
+					tibet_region = {
+						type = all
+						separatism = 0
+					}
+				}
+			}
 		}
 		effect = {
-
+			# 任务面板预览：并入条件（对明好感/信任/独立倾向），与 lixue_oir.24 的 ai_chance 同值。
+			custom_tooltip = lixue_oir_tt_annex_terms
+			# 一、并入即建国：不预设核心、不割明地。
+			#   [用户 2026-11-25 拍板]「用 A（change_tag 建国），我推翻之前做法」：
+			#   首个接受并入的藏区国家在 lixue_oir.24 选项一里原地 change_tag 为 UTD，
+			#   照原版尼德兰统一（events/FlavorBUR.txt:592-600）。
+			#   发问顺序按体量与首都排：乌斯藏（UTS，首都拉萨 677，8 省）→
+			#   康（KAM，7 省）→ 帕竹（PHA，3 省）→ 古格（GUG，3 省）→
+			#   萨里吉（SYG，2 省）→ 锡金（LWA，1 省）。
+			#   days 递增：先到先答，先答者建国且首都随其原首都（UTS 即拉萨）。
+			if = { limit = { exists = UTS } UTS = { country_event = { id = lixue_oir.24 days = 1 } } }
+			if = { limit = { exists = KAM } KAM = { country_event = { id = lixue_oir.24 days = 2 } } }
+			if = { limit = { exists = PHA } PHA = { country_event = { id = lixue_oir.24 days = 3 } } }
+			if = { limit = { exists = GUG } GUG = { country_event = { id = lixue_oir.24 days = 4 } } }
+			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.24 days = 5 } } }
+			if = { limit = { exists = LWA } LWA = { country_event = { id = lixue_oir.24 days = 6 } } }
+			# 二、若已有国家接受并入，全藏核心归都司（建国瞬间另在事件里补一次）
+			if = {
+				limit = { exists = UTD }
+				tibet_region = {
+					type = all
+					add_core = UTD
+				}
+			}
 		}
+
+		provinces_to_highlight = {
+			region = tibet_region
+			NOT = { owned_by = ROOT }
+		}
+
+		ai_weight = { factor = 100 }
 	}
 
 	forge_po = {
@@ -1636,21 +1826,36 @@ forge_mng_1_forge_5_6 = {
 			}
 		}
 		effect = {
+			set_country_flag = lixue_yuantong_done
 			country_event = { id = lixue_oir.18 }
 		}
 
 		ai_weight = { factor = 100 }
 	}
 	forge_task_kwo9fr = {
-		icon = mission_assemble_an_army
+		# 远征金帐（第二阶段第 5 条）
+		icon = mission_steppe_warriors
 		position = 6
 		required_missions = { forge_task_1rw21kb forge_task_1botbzc }
 		trigger = {
-
+			# 大帐（GOL）与金帐（GLH）在 EU4 是两个国家，逐条判，不得合并。
+			OR = { NOT = { exists = GOL } GOL = { is_subject_of = ROOT } }
+			OR = { NOT = { exists = KAZ } KAZ = { is_subject_of = ROOT } }
+			OR = { NOT = { exists = NOG } NOG = { is_subject_of = ROOT } }
+			OR = { NOT = { exists = GLH } GLH = { is_subject_of = ROOT } }
 		}
 		effect = {
-
+			# 一、获部落阶级。引擎无 add_estate 效果；原版做法是挂开关修正
+			#   enable_estate_nomadic_tribes_modifier，estate_nomadic_tribes 的
+			#   trigger 认它（common/estates/05_nomadic_tribes.txt:14；
+			#   修正定义 common/event_modifiers/01_mission_modifiers.txt:7894；
+			#   原版用例 events/flavorLIT.txt:943）。
+			add_country_modifier = { name = enable_estate_nomadic_tribes_modifier duration = -1 }
+			# 二、终议蒙古
+			country_event = { id = lixue_oir.25 }
 		}
+
+		ai_weight = { factor = 100 }
 	}
 
 	forge_task_1ke4vkx = {

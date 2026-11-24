@@ -8,3 +8,7 @@ KJU	= "countries/KJU.txt"
 # 占用核查：原版 common/country_tags/00_countries.txt 无 NUR 条目；原版 gfx/flags/ 下无 NUR.tga；
 #   localisation 无 NUR: 键。旗帜 gfx/flags/NUR.tga（深青底金框），国家定义 countries/NUR.txt。
 NUR	= "countries/NUR.txt"
+# 乌斯藏都司（UTD）：2026-11-25 [用户拍板新建 tag]，任务「雪耻渭桥」change_tag 目标。
+# 占用核查：原版 common/country_tags/00_countries.txt 无 UTD 条目；原版 gfx/flags/ 下无 UTD.tga；
+#   localisation 无 UTD: 键。旗帜 gfx/flags/UTD.tga（深红底金法轮）。国家定义 countries/UTD.txt。
+UTD	= "countries/UTD.txt"

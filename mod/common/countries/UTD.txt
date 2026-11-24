@@ -1,0 +1,61 @@
+# Country Name: 乌斯藏都司（UTD）
+# 2026-11-25 [用户拍板「新建 tag UTD」] 任务「雪耻渭桥」建国目标。
+# 数据参照原版 common/countries/Utsang.txt（asiangfx、东亚兵种、藏式名池）；
+# 君主名池补明代所封番王：哈立麻（大宝法王）、昆泽思巴（大乘法王）、
+# 释迦也失（大慈法王）、吉剌思巴监藏巴藏卜（阐化王）。
+
+graphical_culture = asiangfx
+
+color = { 126 26 26 }
+
+revolutionary_colors = { 40 8 8 }
+
+historical_idea_groups = {
+	religious_ideas
+	offensive_ideas
+	trade_ideas
+	defensive_ideas
+	economic_ideas
+	spy_ideas
+	diplomatic_ideas
+	administrative_ideas
+}
+
+historical_units = {
+	east_asian_spearmen
+	eastern_bow
+	asian_arquebusier
+	asian_charge_cavalry
+	asian_mass_infantry
+	asian_musketeer
+	reformed_asian_musketeer
+	reformed_asian_cavalry
+}
+
+monarch_names = {
+	"Halima #0" = 20
+	"Kunze Sipa #0" = 20
+	"Shakya Yeshe #0" = 20
+	"Jirasi Ba #0" = 20
+	"Trakpa Chungne #0" = 15
+	"Trakpa Richen #0" = 15
+	"Sakya Gyantsen #0" = 10
+	"Gendun Drup #0" = 10
+	"Sangye Gyamtso #0" = 10
+	"Ngawang Namgyal #0" = 10
+	"Karma Tseten #0" = 10
+	"Desi Sangay Gyatso #0" = 5
+}
+
+leader_names = {
+	Sonam
+	Tashi
+	Dorje
+	Namgyal
+	Gyatso
+	Rinchen
+	Lhawang
+	Tseten
+	Karma
+	Jamphel
+}
