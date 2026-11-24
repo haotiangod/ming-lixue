@@ -5,18 +5,34 @@
  # 编码由 tools/build_loc.py 统一处理（UTF-8 带 BOM，产物进 mod/localisation/）。
 
  # ---------- 任务条件提示 ----------
- lixue_northeast_tt_shenyang:0 "沈阳中卫：人力开发度至少 5、要塞等级至少 2、自治度归零"
+ # 一个条件一行（用户 2026-11-24 截图口径）；「基础人力」= 游戏内 base_manpower 的正式译名。
+ lixue_northeast_tt_shenyang:0 "沈阳中卫：\n基础人力至少 5\n要塞等级至少 2\n自治度归零"
  lixue_northeast_tt_manchuria_states:0 "满洲诸国：皆为明属国，或对明好感至少 50"
  lixue_northeast_tt_manchuria_held:0 "满洲全境归明或藩属（不含朝贡）"
  lixue_northeast_tt_manchuria_calm:0 "满洲诸省：自治度归零、分离主义归零、叛乱度为负"
  lixue_northeast_tt_korea_held:0 "朝鲜全境归明"
- lixue_northeast_tt_korea_friendly:0 "朝鲜：好感至少 200、信任至少 100、保有历史友邦、天命至少 80"
+ lixue_northeast_tt_korea_friendly:0 "朝鲜：\n好感至少 200\n信任至少 100\n保有历史友邦\n天命至少 80"
 
  # ---------- 任务奖励提示（条件奖励，引擎不自动出字，故各补一行）----------
  # 三个节点的 effect 全部包在 if 里，limit 未成立时引擎不生成提示，任务面板奖励区为空。
  lixue_northeast_tt_reward_fenxi:0 "满洲诸国遣使来朝；满洲全境归明或藩属时获 100 行政点"
  lixue_northeast_tt_reward_nur:0 "以沈阳中卫建奴儿干都司，满洲全境入其版籍；全境绥靖后改俗归理"
  lixue_northeast_tt_reward_korea:0 "朝鲜全境归明则改其俗为朝鲜（中华）；朝鲜亲明则受册为藩，失 50 天命"
+
+ # ---------- 日本四节点（保护琉球／整饬倭寇／摧毁神风／伪号僭越）----------
+ # 一个条件一行（用户 2026-11-24 截图口径）。
+ lixue_northeast_tt_okinawa_held:0 "冲绳属于明或明之属国（不含朝贡）"
+ lixue_northeast_tt_ryukyu_marriage:0 "琉球为明属国\n与琉球王室联姻\n琉球发展度不足 10"
+ lixue_northeast_tt_kyushu_held:0 "九州南部与北部\n全属明或明之属国（不含朝贡）"
+ lixue_northeast_tt_no_shogunate:0 "无国行幕府制、大名或独立大名之制"
+ lixue_northeast_tt_japan_held:0 "日本不复存在\n日本全境归明或明之属国"
+ lixue_northeast_tt_reward_ryukyu:0 "冲绳入手则获 100 金币；琉球称藩、联姻且发展度不足 10 时，转为不占外交关系的明附庸"
+ lixue_northeast_tt_reward_kamikaze:0 "获 100 行政点；九州南北分离主义尽去；获日本全境永久宣称"
+ lixue_northeast_tt_reward_usurper:0 "获永久修正「去除伪皇」：天命每月 +0.1、属国独立倾向 -10%、文化转化花费 -10%"
+
+ # ---------- 永久修正：去除伪皇 ----------
+ lixue_northeast_remove_fake_emperor:0 "去除伪皇"
+ desc_lixue_northeast_remove_fake_emperor:0 "日本伪号既除，天命每月 +0.1；属国独立倾向 -10%；日本旧俗转化花费 -10%。"
 
  # ---------- 永久修正：沈阳中卫城防 ----------
  lixue_northeast_shenyang_fort:0 "沈阳中卫城防"

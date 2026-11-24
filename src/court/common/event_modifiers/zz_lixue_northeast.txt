@@ -14,3 +14,14 @@ lixue_northeast_shenyang_fort = {
 	defensiveness = 1.0
 	fort_level = 1
 }
+
+# 去除伪皇：任务「伪号僭越」奖励——
+#   「天命 +0.1 每月；属国独立倾向 -10%；文化转化（日本旧俗）时间 -10%」。
+#   引擎无「文化转化时间」修正，只有 culture_conversion_cost（花费），按 -10% 花费落。
+#   字段先例：imperial_mandate 见 00_event_modifiers.txt:11455（new_mandate_holder）；
+#   reduced_liberty_desire 见 :2823；culture_conversion_cost 见 :4364。
+lixue_northeast_remove_fake_emperor = {
+	imperial_mandate = 0.1
+	reduced_liberty_desire = 10
+	culture_conversion_cost = -0.1
+}

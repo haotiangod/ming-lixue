@@ -2013,26 +2013,72 @@ forge_mng_1_forge_9_7 = {
 	}
 
 	forge_task_127997u = {
-		icon = mission_assemble_an_army
+		icon = mng_heavens_will
 		position = 6
 		required_missions = { forge_task_u0gphp forge_task_1ni03h8 }
+		# 判词：九州南部（kyushu_area）、九州北部（northern_kyushu）全部属于明或
+		#   非朝贡属国。地区键出处 map/area.txt:2575、:2579。
 		trigger = {
-
+			custom_trigger_tooltip = {
+				tooltip = lixue_northeast_tt_kyushu_held
+				AND = {
+					kyushu_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+					northern_kyushu = { type = all country_or_non_sovereign_subject_holds = ROOT }
+				}
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_northeast_tt_reward_kamikaze
+			add_adm_power = 100
+			# 「失去十年分离主义」：分离主义即 nationalism（本文件奴儿干都司 B 路同用），
+			#   减 10 即十年。add_nationalism 先例 events/disaster_court_and_country.txt:275。
+			kyushu_area = { add_nationalism = -10 }
+			northern_kyushu = { add_nationalism = -10 }
+			# 「日本全境宣称」：japan_region（map/region.txt:829）。
+			japan_region = { add_permanent_claim = ROOT }
 		}
 	}
 
 	forge_task_1lfxql5 = {
-		icon = mission_assemble_an_army
+		icon = jap_fate_mandate
 		position = 7
 		required_missions = { forge_task_127997u }
+		# 判词：没有国家拥有改革「幕府制」（shogunate）；没有国家拥有改革「大名」
+		#   （daimyo）或「独立大名」（indep_daimyo）——原句「大名或独立大明」按
+		#   「大名／独立大名」两项读（「大明」为此处笔误）；日本不存在；日本全境属于明。
+		# 改革键出处 common/government_reforms/01_government_reforms_monarchies.txt:232/:287/:423。
+		# 存在与否用 NOT = { exists = TAG }（先例 missions/99_Hungary_Missions.txt:23）。
 		trigger = {
-
+			custom_trigger_tooltip = {
+				tooltip = lixue_northeast_tt_no_shogunate
+				NOT = {
+					any_country = {
+						OR = {
+							has_reform = shogunate
+							has_reform = daimyo
+							has_reform = indep_daimyo
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_northeast_tt_japan_held
+				AND = {
+					NOT = { exists = JAP }
+					japan_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
+				}
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_northeast_tt_reward_usurper
+			# 永久修正「去除伪皇」：天命 +0.1/月、属国独立倾向 -10%、文化转化花费 -10%。
+			#   imperial_mandate 先例 00_event_modifiers.txt:11455（new_mandate_holder 0.05）；
+			#   reduced_liberty_desire 先例 :2823；culture_conversion_cost 先例 :4364。
+			#   引擎无「文化转化时间」修正，只有花费（cost），按 -10% 花费落。
+			add_country_modifier = {
+				name = lixue_northeast_remove_fake_emperor
+				duration = -1
+			}
 		}
 	}
 
@@ -2154,14 +2200,63 @@ forge_mng_1_forge_8_8 = {
 	potential = { tag = MNG }
 
 	forge_task_1ni03h8 = {
-		icon = mission_assemble_an_army
+		icon = mission_diplomatic_relation
 		position = 5
 		required_missions = { forge_task_u0gphp }
+		# 判词（用户 2026-11-24《东北任务线》第二份文档）：
+		#   A1 冲绳属于明或附庸（不含朝贡）。
+		#   B1 与琉球王室联姻；B2 琉球发展度小于 10；另「琉球是明属国」一句并入 B 组。
+		#   A、B 至少满足一个。
+		# 冲绳 = 1015（history/provinces/1015 - Okinawa.txt）；琉球 = RYU。
+		# 「不含朝贡」用 country_or_non_sovereign_subject_holds（省份作用域先例
+		#   events/FlavorVEN.txt:1806-1809；本文件分而治之亦用）。
+		# 联姻触发器 marriage_with（wiki Triggers「marriage_with = ROOT」）。
+		# 总发展度 total_development（先例 missions/00_Generic_missions.txt:522）。
 		trigger = {
-
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = lixue_northeast_tt_okinawa_held
+					1015 = { country_or_non_sovereign_subject_holds = ROOT }
+				}
+				custom_trigger_tooltip = {
+					tooltip = lixue_northeast_tt_ryukyu_marriage
+					AND = {
+						RYU = { is_subject_of = ROOT }
+						marriage_with = RYU
+						RYU = { NOT = { total_development = 10 } }
+					}
+				}
+			}
 		}
 		effect = {
-
+			# 奖励预览：条件奖励不自带提示，补一行兜底（同前三节点）。
+			custom_tooltip = lixue_northeast_tt_reward_ryukyu
+			# A 路：冲绳到手 → 100 金币（add_treasury 为原版金钱效果，431 处先例）。
+			if = {
+				limit = { 1015 = { country_or_non_sovereign_subject_holds = ROOT } }
+				add_treasury = 100
+			}
+			# B 路：琉球转「明附庸、不占外交关系」。已是属国（多半朝贡）→ 换类型；
+			#   非属国 → 新建。两动作先例见本线事件 lixue_northeast.3 选项
+			#   （src/court/events/zz_lixue_northeast.txt:215-235）。
+			if = {
+				limit = { RYU = { is_subject_of = ROOT } }
+				RYU = {
+					change_subject_type = {
+						subject_type = lixue_vassal
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					marriage_with = RYU
+					RYU = { NOT = { total_development = 10 } }
+				}
+				create_subject = {
+					subject_type = lixue_vassal
+					subject = RYU
+				}
+			}
 		}
 	}
 
