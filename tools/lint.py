@@ -34,6 +34,12 @@ def read(path):
         return f.read()
 
 
+def read_text(path):
+    """读文本。history/provinces 的 capital 是 EU4 双字节补丁的原始字节（非 UTF-8），
+    用 replace 兜住，避免整轮 lint 在这里抛 UnicodeDecodeError。"""
+    return read(path).decode("utf-8", "replace")
+
+
 def check_braces(path, text):
     depth = 0
     for i, line in enumerate(text.splitlines(), 1):
@@ -85,7 +91,7 @@ def check_docs_consistency(txt_files):
     for p in txt_files:
         if os.sep + "events" + os.sep not in p:
             continue
-        for eid in re.findall(r"^\s*id\s*=\s*([a-z0-9_]+\.[0-9]+)", read(p).decode("utf-8"), re.M):
+        for eid in re.findall(r"^\s*id\s*=\s*([a-z0-9_]+\.[0-9]+)", read_text(p), re.M):
             actual_events.add(eid)
     if "EVENTS" in decl:
         want = set(decl["EVENTS"])
@@ -101,7 +107,7 @@ def check_docs_consistency(txt_files):
     for p in txt_files:
         if os.sep + "decisions" + os.sep not in p:
             continue
-        actual_dec |= set(re.findall(r"^\t([a-z0-9_]+)\s*=\s*\{", read(p).decode("utf-8"), re.M))
+        actual_dec |= set(re.findall(r"^\t([a-z0-9_]+)\s*=\s*\{", read_text(p), re.M))
     if "DECISIONS" in decl:
         want = set(decl["DECISIONS"])
         for d in sorted(want - actual_dec):
@@ -115,7 +121,7 @@ def check_docs_consistency(txt_files):
     rel_path = None
     for p in txt_files:
         if os.sep + "religions" + os.sep in p:
-            t = read(p).decode("utf-8")
+            t = read_text(p)
             if re.search(r"^\s*lixue_group\s*=\s*\{", t, re.M):
                 rel_path, rel_text = p, t
                 break
@@ -158,11 +164,11 @@ def check_docs_consistency(txt_files):
     for p in txt_files:
         if os.sep + "religious_conversions" + os.sep not in p:
             continue
-        t = read(p).decode("utf-8")
+        t = read_text(p)
         for mm in re.finditer(r"^([a-z0-9_]+)\s*=\s*\{", t, re.M):
             body, _ = _block_body(t, mm.end())
             center_bodies[mm.group(1)] = body
-    events_text = "\n".join(read(p).decode("utf-8") for p in txt_files if os.sep + "events" + os.sep in p)
+    events_text = "\n".join(read_text(p) for p in txt_files if os.sep + "events" + os.sep in p)
     want_centers = [x.strip() for x in decl.get("CENTERS", [])]
     if not want_centers:
         errors.append("EVENTS-INDEX 缺 `#@ CENTERS:` 声明（没有也要写空）")
@@ -198,7 +204,7 @@ def main():
             text = raw.decode("latin-1")
         else:
             try:
-                text = raw.decode("utf-8")
+                text = raw.decode("utf-8", "replace")
             except UnicodeDecodeError:
                 errors.append(f"{p} 不是 UTF-8 编码")
                 continue
@@ -229,7 +235,7 @@ def main():
     for p in txt_files:
         if os.sep + "decisions" + os.sep not in p:
             continue
-        text = read(p).decode("utf-8")
+        text = read_text(p)
         for did in re.findall(r"^\t([a-z0-9_]+)\s*=\s*\{", text, re.M):
             for suffix in ("_title", "_desc"):
                 if did + suffix not in keys:
@@ -243,7 +249,7 @@ def main():
     defined = set()
     for p in txt_files:
         if any(os.sep + d + os.sep in p for d in MOD_DIRS):
-            defined |= set(re.findall(r"^([a-z0-9_]+)\s*=\s*\{", read(p).decode("utf-8"), re.M))
+            defined |= set(re.findall(r"^([a-z0-9_]+)\s*=\s*\{", read_text(p), re.M))
 
     game = os.environ.get("EU4_DIR", r"C:/Program Files (x86)/Steam/steamapps/common/Europa Universalis IV")
     for d in MOD_DIRS:
@@ -261,7 +267,7 @@ def main():
     for p in txt_files:
         if os.sep + "cultures" + os.sep in p:
             continue
-        text = read(p).decode("utf-8")
+        text = read_text(p)
         for ref in re.findall(r"(?:add_country_modifier|remove_country_modifier)\s*=?\s*\{?\s*name\s*=\s*([a-z0-9_]+)", text):
             if ref not in defined:
                 warnings.append(f"{os.path.relpath(p, ROOT)} 引用未定义的修正 {ref}")

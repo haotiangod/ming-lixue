@@ -157,7 +157,7 @@ def main():
                 new_rows.append((pid, nrgb, part["name_en"]))
             new_ids[pid] = part["name_zh"]
             area_ids.setdefault(sp.get("area") or "dianxi_area", []).append(pid)
-            hist_jobs.append((pid, part["name_en"], part["dev"], src))
+            hist_jobs.append((pid, part["name_en"], part["name_zh"], part["dev"], src))
             ys, xs = np.nonzero(pm)
             report.append((pid, part["name_zh"], part["name_en"], int(pm.sum()),
                            xs.mean(), ys.mean(), "%d/%d/%d" % tuple(part["dev"]),
@@ -212,7 +212,7 @@ def main():
             ptext += "\n#%s\n%d={\n\tposition={ %s }\n\trotation={ %s }\n\theight={ %s }\n}\n" % (
                 en, pid, " ".join("%.1f %.1f" % (cx, H - cy) for _ in range(7)),
                 " ".join("0.000" for _ in range(7)),
-                " ".join("0.000" for _ in range(7)))
+                "0.000 0.000 1.000 0.000 0.000 0.000 0.000")
     R.emit(pos_path, ptext, group="positions.txt")
     print("positions：补写 %d" % miss)
 
@@ -242,7 +242,8 @@ def main():
     # ---- history ----
     os.makedirs(PROV_DIR, exist_ok=True)
     os.makedirs(R.TRASH, exist_ok=True)
-    for pid, en, dev, src in hist_jobs:
+    kept_names = set()
+    for pid, en, zh, dev, src in hist_jobs:
         sf = R.find_history(src, [PROV_DIR, R.SRC_PROV])
         if not sf:
             raise SystemExit("找不到源省 %d 的历史文件" % src)
@@ -255,11 +256,18 @@ def main():
                 h = h.replace("\nis_city", "\n%s = %d\nis_city" % (key, val), 1)
         h = re.sub(r"(?m)^#\s*\d+\s*-\s*.*$", "# %d - %s" % (pid, en), h, count=1)
         if re.search(r"(?m)^capital\s*=", h):
-            h = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % en, h, count=1)
-        R.emit(os.path.join(PROV_DIR, "%d - %s.txt" % (pid, en)), h, group="history")
+            h = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % R.CAP_TOKEN, h, count=1)
+        # 与原版同 id 时必须同名，否则原版那份按文件名顺序压过我们（2166 - Dehong 就是这种情况）
+        fname = "%d - %s.txt" % (pid, en)
+        vsrc = R.find_history(pid, [R.SRC_PROV])
+        if vsrc:
+            fname = os.path.basename(vsrc)
+        kept_names.add(fname)
+        data = h.encode("utf-8").replace(R.CAP_TOKEN.encode(), R.cap_bytes(R.city_from(zh)))
+        R.emit(os.path.join(PROV_DIR, fname), data, group="history")
 
     # 旧文件名（源省老名字）挪走，否则同一 id 两份历史
-    expected = {"%d - %s.txt" % (pid, en) for pid, en, _, _ in hist_jobs}
+    expected = kept_names
     for f in sorted(os.listdir(PROV_DIR)):
         m = re.match(r"(\d+) - ", f)
         if m and int(m.group(1)) == src_pid and f not in expected:
@@ -286,15 +294,25 @@ def main():
         h = re.sub(r"(?m)^#\s*\d+\s*-\s*.*$",
                    "# %d - %s（%s）" % (pid, by_id[pid][1], mv.get("note", "")),
                    h, count=1)
-        R.emit(os.path.join(PROV_DIR, "%d - %s.txt" % (pid, by_id[pid][1])), h,
-               group="history")
+        data = h.encode("utf-8")
+        if mv.get("name_zh"):
+            # 改了省名（4405 → 杰沙）就顺手把城市名写成同一个中文，否则面板写 Katha
+            h2 = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % R.CAP_TOKEN, h, count=1)
+            data = h2.encode("utf-8").replace(R.CAP_TOKEN.encode(),
+                                              R.cap_bytes(mv["name_zh"]))
+        # 与原版同 id 时必须同名，否则原版那份按文件名顺序压过我们（660 的 Sibsongbanna 就是这种）
+        fname = "%d - %s.txt" % (pid, by_id[pid][1])
+        vsrc = R.find_history(pid, [R.SRC_PROV])
+        if vsrc:
+            fname = os.path.basename(vsrc)
+        R.emit(os.path.join(PROV_DIR, fname), data, group="history")
         print("%d %s → %s" % (pid, mv.get("name_zh") or by_id[pid][1], owner))
         if mv.get("name_zh"):
             # 进 loc 的管辖名单：replace 层覆盖汉化 mod 的名字（4405 原版叫 Katha）
             new_ids[pid] = mv["name_zh"]
         # 同一个 id 有两份 history 时，游戏按文件名顺序读，谁后读谁生效 —— 必须只留一份。
-        # 旧名字的残留（如 660 - Sibsongbanna.txt）不能手删，走 trash_stale。
-        keep = "%d - %s.txt" % (pid, by_id[pid][1])
+        # 旧名字的残留（如 660 - Xishuan Banna.txt）不能手删，走 trash_stale。
+        keep = fname
         for f in sorted(os.listdir(PROV_DIR)):
             if re.match(r"^%d - .*\.txt$" % pid, f) and f != keep:
                 shutil.move(os.path.join(PROV_DIR, f), os.path.join(R.TRASH, f))

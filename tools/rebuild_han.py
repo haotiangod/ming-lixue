@@ -48,6 +48,8 @@ from scipy import ndimage
 import shapefile
 from pyproj import Transformer
 
+import eu4_loc              # 同一目录；city 名要按双字节补丁编码写进 history
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EU4 = r"C:\Program Files (x86)\Steam\steamapps\common\Europa Universalis IV"
 SRC_MAP = os.path.join(EU4, "map")
@@ -286,6 +288,61 @@ def find_history(pid, dirs):
     return None
 
 
+CAP_TOKEN = "@@LIXUE_CITY@@"
+
+
+CITY_NAME_OVERRIDES = {
+    # [用户 2026-11-25 00:54]「顺天」写「北京」，「应天」写南京，更符合历史代入
+    "顺天府": "北京",
+    "应天府": "南京",
+}
+
+
+def city_from(nm):
+    """城市名：去掉消歧括号，府/卫/所/司去尾字；州保留（绛州、商州的城市名就是州名）。"""
+    nm = re.sub(r"[（(].*?[）)]", "", nm).strip()
+    if nm in CITY_NAME_OVERRIDES:
+        return CITY_NAME_OVERRIDES[nm]
+    if len(nm) >= 3 and nm[-1] in "府卫所司":
+        nm = nm[:-1]
+    return nm
+
+
+def city_name(u):
+    return city_from(u["name"])
+
+
+def cap_bytes(zh):
+    """按 EU4 双字节补丁格式把中文编成**原始字节**，写进 history 的 capital。
+
+    先例：工坊 1999055990 的 history/provinces/*.txt 就是 capital = "<原始编码字节>"。
+    `capital` 不走 localisation（PROGRESS §13 实测），只能这样写。
+    注意不能复用 eu4_loc.encode_char 的返回值：它把 0x80-0x9F 映射成 CP1252 码位
+    （给 UTF-8 文件用），二进制写回会变成非 latin-1 字符。
+    """
+    out = bytearray()
+    for ch in zh:
+        cp = ord(ch)
+        if cp < 0x100:
+            out.append(cp)
+            continue
+        low, high = cp & 0xFF, (cp >> 8) & 0xFF
+        esc = 0x10
+        if high in eu4_loc.INTERNAL_CHARS_UTF8:
+            esc += 2
+        if low in eu4_loc.INTERNAL_CHARS_UTF8:
+            esc += 1
+        if esc == 0x11:
+            low += eu4_loc.LOW_BYTE_OFFSET
+        elif esc == 0x12:
+            high += eu4_loc.HIGH_BYTE_OFFSET
+        elif esc == 0x13:
+            low += eu4_loc.LOW_BYTE_OFFSET
+            high += eu4_loc.HIGH_BYTE_OFFSET
+        out += bytes([esc, low & 0xFF, high & 0xFF])
+    return bytes(out)
+
+
 # --------------------------------------------------------------------------
 # 栅格化
 # --------------------------------------------------------------------------
@@ -418,6 +475,57 @@ def prune_islets(lab, k):
             nb = nb[(nb > 0) & (nb != i)]
             sub[piece] = np.bincount(nb).argmax() if len(nb) else 0
             moved += int(piece.sum())
+    return lab, moved
+
+
+def sea_pixels(ids):
+    """原版 default.map 的 sea_starts → 每像素是否海域。判断碎块是岛还是内陆飞地。"""
+    text = open(os.path.join(SRC_MAP, "default.map"), encoding="utf-8-sig").read()
+    m = re.search(r"sea_starts\s*=\s*\{(.*?)\}", text, re.S)
+    sea = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else []
+    return np.isin(ids, sea)
+
+
+def dissolve_fragments(lab, units, sea_mask):
+    """carve 之后：把不接海的游离碎块并给相邻最多的单元。
+
+    飞地来源：carve 以治所为中心画圆切走母单元一块，母单元若被切成两半，
+    留下的那块就是地图上可见的飞地（carve 只打印警告，不改图）。
+    处理口径：接海的碎块（岛屿、沿海小岛）保留；内陆碎块并回共享边最长的邻单元。
+    """
+    moved = 0
+    log = []
+    for i in range(1, len(units) + 1):
+        ys, xs = np.nonzero(lab == i)
+        if not len(ys):
+            continue
+        y0, y1 = ys.min(), ys.max() + 1
+        x0, x1 = xs.min(), xs.max() + 1
+        sub = lab[y0:y1, x0:x1]
+        sea_sub = sea_mask[y0:y1, x0:x1]
+        m = sub == i
+        cc, n = ndimage.label(m)
+        if n <= 1:
+            continue
+        sizes = ndimage.sum(m, cc, range(1, n + 1))
+        main = int(np.argmax(sizes)) + 1
+        for j in range(1, n + 1):
+            if j == main:
+                continue
+            piece = cc == j
+            grown = ndimage.binary_dilation(piece) & ~piece
+            if (grown & sea_sub).any():
+                continue          # 接海＝岛屿/沿海碎块，保留
+            nb = sub[grown]
+            nb = nb[(nb > 0) & (nb != i)]
+            if not len(nb):
+                continue
+            best = int(np.bincount(nb).argmax())
+            sub[piece] = best
+            moved += int(piece.sum())
+            log.append((units[i - 1]["name"], int(piece.sum()), units[best - 1]["name"]))
+    for a, px, b in log:
+        print("  飞地：%s 的 %d px 并给 %s" % (a, px, b))
     return lab, moved
 
 
@@ -656,6 +764,8 @@ def main():
     units, added = carve(lab, units, carves, H, W, land)
     for nm, px in added:
         print("  切出 %s %d px" % (nm, px))
+    lab, nfrag = dissolve_fragments(lab, units, sea_pixels(ids))
+    print("切开后的内陆飞地并回邻居 %d px" % nfrag)
     lab[~land] = 0
 
     # 空单元（多边形不在汉地）剔掉，否则会生成 0 像素的死省
@@ -988,11 +1098,13 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         pos, ok = set_position(pos, id_of[i], cx, cy)
         if not ok:
             miss += 1
+            # height 的第 3 位原版一律是 1.000（其余 0）；写成全 0 时省名贴在地表，
+            # 山地省（如 4961 鄜州）会被地形挡住看不见名字。
             pos += "\n#%s\n%d={\n\tposition={ %s }\n\trotation={ %s }\n\theight={ %s }\n}\n" % (
                 units[i - 1]["en"], id_of[i],
                 " ".join("%.1f %.1f" % (cx, cy) for _ in range(7)),
                 " ".join("0.000" for _ in range(7)),
-                " ".join("0.000" for _ in range(7)))
+                "0.000 0.000 1.000 0.000 0.000 0.000 0.000")
     emit(os.path.join(MOD, "map", "positions.txt"), pos)
     print("positions 补写 %d 个" % miss)
 
@@ -1109,6 +1221,12 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         pid = id_of[i]
         u = units[i - 1]
         fname = "%d - %s.txt" % (pid, u["en"])
+        # 复用原版 id 时必须与原版文件同名：不同名会两份并存，游戏按文件名顺序读，
+        # 原版那份排在后面就会压过我们（2169 - Baoning vs 原版 2169 - Langzhong：
+        # 实测游戏里显示 Langzhong + grain + 原版 dev）。同名 = 覆盖原版，只留一份。
+        vsrc = find_history(pid, [SRC_PROV])
+        if vsrc:
+            fname = os.path.basename(vsrc)
         expected[pid] = fname
         src = find_history(dom[i], [SRC_PROV])
         if not src:
@@ -1129,8 +1247,10 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         text = re.sub(r"(?m)^#\s*%d\s*-\s*.*$" % dom[i],
                       "# %d - %s" % (pid, u["en"]), text, count=1)
         if re.search(r"(?m)^capital\s*=", text):
-            text = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % u["en"], text, count=1)
-        emit(os.path.join(pdir, fname), text, group="history")
+            text = re.sub(r'(?m)^capital\s*=.*$', 'capital = "%s"' % CAP_TOKEN, text, count=1)
+        # capital 写原始编码字节（不走 localisation），其余仍是 UTF-8
+        data = text.encode("utf-8").replace(CAP_TOKEN.encode(), cap_bytes(city_name(u)))
+        emit(os.path.join(pdir, fname), data, group="history")
 
     # ---- 清理旧文件（移到 _local/trash_stale，不直接删）----
     os.makedirs(TRASH, exist_ok=True)

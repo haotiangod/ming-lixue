@@ -109,3 +109,6 @@ release/*.zip
 _local/trash_stale/
 _local/preview*.png
 _local/crop_*.png
+
+# 生成物：地图名字体补字（tools/patch_mapfont.py 从汉化包 fnt/dds 现算，52MB，不进 git）
+mod/gfx/fonts/
