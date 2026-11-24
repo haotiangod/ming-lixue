@@ -1698,50 +1698,297 @@ forge_mng_1_forge_9_7 = {
 	potential = { tag = MNG }
 
 	forge_task_17as1sg = {
-		icon = mission_assemble_an_army
+		icon = mission_expand_great_wall
 		position = 1
 		required_missions = {  }
+		# 判词（用户 2026-11-24《东北任务线》文档，下同）：
+		#   A1 沈阳中卫人力至少为 5；A2 沈阳中卫要塞等级至少为 2；A3 沈阳中卫自治度小于 0。
+		#   自治度引擎最小为 0，「小于 0」按用户当日口径「归零写」落成「处于最低值」。
+		# 沈阳中卫 = 726、镇江堡 = 2112（_local/zzzz_lixue_provinces_l_english.yml:9-10）。
+		# 字段先例：base_manpower 省触发器 AFR_Mutapa_Missions.txt:1005；
+		#   fort_level 省触发器 99_Hungary_Missions.txt:454；
+		#   local_autonomy_above_min DOM_British_Missions.txt:1312。
 		trigger = {
-
+			custom_trigger_tooltip = {
+				tooltip = lixue_northeast_tt_shenyang
+				726 = {
+					base_manpower = 5
+					fort_level = 2
+					NOT = { local_autonomy_above_min = 1 }
+				}
+			}
 		}
 		effect = {
-
+			# 「沈阳中卫和镇江堡文化转变为满洲」：满洲 = manchu_new
+			#   （定义 src/religion/common/cultures/zz_lixue_cultures.txt:106）；
+			#   原版 726 开局 culture = manchu（history/provinces/726 - Shenyang.txt:6）。
+			726 = { change_culture = manchu_new }
+			2112 = { change_culture = manchu_new }
+			# 「沈阳中卫本地防御效率 +100%，要塞等级 +1」：defensiveness 与 fort_level
+			#   同块先例 00_event_modifiers.txt:1676-1679 tripitaka_koreana_defenses。
+			726 = {
+				add_province_modifier = {
+					name = lixue_northeast_shenyang_fort
+					duration = -1
+				}
+			}
 		}
 	}
 
 	forge_task_ewbxqt = {
-		icon = mission_assemble_an_army
+		icon = avoid_fragmentation
 		position = 2
 		required_missions = { forge_task_17as1sg }
+		# 判词：A1 完成外交理念组或影响理念组；A2 首都位于满洲地区的国家皆为明属国
+		#   或对明好感至少 50。B 满洲地区全属明或藩属（不含朝贡）。A 组须同时成立，或 B 组成立。
+		# 「完成理念组」用 full_idea_group（先例 99_Hansa_Missions.txt:411），不是 has_idea_group。
+		# 「属国」默认含朝贡（docs/rules/STYLE.md §10.1），故 A2 用 is_subject_of。
+		# A2 全称量词写成蕴含式，先例本文件安抚缅甸（zz_lixue_missions_forge.txt:176 起）。
+		# B 组「不含朝贡」用 country_or_non_sovereign_subject_holds（先例 events/flavorTIM.txt:670）。
 		trigger = {
-
+			OR = {
+				AND = {
+					OR = {
+						full_idea_group = diplomatic_ideas
+						full_idea_group = influence_ideas
+					}
+					custom_trigger_tooltip = {
+						tooltip = lixue_northeast_tt_manchuria_states
+						all_country = {
+							OR = {
+								NOT = { capital_scope = { region = manchuria_region } }
+								OR = {
+									is_subject_of = ROOT
+									has_opinion = { who = ROOT value = 50 }
+								}
+							}
+						}
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = lixue_northeast_tt_manchuria_held
+					manchuria_region = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+			}
 		}
 		effect = {
-
+			# A 路：所有首都位于满洲地区的国家触发「明使前来」（lixue_northeast.1）。
+			# 条件在 effect 里重写，缘由同北线征伐瓦剌：trigger 是 OR，取反写不出来。
+			if = {
+				limit = {
+					OR = {
+						full_idea_group = diplomatic_ideas
+						full_idea_group = influence_ideas
+					}
+					all_country = {
+						OR = {
+							NOT = { capital_scope = { region = manchuria_region } }
+							OR = {
+								is_subject_of = ROOT
+								has_opinion = { who = ROOT value = 50 }
+							}
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						NOT = { tag = ROOT }
+						capital_scope = { region = manchuria_region }
+					}
+					country_event = { id = lixue_northeast.1 days = 1 }
+				}
+			}
+			# B 路：+100 行政点（用户文档「获得 100adm」）。
+			if = {
+				limit = {
+					manchuria_region = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+				}
+				add_adm_power = 100
+			}
 		}
 	}
 
 	forge_task_12ijacf = {
-		icon = mission_assemble_an_army
+		icon = mission_tribute_tax
 		position = 3
 		required_missions = { forge_task_ewbxqt }
+		# 判词：A1 完成外交/影响理念组；A2 已完成「罢黜伪元」；A3 已完成天命改革「置理藩院」。
+		#   B1 满洲全属明或藩属（不含朝贡）；B2 满洲自治归零；B3 满洲叛乱度为负、分离主义归零。
+		# A2 用 mission_completed（先例 common/achievements.txt:8547）；
+		# A3 用 empire_of_china_reform_passed = military_governors_decision
+		#   （先例 missions/zz_WoC_Yuan_Flavor_Missions.txt:544；「置理藩院」即该改革，
+		#   定义 common/imperial_reforms/01_china.txt:48-61，本地化 text_l_english.yml:7235）。
+		# B2/B3 的「低于 0」按用户 2026-11-24 口径归零写：自治度最低值、分离主义 0 年；
+		#   叛乱度可为负，照「< 0」原样（NOT = { unrest = 0 }）。
 		trigger = {
-
+			OR = {
+				AND = {
+					OR = {
+						full_idea_group = diplomatic_ideas
+						full_idea_group = influence_ideas
+					}
+					mission_completed = lixue_bachu_weiyuan
+					empire_of_china_reform_passed = military_governors_decision
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = lixue_northeast_tt_manchuria_held
+						manchuria_region = {
+							type = all
+							country_or_non_sovereign_subject_holds = ROOT
+						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = lixue_northeast_tt_manchuria_calm
+						manchuria_region = {
+							type = all
+							NOT = { local_autonomy_above_min = 1 }
+							NOT = { nationalism = 1 }
+							NOT = { unrest = 0 }
+						}
+					}
+				}
+			}
 		}
 		effect = {
-
+			# A 路：虚空造国「奴儿干都司」（NUR）+ 满洲全境核心 + 对满洲诸国发「并入都司？」。
+			# NUR tag/国家定义/旗帜/loc 由主程序 2026-11-24 落（见 TRACE）。
+			# 用户 2026-11-25 拍板：起始地沈阳中卫 726（开局属明）；满洲全境核心给 NUR；
+			#   用 release 建国（如原版尼德兰 FlavorBUR.txt:184-201），不 change_tag 转化现有国。
+			if = {
+				limit = {
+					OR = {
+						full_idea_group = diplomatic_ideas
+						full_idea_group = influence_ideas
+					}
+					mission_completed = lixue_bachu_weiyuan
+					empire_of_china_reform_passed = military_governors_decision
+				}
+				# 满洲全境加 NUR 核心（用户拍板「核心给 NUR」）；区域作用域写法同
+				#   lixue_oir.5（前进）给永久宣称。
+				manchuria_region = {
+					add_core = NUR
+				}
+				# 起始地沈阳中卫 726 已在上述区域核心内；release 需在明拥有的核心省上建。
+				#   先例 FlavorBUR.txt:184-201（尼德兰）：add_core → release → 建国后处置。
+				release = NUR
+				# 政体＝官僚制共和（用户 2026-11-24 拍板）：共和外壳、无继承人、
+				#   不任期选举；死后由原版选举链走「立至亲」选项（nepotism），不另写事件。
+				#   都司政府改革 lixue_dusi_reform 由主程序 2026-11-24 落
+				#   （src/state/common/government_reforms/zz_lixue_dusi.txt:23）：带
+				#   lottery_election / election_on_death / enables_nepotism，使 701 选举
+				#   改走 elections.800 的「选先君至亲」，即用户拍板的「立其子嗣」。
+				NUR = {
+					change_government = republic
+					add_government_reform = lixue_dusi_reform
+					# 首任都司由朝廷简任（define_ruler 不写 dynasty＝无王朝、无继承人）。
+					#   君主名池已在 NUR.txt（康旺/佟答剌哈/王肇舟/康福/亦失哈）。
+					define_ruler = {
+						name = "Kang Wang"
+						adm = 3
+						dip = 3
+						mil = 4
+					}
+					# 明侧记「本任由朝廷简任」旗，供死后指派事件判定（on_new_monarch）。
+					set_country_flag = lixue_nur_court_appointed
+				}
+				# 对满洲地区国家逐国触发「并入都司？」；建国后 NUR 不再在列表内（tag 排除）。
+				every_country = {
+					limit = {
+						NOT = { tag = ROOT }
+						NOT = { tag = NUR }
+						capital_scope = { region = manchuria_region }
+					}
+					country_event = { id = lixue_northeast.2 days = 1 }
+				}
+			}
+			# B 路：满洲文化变满洲、宗教变理学（理学沿用 confucianism 键，
+			#   见 src/religion/common/religions/00_religion.txt:2633）。
+			if = {
+				limit = {
+					manchuria_region = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
+					}
+					manchuria_region = {
+						type = all
+						NOT = { local_autonomy_above_min = 1 }
+						NOT = { nationalism = 1 }
+						NOT = { unrest = 0 }
+					}
+				}
+				manchuria_region = {
+					change_culture = manchu_new
+					change_religion = confucianism
+				}
+			}
 		}
 	}
 
 	forge_task_u0gphp = {
-		icon = mission_assemble_an_army
+		icon = mng_kingdom_joseon
 		position = 4
 		required_missions = { forge_task_12ijacf }
+		# 判词：A1 朝鲜地区全属明；A2 朝鲜好感至少 200、信任至少 100、未失「历史友邦」、
+		#   天命至少 80（四项须同时成立）。
+		# 朝鲜区域 = korea_region（map/region.txt:679）。
+		# 「历史友邦」= historical_friend 好感修正（common/opinion_modifiers/00_opinion_modifiers.txt:232），
+		#   触发器 has_opinion_modifier 先例 common/achievements.txt:9051。
+		# 天命触发器 imperial_mandate 先例 DOM_Chinese_Missions.txt:3186。
 		trigger = {
-
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = lixue_northeast_tt_korea_held
+					korea_region = {
+						type = all
+						owned_by = ROOT
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = lixue_northeast_tt_korea_friendly
+					AND = {
+						has_opinion = { who = KOR value = 200 }
+						trust = { who = KOR value = 100 }
+						has_opinion_modifier = { who = KOR modifier = historical_friend }
+						imperial_mandate = 80
+					}
+				}
+			}
 		}
 		effect = {
-
+			# A1 路：朝鲜全境归明 → 朝鲜地区文化转「朝鲜（中华）」＝原版 korean_new。
+			#   键出处：原版 common/cultures/00_cultures.txt:6443（Sino-Korean）；
+			#   原版明任务 missions/Chinese_Missions.txt:10 已用 primary_culture = korean_new 判定。
+			#   主程序 2026-11-24 TRACE §2 已打回自造键 korean_zhonghua，直接用本键。
+			if = {
+				limit = {
+					korea_region = {
+						type = all
+						owned_by = ROOT
+					}
+				}
+				korea_region = {
+					change_culture = korean_new
+				}
+			}
+			# A2 路：失 50 天命、朝鲜为明附庸（不占外交关系），并弹「册封朝鲜」（lixue_northeast.3）。
+			#   附庸类型 lixue_vassal 见 src/missions/common/subject_types/zz_lixue_subject_types.txt
+			#   （copy_from = vassal + takes_diplo_slot = no）。
+			if = {
+				limit = {
+					has_opinion = { who = KOR value = 200 }
+					trust = { who = KOR value = 100 }
+					has_opinion_modifier = { who = KOR modifier = historical_friend }
+					imperial_mandate = 80
+				}
+				country_event = { id = lixue_northeast.3 days = 1 }
+			}
 		}
 	}
 

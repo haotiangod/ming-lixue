@@ -1,0 +1,44 @@
+﻿l_english:
+ # 东北线（P10）本地化——用户 2026-11-24《东北任务线》文档
+ # 任务节点的 title/desc 在共享源 _local/zz_forge_l_english.yml（主程序维护的骨架文本），
+ # 本文件只放：任务条件工具提示、永久修正、事件、国名。
+ # 编码由 tools/build_loc.py 统一处理（UTF-8 带 BOM，产物进 mod/localisation/）。
+
+ # ---------- 任务条件提示 ----------
+ lixue_northeast_tt_shenyang:0 "沈阳中卫：人力开发度至少 5、要塞等级至少 2、自治度归零"
+ lixue_northeast_tt_manchuria_states:0 "满洲诸国：皆为明属国，或对明好感至少 50"
+ lixue_northeast_tt_manchuria_held:0 "满洲全境归明或藩属（不含朝贡）"
+ lixue_northeast_tt_manchuria_calm:0 "满洲诸省：自治度归零、分离主义归零、叛乱度为负"
+ lixue_northeast_tt_korea_held:0 "朝鲜全境归明"
+ lixue_northeast_tt_korea_friendly:0 "朝鲜：好感至少 200、信任至少 100、保有历史友邦、天命至少 80"
+
+ # ---------- 永久修正：沈阳中卫城防 ----------
+ lixue_northeast_shenyang_fort:0 "沈阳中卫城防"
+ desc_lixue_northeast_shenyang_fort:0 "本地防御效率 +100%，要塞等级 +1。"
+
+ # ---------- 事件：明使前来（lixue_northeast.1）----------
+ lixue_northeast.1.t:0 "明使前来"
+ lixue_northeast.1.d:0 "明使持节至$CAPITAL$，赍诏谕$MONARCH$：天朝复安东陲，诸部宜奉正朔、岁修职贡。顺者抚之，逆者讨之，其审所从。"
+ lixue_northeast.1.a:0 "维持现状"
+ lixue_northeast.1.b:0 "屈从明使"
+ lixue_northeast.1.c:0 "拒绝"
+
+ # ---------- 事件：并入都司？（lixue_northeast.2）----------
+ lixue_northeast.2.t:0 "并入都司？"
+ lixue_northeast.2.d:0 "朝廷新置奴儿干都司，以统黑龙江、松花江诸部。使者至$CAPITAL$，谕$MONARCH$：若举境来归，则土地人民仍隶都司，世为天朝东藩；若不然，各守疆土如故。"
+ lixue_northeast.2.a:0 "并入"
+ lixue_northeast.2.b:0 "绝不"
+
+ # ---------- 事件：册封朝鲜（lixue_northeast.3）----------
+ lixue_northeast.3.t:0 "册封朝鲜"
+ lixue_northeast.3.d:0 "朝鲜国王奉表称藩，请受册命。礼部议：宜遣使赍金印往册，以固东藩。"
+ lixue_northeast.3.a:0 "遣使册封"
+
+ # ---------- 事件：受明册封（lixue_northeast.4）----------
+ lixue_northeast.4.t:0 "受明册封"
+ lixue_northeast.4.d:0 "明使赍金印、诰命至$CAPITAL$，册$MONARCH$为朝鲜国王。朝鲜世为东藩，今受天朝册命，宜永奉正朔，与诸夏并列。"
+ lixue_northeast.4.a:0 "受册"
+
+ # ---------- 国名：朝鲜（中华）----------
+ lixue_northeast_korea_name:0 "朝鲜（中华）"
+ lixue_northeast_korea_name_ADJ:0 "朝鲜"

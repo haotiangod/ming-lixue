@@ -89,7 +89,9 @@
     "events/forge_branch_3_choices.txt",
     "events/forge_branch_4_choices.txt",
     "events/forge_branch_5_choices.txt",
-    "common/opinion_modifiers/zz_lixue_oir.txt"
+    "common/opinion_modifiers/zz_lixue_oir.txt",
+    "events/zz_lixue_northeast.txt",
+    "common/event_modifiers/zz_lixue_northeast.txt"
    ]
   }
  }

@@ -515,6 +515,35 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     史实    图格鲁克（1325–1351）谋东征：集骑兵于呼罗珊、散财一年而师不出；
             另遣十万越雪山攻中国，1333 年因山道被断与康格拉王阻击而覆没
 
+[50] lixue_northeast.1「明使前来」  events/zz_lixue_northeast.txt
+    触发    仅由任务 forge_task_ewbxqt（分而治之）A 路，对首都位于满洲地区的国家逐国触发；
+            is_triggered_only；fire_only_once
+    选项    三选项，与 lixue_oir.8 同构（维持现状／屈从明使／拒绝）：
+            屈从：MNG create_subject tributary_state；拒绝：MNG 以 cb_annex 宣战
+    注      用户 2026-11-24 文档：「A 类完成，所有位于满洲地区的国家触发事件：明使前来
+            （即罢黜伪元事件条件等一样）」
+
+[51] lixue_northeast.2「并入都司？」  events/zz_lixue_northeast.txt
+    触发    仅由任务 forge_task_12ijacf（奴儿干都司）A 路，对满洲地区国家逐国触发；
+            is_triggered_only；fire_only_once
+    选项    并入／绝不。并入：every_province owned_by = ROOT 割让给 NUR（奴儿干都司）。
+            AI 倾向——并入：朝贡国+好感>150+独立<30+信任>=80，或附庸+好感>100+独立<50；
+            绝不：两条件皆不满足。
+    注      用户 2026-11-24 文档；NUR tag 由主程序 2026-11-24 落
+            （country_tags/countries/旗帜/loc）。建国动作见 forge_task_12ijacf。
+
+[52] lixue_northeast.3「册封朝鲜」  events/zz_lixue_northeast.txt
+    触发    仅由任务 forge_task_u0gphp（朝日鲜明）A2 路触发；is_triggered_only
+    选项    遣使册封（唯一）：add_mandate = -50；create_subject lixue_vassal KOR；
+            KOR 触发 lixue_northeast.4；korea_region 全境 change_culture = korean_new
+    注      文化转「朝鲜（中华）」＝原版 korean_new（common/cultures:6443）；
+            主程序 2026-11-24 TRACE 打回自造键 korean_zhonghua。
+
+[53] lixue_northeast.4「受明册封」  events/zz_lixue_northeast.txt
+    触发    仅由 lixue_northeast.3 选项触发；is_triggered_only
+    选项    受册（唯一）：override_country_name 朝鲜（中华）；change_primary_culture = korean_new
+    注      国名键 lixue_northeast_korea_name；主流文化＝原版 korean_new
+
 
 --------------------------------------------------------------------------------
 【9】H 档 · 合流完成
@@ -764,7 +793,7 @@ common/event_modifiers/
   lixue_oir.19「圣战之期限」  触发：flag 满20年，月度事件摘 enabled_great_holy_war_cb。
   决议 lixue_hanhua_menggu_wei_yuan「汉化蒙古，转为元」  由 .18 选项一 flag 解锁；蒙古文化组省份改 zhili。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue
