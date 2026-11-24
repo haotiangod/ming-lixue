@@ -18,6 +18,12 @@ mod/map/
 mod/localisation/
 # 生成物：省份/国家历史文件由 tools/rebuild_han.py 现算（219 省 = 108 老 id + 111 新 id，不进 git）
 mod/history/
+# 生成物：决议/政体改革/观点修正/事件由 tools/build_module.py --all 现算（源码在 src/，清单见 data/modules.json）。
+# 11-24 事故：这两类产物曾被当成"工作区脏"删掉，导致开局决议面板全空。产物必须留在主树供进游戏，靠 gitignore 保持 status 干净，不许删。
+mod/decisions/
+mod/common/government_reforms/
+mod/common/opinion_modifiers/
+mod/events/
 
 # ===========================================================================
 # 模块产物（2026-11-11 起，4 个模块全部迁移完成；experiment 于 11-13 随 make_state 一起删除）
