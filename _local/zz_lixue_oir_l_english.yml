@@ -319,3 +319,7 @@
  lixue_oir.20.b:0 "维持现状"
  lixue_oir.20.c:0 "荒谬"
 
+ # ---------- 三大法王 / 申明旧敕（2026-11-24）----------
+ PHA:0 "卫"
+ lixue_shenming_jiuchi_a2_cede:0 "科尔沁割让大宁卫给明"
+ lixue_shenming_jiuchi_a2_vassal:0 "科尔沁成为明的属国（不占外交关系）"

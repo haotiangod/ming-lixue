@@ -927,13 +927,13 @@ lixue_oir_col_3b = {
 					KAM = { has_opinion = { who = ROOT value = 50 } }
 					KAM = { is_subject_of = ROOT }
 				}
-				# A2 藏（TIB）
+				# A2 卫（PHA=Phagmodrupa，本地化名 U；TIB 是吐蕃，不是卫）
 				OR = {
-					NOT = { exists = TIB }
-					TIB = { has_opinion = { who = ROOT value = 50 } }
-					TIB = { is_subject_of = ROOT }
+					NOT = { exists = PHA }
+					PHA = { has_opinion = { who = ROOT value = 50 } }
+					PHA = { is_subject_of = ROOT }
 				}
-				# A3 卫（UTS）
+				# A3 藏（UTS=Tsang，后藏）
 				OR = {
 					NOT = { exists = UTS }
 					UTS = { has_opinion = { who = ROOT value = 50 } }
@@ -964,22 +964,22 @@ lixue_oir_col_3b = {
 			}
 			if = {
 				limit = {
-					exists = TIB
+					exists = PHA
 					OR = {
-						TIB = { has_opinion = { who = ROOT value = 50 } }
-						TIB = { is_subject_of = ROOT }
+						PHA = { has_opinion = { who = ROOT value = 50 } }
+						PHA = { is_subject_of = ROOT }
 					}
-					NOT = { TIB = { is_subject_of = ROOT } }
+					NOT = { PHA = { is_subject_of = ROOT } }
 				}
-				create_subject = { subject_type = tributary_state who = TIB }
+				create_subject = { subject_type = tributary_state who = PHA }
 			}
 			if = {
 				limit = {
-					exists = TIB
-					TIB = { is_subject_of = ROOT }
+					exists = PHA
+					PHA = { is_subject_of = ROOT }
 				}
-				TIB = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = TIB value = 10 }
+				PHA = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+				add_trust = { who = PHA value = 10 }
 			}
 			if = {
 				limit = {
@@ -1184,9 +1184,10 @@ lixue_oir_col_6b = {
 			if = {
 				limit = {
 					exists = KRC
-					KRC = { is_subject_of = ROOT }
 					703 = { owned_by = KRC }
 				}
+				# cede_province 的原生 tooltip 只有「割让大宁卫给明」，没有主语；补一行点名科尔沁。
+				custom_tooltip = lixue_shenming_jiuchi_a2_cede
 				703 = {
 					cede_province = ROOT
 					add_core = ROOT
@@ -1195,12 +1196,14 @@ lixue_oir_col_6b = {
 				}
 			}
 			if = {
-				limit = {
-					exists = KRC
-					NOT = { KRC = { is_subject_of = ROOT } }
-				}
-				KRC = {
-					create_subject = { subject_type = tributary_state subject = ROOT }
+				limit = { exists = KRC }
+				# 只要科尔沁在场就显示「成为明的属国」；实际只在尚未属国时建属，避免重复 create_subject。
+				custom_tooltip = lixue_shenming_jiuchi_a2_vassal
+				if = {
+					limit = { NOT = { KRC = { is_subject_of = ROOT } } }
+					KRC = {
+						create_subject = { subject_type = tributary_state subject = ROOT }
+					}
 				}
 			}
 		}
