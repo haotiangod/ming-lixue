@@ -497,6 +497,10 @@ git -C ../ml-oir stash pop
    （冻契约 / 验骨架 / 合并 / 实测 / 台账，`AI-PROMPTS.md §3`），**不写、不代提交业务代码**。
 2. **主树零残留**：每次合并收口后 `git status --short` 必须干净。发现写手改动误落主树，
    按方案 C 搬回其 worktree（patch 或 ff 后拷文件），**不代提交**。
+   **例外（11-24 事故）**：`build_module`/`build.sh` 生成的 `mod/` 产物是游戏运行必需，
+   留在主树，由 `.gitignore` 忽略以保持 status 干净；**绝不为追求 status 干净而删产物**
+   （11-24 误删 `mod/decisions` 等 4 目录导致开局决议面板全空，见 TRACE 11-24）。
+   "零残留"指 git 跟踪文件的未提交改动，不包括 gitignored 产物。
 3. **搬移不改写**：搬移只挪动已有改动到正确的树和文件（含把 loc 段放回本线文件），
    不改业务逻辑、不改数值。跨线共享文件（modules.json / EVENTS-INDEX / 台账）按行拆，
    不整文件搬。
