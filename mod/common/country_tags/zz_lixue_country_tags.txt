@@ -4,3 +4,7 @@
 # 旗帜：gfx/flags/PBS.tga（圣火坛）、gfx/flags/KJU.tga（康居都督府）。
 PBS	= "countries/PBS.txt"
 KJU	= "countries/KJU.txt"
+# 奴儿干都司（NUR）：2026-11-24 并发线请求，东北线建国动作与 lixue_northeast.2 的 change_tag 目标。
+# 占用核查：原版 common/country_tags/00_countries.txt 无 NUR 条目；原版 gfx/flags/ 下无 NUR.tga；
+#   localisation 无 NUR: 键。旗帜 gfx/flags/NUR.tga（深青底金框），国家定义 countries/NUR.txt。
+NUR	= "countries/NUR.txt"

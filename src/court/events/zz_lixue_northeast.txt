@@ -1,0 +1,276 @@
+# ===========================================================================
+# 东北线（P10）事件——用户 2026-11-24《东北任务线》文档
+#
+# 号段：lixue_northeast.1–99（M1-CONTRACT §5）。
+#   .1 明使前来      —— 「分而治之」A 路奖励，仿 lixue_oir.8（西域归附）三选项
+#   .2 并入都司？    —— 「奴儿干都司」A 路奖励，发给满洲地区国家；
+#                        NUR tag 由主程序 2026-11-24 落（country_tags + countries + 旗帜 + loc）。
+#   .3 册封朝鲜      —— 「朝日鲜明」A2 路，明侧
+#   .4 受明册封      —— 「朝日鲜明」A2 路，朝鲜侧
+#
+# 前缀与命名：AGENTS.md §7；事件文案走 docs/rules/STYLE.md §9（文言／明人视角）。
+# ===========================================================================
+
+# ===========================================================================
+# 明使前来（lixue_northeast.1）——「分而治之」A 路
+#
+# 用户文档：「A类完成所用（所有）位于满洲地区的国家触发事件：[明使前来]
+#   （即罢黜伪元事件条件等一样）」。
+# 故三个选项与 lixue_oir.8 逐条同构：
+#   1 维持现状 —— 已是明属国（含朝贡）
+#   2 屈从明使 —— 非属国且对明好感 > 150
+#   3 拒绝     —— 其余；明以 cb_annex 宣战
+# 判定口径：is_subject_of = MNG 含朝贡（docs/rules/STYLE.md §10.1）；
+#   has_opinion 的 value 是「>=」语义，「大于 150」写 151（同 lixue_oir.8 注释）。
+# 宣战写法先例：events/disaster_GeorgianCrisis.txt:103。
+# ===========================================================================
+country_event = {
+	id = lixue_northeast.1
+	title = lixue_northeast.1.t
+	desc = lixue_northeast.1.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# 选项一：维持现状——已是明属国者不动属国关系。
+	option = {
+		name = lixue_northeast.1.a
+
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { is_subject_of = MNG }
+			}
+		}
+	}
+
+	# 选项二：屈从明使——非属国且对明好感 > 150 者，纳为朝贡。
+	option = {
+		name = lixue_northeast.1.b
+
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_subject_of = MNG
+			}
+			modifier = {
+				factor = 0
+				NOT = { has_opinion = { who = MNG value = 151 } }
+			}
+		}
+
+		if = {
+			limit = { NOT = { is_subject_of = MNG } }
+			MNG = {
+				create_subject = {
+					subject_type = tributary_state
+					subject = ROOT
+				}
+			}
+		}
+		add_liberty_desire = -10
+		add_opinion = { who = MNG modifier = opinion_grateful }
+	}
+
+	# 选项三：拒绝——非属国且好感 <= 150；明以吞并战争宣战。
+	option = {
+		name = lixue_northeast.1.c
+
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_subject_of = MNG
+			}
+			modifier = {
+				factor = 0
+				has_opinion = { who = MNG value = 151 }
+			}
+		}
+
+		MNG = {
+			declare_war_with_cb = {
+				who = ROOT
+				casus_belli = cb_annex
+			}
+		}
+	}
+}
+
+# ===========================================================================
+# 并入都司？（lixue_northeast.2）——「奴儿干都司」A 路，满洲地区国家
+#
+# 用户文档：「满洲地区国家触发事件：并入都司？
+#   选项1：并入。（ai倾向：1.是明朝贡国，好感度大于150，独立倾向小于30，信任至少80，
+#   倾向1。2.是明附庸，好感度大于100，独立倾向小于50，倾向1）
+#   （ai割让所有省份给奴儿干都司）
+#   选项2：绝不。(不满足选项1）」。
+#
+# ai_chance：并入条件为两组 AND 的 OR；选项1 只在条件成立时 factor = 1，
+#   选项2 反之——base factor = 0 + modifier 是「条件成立才有权重」的写法。
+#   「大于 150」按 has_opinion 的 >= 语义写 151（同 .1 注释）；
+#   「独立倾向小于 30」= NOT = { liberty_desire = 30 }。
+#   属国类型 is_subject_of_type 先例 events/disaster_ming_crisis.txt:193。
+# 割省：every_province + owned_by = ROOT + cede_province，先例
+#   events/FlavorRUS.txt:1189-1194（ROOT 为事件接收国，即满洲国家）。
+# ===========================================================================
+country_event = {
+	id = lixue_northeast.2
+	title = lixue_northeast.2.t
+	desc = lixue_northeast.2.d
+	picture = DIPLOMACY_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# 选项一：并入——割让所有省份给奴儿干都司（NUR）。
+	option = {
+		name = lixue_northeast.2.a
+
+		ai_chance = {
+			factor = 0
+			modifier = {
+				factor = 1
+				OR = {
+					AND = {
+						is_subject_of_type = tributary_state
+						is_subject_of = MNG
+						has_opinion = { who = MNG value = 151 }
+						NOT = { liberty_desire = 30 }
+						trust = { who = MNG value = 80 }
+					}
+					AND = {
+						is_subject_of_type = vassal
+						is_subject_of = MNG
+						has_opinion = { who = MNG value = 101 }
+						NOT = { liberty_desire = 50 }
+					}
+				}
+			}
+		}
+
+		every_province = {
+			limit = { owned_by = ROOT }
+			cede_province = NUR
+		}
+	}
+
+	# 选项二：绝不——并入条件不成立时。
+	option = {
+		name = lixue_northeast.2.b
+
+		ai_chance = {
+			factor = 0
+			modifier = {
+				factor = 1
+				NOT = {
+					OR = {
+						AND = {
+							is_subject_of_type = tributary_state
+							is_subject_of = MNG
+							has_opinion = { who = MNG value = 151 }
+							NOT = { liberty_desire = 30 }
+							trust = { who = MNG value = 80 }
+						}
+						AND = {
+							is_subject_of_type = vassal
+							is_subject_of = MNG
+							has_opinion = { who = MNG value = 101 }
+							NOT = { liberty_desire = 50 }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ===========================================================================
+# 册封朝鲜（lixue_northeast.3）——「朝日鲜明」A2 路，明侧
+#
+# 用户文档 A2 完成：「失去 50 天命，朝鲜成为明附庸（不占外交关系），
+#   所有朝鲜地区文化转换为朝鲜（中华），朝鲜的主流文化也变为朝鲜中华」。
+# 用户 2026-11-24 拍板：明、朝各弹一个单选项确认事件；文化转换放事件效果里。
+#
+# 附庸不占槽：lixue_vassal（src/missions/common/subject_types/zz_lixue_subject_types.txt，
+#   copy_from = vassal + takes_diplo_slot = no）。
+# create_subject 的 scope 是宗主，subject 才是被变的那个（先例
+#   events/EMP_Hansa_Missions.txt:1222-1224）。
+# ===========================================================================
+country_event = {
+	id = lixue_northeast.3
+	title = lixue_northeast.3.t
+	desc = lixue_northeast.3.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_northeast.3.a
+
+		# 失 50 天命。
+		add_mandate = -50
+
+		# 朝鲜为明附庸，不占外交关系槽。
+		# 已是明属国（多半是朝贡）→ 只换属国类型；非属国 → 新建附庸。
+		# change_subject_type 先例：原版 events/ColonialNation.txt:4679；
+		#   朝贡能否转 lixue_vassal 未实跑，与 lixue_oir.20 同一待测点。
+		if = {
+			limit = { KOR = { is_subject_of = MNG } }
+			KOR = {
+				change_subject_type = {
+					subject_type = lixue_vassal
+				}
+			}
+		}
+		else = {
+			create_subject = {
+				subject_type = lixue_vassal
+				subject = KOR
+			}
+		}
+
+		# 朝鲜侧弹「受明册封」。
+		KOR = {
+			country_event = { id = lixue_northeast.4 days = 1 }
+		}
+
+		# 所有朝鲜地区文化转「朝鲜（中华）」＝原版 korean_new。
+		#   键出处：原版 common/cultures/00_cultures.txt:6443（Sino-Korean）；
+		#   原版明任务 missions/Chinese_Missions.txt:10 已用 primary_culture = korean_new。
+		#   主程序 2026-11-24 TRACE §2 已打回自造键 korean_zhonghua。
+		korea_region = {
+			change_culture = korean_new
+		}
+	}
+}
+
+# ===========================================================================
+# 受明册封（lixue_northeast.4）——「朝日鲜明」A2 路，朝鲜侧
+#
+# 用户文档：「朝鲜的主流文化也变为朝鲜中华」。
+# 国名改为「朝鲜（中华）」：override_country_name 先例 zz_lixue_oir.txt:1034；
+#   键的形容词由引擎取 <国名键>_ADJ，缺键会原样显示键名（_local/zz_lixue_oir_l_english.yml:231）。
+# ===========================================================================
+country_event = {
+	id = lixue_northeast.4
+	title = lixue_northeast.4.t
+	desc = lixue_northeast.4.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_northeast.4.a
+
+		override_country_name = lixue_northeast_korea_name
+
+		# 主流文化转「朝鲜（中华）」＝原版 korean_new（出处同 .3 的 change_culture）。
+		change_primary_culture = korean_new
+	}
+}

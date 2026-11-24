@@ -1,0 +1,58 @@
+# Country Name: 奴儿干都司（NUR）
+# 2026-11-24 [用户 02:52] 并发线请求：东北线建国动作与 lixue_northeast.2 的 change_tag 目标。
+# 数据参照原版 common/countries/Manchu.txt（asiangfx、草原兵种）；
+# 君主名池按奴儿干都司历任都指挥使命名（康旺、佟答剌哈、王肇舟、康福），
+# 亦失哈为巡视宦官、不入都司官序，放最低权重。
+
+graphical_culture = asiangfx
+
+color = { 26  74  94 }
+
+revolutionary_colors = { 3  9  12 }
+
+historical_idea_groups = {
+	administrative_ideas
+	humanist_ideas
+	trade_ideas
+	quantity_ideas
+	offensive_ideas
+	expansion_ideas
+	economic_ideas
+	defensive_ideas
+}
+
+historical_units = {
+	steppe_riders
+	steppe_lancers
+	steppe_mounted_raiders
+	steppe_cavalry
+	steppe_uhlans
+	steppe_raiders
+	steppe_footmen
+	steppe_musketeers
+	steppe_infantry
+	steppe_rifles
+	reformed_steppe_rifles
+}
+
+monarch_names = {
+	"Kang Wang #0" = 30
+	"Tong Daraha #0" = 25
+	"Wang Zhaozhou #0" = 20
+	"Kang Fu #0" = 20
+	"Yi Shiha #0" = 10
+	"Tong Sheng #0" = 10
+	"Wang Bin #0" = 10
+}
+
+leader_names = {
+	Tong
+	Wang
+	Kang
+	Yi
+	A
+	Meng
+	Ta
+	Na
+	Giocangga
+}

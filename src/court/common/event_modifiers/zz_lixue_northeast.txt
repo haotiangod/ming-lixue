@@ -1,0 +1,16 @@
+# ===========================================================================
+# 东北线（P10）永久修正——用户 2026-11-24《东北任务线》文档
+#
+# 命名：lixue_northeast_*（AGENTS.md §7）。
+# 只放「任务奖励/效果」需要的修正；事件临时修正不在这里。
+# ===========================================================================
+
+# 沈阳中卫城防：任务「保卫辽东」奖励——
+#   「沈阳中卫本地防御效率 +100%，要塞等级 +1」。
+# 字段同块先例：common/event_modifiers/00_event_modifiers.txt:1676-1679
+#   tripitaka_koreana_defenses（fort_level = 1 / local_defensiveness = 0.15）。
+# 本修正用 defensiveness（省份本地防御效率），不用 local_defensiveness（国家级全域）。
+lixue_northeast_shenyang_fort = {
+	defensiveness = 1.0
+	fort_level = 1
+}
