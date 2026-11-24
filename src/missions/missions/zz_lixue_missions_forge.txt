@@ -1485,21 +1485,104 @@ forge_mng_1_forge_3_4 = {
 		effect = {
 			# 任务面板预览：并入条件（对明好感/信任/独立倾向），与 lixue_oir.24 的 ai_chance 同值。
 			custom_tooltip = lixue_oir_tt_annex_terms
-			# 一、并入即建国：不预设核心、不割明地。
-			#   [用户 2026-11-25 拍板]「用 A（change_tag 建国），我推翻之前做法」：
-			#   首个接受并入的藏区国家在 lixue_oir.24 选项一里原地 change_tag 为 UTD，
-			#   照原版尼德兰统一（events/FlavorBUR.txt:592-600）。
-			#   发问顺序按体量与首都排：乌斯藏（UTS，首都拉萨 677，8 省）→
-			#   康（KAM，7 省）→ 帕竹（PHA，3 省）→ 古格（GUG，3 省）→
-			#   萨里吉（SYG，2 省）→ 锡金（LWA，1 省）。
-			#   days 递增：先到先答，先答者建国且首都随其原首都（UTS 即拉萨）。
-			if = { limit = { exists = UTS } UTS = { country_event = { id = lixue_oir.24 days = 1 } } }
-			if = { limit = { exists = KAM } KAM = { country_event = { id = lixue_oir.24 days = 2 } } }
-			if = { limit = { exists = PHA } PHA = { country_event = { id = lixue_oir.24 days = 3 } } }
-			if = { limit = { exists = GUG } GUG = { country_event = { id = lixue_oir.24 days = 4 } } }
-			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.24 days = 5 } } }
-			if = { limit = { exists = LWA } LWA = { country_event = { id = lixue_oir.24 days = 6 } } }
-			# 二、若已有国家接受并入，全藏核心归都司（建国瞬间另在事件里补一次）
+			# 一、并入即建国：按顺序检索，首个满足条件者直接 change_tag 为 UTD。
+			#   [用户 2026-11-25 拍板]「按我们的顺序检索，如果满足直接 change」：
+			#   乌斯藏（UTS，首都拉萨 677，8 省）→ 康（KAM，7 省）→ 帕竹（PHA，3 省）
+			#   → 古格（GUG，3 省）→ 萨里吉（SYG，2 省）→ 锡金（LWA，1 省）。
+			#   条件与 lixue_oir.24 的 ai_chance 同值：朝贡国好感>=150/独立<30/信任>=80；
+			#   附庸好感>=100/独立<50。UTS 满足则首都必为拉萨。
+			#   照原版尼德兰统一（events/FlavorBUR.txt:592-600）：原地 change_tag，保留领土与君主。
+			if = {
+				limit = {
+					exists = UTS
+					UTS = {
+						OR = {
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+						}
+					}
+				}
+				UTS = {
+					change_tag = UTD
+					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
+				}
+			}
+			else_if = {
+				limit = {
+					exists = KAM
+					KAM = {
+						OR = {
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+						}
+					}
+				}
+				KAM = {
+					change_tag = UTD
+					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
+				}
+			}
+			else_if = {
+				limit = {
+					exists = PHA
+					PHA = {
+						OR = {
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+						}
+					}
+				}
+				PHA = {
+					change_tag = UTD
+					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
+				}
+			}
+			else_if = {
+				limit = {
+					exists = GUG
+					GUG = {
+						OR = {
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+						}
+					}
+				}
+				GUG = {
+					change_tag = UTD
+					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
+				}
+			}
+			else_if = {
+				limit = {
+					exists = SYG
+					SYG = {
+						OR = {
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+						}
+					}
+				}
+				SYG = {
+					change_tag = UTD
+					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
+				}
+			}
+			else_if = {
+				limit = {
+					exists = LWA
+					LWA = {
+						OR = {
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+						}
+					}
+				}
+				LWA = {
+					change_tag = UTD
+					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
+				}
+			}
+			# 二、全藏核心归都司（建国瞬间另在事件里补一次）
 			if = {
 				limit = { exists = UTD }
 				tibet_region = {
@@ -1507,6 +1590,13 @@ forge_mng_1_forge_3_4 = {
 					add_core = UTD
 				}
 			}
+			# 三、其余藏区国家问其去就（已建国者 tag 已变，if exists 自动跳过）
+			if = { limit = { exists = UTS } UTS = { country_event = { id = lixue_oir.24 days = 1 } } }
+			if = { limit = { exists = KAM } KAM = { country_event = { id = lixue_oir.24 days = 2 } } }
+			if = { limit = { exists = PHA } PHA = { country_event = { id = lixue_oir.24 days = 3 } } }
+			if = { limit = { exists = GUG } GUG = { country_event = { id = lixue_oir.24 days = 4 } } }
+			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.24 days = 5 } } }
+			if = { limit = { exists = LWA } LWA = { country_event = { id = lixue_oir.24 days = 6 } } }
 		}
 
 		provinces_to_highlight = {
