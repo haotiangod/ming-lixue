@@ -1497,8 +1497,8 @@ forge_mng_1_forge_3_4 = {
 					exists = UTS
 					UTS = {
 						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 						}
 					}
 				}
@@ -1512,8 +1512,8 @@ forge_mng_1_forge_3_4 = {
 					exists = KAM
 					KAM = {
 						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 						}
 					}
 				}
@@ -1527,8 +1527,8 @@ forge_mng_1_forge_3_4 = {
 					exists = PHA
 					PHA = {
 						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 						}
 					}
 				}
@@ -1542,8 +1542,8 @@ forge_mng_1_forge_3_4 = {
 					exists = GUG
 					GUG = {
 						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 						}
 					}
 				}
@@ -1557,8 +1557,8 @@ forge_mng_1_forge_3_4 = {
 					exists = SYG
 					SYG = {
 						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 						}
 					}
 				}
@@ -1572,8 +1572,8 @@ forge_mng_1_forge_3_4 = {
 					exists = LWA
 					LWA = {
 						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { independence_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { independence_desire = 50 } }
+							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 						}
 					}
 				}

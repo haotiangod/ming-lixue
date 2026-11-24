@@ -1525,7 +1525,7 @@ country_event = {
 				is_subject_of_type = tributary_state
 				OR = {
 					NOT = { has_opinion = { who = MNG value = 150 } }
-					independence_desire = 30
+					liberty_desire = 30
 					NOT = { trust = { who = MNG value = 80 } }
 				}
 			}
@@ -1534,7 +1534,7 @@ country_event = {
 				NOT = { is_subject_of_type = tributary_state }
 				OR = {
 					NOT = { has_opinion = { who = MNG value = 100 } }
-					independence_desire = 50
+					liberty_desire = 50
 				}
 			}
 		}
