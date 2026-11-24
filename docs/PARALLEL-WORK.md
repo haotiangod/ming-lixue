@@ -5,6 +5,8 @@
 >
 > 本文回答三件事：**要不要**（要，但不是学工具）、**边界在哪**（实测文件表）、**怎么开工**（任务书模板）。
 
+> **现行口径（2026-11-24 用户定）**：西南（云南、西藏）＋原瓦剌已合成**一条北疆线**（即现在写的线，工作树 `ml-oir` / 分支 `feat/oir`）。旧「单独瓦剌线／瓦剌—西域独立线」表述已过时，下文相关处加注保留原文；西南目前任务太少，暂附在北疆线里，未来任务够了可再细化独立。**旧独立瓦剌线已废除。**
+
 ---
 
 ## 1 先分清两件事，别混
@@ -39,6 +41,7 @@
 **正例**（可并行）：
 - 「征伐瓦剌」——只碰 court 模块的 2 个 oir 文件 + 任务树 1 处 + 自己的 loc 文件。
 - 「西南土司（M3）」——碰 missions 模块与地图，与瓦剌线不重叠（但两者都动任务树，要分先后，见 §5）。
+  > **过时注（11-24）**：「瓦剌线」已并入北疆线；西南目前也附在北疆线里（任务太少，未来可再独立）。二者不再是需要排先后的两条独立线。
 
 ---
 
@@ -51,7 +54,7 @@
 
 | 开发线 | 私有文件 | 占 slot | 命名空间（事件 id ／ flag ／ 修正键） | 现状 |
 |---|---|---|---|---|
-| **北线：瓦剌—西域** | `src/missions/missions/zz_lixue_missions_oir.txt`（614 行）<br>`src/court/events/zz_lixue_oir.txt`（709 行）<br>`src/court/common/event_modifiers/zz_lixue_oir.txt`（97 行 / 10 键）<br>`_local/zz_lixue_oir_l_english.yml`（89 键） | **6（col1）** | `lixue_oir.*` ／ `lixue_oir_*` | 8 节点 + 11 事件，未进游戏 |
+| **北疆线**（原「北线：瓦剌—西域」，11-24 并入西南后改称；文件名沿用 `oir` 前缀） | `src/missions/missions/zz_lixue_missions_oir.txt`（614 行）<br>`src/court/events/zz_lixue_oir.txt`（709 行）<br>`src/court/common/event_modifiers/zz_lixue_oir.txt`（97 行 / 10 键）<br>`_local/zz_lixue_oir_l_english.yml`（89 键） | **6（col1）** | `lixue_oir.*` ／ `lixue_oir_*` | 8 节点 + 11 事件，未进游戏 |
 | **土木支**（北线的第二支，不是第四条线） | 待建四件：`court/events/zz_lixue_tumu.txt`、`court/common/event_modifiers/zz_lixue_tumu.txt`、`_local/zz_lixue_tumu_l_english.yml`、`missions/zz_lixue_missions_tumu.txt`（T2 才建） | **借 6（col1b）** | `lixue_tumu.*` ／ `lixue_tumu_*` | 未建；判别标签 `lixue_oir_tumu_fired` 只读（§3.4.1） |
 | **宗教层**（三派／六经／华夷／融合／灾难） | `src/religion/**` 21 个源（**除** `event_modifiers/zz_lixue_southwest.txt`，那 2 个键归西南线）<br>`src/religion/customizable_localization/`<br>`_local/zz_lixue_religion_l_english.yml`（177 键，2026-11-15 拆出）<br>`_local/zz_lixue_schools_l_english.yml`（42 键，六经）<br>`_local/zz_lixue_he_l_english.yml`（179 键）<br>`_local/zzzz_lixue_piety_l_english.yml` | 无 | `lixue.*` ／ `lixue_harmonized_*`、`lixue_fuse_*` ／ `harmonized_*`、变量 `lixue_yishi` 等 | 已实跑（D-0050～D-0052） |
 | **西南任务链** | `src/missions/missions/zz_lixue_missions_sw.txt`（301 行）<br>`src/court/events/zz_lixue_southwest.txt`（182 行）<br>`src/religion/common/event_modifiers/zz_lixue_southwest.txt`（16 行 / 2 键）<br>`_local/zz_lixue_sw_l_english.yml`（38 键，2026-11-15 拆出） | 1 ／ 2 | `lixue_sw.*` ／ `lixue_sw_*` | 4 条任务，未进游戏；卡 M3 名单 |
@@ -308,6 +311,8 @@ cd ../ml-a && python tools/build_module.py --all && python tools/build_loc.py
 
 ## 5 瓦剌线开工任务书（可直接复制给另一个会话）
 
+> **过时注（11-24）**：本节是旧「单独瓦剌线」的历史任务书，保留作记录。现行口径是西南＋瓦剌合成**北疆线**（`ml-oir`/`feat/oir`）；旧独立瓦剌线已废除，不要再按本节新开一条线。文件前缀 `oir`、`lixue_oir.*` 命名空间、工作树 `ml-oir` 沿用不变。
+
 ```text
 【任务】征伐瓦剌（北线）开发
 【仓库】haotiangod/ming-lixue
@@ -335,7 +340,7 @@ cd ../ml-a && python tools/build_module.py --all && python tools/build_loc.py
   全部退出码都是 0 才算绿（不是「看起来没报错」）。
 ```
 
-**为什么瓦剌线现在就能开**：它需要的三样东西都齐了——
+**为什么瓦剌线现在就能开**（过时注：11-24 起这条已并入北疆线，此理由仅记历史）：它需要的三样东西都齐了——
 事件骨架（`lixue_oir.1` 已有）、独立命名空间、独立 loc 文件（本轮拆出）。
 它不依赖任何「待你审判」的条目，也不碰宗教层。
 
@@ -379,7 +384,7 @@ cd ../ml-a && python tools/build_module.py --all && python tools/build_loc.py
 
 ## 8 2026-11-15 实测复盘：分支隔离没落地，代价与修法
 
-> 本节由宗教线（D-0050～D-0052 那一轮）与瓦剌线并行时实测得出。§5 任务书里写了
+> 本节由宗教线（D-0050～D-0052 那一轮）与瓦剌线（11-24 起并入北疆线，旧称保留）并行时实测得出。§5 任务书里写了
 > 「分支 feat/oir」，但两条线**实际都提交在 main**，下面是这次没执行带来的真实代价。
 
 ### 8.1 本轮实际状态（证据，可直接复跑）
