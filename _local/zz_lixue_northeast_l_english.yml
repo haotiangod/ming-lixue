@@ -6,12 +6,12 @@
 
  # ---------- 任务条件提示 ----------
  # 一个条件一行（用户 2026-11-24 截图口径）；「基础人力」= 游戏内 base_manpower 的正式译名。
- lixue_northeast_tt_shenyang:0 "沈阳中卫：\n基础人力至少 5\n要塞等级至少 2\n自治度归零"
+ lixue_northeast_tt_shenyang:0 "沈阳中卫：\n    基础人力至少 5\n    要塞等级至少 2\n    自治度为 0"
  lixue_northeast_tt_manchuria_states:0 "满洲诸国：皆为明属国，或对明好感至少 50"
  lixue_northeast_tt_manchuria_held:0 "满洲全境归明或藩属（不含朝贡）"
- lixue_northeast_tt_manchuria_calm:0 "满洲诸省：自治度归零、分离主义归零、叛乱度为负"
+ lixue_northeast_tt_manchuria_calm:0 "满洲诸省：自治度为 0、分离主义归零、叛乱度为负"
  lixue_northeast_tt_korea_held:0 "朝鲜全境归明"
- lixue_northeast_tt_korea_friendly:0 "朝鲜：\n好感至少 200\n信任至少 100\n保有历史友邦\n天命至少 80"
+ lixue_northeast_tt_korea_friendly:0 "朝鲜：\n    好感至少 200\n    信任至少 100\n    保有历史友邦\n    天命至少 80"
 
  # ---------- 任务奖励提示（条件奖励，引擎不自动出字，故各补一行）----------
  # 三个节点的 effect 全部包在 if 里，limit 未成立时引擎不生成提示，任务面板奖励区为空。
@@ -23,14 +23,14 @@
  # ---------- 日本四节点（保护琉球／整饬倭寇／摧毁神风／伪号僭越）----------
  # 一个条件一行（用户 2026-11-24 截图口径）。
  lixue_northeast_tt_okinawa_held:0 "冲绳属于明或明之属国（不含朝贡）"
- lixue_northeast_tt_ryukyu_marriage:0 "琉球为明属国\n与琉球王室联姻\n琉球发展度不足 10"
- lixue_northeast_tt_kyushu_held:0 "九州南部与北部\n全属明或明之属国（不含朝贡）"
+ lixue_northeast_tt_ryukyu_marriage:0 "琉球：\n    以下条件必须全部满足：\n        为明之属国\n        与明王室联姻\n        发展度不足 10"
+ lixue_northeast_tt_kyushu_held:0 "九州南部与北部\n    全属明或明之属国（不含朝贡）"
  lixue_northeast_tt_no_shogunate:0 "无国行幕府制、大名或独立大名之制"
- lixue_northeast_tt_japan_held:0 "日本不复存在\n日本全境归明或明之属国"
+ lixue_northeast_tt_japan_held:0 "日本不复存在\n    日本全境归明或明之属国"
  lixue_northeast_tt_reward_ryukyu:0 "冲绳入手则获 100 金币；琉球称藩、联姻且发展度不足 10 时，转为不占外交关系的明附庸"
  lixue_northeast_tt_reward_kamikaze:0 "获 100 行政点；九州南北分离主义尽去；获日本全境永久宣称"
- lixue_northeast_tt_no_privateer:0 "杭州、北京两贸易节点\n无敌国私掠（各占比不足 1%）"
- lixue_northeast_tt_coastal_defence:0 "重型战舰至少 20 艘\n扬州、杭州、嘉兴、松江、苏州、常州、镇江七府皆有岸防炮台"
+ lixue_northeast_tt_no_privateer:0 "杭州、北京两贸易节点\n    无敌国私掠（各占比不足 1%）"
+ lixue_northeast_tt_coastal_defence:0 "重型战舰至少 20 艘\n    扬州、杭州、嘉兴、松江、苏州、常州、镇江七府皆有岸防炮台"
  lixue_northeast_tt_reward_haijin:0 "获九州南部与北部永久宣称；登陆速度 +25%（即登陆时间 -25%），永久"
  lixue_northeast_tt_reward_usurper:0 "获永久修正「去除伪皇」：天命每月 +0.1、属国独立倾向 -10%、文化转化时间 -10%"
 
