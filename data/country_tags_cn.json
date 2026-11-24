@@ -1,0 +1,11 @@
+{
+  "_comment": "中文国名 → EU4 tag 权威映射。来源：原版 common/country_tags/00_countries.txt。用途：防止把两个不同国家当成同一个（如金帐 GLH 与大帐 GOL）。新增条目必须先查 country_tags 原文，禁止按字面推测。check_entities.py 会核对 src/ 代码注释里的『中文(tag=XXX)』是否与本表一致。",
+  "元": "YUA",
+  "蒙古": "KHA",
+  "瓦剌": "OIR",
+  "明": "MNG",
+  "大帐": "GOL",
+  "金帐": "GLH",
+  "诺盖": "NOG",
+  "喀山": "KAZ"
+}

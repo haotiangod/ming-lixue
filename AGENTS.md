@@ -410,10 +410,16 @@ python tools/build_module.py --check     # 4 产物与源码逐字节一致
 python tools/check_canon.py              # 5 业务口径（单教融合 / 不拆原版组 / 年数 / 三向对账）
 python tools/check_scope.py --check --allow <本轮点名的每个文件>   # 6 范围对账 + 留痕对账
 python tools/check_iface.py --base origin/main   # 7 符号边界（块定义被删仍被引用 / 同名键两处定义）
+python tools/check_entities.py                  # 8 实体映射（中文国名→tag，防把金帐 GLH 当大帐 GOL）
 ```
 
 前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」**与「有没有留痕」**，
-第 7 条管「名字有没有被改断」——引擎对不存在的修正名不报错，只静默失效（`PROGRESS.md` §3.2 #2）。
+第 7 条管「名字有没有被改断」——引擎对不存在的修正名不报错，只静默失效（`PROGRESS.md` §3.2 #2），
+第 8 条管「国家实体有没有认错」——2026-11-24 把金帐(GLH)与大帐(GOL)合并成一个，奖励发错对象。
+
+**第 8 条的权威表是 `data/country_tags_cn.json`**（中文国名→tag，源自原版 `common/country_tags/`）。
+新增国名映射必须先读 `country_tags` 原文再登记，**禁止按字面推测两个名字是同一个国家**；
+代码注释写「中文(tag=XXX)」时，check_entities 会核对是否与权威表一致，不一致 FAIL。
 口径的**出处**写在 `tools/check_canon.py` 每条函数的 docstring（`AUTHORITY` 原话 / `DECISIONS` 编号）；
 新增可机械判定的口径时，同一次提交里把断言加进那个脚本，否则口径只存在于人的记忆里。
 
@@ -762,7 +768,7 @@ grep -rn "\[用户 2026" --include=*.md --include=*.txt . | grep -v "docs/AUTHOR
 
 ### 16.3 交付前四条命令（全 0 才算绿）
 
-命令列表见 §7.1 第 1–4 条（唯一全文，本节不再复述）；完整交付闸门是 §7.1 的七条。
+命令列表见 §7.1 第 1–4 条（唯一全文，本节不再复述）；完整交付闸门是 §7.1 的八条。
 
 ### 16.4 跨模块并行：宗教 × 任务可以同时开
 
