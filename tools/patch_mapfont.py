@@ -113,6 +113,7 @@ def main():
     y = ((y + 3) // 4) * 4        # DXT5 块对齐：y 必须是 4 的倍数
     x = 8
     added = []
+    new_char_lines = []
     for ch in missing:
         x0, y0, x1, y1 = font.getbbox(ch, anchor="ls")
         w, h = x1 - x0, y1 - y0
@@ -130,10 +131,32 @@ def main():
                 off = ((y + byi * 4) // 4 * bx + (x + bxi * 4) // 4) * 16
                 buf[off:off + 16] = bc3_block(alphas, color)
         adv = 78                 # 原字体 CJK 的字距，保持一致
-        text += ("char id=%d x=%d y=%d width=%d height=%d xoffset=%d yoffset=%d "
-                 "xadvance=%d page=0\n" % (ord(ch), x, y, w, h, x0, base + y0, adv))
+        new_char_lines.append((
+            ord(ch),
+            "char id=%d x=%d y=%d width=%d height=%d xoffset=%d yoffset=%d "
+            "xadvance=%d page=0" % (ord(ch), x, y, w, h, x0, base + y0, adv),
+        ))
         added.append((ch, x, y, w, h, x0, base + y0))
         x += ((w + 15) // 16) * 16
+
+    # fnt 的 char 行必须按 id 升序：汉化包原版严格升序，引擎按有序表检索。
+    # 早期版本把补字追加到文件末尾造成逆序，字形虽写进 DDS 却检索不到。
+    # 这里按 id 插入到正确位置，保持全文升序。
+    lines = text.split("\n")
+    for cid, cline in sorted(new_char_lines):
+        insert_at = None
+        for i, line in enumerate(lines):
+            m = re.match(r"char id=(\d+)", line)
+            if m and int(m.group(1)) > cid:
+                insert_at = i
+                break
+        if insert_at is None:
+            # 没有更大的 id：插在最后一个 char 行之后（而非文件末尾的非 char 内容之后）
+            char_idx = [i for i, line in enumerate(lines)
+                        if re.match(r"char id=(\d+)", line)]
+            insert_at = char_idx[-1] + 1 if char_idx else len(lines)
+        lines.insert(insert_at, cline)
+    text = "\n".join(lines)
     os.makedirs(OUT_DIR, exist_ok=True)
     open(os.path.join(OUT_DIR, "zh-hans-map.fnt"), "wb").write(text.encode("latin-1"))
     open(os.path.join(OUT_DIR, "zh-hans-map.dds"), "wb").write(head + bytes(buf))
