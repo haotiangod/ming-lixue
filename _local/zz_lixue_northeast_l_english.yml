@@ -28,11 +28,18 @@
  lixue_northeast_tt_japan_held:0 "日本不复存在\n日本全境归明或明之属国"
  lixue_northeast_tt_reward_ryukyu:0 "冲绳入手则获 100 金币；琉球称藩、联姻且发展度不足 10 时，转为不占外交关系的明附庸"
  lixue_northeast_tt_reward_kamikaze:0 "获 100 行政点；九州南北分离主义尽去；获日本全境永久宣称"
- lixue_northeast_tt_reward_usurper:0 "获永久修正「去除伪皇」：天命每月 +0.1、属国独立倾向 -10%、文化转化花费 -10%"
+ lixue_northeast_tt_no_privateer:0 "杭州、北京两贸易节点\n无敌国私掠（各占比不足 1%）"
+ lixue_northeast_tt_coastal_defence:0 "重型战舰至少 20 艘\n扬州、杭州、嘉兴、松江、苏州、常州、镇江七府皆有岸防炮台"
+ lixue_northeast_tt_reward_haijin:0 "获九州南部与北部永久宣称；登陆速度 +25%（即登陆时间 -25%），永久"
+ lixue_northeast_tt_reward_usurper:0 "获永久修正「去除伪皇」：天命每月 +0.1、属国独立倾向 -10%、文化转化时间 -10%"
 
  # ---------- 永久修正：去除伪皇 ----------
  lixue_northeast_remove_fake_emperor:0 "去除伪皇"
- desc_lixue_northeast_remove_fake_emperor:0 "日本伪号既除，天命每月 +0.1；属国独立倾向 -10%；日本旧俗转化花费 -10%。"
+ desc_lixue_northeast_remove_fake_emperor:0 "日本伪号既除，天命每月 +0.1；属国独立倾向 -10%；日本旧俗转化时间 -10%。"
+
+ # ---------- 永久修正：海道既通 ----------
+ lixue_northeast_sea_landing:0 "海道既通"
+ desc_lixue_northeast_sea_landing:0 "倭寇既靖，海道畅通：我军登陆速度 +25%。"
 
  # ---------- 永久修正：沈阳中卫城防 ----------
  lixue_northeast_shenyang_fort:0 "沈阳中卫城防"

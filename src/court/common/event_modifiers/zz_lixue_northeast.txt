@@ -17,11 +17,19 @@ lixue_northeast_shenyang_fort = {
 
 # 去除伪皇：任务「伪号僭越」奖励——
 #   「天命 +0.1 每月；属国独立倾向 -10%；文化转化（日本旧俗）时间 -10%」。
-#   引擎无「文化转化时间」修正，只有 culture_conversion_cost（花费），按 -10% 花费落。
+#   文化转化「时间」是独立修正 culture_conversion_time（先例 01_mission_modifiers.txt:10323
+#   = -0.2），与 culture_conversion_cost（花费）为两个修正，此处按用户 2026-11-24 口径用「时间」。
 #   字段先例：imperial_mandate 见 00_event_modifiers.txt:11455（new_mandate_holder）；
-#   reduced_liberty_desire 见 :2823；culture_conversion_cost 见 :4364。
+#   reduced_liberty_desire 见 :2823。
 lixue_northeast_remove_fake_emperor = {
 	imperial_mandate = 0.1
 	reduced_liberty_desire = 10
-	culture_conversion_cost = -0.1
+	culture_conversion_time = -0.1
+}
+
+# 海道既通：任务「整饬倭寇」奖励——「登录时间 -25%，持续到游戏结束」。
+#   按用户 2026-11-24 口径「我方登陆更快」：登陆速度 +25%。
+#   先例 common/custom_ideas/07_lotn_custom_ideas.txt:274-275（regiment_disembark_speed = 0.25）。
+lixue_northeast_sea_landing = {
+	regiment_disembark_speed = 0.25
 }

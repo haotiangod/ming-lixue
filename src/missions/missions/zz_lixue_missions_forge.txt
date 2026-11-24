@@ -2001,14 +2001,62 @@ forge_mng_1_forge_9_7 = {
 	}
 
 	forge_task_1mqm2id = {
-		icon = mission_assemble_an_army
+		icon = mission_pirate_flag
 		position = 5
 		required_missions = { forge_task_u0gphp }
+		# 判词：a1 已行海禁；a2 杭州、北京两贸易节点私掠占比不足 1%；a3 重型战舰至少 20 且
+		#   扬州府、杭州府、嘉兴府、松江府、苏州府、常州府、镇江府七府皆有岸防炮台。
+		# a1 二义并存：原版海禁是国策修正 haijin_policy_modifier（events/flavorMNG.txt:3536）；
+		#   本树另有任务「改革海禁」（forge_task_166d89v，trigger 空＝可立即完成，暂无内容）。
+		#   两者取或，避免因该节点尚未实现而永不可达。
+		# a2 引擎无「私掠效率」触发器——privateer_efficiency 全库仅作修正定义，missions/
+		#   events/decisions 里 0 处作条件；按用户 2026-11-24 口径「读取不到改为占比小于 1%」，
+		#   用 has_privateer_share_in_trade_node（先例 missions/99_Hansa_Missions.txt:2110-2125）。
+		#   节点中心省：杭州 684、北京 4233（common/tradenodes/00_tradenodes.txt:664、:722）。
+		# a3 岸防炮台 = coastal_defence（common/buildings/00_buildings.txt:596）；
+		#   重型战舰 = num_of_heavy_ship（先例 missions/99_Hansa_Missions.txt:2154）。
 		trigger = {
-
+			OR = {
+				has_country_modifier = haijin_policy_modifier
+				mission_completed = forge_task_166d89v
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_northeast_tt_no_privateer
+				NOT = {
+					any_country = {
+						NOT = { tag = ROOT }
+						OR = {
+							684 = { has_privateer_share_in_trade_node = { who = PREV share = 0.01 } }
+							4233 = { has_privateer_share_in_trade_node = { who = PREV share = 0.01 } }
+						}
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = lixue_northeast_tt_coastal_defence
+				AND = {
+					num_of_heavy_ship = 20
+					685 = { has_building = coastal_defence }
+					684 = { has_building = coastal_defence }
+					4975 = { has_building = coastal_defence }
+					4968 = { has_building = coastal_defence }
+					1822 = { has_building = coastal_defence }
+					4969 = { has_building = coastal_defence }
+					2145 = { has_building = coastal_defence }
+				}
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_northeast_tt_reward_haijin
+			# 九州南部、北部全部宣称（永久，与原版任务奖励惯例一致）。
+			kyushu_area = { add_permanent_claim = ROOT }
+			northern_kyushu = { add_permanent_claim = ROOT }
+			# 「登录时间 -25%」按用户 2026-11-24 口径落我方更快：登陆速度 +25%。
+			#   regiment_disembark_speed 先例 common/custom_ideas/07_lotn_custom_ideas.txt:274-275。
+			add_country_modifier = {
+				name = lixue_northeast_sea_landing
+				duration = -1
+			}
 		}
 	}
 
