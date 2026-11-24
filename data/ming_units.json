@@ -1573,6 +1573,17 @@
       ]
     },
     {
+      "name": "雅州",
+      "en": "Yazhou",
+      "type": "州",
+      "prov": "四川",
+      "area": "chuanxi_area",
+      "chgis": [
+        "雅州府"
+      ],
+      "seat": [103.00, 29.98]
+    },
+    {
       "name": "保宁府",
       "en": "Baoning",
       "type": "府",

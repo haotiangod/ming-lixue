@@ -18,9 +18,9 @@
 合流走**单教镜像**路线：原版 9 组不拆，另建 27 个 `lixue_he_<教>_group`（每组一个镜像宗教），
 融一教只改该教省份、不牵连同组（D-0050）；省份改奉由战和/吞并/整合/月度钩子实时同步（D-0051）；
 「合流诸端」正文用 customizable localization 按 flag 动态拼接，已合流诸教逐条列出（D-0052）；
-省份已按 CHGIS 1820 府界**整份重建**（一府一省 + 代表卫所，汉地 **232 省 = 108 个保留原版 id + 124 个新 id（4942–5066，5053 为删除南京卫后的空号）**，
-其中开局归明 **226 省**（2026-11-22 逐个读 `history/provinces` 的 `owner = MNG` 数出）；
-`data/ming_units.json` 记 225 个设计单元、`data/dev_table.json` 设计 dev 合计 2502；
+省份已按 CHGIS 1820 府界**整份重建**（一府一省 + 代表卫所，汉地 **233 省 = 108 个保留原版 id + 125 个新 id（4942–5066，5053 已由 2026-11-24 重建的雅州占用）**，
+其中开局归明 **227 省**（2026-11-24 重建后逐个读 `history/provinces` 的 `owner = MNG` 数出）；
+`data/ming_units.json` 记 226 个设计单元、`data/dev_table.json` 设计 dev 合计 2510；
 5051/5052 是麓川切分省，归 MMA；未进游戏重测），
 麓川本土另由 `split_luchuan.py` 切成干崖司/陇川司/孟卯三块（西双版纳归明），
 area 重划为 56 个（2–7 省一区）；上一版的「逐块切分 243 省」已停用，见 `DECISIONS.md` D-0015；
@@ -107,7 +107,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | 闽赣浙切省（第八批） | 同上 | 福建 4→9 省（补福宁、兴化、漳州、延平、邵武，拆闽北 fujian_area / 闽南 minnan_area）；江西 10→13 省（补南康、建昌、临江、九江，建昌从建宁府西段切出、九江从黄州南段切出，新拆 gan_dong_area）；浙江 11→12 省（补嘉兴，从绍兴北段切出，台州改挂 nan_zhejiang_area） |
 | 被删 area 的忽略层（止血） | `tools/make_area_stubs.py` → `src/missions/common/scripted_{effects,triggers}/zz_lixue_removed_areas.txt` | 地图重建删了 20 个旧大区名，原版脚本仍以作用域形式引用（`NAME_area = { … }`），报 `Unknown effect/trigger type` 后解析器失步、**整份文件后续内容被丢弃**。脚本按「原版 area.txt − mod area.txt」求差集，给其中真被作用域引用过的 12 个写同名空 scripted effect / 恒假 scripted trigger。**这是止血不是修复**：原版任务条件恒假、效果空转，要真生效得逐处改成新 area/region |
 | 关掉大明的通用任务 | `tools/make_generic_missions_blank.py` → `src/missions/missions/00_Generic_missions.txt` | 原版通用任务占 slot 2/3/4，`generic = yes` 有 potential 为真就显示；大明只写 `slot = 1` 的西南链，其余槽位被军事/外交/内政三条通用任务占满，看着像「我们的任务书没显示全」。整份复制原版 `00_Generic_missions.txt`，三条 series 的 potential 各加 `NOT = { tag = MNG }` |
-| 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5051 干崖司 / 5052 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 改名「孟养」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心）——**注意孟养与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
+| 麓川本土切分（西南战役前置） | `tools/split_luchuan.py` + `data/luchuan_units.json` | 2166 德宏按纬度切三段：5051 干崖司 / 5052 陇川司 / 2166 孟卯（保留 id——`history/countries/MMA` 里 capital = 2166）；4405 Katha 保持原名「杰沙」归麓川（1438「思任发略取孟养地」，原主阿瓦留核心；孟养宣慰司治所在 582 莫宁，不是本省）——**注意杰沙与德宏之间隔着 4402 高黎贡山（不可通行省）与 583 兴威，是飞地**，守不住就丢，属史实地形。麓川 dev 3 → 22（4 省）。660 西双版纳改属明（原版归 MMA，与「南接车里」的史料不符，也让麓川在地图上被拉成南北两截）。新省同步 area/climate/continent/terrain/positions/history/loc + `src/state` 的成都节点 members。`tools/build.sh` 变成三步（rebuild_han → split_luchuan → build_module --all），顺序不能换 |
 | 北线（瓦剌—西域） | `src/missions/missions/zz_lixue_missions_oir.txt` + `src/court/events/zz_lixue_oir.txt` + `src/court/common/event_modifiers/zz_lixue_oir.txt` | **9 个任务节点**：col1（slot 6）征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5（slot 6）／确立王化 p5（slot 7，单开一列并列）；col3（slot 6）惩戒德里 p6（req 确立王化，potential 判 `lixue_oir_xizheng`）；col1b（同 slot 6，靠 `lixue_oir_tumu_fired` 与 col1 互斥）土木之变 p1 → 周公称王 p2。**14 个事件** `lixue_oir.1–.14`（声罪西讨 = 原「夷灭瘸跛」，与任务撞名后改名；重返中亚；明使到来；天下之大 = 确立王化完成后拉起的路线分叉，选项一给印度西北六区宣称、选项二授「外王之道」特权；恒河立碑 = 惩戒德里完成后立碑，天命 +0.1／年、威望 +1／年；兴灭继绝 = 夷灭瘸跛完成且帖木儿为属国时择一改 tag：PBS（波斯都督府／圣火坛旗／祆教／卑路斯·萨珊）或 KJU（康居都督府／康居旗／理学／徐氏随机名），核心随 tag 转授；明使前来（.8）与明使到来（.11）各三选项：维持现状／屈从明使或愿为藩臣／拒绝）。任务链已基本实测（`[用户 2026-11-17 21:34]`）；`lint.py` 与 `build_module --check` 通过 |
 
 > 以下历史细节（id 位置号、2026-11-10 更正／共用随机数流／省界弧度）已移至 `archive/CHANGELOG.md`，逐字搬运。

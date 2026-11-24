@@ -58,6 +58,8 @@ UNITS = os.path.join(HERE, "data", "ming_units.json")
 SHP = os.path.join(HERE, "_local", "chgis", "v6_1820_pref_pgn_utf.shp")
 TRASH = os.path.join(HERE, "_local", "trash_stale")
 AREA_OVERRIDES = os.path.join(HERE, "data", "area_overrides.json")
+GOODS_OVERRIDES = os.path.join(HERE, "data", "trade_goods_overrides.json")
+CLIMATE_OVERRIDES = os.path.join(HERE, "data", "climate_overrides.json")
 PINS = os.path.join(HERE, "data", "pinned_ids.json")
 
 CRS = ("+proj=tmerc +lat_0=0 +lon_0=111 +k=1 +x_0=19500000 +y_0=0 "
@@ -88,6 +90,14 @@ def load_area_overrides():
         return {}
     with open(AREA_OVERRIDES, encoding="utf-8") as f:
         return {int(k): v for k, v in json.load(f).items()}
+
+
+def load_unit_overrides(path):
+    """按单元键（type|prov|en）覆盖生成字段，避免重建后按 id 漂移。"""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
 
 
 def pin_key(u):
@@ -329,6 +339,41 @@ def rasterize(units, H, W):
             print("  警告：%s 一个 1820 多边形都没画上（不在汉地？）" % u["name"])
         u["_drawn"] = hit
     return lab
+
+
+def keep_seat_component(lab, units, H, W):
+    """声明了 seat 的单元只保留「含治所像素」的那块连通区，其余块清零。
+
+    背景：1820 府界多边形跨到非汉地，被 lab[~land]=0 裁掉后可能碎成多块
+    （雅州府裁成 3 块，治所在嘉定旁那块，另两块是打箭炉/丽江方向的飞地）。
+    MIN_ISLET 按面积并碎块救不了——三块都大于阈值。这里按 seat 明确取含治所的一块，
+    其余清零交给随后的 fill_gaps 归给最近邻省。只对写了 seat 的单元生效，
+    未声明 seat 的单元行为完全不变。
+    """
+    moved = 0
+    dropped = []
+    for i, u in enumerate(units, 1):
+        if "seat" not in u:
+            continue
+        sx, sy = to_px(*u["seat"])
+        x, y = int(round(sx)), int(round(sy))
+        piece = lab == i
+        if not piece[y, x]:
+            print("  警告：%s 的治所像素 (%d,%d) 不在本单位内，跳过保块" %
+                  (u["name"], x, y))
+            continue
+        cc, n = ndimage.label(piece)
+        if n <= 1:
+            continue
+        seat_label = cc[y, x]
+        drop = piece & (cc != seat_label)
+        cnt = int(drop.sum())
+        lab[drop] = 0
+        moved += cnt
+        dropped.append((u["name"], n, cnt))
+    for name, n, cnt in dropped:
+        print("  保块：%s 原 %d 块，清掉 %d px 飞地交给邻省" % (name, n, cnt))
+    return lab, moved
 
 
 def fill_gaps(lab, land):
@@ -598,6 +643,7 @@ def main():
 
     lab = rasterize(units, H, W)
     lab[~land] = 0
+    lab, nseat = keep_seat_component(lab, units, H, W)
     print("府界覆盖汉地 %d px（%.2f%%）"
           % (int((lab > 0).sum()), 100.0 * (lab > 0).sum() / land.sum()))
     lab, nfill = fill_gaps(lab, land)
@@ -836,6 +882,8 @@ def render_zoom(lab, arr, box, scale):
 def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
               by_rgb, land, id_start):
     K = len(units)
+    goods_override = load_unit_overrides(GOODS_OVERRIDES)
+    climate_override = load_unit_overrides(CLIMATE_OVERRIDES)
     out = arr.copy()
     for i in range(1, K + 1):
         out[lab == i] = np.array(rgb_of[i], np.uint8)
@@ -980,6 +1028,9 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
                 blk = blk_of.get(idx_by_name[u["_parent"]])
             else:
                 blk = next((where[v] for v in tops[i][:6] if v in where), None)
+            ck = pin_key(u)
+            if fname == "climate.txt" and ck in climate_override:
+                blk = climate_override[ck]
             blk_of[i] = blk
             if not blk:
                 lost.append("%d(%s)" % (pid, u["name"]))
@@ -1064,6 +1115,10 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
             print("  警告：找不到源省 %s 的历史文件" % dom[i])
             continue
         text = open(src, encoding="utf-8-sig").read()
+        gk = pin_key(u)
+        if gk in goods_override:
+            text = re.sub(r"(?m)^trade_goods\s*=.*$",
+                          "trade_goods = %s" % goods_override[gk], text, count=1)
         for key, val in (("base_tax", dev[i - 1][0]), ("base_production", dev[i - 1][1]),
                          ("base_manpower", dev[i - 1][2])):
             text = re.sub(r"(?m)^%s\s*=\s*\d+" % key, "%s = %d" % (key, val), text, count=1)
