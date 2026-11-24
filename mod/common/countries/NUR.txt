@@ -6,6 +6,12 @@
 
 graphical_culture = asiangfx
 
+# 默认文化与宗教（用户 2026-11-25 拍板）：满洲 / 理学。
+# manchu_new 见 src/religion/common/cultures/zz_lixue_cultures.txt:106；
+# confucianism 属理学组 lixue_group（src/religion/common/religions/00_religion.txt:2617）。
+primary_culture = manchu_new
+religion = confucianism
+
 color = { 26  74  94 }
 
 revolutionary_colors = { 3  9  12 }

@@ -539,10 +539,17 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     注      文化转「朝鲜（中华）」＝原版 korean_new（common/cultures:6443）；
             主程序 2026-11-24 TRACE 打回自造键 korean_zhonghua。
 
-[53] lixue_northeast.4「受明册封」  events/zz_lixue_northeast.txt
+[53] lixue_northeast.4「愿为诸夏」  events/zz_lixue_northeast.txt
     触发    仅由 lixue_northeast.3 选项触发；is_triggered_only
-    选项    受册（唯一）：override_country_name 朝鲜（中华）；change_primary_culture = korean_new
+    选项    愿为诸夏（唯一）：override_country_name 朝鲜（中华）；change_primary_culture = korean_new
     注      国名键 lixue_northeast_korea_name；主流文化＝原版 korean_new
+
+[54] lixue_northeast.6「诸夏之亲·失」  events/zz_lixue_northeast.txt
+    触发    MTTH 条件事件（is_triggered_only = no）：持有 lixue_northeast_zhuxia_qin
+            且朝鲜已非本国属国；mean_time_to_happen { days = 1 }
+    选项    知道了（唯一）：remove_country_modifier = lixue_northeast_zhuxia_qin
+    注      用户 2026-11-25「只要朝鲜还是我们属国就有这个修正」；修正由 .3 挂给明。
+            先例 原版 Anglican_events.txt:43-48（has_country_modifier 作 trigger + days = 1）
 
 
 --------------------------------------------------------------------------------
@@ -798,7 +805,7 @@ common/event_modifiers/
   lixue_oir.24「并入都司」  触发：任务「雪耻渭桥」完成 → 按乌斯藏→康→帕竹→古格→萨里吉→锡金顺序发给藏区诸国；选项一并入（首个接受者原地 change_tag 为乌斯藏都司 UTD，其余割让全部省份），选项二绝不（明得 cb_core 宣战理由）。
   lixue_oir.25「终议蒙古」  触发：任务「远征金帐」完成；选项一礼记翻倍，选项二春秋翻倍。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.3, lixue_oir.4, lixue_oir.5, lixue_oir.6, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
 #@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue
