@@ -51,6 +51,7 @@
    "desc": "国家与政体：行政容量、时代、贸易节点、defines、国家面板",
    "files": [
     "common/government_reforms/01_government_reforms_monarchies.txt",
+    "common/government_reforms/zz_lixue_dusi.txt",
     "common/ages/00_default.txt",
     "common/tradenodes/00_tradenodes.txt",
     "common/defines/zz_lixue_defines.lua",

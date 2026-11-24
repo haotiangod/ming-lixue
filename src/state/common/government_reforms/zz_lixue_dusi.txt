@@ -1,0 +1,56 @@
+# 都司（奴儿干都司等）政体改革 —— 2026-11-24 用户拍板「走共和制，选项加一个立其子嗣」。
+#
+# 机制依据（原版，本 mod 不改原版文件）：
+#   on_death_election 事件链（00_on_actions.txt:1284）挂 701 / elections.721 /
+#   elections.800 / flavor_tus.16。701 的 trigger（Elections.txt:497-505）排除项含
+#   NOT has_government_attribute = lottery_election —— 所以带 lottery_election 的政体
+#   不走 701，改走 elections.800（Elections.txt:1201，trigger = lottery_election）。
+#   800 内建 nepotism 选项（Elections.txt:1585-1594，trigger = enables_nepotism），
+#   其 define_ruler（Elections.txt:1610-1625）用 name = "lastname" 拥立先君同姓亲属，
+#   本地化 elections.800.e = 「选[Root.Monarch.GetName]的至亲」——这就是「立其子嗣」的
+#   原生引擎实现，无需新写事件、无需改原版事件文件。
+#
+# 为什么不用 has_term_election：上一轮抗辩已证伪「has_term_election=no 能排除 701」——
+#   原版 military_dictatorship_reform 自身 has_term_election=no，却仍被 701 显式排除。
+#   真正生效的开关是 custom_attributes 里的 lottery_election。
+#
+# 字段写法全部照抄原版既有改革块，未自造字段：
+#   republic / royal_marriage / has_term_election / custom_attributes —— 02_government_reforms_republics.txt:3-15
+#   lottery_election + election_on_death           —— 同文件 venice_merchants_reform:421-424
+#   enables_nepotism                              —— 同文件 signoria_reform:75
+#   allow_normal_conversion / duration / ai        —— 同文件 signoria_reform:56-78
+
+lixue_dusi_reform = {
+	icon = "signoria_reform"
+	allow_normal_conversion = yes
+	duration = 12
+	royal_marriage = no
+	republic = yes
+	has_term_election = no
+
+	# potential 留空：本改革只作为可挂载的政体键，不预设文化门槛。
+	# 上一版草稿写过 culture_group = northeast_culture_group，原版与本仓均无该组名
+	# （grep 0 命中），属自造键，已删除。可挂国家由 onset 时的 set_government_reform 决定。
+
+	modifiers = {
+		global_tax_modifier = 0.05
+		global_regiment_cost = -0.10
+		max_absolutism = -30
+	}
+
+	custom_attributes = {
+		lottery_election = yes
+		election_on_death = yes
+		enables_nepotism = yes
+		enables_aristocratic_idea_group = yes
+		enables_plutocratic_idea_group = no
+	}
+
+	ai = {
+		factor = 1
+	}
+}
+
+# 本改革的政体显示名走本地化键 lixue_dusi_reform（见 _local/zz_lixue_oir_l_english.yml）。
+# 挂给 NUR 的动作由并发东北线在建国动作里自补（change_tag = NUR 之后 set_government_reform），
+# 本文件只落改革键，不改国家历史/任务文件——那两条线不归本轮授权。

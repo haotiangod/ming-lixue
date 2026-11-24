@@ -49,6 +49,13 @@ on_startup = {
 		lixue.1
 		lixue_sw.1
 	}
+
+	# 开局历史友邦：明—朝鲜互加（朝日鲜明 A2 判定需要）。
+	# `TAG = { }` 在 effect 内切国家作用域，先例 events/flavorDAN.txt:2788（NOR = { add_historical_friend = ROOT }）；
+	# add_historical_friend 是 effect、引擎无静态 historical_friends 定义文件（zz_lixue_oir.txt:1054 已记）。
+	# 不整份复制 619 行朝鲜历史，只在这里补一行。
+	MNG = { add_historical_friend = KOR }
+	KOR = { add_historical_friend = MNG }
 }
 
 # ---------------------------------------------------------------------------

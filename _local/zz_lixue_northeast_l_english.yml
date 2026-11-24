@@ -42,3 +42,12 @@
  # ---------- 国名：朝鲜（中华）----------
  lixue_northeast_korea_name:0 "朝鲜（中华）"
  lixue_northeast_korea_name_ADJ:0 "朝鲜"
+
+ # ---------- 国名：奴儿干都司（NUR）与都司政体改革 ----------
+ # 奴儿干都司：2026-11-24 并发线请求，东北线建国动作的 tag 本名。
+ NUR:0 "奴儿干都司"
+ NUR_ADJ:0 "奴儿干"
+ # 都司政体改革（2026-11-24 用户拍板「共和制 + 立其子嗣」）。
+ # 触发 800 抽签选举；其 nepotism 选项「选至亲」= define_ruler name="lastname"，即立嗣。
+ lixue_dusi_reform:0 "都司"
+ lixue_dusi_reform_desc:0 "都指挥使司，军政合一、世袭世官。都司长官职自子孙，不以任期选举更易；君主崩后于宗族内择贤承袭。"
