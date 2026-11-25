@@ -7,9 +7,10 @@ tags={
 	"Gameplay"
 }
 picture="thumbnail.png"
-supported_version="1.37.*"
-# EU4 不按启动器顺序、按名字排序覆盖（先名字者优先），汉化包排在前面会压掉本 mod 的
-# gfx/fonts/zh-hans-map.* 补字字体。声明依赖后本 mod 覆盖汉化包（wiki Mod structure §Submod）。
+supported_version="1.37.*"
+# EU4 不按启动器顺序覆盖，按 mod 名字排序、先名者优先；汉化包排在前面会压掉本 mod 的
+# gfx/fonts/zh-hans-map.*（就地补了「鄜」「澂」）。声明依赖后本 mod 在其后加载、可覆盖
+# （wiki Mod structure §Submod）。.mod 与 descriptor.mod 都必须无 BOM。
 dependencies={
 	"Chinese Language Mod for 1.37"
 }
