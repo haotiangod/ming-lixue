@@ -1,4 +1,7 @@
 {
   "dcb5e1bd3c9be2d14b27425d54a3fd535a8131eb": "东北线定稿；2026-11-25 以 cherry-pick 合入 9cb3ac9，_local/zz_lixue_northeast_l_english.yml 冲突处取写手版，故补丁不等价",
-  "7ecb09d253ee75205c0221fc42132a1405a87f93": "北线 annex_terms 分组；2026-11-25 合入 591ca97"
+  "7ecb09d253ee75205c0221fc42132a1405a87f93": "北线 annex_terms 分组；2026-11-25 合入 591ca97",
+  "4dc322530a1ab18568f7a72ffb973ae25b2a1caa": "北线 oir.20 两选项；2026-11-25 cherry-pick 为 95bc556（TRACE 冲突手工并两侧）",
+  "ac403327371b71748ec9fd31e6061e59ed170d71": "雪耻改广德之耻；cherry-pick 为 9eef779（forge loc 冲突取写手文案）",
+  "e35d240b9937485c42b54e2ea9285a59647809c6": "docs 收口；cherry-pick 为 bacfba9"
 }
