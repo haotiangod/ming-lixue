@@ -1304,11 +1304,11 @@ country_event = {
 }
 
 # =====================================================================
-# 明使要求附庸（用户 2026-11-24）
+# 明使要求附庸（用户 2026-11-24，2026-11-25 改两选项）
 #   由「斡难河源」完成后的 lixue_oir.5「前进」触发，发给哈密（HMI）。
-#   三选项：愿为藩属 / 维持现状 / 荒谬。
-#   AI：已是附庸 → 维持现状；好感 > 0 且为朝贡国且独立倾向 < 50 → 愿为藩属；
-#       其余 → 荒谬（明获哈密、玉门核心，以 cb_core 宣战）。
+#   两选项：愿为藩属 / 荒谬（拒不奉诏）。
+#   AI：[用户 2026-11-25 定] 已是明之附庸，或为明朝贡国且好感 > 0、独立倾向 < 50
+#       → 100% 愿为藩属（成为 lixue_vassal，不占外交槽）；不满足 → 明宣战。
 # =====================================================================
 country_event = {
 	id = lixue_oir.20
@@ -1323,43 +1323,40 @@ country_event = {
 	option = {
 		name = lixue_oir.20.a
 
+		# [用户 2026-11-25 定] 满足即 100% 选本项：
+		#   已是附庸（vassal / lixue_vassal），或为明朝贡国且好感 > 0、独立倾向 < 50。
 		ai_chance = {
 			factor = 1
-			# 好感 > 0（has_opinion 的 value 是 >= 语义，故写 1）
 			modifier = {
 				factor = 0
-				NOT = { has_opinion = { who = MNG value = 1 } }
-			}
-			# 须为明朝贡国
-			modifier = {
-				factor = 0
-				NOT = { is_subject_of_type = tributary_state }
-			}
-			modifier = {
-				factor = 0
-				NOT = { is_subject_of = MNG }
-			}
-			# 独立倾向 < 50（数值触发器是 >= 语义，取反即 <）
-			modifier = {
-				factor = 0
-				liberty_desire = 50
-			}
-			# 已是附庸者不走本项（走「维持现状」）
-			modifier = {
-				factor = 0
-				OR = { is_subject_of_type = vassal is_subject_of_type = lixue_vassal }
+				NOT = {
+					OR = {
+						is_subject_of_type = vassal
+						is_subject_of_type = lixue_vassal
+						AND = {
+							is_subject_of_type = tributary_state
+							is_subject_of = MNG
+							has_opinion = { who = MNG value = 1 }
+							NOT = { liberty_desire = 50 }
+						}
+					}
+				}
 			}
 		}
 
+		# 已是 lixue_vassal 不必再改；朝贡/普通附庸一律转成不占外交槽的 lixue_vassal。
 		if = {
-			limit = { is_subject_of = MNG }
-			change_subject_type = { subject_type = lixue_vassal }
-		}
-		else = {
-			MNG = {
-				create_subject = {
-					subject_type = lixue_vassal
-					subject = ROOT
+			limit = { NOT = { is_subject_of_type = lixue_vassal } }
+			if = {
+				limit = { is_subject_of = MNG }
+				change_subject_type = { subject_type = lixue_vassal }
+			}
+			else = {
+				MNG = {
+					create_subject = {
+						subject_type = lixue_vassal
+						subject = ROOT
+					}
 				}
 			}
 		}
@@ -1367,22 +1364,7 @@ country_event = {
 		add_opinion = { who = MNG modifier = opinion_grateful }
 	}
 
-	# 选项二：维持现状——本已是明之附庸者。
-	option = {
-		name = lixue_oir.20.b
-
-		ai_chance = {
-			factor = 1
-			modifier = {
-				factor = 0
-				NOT = {
-					OR = { is_subject_of_type = vassal is_subject_of_type = lixue_vassal }
-				}
-			}
-		}
-	}
-
-	# 选项三：荒谬——拒绝称藩。明以哈密、玉门为故土，宣战收复。
+	# 选项二：荒谬——拒不奉诏。不满足选项一者，明以哈密、玉门为故土，宣战收复。
 	#   宣战方绑 MNG 硬 tag（本任务是 MNG 专属 mission，执行国必为大明）。
 	#   cb_core（common/cb_types/00_cb_types.txt:418）：prerequisites core_claim = FROM、
 	#   war_goal take_core，故须先 add_core 再宣战。
@@ -1390,19 +1372,20 @@ country_event = {
 	option = {
 		name = lixue_oir.20.c
 
+		# 不满足选项一者 → 明宣战（与选项一条件互补）。
 		ai_chance = {
 			factor = 1
 			modifier = {
 				factor = 0
-				OR = { is_subject_of_type = vassal is_subject_of_type = lixue_vassal }
-			}
-			modifier = {
-				factor = 0
-				AND = {
-					has_opinion = { who = MNG value = 1 }
-					is_subject_of_type = tributary_state
-					is_subject_of = MNG
-					NOT = { liberty_desire = 50 }
+				OR = {
+					is_subject_of_type = vassal
+					is_subject_of_type = lixue_vassal
+					AND = {
+						is_subject_of_type = tributary_state
+						is_subject_of = MNG
+						has_opinion = { who = MNG value = 1 }
+						NOT = { liberty_desire = 50 }
+					}
 				}
 			}
 		}
