@@ -1,0 +1,4 @@
+*.dds binary
+*.tga binary
+*.png binary
+*.fnt -text

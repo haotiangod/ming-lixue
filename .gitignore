@@ -110,5 +110,9 @@ _local/trash_stale/
 _local/preview*.png
 _local/crop_*.png
 
-# 生成物：地图名字体补字（tools/patch_mapfont.py 从汉化包 fnt/dds 现算，52MB，不进 git）
-mod/gfx/fonts/
+# 地图名字体补字（tools/patch_mapfont.py 的产物）。进 git 的原因是分发：
+# 别人只需「装汉化包 + 本 mod」即可显示鄜/澂，不能要求对方本地再跑生成脚本。
+# 两个文件约 49MB，改动极少；重生成后直接覆盖提交。
+!mod/gfx/fonts/
+!mod/gfx/fonts/zh-hans-map.fnt
+!mod/gfx/fonts/zh-hans-map.dds
