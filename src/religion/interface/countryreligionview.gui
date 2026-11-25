@@ -878,7 +878,12 @@ guiTypes = {
 						buttonFont = "vic_18"
 						clicksound = back_click
 					}
-			}
+						iconType = {
+					name ="harmonize_religion_window_bg"
+					spriteType = "GFX_country_religion_harmony_bg_standard"
+					position = { x= 13 y = 376 }
+				}
+}
 		}
 
 ############## COPTIC HOLY SITES	###### 
@@ -1097,7 +1102,19 @@ guiTypes = {
 			
 
 
-		}
+					guiButtonType = {
+				name = "low_piety_action"
+				position = { x = -1000 y = -1000 }
+				quadTextureSprite ="GFX_low_piety_action"
+				Orientation = "LEFT"
+			}
+			guiButtonType = {
+				name = "high_piety_action"
+				position = { x = -1000 y = -1000 }
+				quadTextureSprite ="GFX_high_piety_action"
+				Orientation = "LEFT"
+			}
+}
 ################# BUDDHIST KARMA		
 		windowType = {
 			name = "buddhist_specific_window"
@@ -2580,7 +2597,24 @@ guiTypes = {
 				buttonFont = "vic_18"
 			}
 		}
-	}
+				guiButtonType = {
+				name = "low_piety_action"
+				position = { x = -1000 y = -1000 }
+				quadTextureSprite ="GFX_low_piety_action"
+				Orientation = "LEFT"
+			}
+			guiButtonType = {
+				name = "high_piety_action"
+				position = { x = -1000 y = -1000 }
+				quadTextureSprite ="GFX_high_piety_action"
+				Orientation = "LEFT"
+			}
+			iconType = {
+					name ="harmonize_religion_window_bg"
+					spriteType = "GFX_country_religion_harmony_bg_standard"
+					position = { x= 13 y = 376 }
+				}
+}
 	
 	################# personal deity		
 	windowType = {
