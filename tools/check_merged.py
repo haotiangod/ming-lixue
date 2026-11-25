@@ -37,6 +37,17 @@ def git(*args, cwd=ROOT, check=False):
     return r
 
 
+def _ignored(name, ignore):
+    """忽略匹配：全名、末段名都算（feat/tumu 与 tumu 等价）。"""
+    if not ignore:
+        return False
+    short = name.split('/')[-1]
+    for it in ignore:
+        if name == it or short == it or name.endswith('/' + it) or it.endswith('/' + name):
+            return True
+    return False
+
+
 def is_ancestor(sha, ref):
     r = git("merge-base", "--is-ancestor", sha, ref)
     if r.returncode == 0:
@@ -106,7 +117,7 @@ def check_local_refs(main, ignore, problems):
             continue
         if not short.startswith("feat/"):
             continue
-        if short in ignore:
+        if _ignored(short, ignore):
             continue
         checked += 1
         ok, err = is_ancestor(ref, main)
@@ -143,7 +154,7 @@ def check_extra_repo(path, main, ignore, problems):
     r = git("for-each-ref", "--format=%(refname:short)", "refs/heads", cwd=path)
     heads = [x.strip() for x in r.stdout.splitlines() if x.strip()]
     for br in heads:
-        if br in ("master",) or br in ignore:
+        if br == "master" or _ignored(br, ignore):
             continue
         tip = git("rev-parse", br, cwd=path).stdout.strip()
         if not tip:
