@@ -156,57 +156,58 @@ country_event = {
 #   原版把 `mng_emperor_captured` 置上（`flavorOIR.txt:60`），本事件即成立。
 #   所以「条件不变」= 我们不复制、也不放宽那套条件。
 # ===========================================================================
-country_event = {
-	id = lixue_oir.3
-	title = lixue_oir.3.t
-	desc = lixue_oir.3.d
-	picture = MONGOL_BANNERS_eventPicture
+# country_event = {
+# 【2026-11-25 暂停】土木线（lixue_oir.3 土木之变 / lixue_oir.6 郕王登基）用户要求暂不做，整段注释保留；恢复时整段取消注释。
+# 	id = lixue_oir.3
+# 	title = lixue_oir.3.t
+# 	desc = lixue_oir.3.d
+# 	picture = MONGOL_BANNERS_eventPicture
 
-	fire_only_once = yes
+# 	fire_only_once = yes
 
-	trigger = {
-		tag = MNG
-		has_country_flag = mng_emperor_captured
-	}
+# 	trigger = {
+# 		tag = MNG
+# 		has_country_flag = mng_emperor_captured
+# 	}
 
-	mean_time_to_happen = {
-		days = 1
-	}
+# 	mean_time_to_happen = {
+# 		days = 1
+# 	}
 
-	immediate = {
-		# 记一笔「土木已发」，给后续任务/事件判时序用；本事件本身靠 fire_only_once 防重。
-		set_country_flag = lixue_oir_tumu_fired
+# 	immediate = {
+# 		# 记一笔「土木已发」，给后续任务/事件判时序用；本事件本身靠 fire_only_once 防重。
+# 		set_country_flag = lixue_oir_tumu_fired
 
-		# 用户 2026-11-14 17:31：原版土木之后「再立新君」静默。
-		# flavor_oir.4（flavorOIR.txt:114-183）要 had_country_flag =
-		# { mng_emperor_captured days = 1825 } 才会在五年后另立 Zhu 家君主；
-		# 郕王既已登基(.6)，被俘状态当场结束，清掉这个 flag 那条链就不再跑。
-		# 同 flag 也是原版索降(.5/.6)与「上皇死于囚」(.7)的入口，一并静默——
-		# 按 AGENTS §0 P0 铁律，1444.11.11 之后的原版剧本不属本 mod 维护范围。
-		# 不改历史脚本、不改原版文件，只在本线事件里清一个 flag。
-		# 本事件的 trigger 已读过该 flag（MTTH 1 天），清它不影响自身触发。
-		clr_country_flag = mng_emperor_captured
-	}
+# 		# 用户 2026-11-14 17:31：原版土木之后「再立新君」静默。
+# 		# flavor_oir.4（flavorOIR.txt:114-183）要 had_country_flag =
+# 		# { mng_emperor_captured days = 1825 } 才会在五年后另立 Zhu 家君主；
+# 		# 郕王既已登基(.6)，被俘状态当场结束，清掉这个 flag 那条链就不再跑。
+# 		# 同 flag 也是原版索降(.5/.6)与「上皇死于囚」(.7)的入口，一并静默——
+# 		# 按 AGENTS §0 P0 铁律，1444.11.11 之后的原版剧本不属本 mod 维护范围。
+# 		# 不改历史脚本、不改原版文件，只在本线事件里清一个 flag。
+# 		# 本事件的 trigger 已读过该 flag（MTTH 1 天），清它不影响自身触发。
+# 		clr_country_flag = mng_emperor_captured
+# 	}
 
-	# 「我朝天命将绝？」是这个时刻的自问，但玩家要做的是一个动作：
-	# 认下这场败，然后把京营重新拉起来。名字取明人语「乘舆蒙尘」。
-	option = {
-		name = lixue_oir.3.a
-		# 士气 −20%、募兵慢一倍，挂到与瓦剌停战为止（见下一个事件摘除）；
-		# 人力一次掉 50k（万），照「京营精锐尽没」的量级。
-		add_country_modifier = {
-			name = lixue_oir_org_collapse
-			duration = -1
-		}
-		add_manpower = -50
+# 	# 「我朝天命将绝？」是这个时刻的自问，但玩家要做的是一个动作：
+# 	# 认下这场败，然后把京营重新拉起来。名字取明人语「乘舆蒙尘」。
+# 	option = {
+# 		name = lixue_oir.3.a
+# 		# 士气 −20%、募兵慢一倍，挂到与瓦剌停战为止（见下一个事件摘除）；
+# 		# 人力一次掉 50k（万），照「京营精锐尽没」的量级。
+# 		add_country_modifier = {
+# 			name = lixue_oir_org_collapse
+# 			duration = -1
+# 		}
+# 		add_manpower = -50
 
-		# 用户 2026-11-14：「立刻触发（只要点击蒙尘），郕王登基」。
-		# 不带 days 的 country_event 在选项里是同日触发（原版同型用例
-		# events/flavorOIR.txt:59-62，MNG = { set_country_flag ... country_event }）。
-		# 这里 ROOT 就是 MNG，不必再套国家 scope。
-		country_event = { id = lixue_oir.6 }
-	}
-}
+# 		# 用户 2026-11-14：「立刻触发（只要点击蒙尘），郕王登基」。
+# 		# 不带 days 的 country_event 在选项里是同日触发（原版同型用例
+# 		# events/flavorOIR.txt:59-62，MNG = { set_country_flag ... country_event }）。
+# 		# 这里 ROOT 就是 MNG，不必再套国家 scope。
+# 		country_event = { id = lixue_oir.6 }
+# 	}
+# }
 
 # ===========================================================================
 # 组织崩溃的摘除（隐藏，不面向玩家）
@@ -313,30 +314,30 @@ country_event = {
 #   【待验证】负数是否被钳到 0 而非溢出；见 UNVERIFIED.md D13。
 #
 # ===========================================================================
-country_event = {
-	id = lixue_oir.6
-	title = lixue_oir.6.t
-	desc = lixue_oir.6.d
-	picture = COURT_eventPicture
+# country_event = {
+# 	id = lixue_oir.6
+# 	title = lixue_oir.6.t
+# 	desc = lixue_oir.6.d
+# 	picture = COURT_eventPicture
 
-	fire_only_once = yes
-	is_triggered_only = yes
+# 	fire_only_once = yes
+# 	is_triggered_only = yes
 
-	option = {
-		name = lixue_oir.6.a
+# 	option = {
+# 		name = lixue_oir.6.a
 
-		define_ruler = {
-			name = "Qiyu"
-			dynasty = "Zhu"
-			adm = 3
-			dip = 3
-			mil = 4
-		}
+# 		define_ruler = {
+# 			name = "Qiyu"
+# 			dynasty = "Zhu"
+# 			adm = 3
+# 			dip = 3
+# 			mil = 4
+# 		}
 
-		add_meritocracy = -100
-		add_meritocracy = 10
-	}
-}
+# 		add_meritocracy = -100
+# 		add_meritocracy = 10
+# 	}
+# }
 
 # ===========================================================================
 # 南渡之议（用户 2026-11-14 定："文本自己生成。选项：言南渡者：斩。效果：陆军士气+5%，持续5年"）
