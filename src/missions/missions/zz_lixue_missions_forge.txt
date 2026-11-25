@@ -1367,11 +1367,13 @@ forge_mng_1_forge_3_4 = {
 				}
 				add_province_modifier = { name = lixue_oir_chama_tea duration = -1 }
 				if = {
-					limit = { NOT = { has_building = manufactory } }
-					add_building = manufactory
+					limit = { NOT = { has_building = plantations } }
+					add_building = plantations
 				}
 				else = {
-					base_production = 2
+					# base_production 是 trigger，不是 effect（error.log 实测 Unknown effect type）；
+					#   效果名用 add_base_production。
+					add_base_production = 2
 				}
 			}
 
@@ -1387,7 +1389,8 @@ forge_mng_1_forge_3_4 = {
 					add_building = town_hall
 				}
 				else = {
-					base_tax = 3
+					# 同上：base_tax 是 trigger，效果名用 add_base_tax。
+					add_base_tax = 3
 					add_province_modifier = { name = lixue_oir_huizhou_goods duration = -1 }
 				}
 			}
