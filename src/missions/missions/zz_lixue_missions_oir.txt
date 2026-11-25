@@ -1,3 +1,5 @@
+# 【2026-11-25 注销】slot 6/7 独立瓦剌线已废弃（用户定：现北线含西南，走 forge；本线不含西藏任务，不再加载）。
+# 以下全部注释保留存档；以后启用需整段取消注释，并重新评估 slot 冲突。
 # 瓦剌 / 北线任务链（M2「土木问题」的北线部分）
 #
 # 本文件归「瓦剌线」独占（docs/PARALLEL-WORK.md §3.1）。西南链在
@@ -44,17 +46,17 @@
 #
 # 两段均已于 2026-11-14 16:00 写满，没有空壳任务；所有判词见 docs/spec-oir.md §4。
 
-lixue_oir_col1 = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
+# lixue_oir_col1 = {
+# 	slot = 4
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
 		# 与 col1b 互斥：土木之变一发，这一列整段撤下、换成国难线。
 		# 为什么现在才加：col1b 未建时先加这行会撤空无补，两段必须同批落地（已同批）。
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
-	}
-	has_country_shield = yes
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 	}
+# 	has_country_shield = yes
 
 	# =================================================================
 	# 征伐瓦剌（判词由用户 2026-11-14 给定）
@@ -74,84 +76,84 @@ lixue_oir_col1 = {
 	#   （common/scripted_triggers/00_scripted_triggers.txt:1289，判 insulted / scornfully_insulted
 	#   两个好感修正），任务里的用例见 DOM_Ottoman_Missions.txt:234。
 	# =================================================================
-	lixue_zhengfa_wala = {
-		icon = mission_chinese_general_riding
-		position = 1
-		required_missions = { }
+# 	lixue_zhengfa_wala = {
+# 		icon = mission_chinese_general_riding
+# 		position = 1
+# 		required_missions = { }
 
 		# 点开任务时点亮「蒙古区域尚未归明的地」——A1 打的是瓦剌的帐，
 		# A3 要的是蒙古全境，两者都落在这个范围里。
-		provinces_to_highlight = {
-			region = mongolia_region
-			NOT = { owned_by = ROOT }
-		}
+# 		provinces_to_highlight = {
+# 			region = mongolia_region
+# 			NOT = { owned_by = ROOT }
+# 		}
 
-		trigger = {
-			OR = {
+# 		trigger = {
+# 			OR = {
 				# A1 与瓦剌交战
-				war_with = OIR
+# 				war_with = OIR
 
 				# A2 寇边已发、择「南事方殷」，且兵备已具
-				AND = {
+# 				AND = {
 					# 两个 flag 都是 lixue_oir.1 置的：事件来过、且选了缓北那条路。
 					# 合成一句提示，否则面板会露出 flag 的原始键名。
-					custom_trigger_tooltip = {
-						tooltip = lixue_oir_tt_koubian_south_first
-						has_country_flag = lixue_oir_koubian_fired
-						has_country_flag = lixue_oir_south_first
-					}
-					manpower = 50
-					army_size = 150
-					OIR = {
-						exists = yes
-						has_been_insulted_by_root = yes
-					}
-				}
+# 					custom_trigger_tooltip = {
+# 						tooltip = lixue_oir_tt_koubian_south_first
+# 						has_country_flag = lixue_oir_koubian_fired
+# 						has_country_flag = lixue_oir_south_first
+# 					}
+# 					manpower = 50
+# 					army_size = 150
+# 					OIR = {
+# 						exists = yes
+# 						has_been_insulted_by_root = yes
+# 					}
+# 				}
 
 				# A3 瓦剌已亡，且蒙古诸省尽入版图（明或其藩属（不含朝贡）持有）
-				AND = {
-					NOT = { OIR = { exists = yes } }
-					custom_trigger_tooltip = {
-						tooltip = lixue_oir_tt_mongolia_held
-						mongolia_region = {
-							type = all
-							country_or_non_sovereign_subject_holds = ROOT
-						}
-					}
-				}
-			}
-		}
+# 				AND = {
+# 					NOT = { OIR = { exists = yes } }
+# 					custom_trigger_tooltip = {
+# 						tooltip = lixue_oir_tt_mongolia_held
+# 						mongolia_region = {
+# 							type = all
+# 							country_or_non_sovereign_subject_holds = ROOT
+# 						}
+# 					}
+# 				}
+# 			}
+# 		}
 
-		effect = {
+# 		effect = {
 			# 引擎只会把 else 里的 add_treasury 自动生成「获得 100 金币」，读不出
 			# 三条完成路径各自的赏格，故补一条自定义提示写明各种可能性。
 			# 原版写法：00_Generic_missions.txt:26 custom_tooltip = claim_neighbor_province；
 			# 本仓库 src/missions/README.md:40-41 同口径。
-			custom_tooltip = lixue_oir_tt_zhengfa_rewards
+# 			custom_tooltip = lixue_oir_tt_zhengfa_rewards
 			# A2 优先：走「南事方殷 → 回头备北」这条路的，拿事件「兵甲已足」；
 			# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
-			if = {
-				limit = {
-					has_country_flag = lixue_oir_koubian_fired
-					has_country_flag = lixue_oir_south_first
-					manpower = 50
-					army_size = 150
-					OIR = {
-						exists = yes
-						has_been_insulted_by_root = yes
-					}
-				}
-				country_event = { id = lixue_oir.2 }
-			}
-			else = {
-				add_treasury = 100
-			}
-		}
+# 			if = {
+# 				limit = {
+# 					has_country_flag = lixue_oir_koubian_fired
+# 					has_country_flag = lixue_oir_south_first
+# 					manpower = 50
+# 					army_size = 150
+# 					OIR = {
+# 						exists = yes
+# 						has_been_insulted_by_root = yes
+# 					}
+# 				}
+# 				country_event = { id = lixue_oir.2 }
+# 			}
+# 			else = {
+# 				add_treasury = 100
+# 			}
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
 
 	# =================================================================
 	# 斡难河源（判词由用户 2026-11-14 给定，任务名同日定）
@@ -174,74 +176,74 @@ lixue_oir_col1 = {
 	#
 	# A1 与 A2 同时成立时 A1 优先（用户 2026-11-14 定「事件优先」）。
 	# =================================================================
-	lixue_wonanheyuan = {
-		icon = mission_destroy_the_horde
-		position = 2
-		required_missions = { lixue_zhengfa_wala }
+# 	lixue_wonanheyuan = {
+# 		icon = mission_destroy_the_horde
+# 		position = 2
+# 		required_missions = { lixue_zhengfa_wala }
 
-		provinces_to_highlight = {
-			region = mongolia_region
-			NOT = { owned_by = ROOT }
-		}
+# 		provinces_to_highlight = {
+# 			region = mongolia_region
+# 			NOT = { owned_by = ROOT }
+# 		}
 
-		trigger = {
-			OR = {
+# 		trigger = {
+# 			OR = {
 				# A1 三地俱下
-				AND = {
-					war_with = OIR
+# 				AND = {
+# 					war_with = OIR
 
-					custom_trigger_tooltip = {
-						tooltip = lixue_oir_tt_karakorum
-						2190 = { controlled_by = ROOT }
-					}
+# 					custom_trigger_tooltip = {
+# 						tooltip = lixue_oir_tt_karakorum
+# 						2190 = { controlled_by = ROOT }
+# 					}
 
-					custom_trigger_tooltip = {
-						tooltip = lixue_oir_tt_oir_capital
-						OIR = { capital_scope = { controlled_by = ROOT } }
-					}
+# 					custom_trigger_tooltip = {
+# 						tooltip = lixue_oir_tt_oir_capital
+# 						OIR = { capital_scope = { controlled_by = ROOT } }
+# 					}
 
-					custom_trigger_tooltip = {
-						tooltip = lixue_oir_tt_kha_capital
-						KHA = {
-							exists = yes
-							capital_scope = { controlled_by = ROOT }
-						}
-					}
-				}
+# 					custom_trigger_tooltip = {
+# 						tooltip = lixue_oir_tt_kha_capital
+# 						KHA = {
+# 							exists = yes
+# 							capital_scope = { controlled_by = ROOT }
+# 						}
+# 					}
+# 				}
 
 				# A2 瓦剌已亡、蒙古全收（明或其藩属（不含朝贡）持有）
-				AND = {
-					NOT = { OIR = { exists = yes } }
-					custom_trigger_tooltip = {
-						tooltip = lixue_oir_tt_mongolia_held
-						mongolia_region = {
-							type = all
-							country_or_non_sovereign_subject_holds = ROOT
-						}
-					}
-				}
-			}
-		}
+# 				AND = {
+# 					NOT = { OIR = { exists = yes } }
+# 					custom_trigger_tooltip = {
+# 						tooltip = lixue_oir_tt_mongolia_held
+# 						mongolia_region = {
+# 							type = all
+# 							country_or_non_sovereign_subject_holds = ROOT
+# 						}
+# 					}
+# 				}
+# 			}
+# 		}
 
-		effect = {
+# 		effect = {
 			# 这两条路径都不会自动生成可读的奖励文字（country_event 不显示），
 			# 面板上便像「没写奖励」，故补一条自定义提示。
-			custom_tooltip = lixue_oir_tt_wonan_rewards
+# 			custom_tooltip = lixue_oir_tt_wonan_rewards
 			# A1 优先：三地俱下就弹「前进」。能走到 else 说明 A1 不成立，
 			# 那任务还能完成只可能是 A2——瓦剌已亡，不必再追，转为安抚。
-			if = {
-				limit = {
-					war_with = OIR
-					2190 = { controlled_by = ROOT }
-					OIR = { capital_scope = { controlled_by = ROOT } }
-					KHA = {
-						exists = yes
-						capital_scope = { controlled_by = ROOT }
-					}
-				}
-				country_event = { id = lixue_oir.5 }
-			}
-			else = {
+# 			if = {
+# 				limit = {
+# 					war_with = OIR
+# 					2190 = { controlled_by = ROOT }
+# 					OIR = { capital_scope = { controlled_by = ROOT } }
+# 					KHA = {
+# 						exists = yes
+# 						capital_scope = { controlled_by = ROOT }
+# 					}
+# 				}
+# 				country_event = { id = lixue_oir.5 }
+# 			}
+# 			else = {
 				# 用户 2026-11-14 指定「蒙古地区分离主义 −10 年」。
 				# years_of_nationalism（本地化 = "Years of Separatism"）全库只有
 				# modifier 定义位用例——原版任务 01_mission_modifiers.txt:514 / :1352 /
@@ -249,17 +251,17 @@ lixue_oir_col1 = {
 				# （00_basic_ideas.txt:1580）同值；没有 effect 位用例，
 				# add_separatism 已被 error.log:542 实证为未知效果。
 				# 故定义为 lixue_oir_menggu_anfu 修正后挂 1 年（365 天）。
-				add_country_modifier = {
-					name = lixue_oir_menggu_anfu
-					duration = 365
-				}
-			}
-		}
+# 				add_country_modifier = {
+# 					name = lixue_oir_menggu_anfu
+# 					duration = 365
+# 				}
+# 			}
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
 
 	# =================================================================
 	# 罢黜伪元（判词由用户 2026-11-14 给定）
@@ -278,53 +280,53 @@ lixue_oir_col1 = {
 #   20:33 实测：原写 imperial_authority 会显示成「帝国权威增长修正 +10.0%」。
 	#   用户未给时长，暂定永久；要限期改 duration 一处即可。
 	# =================================================================
-	lixue_bachu_weiyuan = {
-		icon = mission_seize_the_dragon_throne
-		position = 3
-		required_missions = { lixue_wonanheyuan }
+# 	lixue_bachu_weiyuan = {
+# 		icon = mission_seize_the_dragon_throne
+# 		position = 3
+# 		required_missions = { lixue_wonanheyuan }
 
-		trigger = {
-			NOT = { OIR = { exists = yes } }
-			NOT = { KHA = { exists = yes } }
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_mongolia_held
-				mongolia_region = {
-					type = all
-					country_or_non_sovereign_subject_holds = ROOT
-				}
-			}
-		}
+# 		trigger = {
+# 			NOT = { OIR = { exists = yes } }
+# 			NOT = { KHA = { exists = yes } }
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_mongolia_held
+# 				mongolia_region = {
+# 					type = all
+# 					country_or_non_sovereign_subject_holds = ROOT
+# 				}
+# 			}
+# 		}
 
-		effect = {
+# 		effect = {
 			# 西域归附（用户 2026-11-15 追加）：任务完成后，东察合台/叶尔羌/
 			# 哈密/撒里畏兀儿四国「只要存在就触发事件」明使前来（lixue_oir.8）。
 			# exists 判断保证国已灭亡时不发空事件（用户原话「如果存在就触发」）。
 			# scope 内触发先例：events/CentralAfrican.txt:41
 			#   MFY = { country_event = { id = central_african.1 days = 2 } }
-			custom_tooltip = lixue_oir_tt_xiyu_guifu
-			if = { limit = { exists = CHG } CHG = { country_event = { id = lixue_oir.8 days = 1 } } }
-			if = { limit = { exists = KAS } KAS = { country_event = { id = lixue_oir.8 days = 1 } } }
-			if = { limit = { exists = HMI } HMI = { country_event = { id = lixue_oir.8 days = 1 } } }
-			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.8 days = 1 } } }
+# 			custom_tooltip = lixue_oir_tt_xiyu_guifu
+# 			if = { limit = { exists = CHG } CHG = { country_event = { id = lixue_oir.8 days = 1 } } }
+# 			if = { limit = { exists = KAS } KAS = { country_event = { id = lixue_oir.8 days = 1 } } }
+# 			if = { limit = { exists = HMI } HMI = { country_event = { id = lixue_oir.8 days = 1 } } }
+# 			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.8 days = 1 } } }
 
-			if = {
-				limit = { NOT = { mil = 6 } }
-				change_mil = 2
-			}
-			else = {
-				add_mil_power = 100
-			}
+# 			if = {
+# 				limit = { NOT = { mil = 6 } }
+# 				change_mil = 2
+# 			}
+# 			else = {
+# 				add_mil_power = 100
+# 			}
 
-			add_country_modifier = {
-				name = lixue_oir_bachu_weiyuan
-				duration = -1
-			}
-		}
+# 			add_country_modifier = {
+# 				name = lixue_oir_bachu_weiyuan
+# 				duration = -1
+# 			}
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
 
 	# =================================================================
 	# 西出阳关（判词与奖励由用户 2026-11-15 给定；文本本轮自拟）
@@ -352,69 +354,69 @@ lixue_oir_col1 = {
 	#      （2026-11-15 02:49 用户指出：我上一版擅自把这两条从事件搬进任务，
 	#        属重大越权，已按用户明文改回事件。）
 	# =================================================================
-	lixue_xichu_yangguan = {
-		icon = mission_central_asian_city
-		position = 4
-		required_missions = { lixue_bachu_weiyuan }
+# 	lixue_xichu_yangguan = {
+# 		icon = mission_central_asian_city
+# 		position = 4
+# 		required_missions = { lixue_bachu_weiyuan }
 
 		# 点亮中亚尚未归明的省——事件所给宣称就落在这一片上。
-		provinces_to_highlight = {
-			region = central_asia_region
-			NOT = { owned_by = ROOT }
-		}
+# 		provinces_to_highlight = {
+# 			region = central_asia_region
+# 			NOT = { owned_by = ROOT }
+# 		}
 
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_chg
-				OR = {
-					NOT = { exists = CHG }
-					CHG = { is_subject_of = ROOT }
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_kas
-				OR = {
-					NOT = { exists = KAS }
-					KAS = { is_subject_of = ROOT }
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_hmi
-				OR = {
-					NOT = { exists = HMI }
-					HMI = { is_subject_of = ROOT }
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_syg
-				OR = {
-					NOT = { exists = SYG }
-					SYG = { is_subject_of = ROOT }
-				}
-			}
-		}
+# 		trigger = {
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_chg
+# 				OR = {
+# 					NOT = { exists = CHG }
+# 					CHG = { is_subject_of = ROOT }
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_kas
+# 				OR = {
+# 					NOT = { exists = KAS }
+# 					KAS = { is_subject_of = ROOT }
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_hmi
+# 				OR = {
+# 					NOT = { exists = HMI }
+# 					HMI = { is_subject_of = ROOT }
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_syg
+# 				OR = {
+# 					NOT = { exists = SYG }
+# 					SYG = { is_subject_of = ROOT }
+# 				}
+# 			}
+# 		}
 
-		effect = {
-			add_mandate = 10
-			country_event = { id = lixue_oir.9 }
-		}
+# 		effect = {
+# 			add_mandate = 10
+# 			country_event = { id = lixue_oir.9 }
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
 
-}
+# }
 
-lixue_oir_yimie_col = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
-	}
-	has_country_shield = yes
+# lixue_oir_yimie_col = {
+# 	slot = 3
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 	}
+# 	has_country_shield = yes
 
 	# =================================================================
 	# 夷灭瘸跛（用户 2026-11-15 第二版：由事件升为任务节点）
@@ -433,60 +435,60 @@ lixue_oir_yimie_col = {
 	# 【重名已解】本任务与事件 lixue_oir.9 原同名「夷灭瘸跛」。2026-11-15 02:57
 	#   用户定：事件改名「声罪西讨」，本任务名不动（拓扑里的名字不变）。
 	# =================================================================
-	lixue_yimie_queobo = {
-		icon = mission_persian_soldiers
-		position = 5
-		required_missions = { lixue_xichu_yangguan }
+# 	lixue_yimie_queobo = {
+# 		icon = mission_persian_soldiers
+# 		position = 5
+# 		required_missions = { lixue_xichu_yangguan }
 
-		provinces_to_highlight = {
-			region = central_asia_region
-			NOT = { owned_by = ROOT }
-		}
+# 		provinces_to_highlight = {
+# 			region = central_asia_region
+# 			NOT = { owned_by = ROOT }
+# 		}
 
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_tim_gone
-				OR = {
-					NOT = { exists = TIM }
-					AND = {
-						TIM = { is_subject_of = ROOT }
+# 		trigger = {
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_tim_gone
+# 				OR = {
+# 					NOT = { exists = TIM }
+# 					AND = {
+# 						TIM = { is_subject_of = ROOT }
 						# 藩属（不含朝贡）：用户原话「帖木耳是明属国（不是朝贡国）」。
 						#   is_subject_of 含朝贡（ENGINE-FACTS.md:62），故须显式排除；
 						#   原版同写法见 AFR_Songhai_Missions.txt:301-303。
-						NOT = { TIM = { is_subject_of_type = tributary_state } }
-					}
-				}
-			}
-		}
+# 						NOT = { TIM = { is_subject_of_type = tributary_state } }
+# 					}
+# 				}
+# 			}
+# 		}
 
-		effect = {
-			country_event = { id = lixue_oir.10 }
+# 		effect = {
+# 			country_event = { id = lixue_oir.10 }
 
 			# 无条件奖励：陆军士气永久 +10%（`[用户 2026-11-16 20:04]`
 			#   「夷灭追加buff:陆军士气永久+10%（这个是无条件buff）」）。
 			#   放在 if 之前，三条完成路径都会拿到。
-			add_country_modifier = {
-				name = lixue_oir_yimie_shaqi
-				duration = -1
-			}
+# 			add_country_modifier = {
+# 				name = lixue_oir_yimie_shaqi
+# 				duration = -1
+# 			}
 
 			# 帖木儿尚存且已为属国 → 再触发「兴灭继绝」，由大明（本任务执行国）
 			#   择一处置：`[用户 2026-11-16 00:51]`「如果帖木儿存在且是附庸」；
 			#   14:38「重建」。事件发给大明而非帖木儿，选项才对玩家可见。
-			if = {
-				limit = {
-					exists = TIM
-					TIM = { is_subject_of = ROOT }
-				}
-				country_event = { id = lixue_oir.14 days = 1 }
-			}
-		}
+# 			if = {
+# 				limit = {
+# 					exists = TIM
+# 					TIM = { is_subject_of = ROOT }
+# 				}
+# 				country_event = { id = lixue_oir.14 days = 1 }
+# 			}
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
-}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
+# }
 
 # ===========================================================================
 # col1b：土木之变线（用户 2026-11-14 定："条件：触发了土木之变"）
@@ -505,15 +507,15 @@ lixue_oir_yimie_col = {
 # KoK_Qara_Qoyunlu_Missions.txt:1930。
 # 【待验证】中国式 monarch_name 会不会让 has_ruler 匹配不上；以及土木之变若晚于
 # ===========================================================================
-lixue_oir_col1b = {
-	slot = 6
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		has_country_flag = lixue_oir_tumu_fired
-	}
-	has_country_shield = yes
+# lixue_oir_col1b = {
+# 	slot = 6
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		has_country_flag = lixue_oir_tumu_fired
+# 	}
+# 	has_country_shield = yes
 
 	# ---------------------------------------------------------------
 	# 土木之变（p1）：分支的入口。
@@ -525,23 +527,23 @@ lixue_oir_col1b = {
 	# 所以由本任务带出。若你要它跟随「乘舆蒙尘」立刻弹，把 country_event
 	# 挪到 lixue_oir.3 的 option 里即可，一行的事。
 	# ---------------------------------------------------------------
-	lixue_tumu_zhibian = {
-		icon = mission_tumu_crisis
-		position = 1
-		required_missions = { }
+# 	lixue_tumu_zhibian = {
+# 		icon = mission_tumu_crisis
+# 		position = 1
+# 		required_missions = { }
 
-		trigger = {
-			has_country_flag = lixue_oir_tumu_fired
-		}
+# 		trigger = {
+# 			has_country_flag = lixue_oir_tumu_fired
+# 		}
 
-		effect = {
-			country_event = { id = lixue_oir.7 }
-		}
+# 		effect = {
+# 			country_event = { id = lixue_oir.7 }
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
 
 	# ---------------------------------------------------------------
 	# 周公称王（p2，用户 2026-11-14 判词；17:08 更正数值口径）
@@ -558,29 +560,29 @@ lixue_oir_col1b = {
 	# 等正取值，0.2 是同字段的放大，不是新字段。5 年 = 1825 天
 	# （原版 AoWEvents.txt:481 同写法）。
 	# ---------------------------------------------------------------
-	lixue_zhougong_chengwang = {
-		icon = mission_monarch_in_throne_room
-		position = 2
-		required_missions = { lixue_tumu_zhibian }
+# 	lixue_zhougong_chengwang = {
+# 		icon = mission_monarch_in_throne_room
+# 		position = 2
+# 		required_missions = { lixue_tumu_zhibian }
 
-		trigger = {
-			has_ruler = "Qiyu"
-			war_with = OIR
-		}
+# 		trigger = {
+# 			has_ruler = "Qiyu"
+# 			war_with = OIR
+# 		}
 
-		effect = {
-			add_meritocracy = 50
-			add_country_modifier = {
-				name = lixue_oir_zhougong
-				duration = 1825
-			}
-		}
+# 		effect = {
+# 			add_meritocracy = 50
+# 			add_country_modifier = {
+# 				name = lixue_oir_zhougong
+# 				duration = 1825
+# 			}
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
-}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
+# }
 
 # ===========================================================================
 # col2：确立王化（独立 series，slot 7）
@@ -601,15 +603,15 @@ lixue_oir_col1b = {
 # 【已实测 2026-11-15】slot 7 与 slot 6 同样渲染：用户进游戏截图，夷灭瘸跛（slot 6 p5）
 #   与确立王化（slot 7 p5）左右并排、同一行显示。并排只能靠换 slot，这条再次被证实。
 # ===========================================================================
-lixue_oir_col2 = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
-	}
-	has_country_shield = yes
+# lixue_oir_col2 = {
+# 	slot = 4
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 	}
+# 	has_country_shield = yes
 
 	# =================================================================
 	# 确立王化（用户 2026-11-15 第二版）
@@ -635,71 +637,71 @@ lixue_oir_col2 = {
 	#      进阶版数值 = 基础档 + 原一阶升级档，恰好 +2 / −10%（用户注「即翻倍」）。
 	#      原版解锁形态：00_hindu_deities.txt:6-13 的 buddha 用 mission_completed 控制 potential。
 	# =================================================================
-	lixue_queli_wanghua = {
-		icon = mission_early_modern_university
-		position = 5
-		required_missions = { lixue_xichu_yangguan }
+# 	lixue_queli_wanghua = {
+# 		icon = mission_early_modern_university
+# 		position = 5
+# 		required_missions = { lixue_xichu_yangguan }
 
-		provinces_to_highlight = {
-			region = central_asia_region
-			region = persia_region
-			region = khorasan_region
-			NOT = { owned_by = ROOT }
-		}
+# 		provinces_to_highlight = {
+# 			region = central_asia_region
+# 			region = persia_region
+# 			region = khorasan_region
+# 			NOT = { owned_by = ROOT }
+# 		}
 
-		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_zhongya_held
-				central_asia_region = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = { is_subject_of = ROOT }
-					}
-				}
-				persia_region = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = { is_subject_of = ROOT }
-					}
-				}
-				khorasan_region = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = { is_subject_of = ROOT }
-					}
-				}
-			}
-		}
+# 		trigger = {
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_zhongya_held
+# 				central_asia_region = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = { is_subject_of = ROOT }
+# 					}
+# 				}
+# 				persia_region = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = { is_subject_of = ROOT }
+# 					}
+# 				}
+# 				khorasan_region = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = { is_subject_of = ROOT }
+# 					}
+# 				}
+# 			}
+# 		}
 
-		effect = {
-			add_country_modifier = {
-				name = lixue_oir_queli_wanghua
-				duration = -1
-			}
+# 		effect = {
+# 			add_country_modifier = {
+# 				name = lixue_oir_queli_wanghua
+# 				duration = -1
+# 			}
 
 			# ③ 无条件升诗：flag 永久留；已尊诗者当场换进阶版，否则等日后尊诗时由 sync 补上。
-			set_country_flag = lixue_up_shi_1
-			if = {
-				limit = { has_personal_deity = lixue_jing_shi }
-				change_personal_deity = lixue_jing_shi_up
-			}
+# 			set_country_flag = lixue_up_shi_1
+# 			if = {
+# 				limit = { has_personal_deity = lixue_jing_shi }
+# 				change_personal_deity = lixue_jing_shi_up
+# 			}
 
 			# 前两条修正由引擎自动成文；本句只补引擎说不出的一项（诗经升级）。
-			custom_tooltip = lixue_oir_tt_wanghua_rewards
+# 			custom_tooltip = lixue_oir_tt_wanghua_rewards
 
 			# 用户 2026-11-15：「给确立王化后加个事件。天下之大」——
 			# 四海既定后的路线分叉（西讨不庭／经营华夏），由本任务完成时拉起。
-			country_event = { id = lixue_oir.12 }
-		}
+# 			country_event = { id = lixue_oir.12 }
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
-}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
+# }
 
 # ===========================================================================
 # col3：惩戒德里（独立 series，slot 6 —— 2026-11-16 14:05 用户指令的排查位）
@@ -735,17 +737,17 @@ lixue_oir_col2 = {
 #   · 第一段「德里是明的属国」——按 AGENTS §10.1，属国默认含朝贡，未额外排除。
 #   · 第二段「不是朝贡国」——显式 NOT = { is_subject_of_type = tributary_state }。
 # ===========================================================================
-lixue_oir_col3 = {
-	slot = 4
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# lixue_oir_col3 = {
+# 	slot = 4
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
 		# 2026-11-16 20:38 暂时撤掉分支属性（未来可能启用）：
 		# has_country_flag = lixue_oir_xizheng
-	}
-	has_country_shield = yes
+# 	}
+# 	has_country_shield = yes
 
 	# =================================================================
 	# 惩戒德里（用户 2026-11-15 21:55）
@@ -758,134 +760,134 @@ lixue_oir_col3 = {
 	# 效果 = 触发 lixue_oir.13「恒河立碑」；奖励（天命 +0.1／年、威望 +1／年）
 	#   写在该事件的永久修正里，任务面板只显示「触发『恒河立碑』事件」。
 	# =================================================================
-	lixue_chengjie_deli = {
-		icon = mission_indian_soldier_elephant
-		position = 6
-		required_missions = { lixue_queli_wanghua }
+# 	lixue_chengjie_deli = {
+# 		icon = mission_indian_soldier_elephant
+# 		position = 6
+# 		required_missions = { lixue_queli_wanghua }
 
 		# 六区尚未归明的省——本任务要的就是这一片。
-		provinces_to_highlight = {
-			area = kashmir_area
-			area = sind_sagar_area
-			area = lahore_area
-			area = sirhind_area
-			area = upper_doab_area
-			area = jangladesh_area
-			NOT = { owned_by = ROOT }
-		}
+# 		provinces_to_highlight = {
+# 			area = kashmir_area
+# 			area = sind_sagar_area
+# 			area = lahore_area
+# 			area = sirhind_area
+# 			area = upper_doab_area
+# 			area = jangladesh_area
+# 			NOT = { owned_by = ROOT }
+# 		}
 
-		trigger = {
+# 		trigger = {
 			# 每区一条 custom_trigger_tooltip：悬停时逐区列出，能直接看出是哪一区
 			#   没达成（用户 2026-11-16 16:02 原话：「不要这样写，要写明，具体的
 			#   如克什米尔属于明」）。
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_dlh
-				OR = {
-					NOT = { exists = DLH }
-					DLH = { is_subject_of = ROOT }
-				}
-			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_dlh
+# 				OR = {
+# 					NOT = { exists = DLH }
+# 					DLH = { is_subject_of = ROOT }
+# 				}
+# 			}
 
 			# —— 以下六区口径一致 ——
 			# 「藩属（不含朝贡）」（用户 2026-11-15 21:55「不是朝贡国」）：
 			#   朝贡只称臣、不割地，故不计入版图。is_subject_of 本身含朝贡
 			#   （ref/notes/ENGINE-FACTS.md:62），所以每处都要显式排除；原版同写法见
 			#   AFR_Songhai_Missions.txt:301-303、MND_Pegu_Missions.txt:272-274。
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_kashmir
-				kashmir_area = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = {
-							is_subject_of = ROOT
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_kashmir
+# 				kashmir_area = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = {
+# 							is_subject_of = ROOT
 							# 藩属（不含朝贡）
-							NOT = { is_subject_of_type = tributary_state }
-						}
-					}
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_sind_sagar
-				sind_sagar_area = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = {
-							is_subject_of = ROOT
+# 							NOT = { is_subject_of_type = tributary_state }
+# 						}
+# 					}
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_sind_sagar
+# 				sind_sagar_area = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = {
+# 							is_subject_of = ROOT
 							# 藩属（不含朝贡）
-							NOT = { is_subject_of_type = tributary_state }
-						}
-					}
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_lahore
-				lahore_area = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = {
-							is_subject_of = ROOT
+# 							NOT = { is_subject_of_type = tributary_state }
+# 						}
+# 					}
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_lahore
+# 				lahore_area = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = {
+# 							is_subject_of = ROOT
 							# 藩属（不含朝贡）
-							NOT = { is_subject_of_type = tributary_state }
-						}
-					}
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_sirhind
-				sirhind_area = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = {
-							is_subject_of = ROOT
+# 							NOT = { is_subject_of_type = tributary_state }
+# 						}
+# 					}
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_sirhind
+# 				sirhind_area = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = {
+# 							is_subject_of = ROOT
 							# 藩属（不含朝贡）
-							NOT = { is_subject_of_type = tributary_state }
-						}
-					}
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_upper_doab
-				upper_doab_area = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = {
-							is_subject_of = ROOT
+# 							NOT = { is_subject_of_type = tributary_state }
+# 						}
+# 					}
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_upper_doab
+# 				upper_doab_area = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = {
+# 							is_subject_of = ROOT
 							# 藩属（不含朝贡）
-							NOT = { is_subject_of_type = tributary_state }
-						}
-					}
-				}
-			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_oir_tt_deli_jangladesh
-				jangladesh_area = {
-					type = all
-					OR = {
-						owned_by = ROOT
-						owner = {
-							is_subject_of = ROOT
+# 							NOT = { is_subject_of_type = tributary_state }
+# 						}
+# 					}
+# 				}
+# 			}
+# 			custom_trigger_tooltip = {
+# 				tooltip = lixue_oir_tt_deli_jangladesh
+# 				jangladesh_area = {
+# 					type = all
+# 					OR = {
+# 						owned_by = ROOT
+# 						owner = {
+# 							is_subject_of = ROOT
 							# 藩属（不含朝贡）
-							NOT = { is_subject_of_type = tributary_state }
-						}
-					}
-				}
-			}
-		}
+# 							NOT = { is_subject_of_type = tributary_state }
+# 						}
+# 					}
+# 				}
+# 			}
+# 		}
 
-		effect = {
-			country_event = { id = lixue_oir.13 }
-		}
+# 		effect = {
+# 			country_event = { id = lixue_oir.13 }
+# 		}
 
-		ai_weight = {
-			factor = 100
-		}
-	}
-}
+# 		ai_weight = {
+# 			factor = 100
+# 		}
+# 	}
+# }
 
 # =================================================================
 # 北疆第二组节点（用户 2026-11-21 文档）
@@ -900,313 +902,313 @@ lixue_oir_col3 = {
 # 条件/效果原文见桌面文档；文本自动生成，loc 见 zz_lixue_oir_l_english.yml。
 # =================================================================
 
-lixue_oir_col_3b = {
-	slot = 3
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
-	}
-	has_country_shield = yes
+# lixue_oir_col_3b = {
+# 	slot = 3
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 	}
+# 	has_country_shield = yes
 
 	# 三大法王（col3 row1）
-	lixue_sanda_fawang = {
-		icon = mission_buddhist_diplomacy
-		position = 1
-		required_missions = { }
-		provinces_to_highlight = {
-			region = tibet_region
-			NOT = { owned_by = ROOT }
-		}
-		trigger = {
-			AND = {
+# 	lixue_sanda_fawang = {
+# 		icon = mission_buddhist_diplomacy
+# 		position = 1
+# 		required_missions = { }
+# 		provinces_to_highlight = {
+# 			region = tibet_region
+# 			NOT = { owned_by = ROOT }
+# 		}
+# 		trigger = {
+# 			AND = {
 				# A1 康（KAM）
-				OR = {
-					NOT = { exists = KAM }
-					KAM = { has_opinion = { who = ROOT value = 50 } }
-					KAM = { is_subject_of = ROOT }
-				}
+# 				OR = {
+# 					NOT = { exists = KAM }
+# 					KAM = { has_opinion = { who = ROOT value = 50 } }
+# 					KAM = { is_subject_of = ROOT }
+# 				}
 				# A2 卫（PHA=Phagmodrupa，本地化名 U；TIB 是吐蕃，不是卫）
-				OR = {
-					NOT = { exists = PHA }
-					PHA = { has_opinion = { who = ROOT value = 50 } }
-					PHA = { is_subject_of = ROOT }
-				}
+# 				OR = {
+# 					NOT = { exists = PHA }
+# 					PHA = { has_opinion = { who = ROOT value = 50 } }
+# 					PHA = { is_subject_of = ROOT }
+# 				}
 				# A3 藏（UTS=Tsang，后藏）
-				OR = {
-					NOT = { exists = UTS }
-					UTS = { has_opinion = { who = ROOT value = 50 } }
-					UTS = { is_subject_of = ROOT }
-				}
-			}
-		}
-		effect = {
+# 				OR = {
+# 					NOT = { exists = UTS }
+# 					UTS = { has_opinion = { who = ROOT value = 50 } }
+# 					UTS = { is_subject_of = ROOT }
+# 				}
+# 			}
+# 		}
+# 		effect = {
 			# 三国逐一：非属国且满足条件 -> 成为朝贡国；已是属国 -> +50好感 +10信任
-			if = {
-				limit = {
-					exists = KAM
-					OR = {
-						KAM = { has_opinion = { who = ROOT value = 50 } }
-						KAM = { is_subject_of = ROOT }
-					}
-					NOT = { KAM = { is_subject_of = ROOT } }
-				}
-				create_subject = { subject_type = tributary_state who = KAM }
-			}
-			if = {
-				limit = {
-					exists = KAM
-					KAM = { is_subject_of = ROOT }
-				}
-				KAM = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = KAM value = 10 }
-			}
-			if = {
-				limit = {
-					exists = PHA
-					OR = {
-						PHA = { has_opinion = { who = ROOT value = 50 } }
-						PHA = { is_subject_of = ROOT }
-					}
-					NOT = { PHA = { is_subject_of = ROOT } }
-				}
-				create_subject = { subject_type = tributary_state who = PHA }
-			}
-			if = {
-				limit = {
-					exists = PHA
-					PHA = { is_subject_of = ROOT }
-				}
-				PHA = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = PHA value = 10 }
-			}
-			if = {
-				limit = {
-					exists = UTS
-					OR = {
-						UTS = { has_opinion = { who = ROOT value = 50 } }
-						UTS = { is_subject_of = ROOT }
-					}
-					NOT = { UTS = { is_subject_of = ROOT } }
-				}
-				create_subject = { subject_type = tributary_state who = UTS }
-			}
-			if = {
-				limit = {
-					exists = UTS
-					UTS = { is_subject_of = ROOT }
-				}
-				UTS = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = UTS value = 10 }
-			}
-			add_dip_power = 100
-		}
-		ai_weight = { factor = 100 }
-	}
+# 			if = {
+# 				limit = {
+# 					exists = KAM
+# 					OR = {
+# 						KAM = { has_opinion = { who = ROOT value = 50 } }
+# 						KAM = { is_subject_of = ROOT }
+# 					}
+# 					NOT = { KAM = { is_subject_of = ROOT } }
+# 				}
+# 				create_subject = { subject_type = tributary_state who = KAM }
+# 			}
+# 			if = {
+# 				limit = {
+# 					exists = KAM
+# 					KAM = { is_subject_of = ROOT }
+# 				}
+# 				KAM = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+# 				add_trust = { who = KAM value = 10 }
+# 			}
+# 			if = {
+# 				limit = {
+# 					exists = PHA
+# 					OR = {
+# 						PHA = { has_opinion = { who = ROOT value = 50 } }
+# 						PHA = { is_subject_of = ROOT }
+# 					}
+# 					NOT = { PHA = { is_subject_of = ROOT } }
+# 				}
+# 				create_subject = { subject_type = tributary_state who = PHA }
+# 			}
+# 			if = {
+# 				limit = {
+# 					exists = PHA
+# 					PHA = { is_subject_of = ROOT }
+# 				}
+# 				PHA = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+# 				add_trust = { who = PHA value = 10 }
+# 			}
+# 			if = {
+# 				limit = {
+# 					exists = UTS
+# 					OR = {
+# 						UTS = { has_opinion = { who = ROOT value = 50 } }
+# 						UTS = { is_subject_of = ROOT }
+# 					}
+# 					NOT = { UTS = { is_subject_of = ROOT } }
+# 				}
+# 				create_subject = { subject_type = tributary_state who = UTS }
+# 			}
+# 			if = {
+# 				limit = {
+# 					exists = UTS
+# 					UTS = { is_subject_of = ROOT }
+# 				}
+# 				UTS = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+# 				add_trust = { who = UTS value = 10 }
+# 			}
+# 			add_dip_power = 100
+# 		}
+# 		ai_weight = { factor = 100 }
+# 	}
 
 	# 七世之仇（col3 row6）—— 前置确立王化；触发事件「麦加的命运」(lixue_oir.17)
-	lixue_qishi_zhichou = {
-		icon = mission_crusade
-		position = 6
-		required_missions = { lixue_queli_wanghua }
-		provinces_to_highlight = {
-			OR = {
-				province_id = 361	# 开罗
-				province_id = 385	# 麦加
-				province_id = 384	# 麦地那
-			}
-			NOT = { owned_by = ROOT }
-		}
-		trigger = {
-			OR = {
-				NOT = { exists = MAM }
-				MAM = { is_subject_of = ROOT }
-				361 = { owned_by = ROOT }
-				385 = { owned_by = ROOT }
-				384 = { owned_by = ROOT }
-			}
-		}
-		effect = {
-			country_event = { id = lixue_oir.17 }
-		}
-		ai_weight = { factor = 100 }
-	}
-}
+# 	lixue_qishi_zhichou = {
+# 		icon = mission_crusade
+# 		position = 6
+# 		required_missions = { lixue_queli_wanghua }
+# 		provinces_to_highlight = {
+# 			OR = {
+# 				province_id = 361	# 开罗
+# 				province_id = 385	# 麦加
+# 				province_id = 384	# 麦地那
+# 			}
+# 			NOT = { owned_by = ROOT }
+# 		}
+# 		trigger = {
+# 			OR = {
+# 				NOT = { exists = MAM }
+# 				MAM = { is_subject_of = ROOT }
+# 				361 = { owned_by = ROOT }
+# 				385 = { owned_by = ROOT }
+# 				384 = { owned_by = ROOT }
+# 			}
+# 		}
+# 		effect = {
+# 			country_event = { id = lixue_oir.17 }
+# 		}
+# 		ai_weight = { factor = 100 }
+# 	}
+# }
 
-lixue_oir_col_5 = {
-	slot = 5
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
-	}
-	has_country_shield = yes
+# lixue_oir_col_5 = {
+# 	slot = 5
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 	}
+# 	has_country_shield = yes
 
 	# 河套复汉（col5 row3）—— 前置斡难河源
 	# 地图：宁夏卫(698) 应归鄂尔多斯（见 province_plan.json splits 修改）
-	lixue_hetao_fuhan = {
-		icon = mission_reclaim_the_holy_land
-		position = 3
-		required_missions = { lixue_wonanheyuan }
-		provinces_to_highlight = {
-			area = ordos_area	# 河套全区（用户 2026-11-24：「所有河套地区」，不再只点鄂尔多斯）
-		}
-		trigger = {
+# 	lixue_hetao_fuhan = {
+# 		icon = mission_reclaim_the_holy_land
+# 		position = 3
+# 		required_missions = { lixue_wonanheyuan }
+# 		provinces_to_highlight = {
+# 			area = ordos_area	# 河套全区（用户 2026-11-24：「所有河套地区」，不再只点鄂尔多斯）
+# 		}
+# 		trigger = {
 			# A1 河套全区属明 + A2 全区叛乱度低于 0 + A3 全区发展度不低于 8。
 			# area 内多省条件用 type = all；原版先例：
 			#   MND_Khmer_Missions.txt:242-246 cambodia_area = { type = all owned_by = ROOT development = 10 }
-			ordos_area = {
-				type = all
-				owned_by = ROOT
-				development = 8
-				NOT = { unrest = 0 }
-			}
-		}
-		effect = {
+# 			ordos_area = {
+# 				type = all
+# 				owned_by = ROOT
+# 				development = 8
+# 				NOT = { unrest = 0 }
+# 			}
+# 		}
+# 		effect = {
 			# 用户 2026-11-24：「效果是所有河套地区文化和宗教变，不是鄂尔多斯」。
 			# area 作用域效果先例：SCA_Polish_Missions.txt:5540-5543 vorpommern_area = { change_culture = ROOT … }
-			ordos_area = {
-				change_culture = xibei
-				change_religion = confucianism
-			}
-		}
-		ai_weight = { factor = 100 }
-	}
+# 			ordos_area = {
+# 				change_culture = xibei
+# 				change_religion = confucianism
+# 			}
+# 		}
+# 		ai_weight = { factor = 100 }
+# 	}
 
 	# 元统之论（col5 row4）—— 前置罢黜伪元；触发事件(lixue_oir.18)两选项
-	lixue_yuantong_zhi_lun = {
-		icon = mission_legitimacy
-		position = 4
-		required_missions = { lixue_bachu_weiyuan }
+# 	lixue_yuantong_zhi_lun = {
+# 		icon = mission_legitimacy
+# 		position = 4
+# 		required_missions = { lixue_bachu_weiyuan }
 		# 用户 2026-11-24：条件为元/蒙古/瓦剌三者都不存在（AND，不是 OR）。
 		# tag：YUA=元(GreatYuan)、KHA=蒙古(MongolKhanate)、OIR=瓦剌(OiratHorde)；
 		# 原写法 MNG=明(Ming)，是笔误，截图显示"明不存在"。
-		trigger = {
-			NOT = { exists = YUA }
-			NOT = { exists = KHA }
-			NOT = { exists = OIR }
-		}
-		effect = {
+# 		trigger = {
+# 			NOT = { exists = YUA }
+# 			NOT = { exists = KHA }
+# 			NOT = { exists = OIR }
+# 		}
+# 		effect = {
 			# 对大帐(GOL=GreatHorde)、金帐(GLH=GoldenHorde)、诺盖(NOG=Nogai)、喀山(KAZ=Kazan)的强迫朝贡理由，各 50 年。任务直接给，事件 .18 不动。
 			# 原版先例：missions/99_Hansa_Missions.txt:1872（任务 effect 内 add_casus_belli）；
 			#   cb_force_tributary_mission 定义 common/cb_types/00_cb_types.txt:1498（months=300 基准，
 			#   此处按用户要求 50 年 = 600 月）。
-			add_casus_belli = {
-				type = cb_force_tributary_mission
-				target = GOL
-				months = 600
-			}
-			add_casus_belli = {
-				type = cb_force_tributary_mission
-				target = GLH
-				months = 600
-			}
-			add_casus_belli = {
-				type = cb_force_tributary_mission
-				target = NOG
-				months = 600
-			}
-			add_casus_belli = {
-				type = cb_force_tributary_mission
-				target = KAZ
-				months = 600
-			}
-			country_event = { id = lixue_oir.18 }
-		}
-		ai_weight = { factor = 100 }
-	}
-}
+# 			add_casus_belli = {
+# 				type = cb_force_tributary_mission
+# 				target = GOL
+# 				months = 600
+# 			}
+# 			add_casus_belli = {
+# 				type = cb_force_tributary_mission
+# 				target = GLH
+# 				months = 600
+# 			}
+# 			add_casus_belli = {
+# 				type = cb_force_tributary_mission
+# 				target = NOG
+# 				months = 600
+# 			}
+# 			add_casus_belli = {
+# 				type = cb_force_tributary_mission
+# 				target = KAZ
+# 				months = 600
+# 			}
+# 			country_event = { id = lixue_oir.18 }
+# 		}
+# 		ai_weight = { factor = 100 }
+# 	}
+# }
 
-lixue_oir_col_6b = {
-	slot = 6
-	generic = no
-	ai = yes
-	potential = {
-		tag = MNG
-		NOT = { has_country_flag = lixue_oir_tumu_fired }
-	}
-	has_country_shield = yes
+# lixue_oir_col_6b = {
+# 	slot = 6
+# 	generic = no
+# 	ai = yes
+# 	potential = {
+# 		tag = MNG
+# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 	}
+# 	has_country_shield = yes
 
 	# 申明旧敕（col6 row3）—— 前置斡难河源
-	lixue_shenming_jiuchi = {
-		icon = mission_diplomatic_reform
-		position = 3
-		required_missions = { lixue_wonanheyuan }
-		trigger = {
-			OR = {
+# 	lixue_shenming_jiuchi = {
+# 		icon = mission_diplomatic_reform
+# 		position = 3
+# 		required_missions = { lixue_wonanheyuan }
+# 		trigger = {
+# 			OR = {
 				# A1 科尔沁不存在 + 北疆诸地黄明/明属国（不含朝贡）
-				AND = {
-					NOT = { exists = KRC }
-					xuanfu_area = {
-						type = all
-						country_or_non_sovereign_subject_holds = ROOT
-					}
-					chahar_area = {
-						type = all
-						country_or_non_sovereign_subject_holds = ROOT
-					}
-				}
+# 				AND = {
+# 					NOT = { exists = KRC }
+# 					xuanfu_area = {
+# 						type = all
+# 						country_or_non_sovereign_subject_holds = ROOT
+# 					}
+# 					chahar_area = {
+# 						type = all
+# 						country_or_non_sovereign_subject_holds = ROOT
+# 					}
+# 				}
 				# A2 科尔沁好感>=150、兵力<30k、信任>=75、且为明朝贡国
-				AND = {
-					KRC = { has_opinion = { who = ROOT value = 150 } }
-					KRC = { NOT = { army_size = 30 } }
-					KRC = { trust = { who = ROOT value = 75 } }
-					KRC = { is_subject_of_type = tributary_state }
-					KRC = { is_subject_of = ROOT }
-				}
-			}
-		}
-		effect = {
+# 				AND = {
+# 					KRC = { has_opinion = { who = ROOT value = 150 } }
+# 					KRC = { NOT = { army_size = 30 } }
+# 					KRC = { trust = { who = ROOT value = 75 } }
+# 					KRC = { is_subject_of_type = tributary_state }
+# 					KRC = { is_subject_of = ROOT }
+# 				}
+# 			}
+# 		}
+# 		effect = {
 			# A1：北疆诸地文化转直隶、宗教转理学
-			if = {
-				limit = {
-					NOT = { exists = KRC }
-				}
-				xuanfu_area = {
-					type = all
-					change_culture = chihan
-					change_religion = confucianism
-				}
-				chahar_area = {
-					type = all
-					change_culture = chihan
-					change_religion = confucianism
-				}
-			}
+# 			if = {
+# 				limit = {
+# 					NOT = { exists = KRC }
+# 				}
+# 				xuanfu_area = {
+# 					type = all
+# 					change_culture = chihan
+# 					change_religion = confucianism
+# 				}
+# 				chahar_area = {
+# 					type = all
+# 					change_culture = chihan
+# 					change_religion = confucianism
+# 				}
+# 			}
 			# A2：科尔沁割大宁卫(703)给明（若其拥有），转直隶/理学、明获核心，
 			#   科尔沁成明附庸（不占外交关系）。
 			# 省份 id 实证：definition.csv `703;…;Chengde`（703 为大宁卫 keep 源省）；
 			#   开平卫不在 CHGIS 1820 图内，5011 已是东川府，不得再引用。
 			#   条件割地先例：原版 flavorMNG.txt:1855-1860。
 			# 附庸不占外交关系用 tributary_state（本仓库 zz_lixue_oir.txt:455 已验证）。
-			if = {
-				limit = {
-					exists = KRC
-					703 = { owned_by = KRC }
-				}
+# 			if = {
+# 				limit = {
+# 					exists = KRC
+# 					703 = { owned_by = KRC }
+# 				}
 				# cede_province 的原生 tooltip 只有「割让大宁卫给明」，没有主语；补一行点名科尔沁。
-				custom_tooltip = lixue_shenming_jiuchi_a2_cede
-				703 = {
-					cede_province = ROOT
-					add_core = ROOT
-					change_culture = chihan
-					change_religion = confucianism
-				}
-			}
-			if = {
-				limit = { exists = KRC }
+# 				custom_tooltip = lixue_shenming_jiuchi_a2_cede
+# 				703 = {
+# 					cede_province = ROOT
+# 					add_core = ROOT
+# 					change_culture = chihan
+# 					change_religion = confucianism
+# 				}
+# 			}
+# 			if = {
+# 				limit = { exists = KRC }
 				# 只要科尔沁在场就显示「成为明的属国」；实际只在尚未属国时建属，避免重复 create_subject。
-				custom_tooltip = lixue_shenming_jiuchi_a2_vassal
-				if = {
-					limit = { NOT = { KRC = { is_subject_of = ROOT } } }
-					KRC = {
-						create_subject = { subject_type = tributary_state subject = ROOT }
-					}
-				}
-			}
-		}
-		ai_weight = { factor = 100 }
-	}
-}
+# 				custom_tooltip = lixue_shenming_jiuchi_a2_vassal
+# 				if = {
+# 					limit = { NOT = { KRC = { is_subject_of = ROOT } } }
+# 					KRC = {
+# 						create_subject = { subject_type = tributary_state subject = ROOT }
+# 					}
+# 				}
+# 			}
+# 		}
+# 		ai_weight = { factor = 100 }
+# 	}
+# }
