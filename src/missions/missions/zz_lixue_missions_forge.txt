@@ -1227,22 +1227,28 @@ forge_mng_1_forge_3_4 = {
 		trigger = {
 			AND = {
 				# A1 康（KAM）
-				AND = {
+				OR = {
 					NOT = { exists = KAM }
 					KAM = { has_opinion = { who = ROOT value = 50 } }
 					KAM = { is_subject_of = ROOT }
 				}
-				# A2 藏（TIB）
-				OR = {
-					NOT = { exists = TIB }
-					TIB = { has_opinion = { who = ROOT value = 50 } }
-					TIB = { is_subject_of = ROOT }
-				}
-				# A3 卫（UTS）
+				# A2 藏（UTS）
 				OR = {
 					NOT = { exists = UTS }
 					UTS = { has_opinion = { who = ROOT value = 50 } }
 					UTS = { is_subject_of = ROOT }
+				}
+				# A3 卫（PHA）
+				OR = {
+					NOT = { exists = PHA }
+					PHA = { has_opinion = { who = ROOT value = 50 } }
+					PHA = { is_subject_of = ROOT }
+				}
+				# A4 吐蕃（TIB）
+				OR = {
+					NOT = { exists = TIB }
+					TIB = { has_opinion = { who = ROOT value = 50 } }
+					TIB = { is_subject_of = ROOT }
 				}
 			}
 		}
@@ -1367,8 +1373,8 @@ forge_mng_1_forge_3_4 = {
 				}
 				add_province_modifier = { name = lixue_oir_chama_tea duration = -1 }
 				if = {
-					limit = { NOT = { has_building = manufactory } }
-					add_building = manufactory
+					limit = { NOT = { has_building = plantations } }
+					add_building = plantations
 				}
 				else = {
 					base_production = 2

@@ -151,14 +151,14 @@ lixue_oir_convert_bonus = {
 # ---------- 第二阶段：前宋之亡 / 元之儒臣 / 再起茶马（[用户 2026-11-25]）----------
 # 前宋之亡 · 选项一「宋不修兵」：陆路行军 +10%、军事战术 +0.2
 lixue_oir_song_bu_xiu_bing = {
-	land_movement_speed = 0.1
+	movement_speed = 0.1
 	military_tactics = 0.2
 }
 # 前宋之亡 · 选项二「德行衰也」：岁入贤能 +1.5、顾问 -10%、发展 -10%
 lixue_oir_song_de_xing_shuai = {
 	meritocracy = 1.5
 	advisor_cost = -0.1
-	development_cost = -0.1
+	development_cost_modifier = -0.1
 }
 # 元之儒臣 · 选项一「传道有功」：异教容忍 +1
 lixue_oir_yuan_ru_xiang = {

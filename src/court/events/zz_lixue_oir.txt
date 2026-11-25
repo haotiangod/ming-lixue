@@ -1253,17 +1253,17 @@ country_event = {
 
 	option = {
 		name = lixue_oir.18.a
-		# 天命真人起于沙漠：华夷观容量 -10 + 解锁「汉化蒙古转为元」决议
-		custom_tooltip = lixue_oir_tt_yishi_max_minus10
+		# 天命真人起于沙漠：华夷观下限 -10 + 解锁「汉化蒙古转为元」决议
+		custom_tooltip = lixue_oir_tt_yuantong_min_minus10
 		hidden_effect = {
-			change_variable = { which = lixue_yishi_max value = -10 }
+			change_variable = { which = lixue_yishi_min value = -10 }
 		}
 		set_country_flag = lixue_allow_yuan_decision
 	}
 	option = {
 		name = lixue_oir.18.b
-		# 夷狄之有君：华夷观容量 +10 + 蒙古文化组叛乱 +5
-		custom_tooltip = lixue_oir_tt_yishi_max_10
+		# 夷狄之有君：华夷观上限 +10 + 蒙古文化组叛乱 +5
+		custom_tooltip = lixue_oir_tt_yuantong_max_10
 		hidden_effect = {
 			change_variable = { which = lixue_yishi_max value = 10 }
 		}
@@ -1554,10 +1554,9 @@ country_event = {
 
 # ===========================================================================
 # 终议蒙古（lixue_oir.25）—— 「远征金帐」完成时触发
-#   两选项各把所尊之经的效果再加一份（即翻倍）：
-#   礼记 = core_creation -0.05 / global_unrest -1 / tolerance_heretic +1 / tolerance_heathen +1
-#   春秋 = province_warscore_cost -0.05 / global_missionary_strength +0.01
-#   数值取自 src/religion/common/personal_deities/zz_lixue_jing.txt:108-233。
+#   两选项各把一经升为二级主神，照确立王化升诗经模式（forge:577-582）：
+#   set flag 永久留；当前尊该经则当场换进阶版，日后改尊由 lixue_sync_jing_upgrades 补回。
+#   进阶版定义在 src/religion/common/personal_deities/zz_lixue_jing.txt:268/387。
 # ===========================================================================
 country_event = {
 	id = lixue_oir.25
@@ -1571,11 +1570,15 @@ country_event = {
 	option = {
 		name = lixue_oir.25.a
 		custom_tooltip = lixue_oir_25_a_tt
-		add_country_modifier = { name = lixue_oir_liji_double duration = -1 }
+		# 选此即升《礼》为二级主神：flag 永久留，当场改尊进阶版（单选，另一经不升）。
+		set_country_flag = lixue_up_li_1
+		change_personal_deity = lixue_jing_li_up
 	}
 	option = {
 		name = lixue_oir.25.b
 		custom_tooltip = lixue_oir_25_b_tt
-		add_country_modifier = { name = lixue_oir_chunqiu_double duration = -1 }
+		# 选此即升《春秋》为二级主神：同上。
+		set_country_flag = lixue_up_chunqiu_1
+		change_personal_deity = lixue_jing_chunqiu_up
 	}
 }
