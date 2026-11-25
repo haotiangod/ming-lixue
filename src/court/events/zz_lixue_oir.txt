@@ -1344,14 +1344,26 @@ country_event = {
 			}
 		}
 
-		# 已是 lixue_vassal 不必再改；朝贡/普通附庸一律转成不占外交槽的 lixue_vassal。
+		# 朝贡/普通附庸转成不占外交槽的 lixue_vassal。
+		# 2026-11-25 20:45 error.log 实证：change_subject_type 是 DLC 检查效果，
+		#   未写 has_dlc 守卫时整条不执行（dependencyeffects.cpp:159，Context lixue_oir.20.a），
+		#   所以上次只剩独立倾向 -10、仍是朝贡国——不是不能转换。
+		# 原版唯一用例 events/ColonialNation.txt:4679 的宿主事件 trigger 写
+		#   has_dlc = "Leviathan"；Hansa 对同类效果用内联 if + limit has_dlc 包住
+		#   （EMP_Hansa_Missions.txt:1218-1224）。此处先走引擎转换。
+		# 若引擎仍不认（type 没变），再按西南线同款 create_subject 兜底
+		#   （zz_lixue_southwest.txt:85-91；scope 是宗主，subject 是被改的那国）。
 		if = {
 			limit = { NOT = { is_subject_of_type = lixue_vassal } }
 			if = {
 				limit = { is_subject_of = MNG }
-				change_subject_type = { subject_type = lixue_vassal }
+				if = {
+					limit = { has_dlc = "Leviathan" }
+					change_subject_type = { subject_type = lixue_vassal }
+				}
 			}
-			else = {
+			if = {
+				limit = { NOT = { is_subject_of_type = lixue_vassal } }
 				MNG = {
 					create_subject = {
 						subject_type = lixue_vassal

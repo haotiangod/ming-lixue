@@ -659,3 +659,26 @@ B 正文只放计数），把「替换被点名的载体」当成了唯一出路
 2. 说「只能悬停」之前先问：这条信息能不能用 bracket command（`[Root.…]`）承载？
    loc 是万能文本出口（事件正文/标题/选项、决议、tooltip 都行），先想它，再谈降级。
 3. 提降级方案时，汇报里必须写「查了哪些替代机制、各自为什么不行」；一条都没有就不许提降级。
+
+
+## P35 用 `change_subject_type` 把朝贡改附庸：漏 DLC 守卫，效果整条不执行（2026-11-25）
+
+`lixue_oir.20` 选项一原写 `change_subject_type = { subject_type = lixue_vassal }`，
+以为 `events/ColonialNation.txt:4679` 有先例就够；实际该效果是 DLC 检查效果，
+脚本未写 `has_dlc` 守卫时**不执行、也不报 Unknown effect**：
+
+```text
+[dependencyeffects.cpp:159]: Script error! Script Object Token: "change_subject_type",
+Context: "lixue_oir.20.a", Error: Script should DLC check Mandate of Heaven OR Art of War OR Leviathan.
+```
+
+实测表现：事件照弹、独立倾向 −10 照生效，属国类型不变——玩家看到的就是「没变成附庸」。
+
+**错在哪**：
+- 只抄了效果名，没读原版那条用例的上下文（它同样需要 DLC 环境），也没试跑。
+- 本仓库西南线早已写明同类转换用 `create_subject`（`zz_lixue_southwest.txt:85-91`、
+  `forge:327-336`），我没去对照就自造了一条更脆的写法。
+
+**措施**：`change_subject_type` 必须包 `if = { limit = { has_dlc = "Leviathan" } ... }` 才会执行
+（原版 `events/ColonialNation.txt:4679` 宿主事件 trigger 即 `has_dlc = "Leviathan"`）；
+同时保留 `create_subject` 兜底（`zz_lixue_southwest.txt:85-91` 同款）。
