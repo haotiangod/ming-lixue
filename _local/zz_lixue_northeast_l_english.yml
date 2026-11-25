@@ -5,33 +5,19 @@
  # 编码由 tools/build_loc.py 统一处理（UTF-8 带 BOM，产物进 mod/localisation/）。
 
  # ---------- 任务条件提示 ----------
- # 一个条件一行（用户 2026-11-24 截图口径）；「基础人力」= 游戏内 base_manpower 的正式译名。
- lixue_northeast_tt_shenyang:0 "沈阳中卫：\n    基础人力至少 5\n    要塞等级至少 2\n    自治度为 0"
- lixue_northeast_tt_manchuria_states:0 "满洲诸国：皆为明属国，或对明好感至少 50"
- lixue_northeast_tt_manchuria_held:0 "满洲全境归明或藩属（不含朝贡）"
- lixue_northeast_tt_manchuria_calm:0 "满洲诸省：自治度为 0、分离主义归零、叛乱度为负"
- lixue_northeast_tt_korea_held:0 "朝鲜全境归明"
- lixue_northeast_tt_korea_friendly:0 "朝鲜：\n    好感至少 200\n    信任至少 100\n    保有历史友邦\n    天命至少 80"
+ # 条件全部直写触发器，由引擎按作用域自动生成；本文件不再保留条件明文。
 
- # ---------- 任务奖励提示（条件奖励，引擎不自动出字，故各补一行）----------
- # 三个节点的 effect 全部包在 if 里，limit 未成立时引擎不生成提示，任务面板奖励区为空。
- lixue_northeast_tt_reward_fenxi:0 "以理念组完成：满洲诸国遣使来朝。\n以满洲全境归明或藩属完成：获 100 行政点。"
- lixue_northeast_tt_reward_nur:0 "以理念组、罢黜伪元、置理藩院完成：海西诸部内附，建奴儿干都司，满洲全境入其版籍。\n以满洲全境归明或藩属完成：满洲改俗为满洲，归理学。"
- lixue_northeast_tt_reward_korea:0 "以朝鲜全境归明完成：朝鲜之俗改为朝鲜（中华）。\n以朝鲜亲明完成：受册为藩，失 50 天命。"
- lixue_northeast_tt_annex_terms:0 "满洲诸国若为我朝之朝贡国，且对我好感不低于 150、独立倾向低于 30、信任不低于 80；\n或为我朝之附庸，且对我好感不低于 100、独立倾向低于 50，则愿并入都司，其地尽归奴儿干都司。"
+ # ---------- 任务奖励提示 ----------
+ # 只在「效果全包在 if 里、引擎不生成提示」时保留；引擎能自动列出的奖励一律不留明文。
+ # 一行一条路径；数字与量词之间不插换行，避免数字被折到下一行。
+ lixue_northeast_tt_reward_fenxi:0 "如果以理念组完成任务，则满洲诸国遣使来朝。\n如果以满洲全境归明或藩属完成任务，\n    则获 100 行政点。"
+ lixue_northeast_tt_reward_nur:0 "如果以理念组、罢黜伪元、置理藩院完成任务，\n    则招抚满洲诸部：应命者并入奴儿干都司，满洲全境归其统辖。\n如果以征服手段（满洲全境归明或藩属）完成任务，\n    则满洲改俗为满洲，归理学。"
+ lixue_northeast_tt_reward_korea:0 "如果以朝鲜亲明完成任务，\n    则触发事件「册封朝鲜」，失去 50 天命。\n如果以征服手段完成任务，\n    则汉化所有朝鲜文化省份。"
+ lixue_northeast_tt_annex_terms:0 "满洲诸国若为我朝之朝贡国：\n    对我好感不低于 150、\n    独立倾向低于 30、\n    信任不低于 80；\n或为我朝之附庸：\n    对我好感不低于 100、\n    独立倾向低于 50；\n则愿并入都司，其地尽归奴儿干都司。"
+
  # ---------- 日本四节点（保护琉球／整饬倭寇／摧毁神风／伪号僭越）----------
- # 一个条件一行（用户 2026-11-24 截图口径）。
- lixue_northeast_tt_okinawa_held:0 "冲绳属于明或明之属国（不含朝贡）"
- lixue_northeast_tt_ryukyu_marriage:0 "琉球：\n    以下条件必须全部满足：\n        为明之属国\n        与明王室联姻\n        发展度不足 10"
- lixue_northeast_tt_kyushu_held:0 "九州南部与北部\n    全属明或明之属国（不含朝贡）"
- lixue_northeast_tt_no_shogunate:0 "无国行幕府制、大名或独立大名之制"
- lixue_northeast_tt_japan_held:0 "日本不复存在\n    日本全境归明或明之属国"
- lixue_northeast_tt_reward_ryukyu:0 "冲绳入手则获 100 金币。\n琉球称藩、联姻且发展度不足 10 时，转为不占外交关系的明附庸。"
- lixue_northeast_tt_reward_kamikaze:0 "获 100 行政点；九州南北分离主义尽去；获日本全境永久宣称"
- lixue_northeast_tt_no_privateer:0 "杭州、北京两贸易节点\n    无敌国私掠（各占比不足 1%）"
- lixue_northeast_tt_coastal_defence:0 "重型战舰至少 20 艘\n    扬州、杭州、嘉兴、松江、苏州、常州、镇江七府皆有岸防炮台"
- lixue_northeast_tt_reward_haijin:0 "获九州南部与北部永久宣称；登陆速度 +25%（即登陆时间 -25%），永久"
- lixue_northeast_tt_reward_usurper:0 "获永久修正「去除伪皇」：天命每月 +0.1、属国独立倾向 -10%、文化转化时间 -10%"
+ # 四个节点的条件全部直写触发器，由引擎自动生成；本段不保留条件明文。
+ lixue_northeast_tt_reward_ryukyu:0 "冲绳入手则获 100 金币。\n琉球称藩、联姻，且发展度不足 10 时，\n转为不占外交关系的明附庸。"
 
  # ---------- 永久修正：去除伪皇 ----------
  lixue_northeast_remove_fake_emperor:0 "去除伪皇"

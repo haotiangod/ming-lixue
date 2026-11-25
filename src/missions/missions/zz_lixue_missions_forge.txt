@@ -2058,14 +2058,13 @@ forge_mng_1_forge_9_7 = {
 		# 字段先例：base_manpower 省触发器 AFR_Mutapa_Missions.txt:1005；
 		#   fort_level 省触发器 99_Hungary_Missions.txt:454；
 		#   local_autonomy_above_min DOM_British_Missions.txt:1312。
+		# 条件直写触发器，由引擎按省名自动生成提示（同「再起茶马」4965 兴安州的显示样式）；
+		#   生成不了的才用 custom_trigger_tooltip 写明文。
 		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_northeast_tt_shenyang
-				726 = {
-					base_manpower = 5
-					fort_level = 2
-					NOT = { local_autonomy_above_min = 1 }
-				}
+			726 = {
+				base_manpower = 5
+				fort_level = 2
+				NOT = { local_autonomy_above_min = 1 }
 			}
 		}
 		effect = {
@@ -2102,25 +2101,19 @@ forge_mng_1_forge_9_7 = {
 						full_idea_group = diplomatic_ideas
 						full_idea_group = influence_ideas
 					}
-					custom_trigger_tooltip = {
-						tooltip = lixue_northeast_tt_manchuria_states
-						all_country = {
+					all_country = {
+						OR = {
+							NOT = { capital_scope = { region = manchuria_region } }
 							OR = {
-								NOT = { capital_scope = { region = manchuria_region } }
-								OR = {
-									is_subject_of = ROOT
-									has_opinion = { who = ROOT value = 50 }
-								}
+								is_subject_of = ROOT
+								has_opinion = { who = ROOT value = 50 }
 							}
 						}
 					}
 				}
-				custom_trigger_tooltip = {
-					tooltip = lixue_northeast_tt_manchuria_held
-					manchuria_region = {
-						type = all
-						country_or_non_sovereign_subject_holds = ROOT
-					}
+				manchuria_region = {
+					type = all
+					country_or_non_sovereign_subject_holds = ROOT
 				}
 			}
 		}
@@ -2174,7 +2167,9 @@ forge_mng_1_forge_9_7 = {
 		required_missions = { forge_task_ewbxqt }
 		# 判词：A1 完成外交/影响理念组；A2 已完成「罢黜伪元」；A3 已完成天命改革「置理藩院」。
 		#   B1 满洲全属明或藩属（不含朝贡）；B2 满洲自治归零；B3 满洲叛乱度为负、分离主义归零。
-		# A2 用 mission_completed（先例 common/achievements.txt:8547）；
+		# A2 用 mission_completed（先例 common/achievements.txt:8547）。「罢黜伪元」取本树
+		#   forge_task_pdrwn4：oir 的 lixue_bachu_weiyuan 不在当前加载树，引擎解析不到任务名，
+		#   面板会显示成「任务 已完成」，且该条件恒假。条件语义不变：罢黜伪元已完成。
 		# A3 用 empire_of_china_reform_passed = military_governors_decision
 		#   （先例 missions/zz_WoC_Yuan_Flavor_Missions.txt:544；「置理藩院」即该改革，
 		#   定义 common/imperial_reforms/01_china.txt:48-61，本地化 text_l_english.yml:7235）。
@@ -2187,25 +2182,19 @@ forge_mng_1_forge_9_7 = {
 						full_idea_group = diplomatic_ideas
 						full_idea_group = influence_ideas
 					}
-					mission_completed = lixue_bachu_weiyuan
+					mission_completed = forge_task_pdrwn4
 					empire_of_china_reform_passed = military_governors_decision
 				}
 				AND = {
-					custom_trigger_tooltip = {
-						tooltip = lixue_northeast_tt_manchuria_held
-						manchuria_region = {
-							type = all
-							country_or_non_sovereign_subject_holds = ROOT
-						}
+					manchuria_region = {
+						type = all
+						country_or_non_sovereign_subject_holds = ROOT
 					}
-					custom_trigger_tooltip = {
-						tooltip = lixue_northeast_tt_manchuria_calm
-						manchuria_region = {
-							type = all
-							NOT = { local_autonomy_above_min = 1 }
-							NOT = { nationalism = 1 }
-							NOT = { unrest = 0 }
-						}
+					manchuria_region = {
+						type = all
+						NOT = { local_autonomy_above_min = 1 }
+						NOT = { nationalism = 1 }
+						NOT = { unrest = 0 }
 					}
 				}
 			}
@@ -2234,7 +2223,7 @@ forge_mng_1_forge_9_7 = {
 						full_idea_group = diplomatic_ideas
 						full_idea_group = influence_ideas
 					}
-					mission_completed = lixue_bachu_weiyuan
+					mission_completed = forge_task_pdrwn4
 					empire_of_china_reform_passed = military_governors_decision
 				}
 				# ---- 一、按序检索，首个满足并入条件者原地 change_tag 为 NUR ----
@@ -2583,28 +2572,24 @@ forge_mng_1_forge_9_7 = {
 		# 天命触发器 imperial_mandate 先例 DOM_Chinese_Missions.txt:3186。
 		trigger = {
 			OR = {
-				custom_trigger_tooltip = {
-					tooltip = lixue_northeast_tt_korea_held
-					korea_region = {
-						type = all
-						owned_by = ROOT
-					}
+				korea_region = {
+					type = all
+					owned_by = ROOT
 				}
-				custom_trigger_tooltip = {
-					tooltip = lixue_northeast_tt_korea_friendly
-					AND = {
-						has_opinion = { who = KOR value = 200 }
-						trust = { who = KOR value = 100 }
-						has_opinion_modifier = { who = KOR modifier = historical_friend }
-						imperial_mandate = 80
-					}
+				AND = {
+					has_opinion = { who = KOR value = 200 }
+					trust = { who = KOR value = 100 }
+					has_opinion_modifier = { who = KOR modifier = historical_friend }
+					imperial_mandate = 80
 				}
 			}
 		}
 		effect = {
 			# 奖励预览：同「分而治之」，效果全在 if 内，补无条件提示兜底。
 			custom_tooltip = lixue_northeast_tt_reward_korea
-			# A1 路：朝鲜全境归明 → 朝鲜地区文化转「朝鲜（中华）」＝原版 korean_new。
+			# A1 路：朝鲜全境归明 → 朝鲜文化省份转「朝鲜（中华）」＝原版 korean_new。
+			#   只改 culture = korean 的省份：korea_region 含 2742 Yukjin / 2743 North Hamgyeong
+			#   两个 manchu 省，不能一并「汉化」（用户 2026-11-25 口径「所有朝鲜文化省份」）。
 			#   键出处：原版 common/cultures/00_cultures.txt:6443（Sino-Korean）；
 			#   原版明任务 missions/Chinese_Missions.txt:10 已用 primary_culture = korean_new 判定。
 			#   主程序 2026-11-24 TRACE §2 已打回自造键 korean_zhonghua，直接用本键。
@@ -2616,6 +2601,7 @@ forge_mng_1_forge_9_7 = {
 					}
 				}
 				korea_region = {
+					limit = { culture = korean }
 					change_culture = korean_new
 				}
 			}
@@ -2654,34 +2640,27 @@ forge_mng_1_forge_9_7 = {
 				has_country_modifier = haijin_policy_modifier
 				mission_completed = forge_task_166d89v
 			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_northeast_tt_no_privateer
-				NOT = {
-					any_country = {
-						NOT = { tag = ROOT }
-						OR = {
-							684 = { has_privateer_share_in_trade_node = { who = PREV share = 0.01 } }
-							4233 = { has_privateer_share_in_trade_node = { who = PREV share = 0.01 } }
-						}
+			NOT = {
+				any_country = {
+					NOT = { tag = ROOT }
+					OR = {
+						684 = { has_privateer_share_in_trade_node = { who = PREV share = 0.01 } }
+						4233 = { has_privateer_share_in_trade_node = { who = PREV share = 0.01 } }
 					}
 				}
 			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_northeast_tt_coastal_defence
-				AND = {
-					num_of_heavy_ship = 20
-					685 = { has_building = coastal_defence }
-					684 = { has_building = coastal_defence }
-					4975 = { has_building = coastal_defence }
-					4968 = { has_building = coastal_defence }
-					1822 = { has_building = coastal_defence }
-					4969 = { has_building = coastal_defence }
-					2145 = { has_building = coastal_defence }
-				}
+			AND = {
+				num_of_heavy_ship = 20
+				685 = { has_building = coastal_defence }
+				684 = { has_building = coastal_defence }
+				4975 = { has_building = coastal_defence }
+				4968 = { has_building = coastal_defence }
+				1822 = { has_building = coastal_defence }
+				4969 = { has_building = coastal_defence }
+				2145 = { has_building = coastal_defence }
 			}
 		}
 		effect = {
-			custom_tooltip = lixue_northeast_tt_reward_haijin
 			# 九州南部、北部全部宣称（永久，与原版任务奖励惯例一致）。
 			kyushu_area = { add_permanent_claim = ROOT }
 			northern_kyushu = { add_permanent_claim = ROOT }
@@ -2701,16 +2680,10 @@ forge_mng_1_forge_9_7 = {
 		# 判词：九州南部（kyushu_area）、九州北部（northern_kyushu）全部属于明或
 		#   非朝贡属国。地区键出处 map/area.txt:2575、:2579。
 		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_northeast_tt_kyushu_held
-				AND = {
-					kyushu_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
-					northern_kyushu = { type = all country_or_non_sovereign_subject_holds = ROOT }
-				}
-			}
+			kyushu_area = { type = all country_or_non_sovereign_subject_holds = ROOT }
+			northern_kyushu = { type = all country_or_non_sovereign_subject_holds = ROOT }
 		}
 		effect = {
-			custom_tooltip = lixue_northeast_tt_reward_kamikaze
 			add_adm_power = 100
 			# 「失去十年分离主义」：分离主义即 nationalism（本文件奴儿干都司 B 路同用），
 			#   减 10 即十年。add_nationalism 先例 events/disaster_court_and_country.txt:275。
@@ -2731,32 +2704,22 @@ forge_mng_1_forge_9_7 = {
 		# 改革键出处 common/government_reforms/01_government_reforms_monarchies.txt:232/:287/:423。
 		# 存在与否用 NOT = { exists = TAG }（先例 missions/99_Hungary_Missions.txt:23）。
 		trigger = {
-			custom_trigger_tooltip = {
-				tooltip = lixue_northeast_tt_no_shogunate
-				NOT = {
-					any_country = {
-						OR = {
-							has_reform = shogunate
-							has_reform = daimyo
-							has_reform = indep_daimyo
-						}
+			NOT = {
+				any_country = {
+					OR = {
+						has_reform = shogunate
+						has_reform = daimyo
+						has_reform = indep_daimyo
 					}
 				}
 			}
-			custom_trigger_tooltip = {
-				tooltip = lixue_northeast_tt_japan_held
-				AND = {
-					NOT = { exists = JAP }
-					japan_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
-				}
-			}
+			NOT = { exists = JAP }
+			japan_region = { type = all country_or_non_sovereign_subject_holds = ROOT }
 		}
 		effect = {
-			custom_tooltip = lixue_northeast_tt_reward_usurper
-			# 永久修正「去除伪皇」：天命 +0.1/月、属国独立倾向 -10%、文化转化花费 -10%。
+			# 永久修正「去除伪皇」：天命 +0.1/月、属国独立倾向 -10%、文化转化时间 -10%。
 			#   imperial_mandate 先例 00_event_modifiers.txt:11455（new_mandate_holder 0.05）；
-			#   reduced_liberty_desire 先例 :2823；culture_conversion_cost 先例 :4364。
-			#   引擎无「文化转化时间」修正，只有花费（cost），按 -10% 花费落。
+			#   reduced_liberty_desire 先例 :2823；culture_conversion_time 见本线修正文件头注释。
 			add_country_modifier = {
 				name = lixue_northeast_remove_fake_emperor
 				duration = -1
@@ -2896,17 +2859,11 @@ forge_mng_1_forge_8_8 = {
 		# 总发展度 total_development（先例 missions/00_Generic_missions.txt:522）。
 		trigger = {
 			OR = {
-				custom_trigger_tooltip = {
-					tooltip = lixue_northeast_tt_okinawa_held
-					1015 = { country_or_non_sovereign_subject_holds = ROOT }
-				}
-				custom_trigger_tooltip = {
-					tooltip = lixue_northeast_tt_ryukyu_marriage
-					AND = {
-						RYU = { is_subject_of = ROOT }
-						marriage_with = RYU
-						RYU = { NOT = { total_development = 10 } }
-					}
+				1015 = { country_or_non_sovereign_subject_holds = ROOT }
+				AND = {
+					RYU = { is_subject_of = ROOT }
+					marriage_with = RYU
+					RYU = { NOT = { total_development = 10 } }
 				}
 			}
 		}
