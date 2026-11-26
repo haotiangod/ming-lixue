@@ -24,7 +24,8 @@
 #       同时打折，是事实上最强的理念组合，设计上算失败。故两者必须分置两端，
 #       让玩家在「以德服人（省钱、慢）」与「以力服人（快、贵）」之间做选择。
 #   四、据此，春秋 = 排他（战争分数 + 传教）——传教是「以我之教易彼之俗」，仍是排他面；
-#       礼 = 宽容（造核 + 叛乱 + 双容忍）。**不要把 core_creation 写回春秋。**
+#       礼 = 宽容（造核 + 叛乱 + 异教容忍；异端容忍已移除——UI 卡位，2026-11-26 用户定）。
+#       **不要把 core_creation 写回春秋。**
 #
 # ===========================================================================
 #
@@ -76,8 +77,8 @@
 #
 #   春秋：province_warscore_cost -5%、global_missionary_strength +1%
 #         （原 core_creation -5% 已移出，理由见开头「设计铁律」）
-#   礼　：core_creation -5%（新迁入）、global_unrest -1、tolerance_heretic +1、
-#         tolerance_heathen +1
+#   礼　：core_creation -5%（新迁入）、global_unrest -1、tolerance_heathen +1
+#         （异端容忍已移除——UI 卡位，用户 2026-11-26 定）
 #   书　：governing_capacity_modifier +10%、build_cost -5%      （未变）
 #   诗　：diplomatic_reputation +1、diplomatic_annexation_cost -5%（未变）
 #   易　：stability_cost_modifier -10%、advisor_cost -10%       （未变）
@@ -103,7 +104,11 @@
 
 lixue_jing_chunqiu = {
 	sprite = 13
-	potential = { is_lixue_religion = yes }
+	potential = {
+		is_lixue_religion = yes
+		# 已升进阶则基础档从列表撤下（用户 2026-11-26 A 方案）
+		NOT = { has_country_flag = lixue_up_chunqiu_1 }
+	}
 	trigger = { }
 	# 尊王攘夷：以《春秋》断夷夏，故征伐有名、索地有据；「夷狄猾夏则膺之」，
 	# 故传教亦强——以我之教易彼之俗，仍是排他一路。
@@ -130,7 +135,11 @@ lixue_jing_chunqiu = {
 
 lixue_jing_bupian = {
 	sprite = 18
-	potential = { is_lixue_religion = yes }
+	potential = {
+		is_lixue_religion = yes
+		# 已升进阶则基础档从列表撤下（用户 2026-11-26 A 方案）
+		NOT = { has_country_flag = lixue_up_bupian_1 }
+	}
 	trigger = { }
 	idea_cost = -0.05
 
@@ -152,7 +161,11 @@ lixue_jing_bupian = {
 
 lixue_jing_yi = {
 	sprite = 14
-	potential = { is_lixue_religion = yes }
+	potential = {
+		is_lixue_religion = yes
+		# 已升进阶则基础档从列表撤下（用户 2026-11-26 A 方案）
+		NOT = { has_country_flag = lixue_up_yi_1 }
+	}
 	trigger = { }
 	stability_cost_modifier = -0.1
 	advisor_cost = -0.1
@@ -174,7 +187,11 @@ lixue_jing_yi = {
 
 lixue_jing_shu = {
 	sprite = 15
-	potential = { is_lixue_religion = yes }
+	potential = {
+		is_lixue_religion = yes
+		# 已升进阶则基础档从列表撤下（用户 2026-11-26 A 方案）
+		NOT = { has_country_flag = lixue_up_shu_1 }
+	}
 	trigger = { }
 	# 《尚书》之要在大禹治水、洪范九畴：治水即治土，治土即治民。
 	# 所以给的是「治理能力」与「工程花费」，不是上一版的生产/税收。
@@ -198,7 +215,11 @@ lixue_jing_shu = {
 
 lixue_jing_shi = {
 	sprite = 16
-	potential = { is_lixue_religion = yes }
+	potential = {
+		is_lixue_religion = yes
+		# 已升进阶则基础档从列表撤下（用户 2026-11-26 A 方案）
+		NOT = { has_country_flag = lixue_up_shi_1 }
+	}
 	trigger = { }
 	diplomatic_reputation = 1.0
 	diplomatic_annexation_cost = -0.05
@@ -220,7 +241,11 @@ lixue_jing_shi = {
 
 lixue_jing_li = {
 	sprite = 17
-	potential = { is_lixue_religion = yes }
+	potential = {
+		is_lixue_religion = yes
+		# 已升进阶则基础档从列表撤下（用户 2026-11-26 A 方案）
+		NOT = { has_country_flag = lixue_up_li_1 }
+	}
 	trigger = { }
 	# 《礼记·王制》「修其教，不易其俗；齐其政，不易其宜」——
 	# 礼的作用是「因俗而制」：先求不乱，再求同。
@@ -228,7 +253,6 @@ lixue_jing_li = {
 	# 教化既行、民不思乱，设官治之才不难——故减造核属宽容面，见文件头「设计铁律」。
 	core_creation = -0.05
 	global_unrest = -1
-	tolerance_heretic = 1
 	tolerance_heathen = 1
 
 	effect = {
@@ -272,8 +296,8 @@ lixue_jing_chunqiu_up = {
 		has_country_flag = lixue_up_chunqiu_1
 	}
 	trigger = { }
-	province_warscore_cost = -0.075
-	global_missionary_strength = 0.015
+	province_warscore_cost = -0.10
+	global_missionary_strength = 0.02
 
 	effect = {
 		set_country_flag = lixue_jing_chunqiu_flag
@@ -391,9 +415,8 @@ lixue_jing_li_up = {
 		has_country_flag = lixue_up_li_1
 	}
 	trigger = { }
-	core_creation = -0.075
+	core_creation = -0.10
 	global_unrest = -2
-	tolerance_heretic = 2
 	tolerance_heathen = 2
 
 	effect = {

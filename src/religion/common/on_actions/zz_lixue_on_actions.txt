@@ -19,24 +19,11 @@ on_monthly_pulse = {
 	}
 }
 
-# 换皇帝后把「本朝所尊」重新挂上。
-# 引擎行为（EU4 wiki, Hinduism）：主神选择「持续到现任君主死亡」，
-# 也就是说换皇帝时 personal_deity 会被清空。经学不该每换一个皇帝就归零一次，
-# 所以记住了 flag 的就在新君主即位时自动改回去。玩家仍可在宗教面板另选，
-# 选了新的之后 effect 会清掉旧 flag，这里就不会再硬拽回旧的。
-on_new_monarch = {
-	if = {
-		limit = { is_lixue_religion = yes }
-		if = { limit = { has_country_flag = lixue_jing_chunqiu_flag } change_personal_deity = lixue_jing_chunqiu }
-		if = { limit = { has_country_flag = lixue_jing_bupian_flag } change_personal_deity = lixue_jing_bupian }
-		if = { limit = { has_country_flag = lixue_jing_yi_flag } change_personal_deity = lixue_jing_yi }
-		if = { limit = { has_country_flag = lixue_jing_shu_flag } change_personal_deity = lixue_jing_shu }
-		if = { limit = { has_country_flag = lixue_jing_shi_flag } change_personal_deity = lixue_jing_shi }
-		if = { limit = { has_country_flag = lixue_jing_li_flag } change_personal_deity = lixue_jing_li }
-		# 换君恢复所尊之后同步升级档（与月度兜底同效，此处即时）
-		lixue_sync_jing_upgrades = yes
-	}
-}
+# 换君不自动恢复所尊之经（用户 2026-11-26 定）。
+# 引擎在君主死亡时清空 personal_deity；此前用 lixue_jing_*_flag 在新君即位时
+# 自动改回并 sync 升级档，但那套兼容代码在「基础档升级后从列表撤下」的新方案下
+# 有风险（effect 改尊到 potential=false 的 deity，引擎行为未实测）。
+# 现在改为：换君后由玩家在宗教面板自行重选一次，代价可接受，不再写兼容逻辑。
 
 # 开局也跑一次 lixue.1：lixue_state 决议的 tooltip 直接打印变量
 # [Root.lixue_rigidity.GetValue]，wiki 明说变量未设置时该命令报错、显示为空。

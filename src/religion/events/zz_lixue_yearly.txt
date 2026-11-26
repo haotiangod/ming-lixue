@@ -480,37 +480,79 @@ country_event = {
 
 	option = {
 		name = lixue.5.a
-		change_personal_deity = lixue_jing_bupian
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_bupian_1 }
+			change_personal_deity = lixue_jing_bupian_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_bupian
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.b
-		change_personal_deity = lixue_jing_chunqiu
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_chunqiu_1 }
+			change_personal_deity = lixue_jing_chunqiu_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_chunqiu
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.c
-		change_personal_deity = lixue_jing_yi
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_yi_1 }
+			change_personal_deity = lixue_jing_yi_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_yi
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.dd
-		change_personal_deity = lixue_jing_shu
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_shu_1 }
+			change_personal_deity = lixue_jing_shu_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_shu
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.e
-		change_personal_deity = lixue_jing_shi
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_shi_1 }
+			change_personal_deity = lixue_jing_shi_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_shi
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.5.f
-		change_personal_deity = lixue_jing_li
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_li_1 }
+			change_personal_deity = lixue_jing_li_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_li
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
@@ -528,37 +570,79 @@ country_event = {
 
 	option = {
 		name = lixue.6.a
-		change_personal_deity = lixue_jing_bupian
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_bupian_1 }
+			change_personal_deity = lixue_jing_bupian_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_bupian
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.b
-		change_personal_deity = lixue_jing_chunqiu
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_chunqiu_1 }
+			change_personal_deity = lixue_jing_chunqiu_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_chunqiu
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.c
-		change_personal_deity = lixue_jing_yi
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_yi_1 }
+			change_personal_deity = lixue_jing_yi_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_yi
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.dd
-		change_personal_deity = lixue_jing_shu
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_shu_1 }
+			change_personal_deity = lixue_jing_shu_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_shu
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.e
-		change_personal_deity = lixue_jing_shi
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_shi_1 }
+			change_personal_deity = lixue_jing_shi_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_shi
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
 	option = {
 		name = lixue.6.f
-		change_personal_deity = lixue_jing_li
+		# 已升进阶则直接尊进阶档；未升级仍尊基础档（用户 2026-11-26 定）
+		if = {
+			limit = { has_country_flag = lixue_up_li_1 }
+			change_personal_deity = lixue_jing_li_up
+		}
+		else = {
+			change_personal_deity = lixue_jing_li
+		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
 	}
