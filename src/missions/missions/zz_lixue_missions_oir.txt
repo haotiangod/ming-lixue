@@ -25,11 +25,11 @@
 #   （ENGINE-FACTS「任务树结构」已补记。跨文件同 slot 仍未验，但本线不需要跨文件。）
 #
 # 树形（用户 2026-11-14 确认：默认走左支，只有事件触发才替换；两段均已于 11-14 落地）：
-#   col1   slot 6  potential: tag = MNG  AND  NOT = { has_country_flag = lixue_oir_tumu_fired }
+# 分支互斥条件已随土木线搬迁至 ml-tumu 工作树，主树不再保留 flag 引用。
 #     征伐瓦剌 p1 → 斡难河源 p2 → 罢黜伪元 p3 → 西出阳关 p4 → 夷灭瘸跛 p5
 #   col2   slot 7  potential: 同 col1（土木一来一起撤下）
 #     确立王化 p5 —— required_missions = { 西出阳关 }，与夷灭瘸跛同一行、在其右侧一列
-#   col1b  slot 6  potential: tag = MNG  AND  has_country_flag = lixue_oir_tumu_fired
+# 分支互斥条件已随土木线搬迁至 ml-tumu 工作树，主树不再保留 flag 引用。
 #     土木之变 p1 → 周公称王 p2
 #
 # 为什么两段同占 slot 6：引擎只有 series 级 potential 能决定显示哪一组任务——
@@ -54,7 +54,7 @@
 # 		tag = MNG
 		# 与 col1b 互斥：土木之变一发，这一列整段撤下、换成国难线。
 		# 为什么现在才加：col1b 未建时先加这行会撤空无补，两段必须同批落地（已同批）。
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# （原互斥条件属土木线，已搬迁至 ml-tumu 工作树。）
 # 	}
 # 	has_country_shield = yes
 
@@ -414,7 +414,7 @@
 # 	ai = yes
 # 	potential = {
 # 		tag = MNG
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# （原互斥条件属土木线，已搬迁至 ml-tumu 工作树。）
 # 	}
 # 	has_country_shield = yes
 
@@ -490,260 +490,15 @@
 # 	}
 # }
 
-# ===========================================================================
-# col1b：土木之变线（用户 2026-11-14 定："条件：触发了土木之变"）
-#
-# 与 col1 同占 slot 6，靠 lixue_oir_tumu_fired 互斥。这个 flag 由 lixue_oir.3 的
-# immediate 置，所以「土木之变一发生」就整列替换，正是用户说的「只有触发才替换」。
-#
-# 为什么两段同批落地：先加 col1 的 NOT flag 而 col1b 没建，会出现撤空无补的空窗。
-# 这一刀是之前 spec §4.3 记着要同批做的，本轮兑现——分支能被完整走通，才好测闭环。
-#
-# 为什么 p2 敢写 required_missions：§4.3 禁的是「跨段引用」（引用已被隐藏的 col1
-# 里的任务，可能两边锁死）。p2 引用的是同段 p1，是原版标准写法（col1 内 p2→p1 同法）。
-#
-# 注释明确说明只删 1435 的 heir，换君与复辟都保持原样）。
-# has_ruler = "Qiyu" 的原版任务用例：EMP_Burgundian_Missions.txt:1840、
-# KoK_Qara_Qoyunlu_Missions.txt:1930。
-# 【待验证】中国式 monarch_name 会不会让 has_ruler 匹配不上；以及土木之变若晚于
-# ===========================================================================
-# lixue_oir_col1b = {
-# 	slot = 6
-# 	generic = no
-# 	ai = yes
-# 	potential = {
-# 		tag = MNG
-# 		has_country_flag = lixue_oir_tumu_fired
-# 	}
-# 	has_country_shield = yes
+# 【土木 col1b】已搬迁至 ml-tumu 工作树；主树不再保留副本。
 
-	# ---------------------------------------------------------------
-	# 土木之变（p1）：分支的入口。
-	# 条件按用户原话「触发了土木之变」——series 的 potential 已经保证，
-	# 这里再判一次 flag 是为了让任务一出现即可完成（好测闭环），
-	# 也让面板上这条任务有个可读的判词，不是空壳。
-	#
-	# 效果挂「南渡之议」事件：用户给的那段「文本／选项／效果」是事件格式，
-	# 所以由本任务带出。若你要它跟随「乘舆蒙尘」立刻弹，把 country_event
-	# 挪到 lixue_oir.3 的 option 里即可，一行的事。
-	# ---------------------------------------------------------------
-# 	lixue_tumu_zhibian = {
-# 		icon = mission_tumu_crisis
-# 		position = 1
-# 		required_missions = { }
-
-# 		trigger = {
-# 			has_country_flag = lixue_oir_tumu_fired
-# 		}
-
-# 		effect = {
-# 			country_event = { id = lixue_oir.7 }
-# 		}
-
-# 		ai_weight = {
-# 			factor = 100
-# 		}
-# 	}
-
-	# ---------------------------------------------------------------
-	# 周公称王（p2，用户 2026-11-14 判词；17:08 更正数值口径）
-	#   条件：当前统治者是朱祁钰 + 与瓦剌处于战争状态
-	#   效果：获得 50 贤能值、国家人力修正 +20% 持续 5 年
-	#
-	# 为什么不用 add_legitimacy：原判词写「50 正统性」，但大明是天朝制、
-	#   不用正统性，用户 17:08 改为贤能值。引擎对应的效果是
-	#   add_meritocracy（中文补丁 meritocracy = 「贤能值」），原版用例
-	#   CultureandReligionEvents.txt:1941、
-	#   01_scripted_effects_for_empire_of_china.txt:169/196。
-	#   与 lixue_oir.6「先 -100 再 +10 定为 10」是同一个字段，两次改动才对得上。
-	# global_manpower_modifier = 0.2：原版 event_modifiers 有 0.03/0.05/0.1
-	# 等正取值，0.2 是同字段的放大，不是新字段。5 年 = 1825 天
-	# （原版 AoWEvents.txt:481 同写法）。
-	# ---------------------------------------------------------------
-# 	lixue_zhougong_chengwang = {
-# 		icon = mission_monarch_in_throne_room
-# 		position = 2
-# 		required_missions = { lixue_tumu_zhibian }
-
-# 		trigger = {
-# 			has_ruler = "Qiyu"
-# 			war_with = OIR
-# 		}
-
-# 		effect = {
-# 			add_meritocracy = 50
-# 			add_country_modifier = {
-# 				name = lixue_oir_zhougong
-# 				duration = 1825
-# 			}
-# 		}
-
-# 		ai_weight = {
-# 			factor = 100
-# 		}
-# 	}
-# }
-
-# ===========================================================================
-# col2：确立王化（独立 series，slot 7）
-#
-# 为什么单独开 series（用户 2026-11-15：「拓扑结构依然不对，确立王化在西出阳关下面」）：
-#   引擎的「列」= series 的 slot，同一 series 内部无论 position 怎么给都只排一列，
-#   两个 position = 5 的任务只会上下紧贴、看着像「夷灭瘸跛 → 确立王化」的串联
-#   （ENGINE-FACTS「任务树结构」；2026-11-15 截图即此形态）。要「同挂西出阳关、
-#   左右并排」只能另给一列。
-#
-# 拓扑：ref/mission-forge/project-2026-11-15.eu4tree.json 里 确立王化 = c5r5，
-#   夷灭瘸跛 = c3r5，西出阳关 = c4r4 —— 面板上就是西出阳关下方一左一右两支。
-#   本 mod slot 5 被原版 asian_missions 占着，无法复现「主干左边那一列」的绝对位置，
-#   故两支都在主干右侧：slot 6 的夷灭瘸跛、slot 7 的确立王化，同一行。
-#
-# slot 7 的来历：D-0041 §二 原定「瓦剌链 6/7」，7 一直留空备用，此处启用。
-#   与 col1 同 potential（土木一来，两列一起撤下），不会出现「国难已起还挂着西域任务」。
-# 【已实测 2026-11-15】slot 7 与 slot 6 同样渲染：用户进游戏截图，夷灭瘸跛（slot 6 p5）
-#   与确立王化（slot 7 p5）左右并排、同一行显示。并排只能靠换 slot，这条再次被证实。
-# ===========================================================================
-# lixue_oir_col2 = {
-# 	slot = 4
-# 	generic = no
-# 	ai = yes
-# 	potential = {
-# 		tag = MNG
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
-# 	}
-# 	has_country_shield = yes
-
-	# =================================================================
-	# 确立王化（用户 2026-11-15 第二版）
-	#
-	# 拓扑：c5r5，requires = 西出阳关（与「夷灭瘸跛」同行并列，不是串在它后面）。
-	#
-	# 条件（用户原话）：「所有中亚地区属于明或者属国」。
-	#   「属国」按 AGENTS §10.1 含朝贡国，故不能直接用原版的
-	#   country_or_non_sovereign_subject_holds（那条排除朝贡国），改用
-	#   逐省 OR：own 明，或 owner 是明的属国。type = all + OR 的原版写法见
-	#   DOM_Chinese_Missions.txt:1590-1596（manchuria_region + OR）。
-	#
-	# 效果（用户原话三条）：
-	#   ① 天命增长每月 +0.1 —— 修正字段 imperial_mandate（同 lixue_oir_bachu_weiyuan）。
-	#   ② 来自属国的朝贡点数 +1 —— 字段 monarch_power_tribute，原版大明本家
-	#      common/event_modifiers/01_mission_modifiers.txt:8675
-	#      mng_reformed_tributary_obligation_system_modifier = { monarch_power_tribute = 1 }
-	#      （贡举改革任务给的修正），取同一个 1。
-	#   ③ 无条件升级诗经（用户 2026-11-15：「若本朝尊诗经错的，这个任务是无条件升级诗经」）。
-	#      做法：置 flag lixue_up_shi_1（永久，表示「诗已升一阶」），若当前所尊正是诗则
-	#      立刻 change_personal_deity 换到进阶版 lixue_jing_shi_up；未尊诗者 flag 留着，
-	#      日后尊诗时由 lixue_sync_jing_upgrades 切过去。
-	#      进阶版数值 = 基础档 + 原一阶升级档，恰好 +2 / −10%（用户注「即翻倍」）。
-	#      原版解锁形态：00_hindu_deities.txt:6-13 的 buddha 用 mission_completed 控制 potential。
-	# =================================================================
-# 	lixue_queli_wanghua = {
-# 		icon = mission_early_modern_university
-# 		position = 5
-# 		required_missions = { lixue_xichu_yangguan }
-
-# 		provinces_to_highlight = {
-# 			region = central_asia_region
-# 			region = persia_region
-# 			region = khorasan_region
-# 			NOT = { owned_by = ROOT }
-# 		}
-
-# 		trigger = {
-# 			custom_trigger_tooltip = {
-# 				tooltip = lixue_oir_tt_zhongya_held
-# 				central_asia_region = {
-# 					type = all
-# 					OR = {
-# 						owned_by = ROOT
-# 						owner = { is_subject_of = ROOT }
-# 					}
-# 				}
-# 				persia_region = {
-# 					type = all
-# 					OR = {
-# 						owned_by = ROOT
-# 						owner = { is_subject_of = ROOT }
-# 					}
-# 				}
-# 				khorasan_region = {
-# 					type = all
-# 					OR = {
-# 						owned_by = ROOT
-# 						owner = { is_subject_of = ROOT }
-# 					}
-# 				}
-# 			}
-# 		}
-
-# 		effect = {
-# 			add_country_modifier = {
-# 				name = lixue_oir_queli_wanghua
-# 				duration = -1
-# 			}
-
-			# ③ 无条件升诗：flag 永久留；已尊诗者当场换进阶版，否则等日后尊诗时由 sync 补上。
-# 			set_country_flag = lixue_up_shi_1
-# 			if = {
-# 				limit = { has_personal_deity = lixue_jing_shi }
-# 				change_personal_deity = lixue_jing_shi_up
-# 			}
-
-			# 前两条修正由引擎自动成文；本句只补引擎说不出的一项（诗经升级）。
-# 			custom_tooltip = lixue_oir_tt_wanghua_rewards
-
-			# 用户 2026-11-15：「给确立王化后加个事件。天下之大」——
-			# 四海既定后的路线分叉（西讨不庭／经营华夏），由本任务完成时拉起。
-# 			country_event = { id = lixue_oir.12 }
-# 		}
-
-# 		ai_weight = {
-# 			factor = 100
-# 		}
-# 	}
-# }
-
-# ===========================================================================
-# col3：惩戒德里（独立 series，slot 6 —— 2026-11-16 14:05 用户指令的排查位）
-#
-# 用户 2026-11-15 21:55 原话：「惩戒德里：以下条件必须满足一个：德里不存在／
-#   德里是明的属国；以下条件必须全部满足：上一个任务的宣称全部属于明或其属国
-#   （不是朝贡国）。效果：触发恒河立碑……」
-#
-# 用户 2026-11-16 14:05 原话：「先放到slot6下，确立我们这个写法正确。（即单一变量
-#   先确保能刷新）」——故本 series 的 slot 由 8 改为 6，position 改为 6。
-#
-# 位置口径（2026-11-16 14:09 用户更正我上一版的错误描述）：本任务是在「确立王化
-#   之后」的下一行（row 6），逻辑前置 = 确立王化（required_missions = lixue_queli_wanghua），
-#   **不是**夷灭瘴跛的后续。列落在 slot 6，即确立王化所在 slot 7 的左邻。
-#   按此几何，它在画面上所处的一格是 slot 6 第 6 行——正上方是夷灭瘴跛（slot 6 第 5 行），
-#   这只是「列在 slot 6」的必然结果，不代表二者有前后继关系。
-#
-# 目的：把「刷新」作为唯一变量——slot 6 已由截图证实能渲染，若点完事件后本任务出现，
-#   就说明 flag + swap_non_generic_missions 这条写法成立；不出现则说明写法或刷新有问题，
-#   与 slot 是否渲染无关。
-#
-# 分支属性现状（2026-11-16 20:38 用户原话：「暂时撤掉确立王化分支任务属性，但要注明
-#   未来可能启用」）：本 series 的 potential 已移除 has_country_flag = lixue_oir_xizheng，
-#   即西讨不庭／经营华夏两条路都能看到惩戒德里，不再靠 flag 分列。
-#   该 flag 仍由 lixue_oir.12 选项一置位、同选项仍调用 swap_non_generic_missions = yes；
-#   未来若要恢复分支互斥，只需把 has_country_flag = lixue_oir_xizheng 加回本 potential。
-#
-# 历史口径（2026-11-16 14:09）：当时为单一变量验证 slot 6 刷新，曾靠该 flag 把本列
-#   与 col1（征伐瓦剌链，potential 只判 tag MNG 与土木）错开。同一 slot 两套 series
-#   可同时生效这一点后来已实测通过，不再需要靠 flag 让位。
-#
-# 条件的两个口径，按用户原话分别处理：
-#   · 第一段「德里是明的属国」——按 AGENTS §10.1，属国默认含朝贡，未额外排除。
-#   · 第二段「不是朝贡国」——显式 NOT = { is_subject_of_type = tributary_state }。
-# ===========================================================================
 # lixue_oir_col3 = {
 # 	slot = 4
 # 	generic = no
 # 	ai = yes
 # 	potential = {
 # 		tag = MNG
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# （原互斥条件属土木线，已搬迁至 ml-tumu 工作树。）
 		# 2026-11-16 20:38 暂时撤掉分支属性（未来可能启用）：
 		# has_country_flag = lixue_oir_xizheng
 # 	}
@@ -908,7 +663,7 @@
 # 	ai = yes
 # 	potential = {
 # 		tag = MNG
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# （原互斥条件属土木线，已搬迁至 ml-tumu 工作树。）
 # 	}
 # 	has_country_shield = yes
 
@@ -1042,7 +797,7 @@
 # 	ai = yes
 # 	potential = {
 # 		tag = MNG
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# （原互斥条件属土木线，已搬迁至 ml-tumu 工作树。）
 # 	}
 # 	has_country_shield = yes
 
@@ -1127,7 +882,7 @@
 # 	ai = yes
 # 	potential = {
 # 		tag = MNG
-# 		NOT = { has_country_flag = lixue_oir_tumu_fired }
+# （原互斥条件属土木线，已搬迁至 ml-tumu 工作树。）
 # 	}
 # 	has_country_shield = yes
 
