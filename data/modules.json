@@ -91,7 +91,10 @@
     "events/forge_branch_5_choices.txt",
     "common/opinion_modifiers/zz_lixue_oir.txt",
     "events/zz_lixue_northeast.txt",
-    "common/event_modifiers/zz_lixue_northeast.txt"
+    "common/event_modifiers/zz_lixue_northeast.txt",
+    "events/zz_lixue_xiaozong.txt",
+    "decisions/zz_lixue_summon_cat.txt",
+    "common/on_actions/zz_lixue_court_on_actions.txt"
    ]
   }
  }

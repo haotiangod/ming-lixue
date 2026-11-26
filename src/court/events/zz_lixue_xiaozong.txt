@@ -1,0 +1,46 @@
+# 小宗入嗣（用户 2026-11-25 第 4 项）
+#
+# 触发：
+#   1) on_monarch_death + has_heir = no（绝嗣）——见 common/on_actions/zz_lixue_court_on_actions.txt
+#      先例：工坊 mod 2935149060 的 on_monarch_death 用 `has_heir = no` 判绝嗣并触发事件
+#   2) 「召唤幼猫」决议显式调用（用户第 5 项：作为不绝嗣的保底）
+#
+# 文本出处（史料）：
+#   《皇明祖训》：「凡朝廷无皇子，必兄终弟及。」
+#   张璁《正典礼》疏（《明史·张璁传》卷一九六）：
+#     「夫统与嗣不同，非必父死子立也。」
+#     「谓入继祖后而得不废其尊亲则可，谓为人后以自绝其亲则不可。」
+#   大礼议本事：正德十六年武宗崩无嗣，杨廷和依祖训迎兴献王长子入继；礼官议以孝宗为皇考，
+#   张璁上疏主「继统不继嗣」，嘉靖三年定称「本生父兴献帝」。
+
+namespace = lixue_xiaozong
+
+country_event = {
+	id = lixue_xiaozong.1
+	title = lixue_xiaozong.1.t
+	desc = lixue_xiaozong.1.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	# [用户 2026-11-26] 全局只触发一次：fire_only_once 只保证每国一次，
+	# 再加 global flag 保证整局游戏只走一次（先例 events/Catholic.txt:82）。
+	trigger = {
+		NOT = { has_global_flag = lixue_xiaozong_fired }
+	}
+
+	immediate = {
+		set_global_flag = lixue_xiaozong_fired
+		# 旁支入继，非嫡长子承统：即位之初人心未附
+		add_legitimacy = -10
+	}
+
+	# 选项「不为人后」：继统不继嗣。
+	option = {
+		name = lixue_xiaozong.1.a
+		set_country_flag = lixue_daliyi_bucong
+		add_legitimacy = 10
+		add_prestige = 10
+	}
+}

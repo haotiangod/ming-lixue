@@ -2,7 +2,7 @@
 MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 ================================================================================
 对应提交   不写死提交号（行号与数量都会漂移，需要时用 `git log` 查）
-覆盖范围   mod/events/ 下全部事件 id（数量以本表 `#@ EVENTS` 声明为准，会漂移不写死）+ 8 个决议 + 1 个灾难
+覆盖范围   mod/events/ 下全部事件 id（数量以本表 `#@ EVENTS` 声明为准，会漂移不写死）+ 9 个决议 + 1 个灾难
            + 10 个脚本效果（`zz_lixue_effects.txt`；另有 12 个 area 空实现属兼容桩，不在此表）
 不覆盖     任务树、省份细化、宗教定义（那些见 docs/ 里各自的 spec）
 
@@ -804,8 +804,9 @@ common/event_modifiers/
   lixue_oir.23「元之儒臣」  触发：任务「元之儒臣」完成；选项一向化之道（华夷观−10、异教容忍+1），选项二不识华夷（华夷观+10、正统容忍+2）。
   lixue_oir.24「并入都司」  触发：任务「雪耻渭桥」完成 → 按乌斯藏→康→帕竹→古格→萨里吉→锡金顺序发给藏区诸国；选项一并入（首个接受者原地 change_tag 为乌斯藏都司 UTD，其余割让全部省份），选项二绝不（明得 cb_core 宣战理由）。
   lixue_oir.25「终议蒙古」  触发：任务「远征金帐」完成；选项一礼记翻倍，选项二春秋翻倍。
+  lixue_xiaozong.1「小宗入嗣」  触发：on_monarch_death 且 has_heir = no（绝嗣）；选项「不为人后」（继统不继嗣）。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.4, lixue_oir.5, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89
-#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.31, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.4, lixue_oir.5, lixue_oir.7, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1
+#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

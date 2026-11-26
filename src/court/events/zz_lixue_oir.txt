@@ -1359,7 +1359,8 @@ country_event = {
 		#   has_dlc = "Leviathan"；Hansa 对同类效果用内联 if + limit has_dlc 包住
 		#   （EMP_Hansa_Missions.txt:1218-1224）。此处先走引擎转换。
 		# 若引擎仍不认（type 没变），再按西南线同款 create_subject 兜底
-		#   （zz_lixue_southwest.txt:85-91；scope 是宗主，subject 是被改的那国）。		if = {
+		#   （zz_lixue_southwest.txt:85-91；scope 是宗主，subject 是被改的那国）。
+		if = {
 			limit = { NOT = { is_subject_of_type = lixue_vassal } }
 			if = {
 				limit = { is_subject_of = MNG }
@@ -1369,7 +1370,8 @@ country_event = {
 				}
 			}
 			if = {
-				limit = { NOT = { is_subject_of_type = lixue_vassal } }				MNG = {
+				limit = { NOT = { is_subject_of_type = lixue_vassal } }
+				MNG = {
 					create_subject = {
 						subject_type = lixue_vassal
 						subject = ROOT

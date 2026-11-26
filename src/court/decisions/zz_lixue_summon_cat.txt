@@ -1,0 +1,52 @@
+# 召唤幼猫（用户 2026-11-25 第 3 项）
+#
+# 用户口径：
+#   - 决议名「召唤幼猫」；替换君主。
+#   - 条件：不是 AI（`ai = no`；先例 events/flavorNAV.txt 的 desc trigger 用 `ai = yes/no`）。
+#   - 称号[幼猫]、名梦蝶、姓猫猫 → EU4 没有独立称号字段，称号并进名字，
+#     显示为「幼猫梦蝶 猫猫」。名字/姓氏走 localisation 键（lixue_summon_name / _dynasty），
+#     不在脚本里写中文字面量，避免编码问题。
+#   - 特质固定：魅力非凡的说客（charismatic_negotiator_personality）、
+#     天马行空（free_thinker_personality）、艺术赞助人（patron_of_arts_personality）。
+#     三个 id 取自原版 common/ruler_personalities/00_core.txt；中文名取自汉化
+#     personalityoptions 词条（free_thinker_personality:0 "天马行空"、
+#     charismatic_negotiator_personality:0 "魅力非凡的说客"）。
+#   - 点数固定 666。
+#
+# 与「小宗入嗣」的关系（用户第 5 项）：决议效果里显式调用 lixue_xiaozong.1。
+#   `define_ruler` 不保证会走 on_monarch_death，所以不靠死亡钩子，直接调用事件——
+#   这样「召唤幼猫」一定能触发小宗入嗣（保底）。
+
+country_decisions = {
+
+	lixue_summon_youmao = {
+		major = yes
+		potential = {
+			ai = no
+			# 只触发一次：原版决议用 country_flag 做一次性（AbolishTheElectiveMonarchy.txt:7）
+			NOT = { has_country_flag = lixue_summon_youmao_done }
+			# 小宗入嗣已全局走过一次就不再召唤（事件全局只触发一次）
+			NOT = { has_global_flag = lixue_xiaozong_fired }
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			set_country_flag = lixue_summon_youmao_done
+			define_ruler = {
+				name = "lixue_summon_name"
+				dynasty = "lixue_summon_dynasty"
+				adm = 6
+				dip = 6
+				mil = 6
+				age = 6
+			}
+			add_ruler_personality = charismatic_negotiator_personality
+			add_ruler_personality = free_thinker_personality
+			add_ruler_personality = patron_of_arts_personality
+			# 保底：召唤即走一次小宗入嗣（事件 fire_only_once，只生效一次）
+			country_event = { id = lixue_xiaozong.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

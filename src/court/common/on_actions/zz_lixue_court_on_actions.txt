@@ -1,0 +1,26 @@
+# 君主更替钩子（用户 2026-11-25 第 2/4 项）
+#
+# 太子继承 vs 非太子继承的区分：
+#   在 on_monarch_death 里读 `has_heir`——为 yes 是「有太子（继承人）承统」，
+#   为 no 是「绝嗣，旁支入继」。先例：工坊 mod 2935149060 的 on_monarch_death 直接用
+#   `has_heir = no` 判绝嗣并触发事件；原版 on_monarch_death_effect 里也在该钩子内读
+#   `dynasty = "von Wettin"`（01_scripted_effects_for_on_actions.txt:4975 起），
+#   说明钩子执行时国家态（君主/王朝/继承人）仍可读。
+#
+# 本 mod 只对大明、君主制、绝嗣这一支触发「小宗入嗣」；
+# 有太子承统时不触发（大礼仪的前提就是非太子入继）。
+
+on_monarch_death = {
+	if = {
+		limit = {
+			tag = MNG
+			government = monarchy
+			has_heir = no
+			NOT = { has_global_flag = lixue_xiaozong_fired }
+		}
+		country_event = {
+			id = lixue_xiaozong.1
+			days = 1
+		}
+	}
+}
