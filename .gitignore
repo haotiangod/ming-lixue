@@ -116,3 +116,6 @@ _local/crop_*.png
 !mod/gfx/fonts/
 !mod/gfx/fonts/zh-hans-map.fnt
 !mod/gfx/fonts/zh-hans-map.dds
+
+# 生成物：court 线 on_actions（源码在 src/court/common/on_actions/）
+mod/common/on_actions/zz_lixue_court_on_actions.txt
