@@ -118,6 +118,7 @@
 | 分离主义 effect = `add_nationalism = -N`；trigger = `NOT = { nationalism = N }` | `common/scripted_effects/03_scripted_effects_for_mission_rewards.txt:1255`（effect）、`missions/WoC_Mughal_Missions.txt:2482`（trigger） | 引擎里叫 nationalism，不是 separatism；`years_of_nationalism` 是 modifier 字段 |
 | 自治度 trigger = `local_autonomy_above_min = N` / `NOT = { local_autonomy_above_min = N }` | `missions/WoC_Mughal_Missions.txt:2483` | 不是 `local_autonomy = 0` |
 | 朝贡 effect = `create_subject = { subject_type = tributary_state  subject = X }` | `events/flavorMNG.txt:1883` | 需 Mandate of Heaven DLC |
+| `change_subject_type` 是 **DLC 检查效果**：脚本未写 `has_dlc` 守卫时整条不执行，且不报 `Unknown effect`，只报 `Script error` | error.log `[dependencyeffects.cpp:159]`：Token `change_subject_type`，Context `lixue_oir.20.a`，Error `Script should DLC check Mandate of Heaven OR Art of War OR Leviathan` | 实测：同事件其余效果照常（独立倾向 −10），属国类型不变。补 `if = { limit = { has_dlc = "Leviathan" } ... }` 后才执行——原版唯一用例 `events/ColonialNation.txt:4679` 的宿主事件 trigger 即写 `has_dlc = "Leviathan"`；`create_subject` 可作兜底 |
 | 直接宣战 = `declare_war_with_cb = { who = ROOT  casus_belli = cb_x }`，作用域 = 宣战方 | `events/FlavorBUR.txt:218` | `who` 写错会变成自己打自己 |
 | 割地 = province scope 里 `cede_province = <tag>`（不能 country scope） | `events/FlavorFRA.txt:1836` | 例 `202 = { cede_province = PRO }`。`cede_province` 不碰 core |
 | 「改土归流」是天命改革，检测 = `empire_of_china_reform_passed = establish_gaituguiliu_decision`（**不是** `has_reform`） | `common/imperial_reforms/01_china.txt:1`；用法 `missions/zz_WoC_Yuan_Flavor_Missions.txt:541` | 天命改革走 imperial_reforms 系统 |
