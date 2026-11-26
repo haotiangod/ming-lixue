@@ -36,7 +36,7 @@ country_event = {
 		add_legitimacy = -10
 	}
 
-	# 选项「不为人后」：继统不继嗣。
+	# 选项：继统不继嗣（用户 2026-11-26 定稿措辞）。
 	option = {
 		name = lixue_xiaozong.1.a
 		set_country_flag = lixue_daliyi_bucong
