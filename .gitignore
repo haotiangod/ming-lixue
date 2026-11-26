@@ -102,6 +102,15 @@ mod/missions/zz_lixue_missions_oir.txt
 mod/missions/zz_lixue_missions_forge.txt
 mod/events/zz_lixue_northeast.txt
 mod/common/event_modifiers/zz_lixue_northeast.txt
+# 2026-11-26 补登：以下 8 个产物已在 data/modules.json 登记，此前 .gitignore 漏行导致常驻未跟踪
+mod/common/government_reforms/zz_lixue_dusi.txt
+mod/common/opinion_modifiers/zz_lixue_oir.txt
+mod/decisions/zz_lixue_yuan_decision.txt
+mod/events/forge_branch_1_choices.txt
+mod/events/forge_branch_2_choices.txt
+mod/events/forge_branch_3_choices.txt
+mod/events/forge_branch_4_choices.txt
+mod/events/forge_branch_5_choices.txt
 # 内测整合包产物（tools/package_release.ps1 生成，二进制，不进 git；模板 install_instructions.txt 保留）
 release/*.zip
 

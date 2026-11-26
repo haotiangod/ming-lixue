@@ -2567,7 +2567,7 @@ forge_mng_1_forge_9_7 = {
 		icon = mng_kingdom_joseon
 		position = 4
 		required_missions = { forge_task_12ijacf }
-		# 判词：A1 朝鲜地区全属明；A2 朝鲜好感至少 200、信任至少 100、未失「历史友邦」、
+		# 判词：A1 朝鲜地区全属明；A2 朝鲜对明好感至少 200、信任至少 100、未失「历史友邦」、
 		#   天命至少 80（四项须同时成立）。
 		# 朝鲜区域 = korea_region（map/region.txt:679）。
 		# 「历史友邦」= historical_friend 好感修正（common/opinion_modifiers/00_opinion_modifiers.txt:232），
@@ -2580,7 +2580,7 @@ forge_mng_1_forge_9_7 = {
 					owned_by = ROOT
 				}
 				AND = {
-					has_opinion = { who = KOR value = 200 }
+					KOR = { has_opinion = { who = ROOT value = 200 } }
 					trust = { who = KOR value = 100 }
 					has_opinion_modifier = { who = KOR modifier = historical_friend }
 					imperial_mandate = 80
@@ -2613,7 +2613,7 @@ forge_mng_1_forge_9_7 = {
 			#   （copy_from = vassal + takes_diplo_slot = no）。
 			if = {
 				limit = {
-					has_opinion = { who = KOR value = 200 }
+					KOR = { has_opinion = { who = ROOT value = 200 } }
 					trust = { who = KOR value = 100 }
 					has_opinion_modifier = { who = KOR modifier = historical_friend }
 					imperial_mandate = 80
