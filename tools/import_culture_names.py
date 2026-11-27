@@ -106,7 +106,9 @@ def replace_names_in_source(text: str, culture: str, key: str, names) -> str:
     lines = []
     line = "\t\t\t"
     for n in names:
-        tok = MARK_OPEN + n + MARK_CLOSE + " "
+        # [2026-11-28] 引号必需：补充包与天朝日不落的编码名都是 `"\x10.."` 带引号。
+        # 我们此前写裸 `«瞻基»`，构建编码后是无引号裸字节，游戏里仍显示罗马字。
+        tok = '"' + MARK_OPEN + n + MARK_CLOSE + '" '
         if len(line) + len(tok) > 110:
             lines.append(line.rstrip())
             line = "\t\t\t" + tok
