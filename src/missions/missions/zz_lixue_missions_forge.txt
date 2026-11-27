@@ -1751,12 +1751,18 @@ forge_mng_1_forge_9_7 = {
 						full_idea_group = diplomatic_ideas
 						full_idea_group = influence_ideas
 					}
-					all_country = {
-						OR = {
-							NOT = { capital_scope = { region = manchuria_region } }
+					# 明文提示替换引擎生成的「首都：顺天府不位于地区满洲」：all_country 是无过滤
+					# 全称量词，只能写蕴含式；外层 custom_trigger_tooltip 换成正面文案，
+					# 与西南任务同一做法（zz_lixue_missions_sw.txt:120-133）。
+					custom_trigger_tooltip = {
+						tooltip = lixue_northeast_tt_manchuria_states
+						all_country = {
 							OR = {
-								is_subject_of = ROOT
-								has_opinion = { who = ROOT value = 50 }
+								NOT = { capital_scope = { region = manchuria_region } }
+								OR = {
+									is_subject_of = ROOT
+									has_opinion = { who = ROOT value = 50 }
+								}
 							}
 						}
 					}
