@@ -11,6 +11,7 @@
    "desc": "宗教：三派（理学/心学/经学）、六学说主神、华夷五档、虔诚与融合、灾难「理在何方」",
    "files": [
     "common/religions/00_religion.txt",
+    "common/cultures/00_cultures.txt",
     "common/cultures/zz_lixue_cultures.txt",
     "common/personal_deities/zz_lixue_jing.txt",
     "common/event_modifiers/zz_lixue_guoshi.txt",
