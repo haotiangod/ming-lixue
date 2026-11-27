@@ -82,8 +82,8 @@
 - **契约与拓扑从主目录读**：四个写手树都基于 `1dcb52b`，未包含尚未提交的 `docs/M1-CONTRACT.md` 与 `ref/mission-forge/mng-draft-2026-11-20b/`。写手用主目录绝对路径：
 
   ```text
-  C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue/docs/M1-CONTRACT.md
-  C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue/ref/mission-forge/mng-draft-2026-11-20b/project.eu4tree.json
+  C:/Users/MI/Desktop/eu4mod本地/ming-lixue/docs/M1-CONTRACT.md
+  C:/Users/MI/Desktop/eu4mod本地/ming-lixue/ref/mission-forge/mng-draft-2026-11-20b/project.eu4tree.json
   ```
 
 - **主树不写业务代码**：`ming-lixue` 只做收口——冻契约、验骨架、合并、实测、台账；唯一挂 `.mod`、唯一进游戏。

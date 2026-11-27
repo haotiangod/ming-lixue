@@ -13,6 +13,52 @@
 **北线 2026-11-25**：`lixue_oir.20` 改两选项（愿为藩属＝朝贡好感>0、独立<50 或已是附庸，转 `lixue_vassal`；否则明宣战）；
 `雪耻渭桥` 描述据《资治通鉴》卷二二三、《旧唐书·吐蕃传》改写为广德之耻。详见 `TRACE/2026-11-25.md`。
 
+**2026-11-26 晚**：
+- 合并东北线 `9e521a3`（朝日鲜明 A2 改「朝鲜对明好感」+ 8 条产物忽略补登），merge `a6712fd`。
+- 「召唤幼猫」：名字改「【幼猫】梦蝶」（半角 `[` 是 loc 命令语法，故用全角）、`female = yes`、年龄 6；
+  `src/court/decisions/zz_lixue_summon_cat.txt`。
+- 「小宗入嗣」：撤 `add_legitimacy = -10`，改挂「中枢动荡」行政效率 −10%（`lixue_zhongshu_dongdang`）；
+  选项内 `+10 正统 / +10 威望` 亦按用户 11-27「别的撤销」删除，只留 `lixue_daliyi_bucong` flag。
+  见 `TRACE/2026-11-26.md`。
+- 现行文档路径归位：`AI-PROMPTS.md` / `M1-CONTRACT.md` / `PARALLEL-WORK.md` 与仓库外 skill 的仓库路径
+  统一改为 `C:/Users/MI/Desktop/eu4mod本地/ming-lixue`；`TRACE/` 历史留痕保留原样。
+
+**2026-11-27**：
+- 君主名/王朝汉化：EU4 的 `history/countries` 与 `define_ruler`/`define_heir` 的 `name`/`dynasty`
+  **不走 localisation**（实测写 loc 键会原样显示键名）。改用 `«中文»` 标记，
+  由 `tools/build_module.py` 调 `tools/eu4_bytes.py` 编成双字节补丁字节（同补充汉化包 1999055990）。
+  已落：明 1444 在位君主（祁镇 / 朱）、「召唤幼猫」（【幼猫】梦蝶 / 猫猫）；其他国家未动。
+- **姓前名后**：照搬「天朝日不落」（1728520255）的纯 mod 做法——`dynasty` 的编码字节前加 `0xBF`，
+  `name` 只写名。天朝日不落与风云世纪两千年（2935149060）的 MNG history 均为此写法
+  （`bf 10 31 67` = 朱），游戏内显示「朱元璋」；基础汉化包无此字节，显示「元璋 朱」。
+  已落 `tools/eu4_bytes.py`：`dynasty = "«…»"` 自动加 `0xBF`。
+  **MonarchNameFix.dll 已卸载、`eu4.exe` 已恢复原版**（`eu4.exe.bak-original`），不再依赖第三方 DLL。
+- 「召唤幼猫」年龄/亲政：`define_ruler` 的 `age` 被引擎忽略（实测 20 岁），改走
+  `define_heir`（`ConsortEvents.txt:2413` `age = 6`）+ `kill_ruler`，6 岁即位；
+  `kill_ruler` 掉 1 稳定，决议 `add_stability = 1` 补回。
+- **天朝自定义政府类型（2026-11-27 实测通过）**：新建 `lixue_celestial`，其
+  `lixue_celestial_mechanic` 不写 `monarchy = yes`（保留 heir/queen/royal_marriage），
+  MNG 改 `government = lixue_celestial`。天命、天朝改革、王朝、联姻均正常，
+  幼主 6 岁直接执政**不进摄政**，且只影响天朝。
+  王朝靠 `celestial_empire` 的 `maintain_dynasty = yes` 保持，不依赖 monarchy。
+  **设计结论**：自定义 government type + basic_reform 可绕开原版硬编码（摄政判定绑在
+  `monarchy = yes`），不必改全局 defines、不必碰天命。
+  `AGE_OF_ADULTHOOD` 已按用户 2026-11-27 指令恢复 **15**；天朝幼主靠政府类型免摄政，
+  其余国家回到原版未满 15 摄政。
+- **召唤逐香（2026-11-27 第 3/5 项）**：新决议 `lixue_summon_zhuxiang`，`define_ruler`
+  直接生成「猫猫【姐姐】逐香」15 岁女性 6/6/6；小宗入嗣改由逐香调取，
+  幼猫决议不再触发小宗入嗣。
+- **幼主临朝（2026-11-27 第 4/6 项）**：新事件 `lixue_youzhu.1/.2` + 修正
+  `lixue_youzhu_linchao`（叛乱度−1、建造花费−10%、宣战稳定影响+1、专制度上限−20、
+  士人影响力+10%）。继承时 `NOT = { ruler_age = 15 }` 触发挂修正，满 15 岁由
+  `on_yearly_pulse` 检查移除（`on_new_monarch`/`on_yearly_pulse` 复制原版全文后追加）。
+  文本取周公辅成王、霍光辅汉昭帝、明隆庆托孤张居正三例。
+- 「小宗入嗣」：描述写「廷议已哗／交章互劾／人情汹汹」的动荡场景；
+  修正挂到 **option**（悬停选项即见「获得中枢动荡」，点下去才生效），事件正文不列数值。
+  已知遗留：幼猫显示「梦蝶I」，`I` 是引擎给继承人的罗马序号，defines/cultures 无开关，
+  `define_heir` 也不支持 `monarch_name`。
+- `docs/diagnosis-2026-11-14.md` 归档到 `docs/archive/`，不再作为必读/现行依据。
+
 ---
 
 ## 1 一句话

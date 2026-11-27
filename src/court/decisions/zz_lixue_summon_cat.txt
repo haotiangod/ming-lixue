@@ -3,9 +3,17 @@
 # 用户口径：
 #   - 决议名「召唤幼猫」；替换君主。
 #   - 条件：不是 AI（`ai = no`；先例 events/flavorNAV.txt 的 desc trigger 用 `ai = yes/no`）。
-#   - 称号[幼猫]、名梦蝶、姓猫猫 → EU4 没有独立称号字段，称号并进名字，
-#     显示为「幼猫梦蝶 猫猫」。名字/姓氏走 localisation 键（lixue_summon_name / _dynasty），
-#     不在脚本里写中文字面量，避免编码问题。
+#   - 称号[幼猫]、名梦蝶、姓猫猫 → EU4 没有独立称号字段，称号并进名字。
+#     [用户 2026-11-26 第 1 项] 格式照原版奥斯曼「[征服者]默罕默德二世」：称号加方括号置前。
+#     半角 `[` 是 loc 命令语法、全角【】只解决 loc；但君主名根本**不走 localisation**
+#     （2026-11-27 实测：写 loc 键会原样显示键名），所以名字直接写 `«【幼猫】梦蝶»` / `«猫猫»`，
+#     由 tools/build_module.py 编成双字节补丁字节（同补充汉化包 1999055990 的 history 写法）。
+#   - [用户 2026-11-26 第 1 项] 性别女：`female = yes`（原版先例 events/FlavorBUR.txt:748、
+#     FlavorGBR.txt:1862 均在 define_ruler 内写该字段）。
+#   - [用户 2026-11-27] 年龄 6：`define_ruler` 的 age 实测被引擎忽略（2026-11-26 截图仍是 21 岁；
+#     原版 110 处 define_ruler 带 age，其中最小 15/16 两处同样不生效）。
+#     改由 `define_heir` 的 age 落地（原版 ConsortEvents.txt:2413 有 `age = 6` 真先例），
+#     再让现任君主离位，新君即以 6 岁即位——这是动态生成 6 岁君主的唯一可用写法。
 #   - 特质固定：魅力非凡的说客（charismatic_negotiator_personality）、
 #     天马行空（free_thinker_personality）、艺术赞助人（patron_of_arts_personality）。
 #     三个 id 取自原版 common/ruler_personalities/00_core.txt；中文名取自汉化
@@ -13,9 +21,10 @@
 #     charismatic_negotiator_personality:0 "魅力非凡的说客"）。
 #   - 点数固定 666。
 #
-# 与「小宗入嗣」的关系（用户第 5 项）：决议效果里显式调用 lixue_xiaozong.1。
-#   `define_ruler` 不保证会走 on_monarch_death，所以不靠死亡钩子，直接调用事件——
-#   这样「召唤幼猫」一定能触发小宗入嗣（保底）。
+# 与「小宗入嗣」的关系：[用户 2026-11-27 第 3 项] 幼猫豁免触发小宗入嗣。
+#   本决议不调用 lixue_xiaozong.1；幼猫走 define_heir 立继承人再 kill_ruler，
+#   新君属继承人登基，on_monarch_death 的 has_heir = no 不成立，不会触发小宗。
+#   小宗入嗣现为「非继承人登基的一次性事件」，只由逐香决议显式调用。
 
 country_decisions = {
 
@@ -23,29 +32,47 @@ country_decisions = {
 		major = yes
 		potential = {
 			ai = no
-			# 只触发一次：原版决议用 country_flag 做一次性（AbolishTheElectiveMonarchy.txt:7）
+			# [用户 2026-11-27] 两人各一次性：只用自己的 country_flag，
+			# 不再用 lixue_xiaozong_fired 全局 flag 互斥——逐香会触发小宗并置该全局 flag，
+			# 若保留则召唤逐香后幼猫按钮消失。原版决议用 country_flag 做一次性
+			# （AbolishTheElectiveMonarchy.txt:7）。
 			NOT = { has_country_flag = lixue_summon_youmao_done }
-			# 小宗入嗣已全局走过一次就不再召唤（事件全局只触发一次）
-			NOT = { has_global_flag = lixue_xiaozong_fired }
 		}
 		allow = {
 			always = yes
 		}
 		effect = {
 			set_country_flag = lixue_summon_youmao_done
-			define_ruler = {
-				name = "lixue_summon_name"
-				dynasty = "lixue_summon_dynasty"
+			# [用户 2026-11-27 第 4 项] 王朝必须是「猫猫」：dynasty 显式写猫猫；
+			# 姓在前的合成由 MonarchNameFix + common/cultures_name/ 配置完成
+			# （不改则引擎沿用现任君主的王朝「朱」，就是截图里的 Zhu）。
+			# [用户 2026-11-27] 6 岁只能走继承人路径：
+			#   define_ruler 的 age / min_age / max_age 受引擎年龄下限约束——实测
+			#   min_age = max_age = 6 仍生成 20 岁；原版 min_age 最小只到 15（FlavorGBR 两处）。
+			#   define_heir 的 age 无此下限（原版 ConsortEvents.txt:2413 有 age = 6）。
+			# 代价：继承人即位会被引擎补罗马序号 I（define_heir 无 monarch_name，天朝日不落
+			#   靠 history 静态 heir 的 monarch_name 才能免序号）。
+			# 未来若把 AGE_OF_ADULTHOOD 改回 15：把下面的 age 改为 15，幼猫即以 15 岁登基、
+			#   不摄政、也无 I —— 那一版不需要任何全局 defines 改动。
+			define_heir = {
+				name = "«【幼猫】梦蝶»"
+				dynasty = "«猫猫»"
 				adm = 6
 				dip = 6
 				mil = 6
 				age = 6
+				female = yes
+				claim = 100
 			}
+			kill_ruler = yes
+			# [用户 2026-11-27 第 3 项] kill_ruler 会掉 1 点稳定，决议补回 1 点作补偿。
+			add_stability = 1
 			add_ruler_personality = charismatic_negotiator_personality
 			add_ruler_personality = free_thinker_personality
 			add_ruler_personality = patron_of_arts_personality
-			# 保底：召唤即走一次小宗入嗣（事件 fire_only_once，只生效一次）
-			country_event = { id = lixue_xiaozong.1 }
+			# [用户 2026-11-27 第 4、5 项] 小宗入嗣改由「召唤逐香」调取；
+			# 幼猫决议改触发「幼主临朝」（君主未满 15 岁）。
+			country_event = { id = lixue_youzhu.1 }
 		}
 		ai_will_do = { factor = 0 }
 	}

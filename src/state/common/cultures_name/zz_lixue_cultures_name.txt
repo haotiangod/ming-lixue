@@ -1,0 +1,24 @@
+# MonarchNameFix 配置：汉文化「姓前名后、姓与名连写」
+#
+# [用户 2026-11-27 第 4 项] 原版 EU4 姓名顺序硬编码为「名 + 姓」，本仓无法用脚本改；
+# 由 MonarchNameFix.dll（plugins\MonarchNameFix.dll，内存补丁）在姓名合成处重排。
+# 本文件是该补丁读取的 common/cultures_name/ 配置：对下列文化设 surname_first = yes，
+# separator = ""（连写），于是「祁镇」+「朱」显示为「朱祁镇」，而非「祁镇 朱」。
+#
+# 文化代码取自 common/cultures/00_cultures.txt 的脚本名（east_asian 组下的汉文化）。
+# 只列汉文化；朝鲜、越南、蒙古、满洲、藏等按用户「别的国家可以先不管」暂不纳入。
+
+chihan           = { surname_first = yes  separator = "" }
+cantonese        = { surname_first = yes  separator = "" }
+jin              = { surname_first = yes  separator = "" }
+wu               = { surname_first = yes  separator = "" }
+chimin           = { surname_first = yes  separator = "" }
+hakka            = { surname_first = yes  separator = "" }
+gan              = { surname_first = yes  separator = "" }
+xiang            = { surname_first = yes  separator = "" }
+sichuanese       = { surname_first = yes  separator = "" }
+jianghuai        = { surname_first = yes  separator = "" }
+xibei            = { surname_first = yes  separator = "" }
+hubei            = { surname_first = yes  separator = "" }
+zhongyuan        = { surname_first = yes  separator = "" }
+shandong_culture = { surname_first = yes  separator = "" }

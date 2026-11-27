@@ -18,7 +18,7 @@
 建树命令（已建好则跳过）：
 
 ```bash
-cd C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue
+cd C:/Users/MI/Desktop/eu4mod本地/ming-lixue
 git worktree add ../ml-e -b feat/p10-northeast main
 cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 ```
@@ -50,7 +50,7 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
   pwd && git branch --show-current && git status --short
 
 【仓库】
-工作树：C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/⟨ml-x⟩
+工作树：C:/Users/MI/Desktop/eu4mod本地/⟨ml-x⟩
 分支：⟨feat/xxx⟩
 动手前必读（读不到就停，不要猜）：
   docs/M1-CONTRACT.md
@@ -144,7 +144,7 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 ```text
 【身份】
 你是 lixue mod 的收口，不写业务代码。主树：
-C:/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue，分支 main。
+C:/Users/MI/Desktop/eu4mod本地/ming-lixue，分支 main。
 
 【职责七件】（2026-11-23 加 6、7）
 1 冻契约：节点 id、前置 id、事件号段、loc 前缀、文件名，写进 docs/M1-CONTRACT.md。

@@ -68,6 +68,9 @@ LIGHT_CODE_PREFIXES = ("src/", "tools/", "mod/", "data/", "_local/")
 TRACE_ASSERT_WORDS = tuple(w for w in ASSERT_WORDS if w != "没有")
 # 匹配 `路径:行` 或 `路径:起始-结束`；路径允许字母数字、下划线、点、斜杠、连字符、方括号、中文
 TRACE_REF_RE = re.compile(r"([A-Za-z0-9_./\-\[\]\u4e00-\u9fff]+):(\d+)(?:\s*-\s*(\d+))?")
+# 原版文件名带空格（如 `MNG - Ming.txt`），上面的字符类匹配不到。
+# 允许用引号包住「路径:行」：`"src/state/history/countries/MNG - Ming.txt:178-181"`。
+TRACE_REF_QUOTED_RE = re.compile(r'"([^"\n]+?):(\d+)(?:\s*-\s*(\d+))?"')
 HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
 Entry = Tuple[str, str]  # ("+"|"-", 内容)
@@ -147,17 +150,22 @@ def parse_changed_lines(text: str) -> Dict[str, set]:
 def parse_trace(text: str) -> LineRanges:
     """从留痕文本里抽取 `路径:行` / `路径:行-行` 引用。URL（含 ://）与绝对路径丢弃。"""
     refs: LineRanges = {}
-    for m in TRACE_REF_RE.finditer(text or ""):
-        raw, a, b = m.group(1), int(m.group(2)), m.group(3)
+
+    def add(raw: str, a: str, b):
         if "://" in raw or raw.startswith("/"):
-            continue
+            return
         path = norm(raw)
         if path.startswith("./"):
             path = path[2:]
-        lo, hi = (a, int(b)) if b else (a, a)
+        lo, hi = (int(a), int(b)) if b else (int(a), int(a))
         if hi < lo:
             lo, hi = hi, lo
         refs.setdefault(path, []).append((lo, hi))
+
+    for m in TRACE_REF_QUOTED_RE.finditer(text or ""):
+        add(m.group(1), m.group(2), m.group(3))
+    for m in TRACE_REF_RE.finditer(text or ""):
+        add(m.group(1), m.group(2), m.group(3))
     return refs
 
 

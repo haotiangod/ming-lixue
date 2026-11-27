@@ -38,6 +38,18 @@ MODULES_JSON = os.path.join(ROOT, "data", "modules.json")
 SRC = os.path.join(ROOT, "src")
 MOD = os.path.join(ROOT, "mod")
 
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from eu4_bytes import encode_marked  # noqa: E402
+
+
+def _source_bytes(path):
+    """读源码；.txt 里 `«中文»` 编成 EU4 双字节字节（history/define_ruler 名字不走 loc）。"""
+    with open(path, "rb") as f:
+        data = f.read()
+    if path.endswith(".txt"):
+        return encode_marked(data)
+    return data
+
 
 def load_modules():
     with open(MODULES_JSON, "r", encoding="utf-8") as fh:
@@ -92,6 +104,15 @@ def _same_bytes(a, b):
                 return True
 
 
+def _same_src_product(src, product):
+    """源码（经编码变换）与产物是否一致。"""
+    data = _source_bytes(src)
+    if os.path.getsize(product) != len(data):
+        return False
+    with open(product, "rb") as fb:
+        return fb.read() == data
+
+
 def cmd_check(modules):
     bad = 0
     for name, mod in modules.items():
@@ -105,7 +126,7 @@ def cmd_check(modules):
                 print(f"缺少产物: mod/{f}（跑 --module={name}）")
                 bad += 1
                 continue
-            if not _same_bytes(s, m):
+            if not _same_src_product(s, m):
                 print(f"不一致: {f}（跑 --module={name}）")
                 bad += 1
     if bad == 0:
@@ -120,14 +141,15 @@ def _sync_one(module, rel, dry=False):
     if not os.path.exists(s):
         print(f"  跳过（无源码）: src/{module}/{rel}")
         return False
-    if os.path.exists(m) and _same_bytes(s, m):
+    if os.path.exists(m) and _same_src_product(s, m):
         return False
     if dry:
         print(f"  将写入: mod/{rel}")
         return True
     os.makedirs(os.path.dirname(m), exist_ok=True)
     tmp = m + ".tmp"
-    shutil.copyfile(s, tmp)
+    with open(tmp, "wb") as fo:
+        fo.write(_source_bytes(s))
     os.replace(tmp, m)
     print(f"  写入: mod/{rel}")
     return True

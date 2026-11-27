@@ -401,7 +401,7 @@ cd ../ml-a && python tools/build_module.py --all && python tools/build_loc.py
 
 ```bash
 # 主目录留当前线；给另一条线开独立工作树 + 分支（路径平级，不要放进仓库内）
-cd /c/Users/MI/WorkBuddy/2026-11-11-14-09-51/ming-lixue
+cd /c/Users/MI/Desktop/eu4mod本地/ming-lixue
 git worktree add ../ml-oir -b feat/oir
 
 # 另一条线的会话从新目录开工，开工先自报身份：

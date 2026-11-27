@@ -32,15 +32,16 @@ country_event = {
 
 	immediate = {
 		set_global_flag = lixue_xiaozong_fired
-		# 旁支入继，非嫡长子承统：即位之初人心未附
-		add_legitimacy = -10
 	}
 
 	# 选项：继统不继嗣（用户 2026-11-26 定稿措辞）。
+	# [用户 2026-11-27 第 1 项] 修正改挂到选项上：悬停选项就能看到「获得中枢动荡」，
+	# 点下去才生效；事件正文只写朝局动荡，不列数值。
+	# [用户 2026-11-27] 「效果改为中枢动荡，别的撤销」——撤原 +10 正统 / +10 威望；
+	# 只留 flag 供后续大礼议线读取。
 	option = {
 		name = lixue_xiaozong.1.a
 		set_country_flag = lixue_daliyi_bucong
-		add_legitimacy = 10
-		add_prestige = 10
+		lixue_apply_zhongshu_dongdang = yes
 	}
 }

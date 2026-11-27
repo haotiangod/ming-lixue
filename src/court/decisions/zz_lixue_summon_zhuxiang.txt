@@ -1,0 +1,44 @@
+# 召唤逐香（用户 2026-11-27 第 3、5 项）
+#
+# 口径：
+#   - 决议名「召唤逐香」；猫猫[姐姐]逐香，女性，15 岁，点数 6/6/6。
+#   - 姓名写法同幼猫：不走 localisation，`«中文»` 由 tools/eu4_bytes.py 编码；
+#     dynasty 前加 0xBF（姓在前），显示「猫猫【姐姐】逐香」。
+#     半角 [ 是 loc 命令语法，称号用全角【】。
+#   - 15 岁：define_ruler 的 age 在原版下限内（FlavorRUS.txt/FlavorGBR.txt 有 15/16 先例），
+#     不走继承人路径，也无罗马序号 I。
+#   - 用途：替代幼猫触发「小宗入嗣」（用户第 5 项）；幼猫决议不再触发小宗入嗣。
+#
+# 小宗入嗣为 fire_only_once + 全局 flag，整局只触发一次。
+
+country_decisions = {
+
+	lixue_summon_zhuxiang = {
+		major = yes
+		potential = {
+			ai = no
+			# [用户 2026-11-27] 两人各一次性：只用自己的 country_flag，
+			# 不再用 lixue_xiaozong_fired 全局 flag 互斥——幼猫已能召唤逐香，
+			# 反向也必须允许：两人互不挡路，各自只召唤一次。
+			NOT = { has_country_flag = lixue_summon_zhuxiang_done }
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			set_country_flag = lixue_summon_zhuxiang_done
+			define_ruler = {
+				name = "«【姐姐】逐香»"
+				dynasty = "«猫猫»"
+				adm = 6
+				dip = 6
+				mil = 6
+				age = 15
+				female = yes
+			}
+			# [用户 2026-11-27 第 5 项] 小宗入嗣改由逐香调取
+			country_event = { id = lixue_xiaozong.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

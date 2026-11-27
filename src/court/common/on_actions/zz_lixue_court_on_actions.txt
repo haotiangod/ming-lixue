@@ -17,10 +17,119 @@ on_monarch_death = {
 			government = monarchy
 			has_heir = no
 			NOT = { has_global_flag = lixue_xiaozong_fired }
+			# [用户 2026-11-27 第 3 项] 幼猫豁免：召唤幼猫走「立继承人再 kill_ruler」，
+			# 该决议已置 lixue_summon_youmao_done；即使引擎在 kill_ruler 那一刻
+			# 把 has_heir 读成 no，也不得触发小宗入嗣。
+			NOT = { has_country_flag = lixue_summon_youmao_done }
 		}
 		country_event = {
 			id = lixue_xiaozong.1
 			days = 1
 		}
 	}
+}
+
+
+# ===== 幼主临朝钩子（用户 2026-11-27 第 4 项）=====
+# 以下两块复制原版 on_new_monarch / on_yearly_pulse 全文后追加自己的逻辑，
+# 照天朝日不落 CE_on_actions.txt 的先例，避免覆盖原版继承效果。
+
+on_new_monarch = {
+	on_new_monarch_effect = yes
+	crimean_succession_effect = yes #Scripted effect
+	slesvig_question_effect = yes #Scripted effect
+	# ambrosian_republic_effect = yes
+	succession_culture_religion_effect = yes
+	sheik_ul_islam_effect = yes
+	hab_remove_mission_mods_if_not_emperor_effect = yes
+	thu_remain_von_wettin_effect = yes
+	ladislaus_postumus_union_effect = yes
+	if = {
+		limit = {
+			has_country_flag = hordes_legendary_conqueror_battles_flag
+		}
+		set_variable = {
+			which = NumOfRulerBattles
+			value = 0
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = hordes_guaranteed_conquerors
+			has_dlc = "Rights of Man"
+			NOT = { ruler_has_personality = conqueror_personality }
+		}
+		add_ruler_personality = conqueror_personality
+	}
+	events = {
+		tribal_succession.1		# Harsh anti-tribals.
+		9492 					# Remove some event modifiers
+		flavor_boh.8			# Winter King in Prague
+		flavor_kol.1			# Bavarian Archbishop
+		war_of_the_roses.101	# WotR - House of Lancaster wins
+		war_of_the_roses.102	# WotR - House of York wins
+		war_of_the_roses.106	# WotR - Another dynasty has seized the throne
+		flavor_tur.102			# Janissary Reward
+		flavor_ori.7			# Hamvira Victorious
+		flavor_kbo.1			# The two branches of the Sayfawa dynasty
+		flavor_kbo.8			# Sayfawa pretenders
+		flavor_zan.5			# Coup of Coup of Suleiman and Muhammad al-Mazlum.
+		purple_phoenix.1		# BYZ pretenders
+		flavor_pol.3480			# The Pacta Conventa
+		protestantism_events.15	# Catholic Leaning Monarch
+		tengri_events.17		# Keep the Khojas in Power?
+		flavor_tus.15			# Savonarola Dies
+		flavor_brapru.22		# Succession of Albrecht Achilles
+		flavor_brapru.25		# Dispositio Achillea (can also trigger from flavor_brapru.22)
+		flavor_nor.27			# Proclamation in Hamar
+		china_events.43			# Picking new Capital for China
+		celestial_empire_events.3 #Resistance to Sinicization
+		flavor_boh.2			#Heretic Kings
+		flavor_hun.17			#Maintaining the Black Army
+		flavor_tim.1			#Death of Shah Rukh
+		muslim_school_events.20 #No Religious School
+		flavor_daimyo.4			#Shiba Yoshikado
+		flavor_fra.9000			# Fran�ois Villon
+		flavor_sca.2			# Education Focus of the new Ruler
+		flavor_rus.128			# Peter the Great
+		flavor_rus.131			# Streltsy Payment
+		flavor_gbr.102			# Religious Stance of the King
+		MEE_Byzantine_Events.42 # Demetrios claims the throne
+	}
+	random_events = {
+		1000 = 0
+		100 = flavor_kol.1		# Bavarian Archbishop
+		100 = flavor_hsa.3		# Hansa: Tagfahrt
+		100 = inti_events.1		# Birth of a Panaca
+		50 = dynastic_events.4
+		50 = dynastic_events.5
+		25 = harem_events.7		#Failed Policy of Fratricide
+	}
+	# [用户 2026-11-27 第 4 项] 幼主临朝：继承时君主未满 15 岁即触发
+	if = {
+		limit = {
+			NOT = { ruler_age = 15 }
+			NOT = { has_country_modifier = lixue_youzhu_linchao }
+		}
+		country_event = { id = lixue_youzhu.1 days = 1 }
+	}
+
+}
+
+on_yearly_pulse = {
+	events = {
+		flavor_mos.3 #Yearly Tatar Yoke Tribute
+	}
+	# [用户 2026-11-27 第 1 项] C 保底：君主满 15 岁，显式触发亲政事件解除修正。
+	# A 方案（lixue_youzhu.2 改为 MTTH，age=15/days=1）为主，这里保留年度脉冲
+	# 显式触发作兜底——两条路径指向同一 id，重复触发时 immediate 的
+	# remove_country_modifier 对已无修正的国家是空操作，无害。
+	if = {
+		limit = {
+			ruler_age = 15
+			has_country_modifier = lixue_youzhu_linchao
+		}
+		country_event = { id = lixue_youzhu.2 days = 1 }
+	}
+
 }

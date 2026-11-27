@@ -1,0 +1,12 @@
+# 小宗入嗣相关国家修正
+#
+# [用户 2026-11-26 第 2 项] 「小宗入嗣的效果改为[中枢动荡]（或者按史料拟其它词）:
+#   行政效率-10%」。修正名取用户给的原词「中枢动荡」。
+#
+# 单位：administrative_efficiency 是比例，-0.1 = -10%。
+# 先例：原版 common/event_modifiers/00_event_modifiers.txt:11977 `administrative_efficiency = 0.05`；
+#   common/static_modifiers/00_static_modifiers.txt:1291 `administrative_efficiency = -0.2`。
+
+lixue_zhongshu_dongdang = {
+	administrative_efficiency = -0.1
+}

@@ -1,0 +1,30 @@
+# 天朝专用基础改革（非 monarchy）
+#
+# [用户 2026-11-27] 目的：让天朝幼主直接执政、不进摄政，同时不修改全局
+# AGE_OF_ADULTHOOD，也不影响其他君主制国家。
+#
+# 做法：本 basic_reform **不写 `monarchy = yes`**。原版摄政由
+# 「monarchy = yes + 君主年龄 < AGE_OF_ADULTHOOD」硬编码判定（见
+# common/government_reforms/01_government_reforms_monarchies.txt:2-15 的 monarchy_mechanic），
+# 去掉 monarchy 标志后幼主不再触发摄政。
+#
+# 保留的机制：
+#   - heir = yes / queen = yes：继承人与配偶
+#   - royal_marriage = yes：联姻（原版神权也有改革可开联姻，
+#     见 03_government_reforms_theocracies.txt:686，故非 monarchy 可联姻）
+#   - 王朝：由天朝改革 celestial_empire 的 `maintain_dynasty = yes` 维持
+#     （见 01_government_reforms_monarchies.txt:486），不依赖 monarchy 标志
+#
+# 天朝用天命（mandate）与贤能，不用正统性，故不写 legitimacy 相关。
+# 天命机制属于 celestial_empire 改革，本文件不触碰。
+
+lixue_celestial_mechanic = {
+	heir = yes
+	queen = yes
+	royal_marriage = yes
+	basic_reform = yes # = invisible/does not take up a slot
+	valid_for_nation_designer = no
+	custom_attributes = {
+		enables_aristocratic_idea_group = yes
+	}
+}

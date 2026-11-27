@@ -51,9 +51,12 @@
    "files": [
     "common/government_reforms/01_government_reforms_monarchies.txt",
     "common/government_reforms/zz_lixue_dusi.txt",
+    "common/government_reforms/zz_lixue_celestial.txt",
+    "common/governments/zz_lixue_governments.txt",
     "common/ages/00_default.txt",
     "common/tradenodes/00_tradenodes.txt",
     "common/defines/zz_lixue_defines.lua",
+    "common/cultures_name/zz_lixue_cultures_name.txt",
     "interface/countryview.gfx",
     "interface/ledger.gfx",
     "history/countries/MNG - Ming.txt",
@@ -93,8 +96,13 @@
     "events/zz_lixue_northeast.txt",
     "common/event_modifiers/zz_lixue_northeast.txt",
     "events/zz_lixue_xiaozong.txt",
+    "events/zz_lixue_youzhu.txt",
     "decisions/zz_lixue_summon_cat.txt",
-    "common/on_actions/zz_lixue_court_on_actions.txt"
+    "decisions/zz_lixue_summon_zhuxiang.txt",
+    "common/on_actions/zz_lixue_court_on_actions.txt",
+    "common/event_modifiers/zz_lixue_xiaozong.txt",
+    "common/event_modifiers/zz_lixue_youzhu.txt",
+    "common/scripted_effects/zz_lixue_court_effects.txt"
    ]
   }
  }

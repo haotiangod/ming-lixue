@@ -1,0 +1,26 @@
+# 幼主临朝相关国家修正
+#
+# [用户 2026-11-27 第 4 项] 效果五项：
+#   全国叛乱度 -1 → global_unrest = -1
+#   建造花费 -10% → build_cost = -0.1
+#   宣战对稳定影响 +1 → stability_cost_to_declare_war = 1
+#   专制度上限 -20 → max_absolutism = -20
+#   士人（教士/士族）影响力 +10% → church_influence_modifier = 0.1
+# [用户 2026-11-27 第 5 项] 原写 nobles_influence_modifier（亲王 +10%），
+#   截图实测 tooltip 显示「亲王影响力 +10%」而漏了「士族影响力 +10%」，
+#   故改为 church_influence_modifier（原版 estate_church 即士族/教士）——
+#   原版 :2390 有 church_influence_modifier = 0.1 先例。
+#
+# 字段名先例（原版 common/event_modifiers/00_event_modifiers.txt）：
+#   global_unrest / build_cost：多处；
+#   stability_cost_to_declare_war = 1：:12444
+#   max_absolutism = -20：:2535
+#   church_influence_modifier = 0.1：:2390
+
+lixue_youzhu_linchao = {
+	global_unrest = -1
+	build_cost = -0.1
+	stability_cost_to_declare_war = 1
+	max_absolutism = -20
+	church_influence_modifier = 0.1
+}

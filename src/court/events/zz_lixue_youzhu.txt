@@ -1,0 +1,54 @@
+# 幼主临朝（用户 2026-11-27 第 4 项；第 5 项 A+C 修订）
+#
+# 触发：继承时君主年龄 < 15（on_new_monarch 钩子），以及幼猫决议显式调用。
+# [用户 2026-11-27 第 2 项] 修正写在选项里、悬停显示，事件正文不列数值——
+#   照 lixue_xiaozong.1 的做法：immediate 不挂修正，option 里走 scripted effect
+#   （AGENTS.md §8.2：状态切换只走 scripted_effects）。
+# 解除：A = MTTH 事件（age = 15, days = 1）自动触发；C = on_yearly_pulse
+#   显式触发同一事件作保底（两条路径并存，见 on_actions 文件）。
+#   duration = -1（永久），不靠年数自动过期，只靠年龄触发移除。
+
+namespace = lixue_youzhu
+
+country_event = {
+	id = lixue_youzhu.1
+	title = lixue_youzhu.1.t
+	desc = lixue_youzhu.1.d
+	picture = COURT_eventPicture
+
+	is_triggered_only = yes
+
+	option = {
+		name = lixue_youzhu.1.a
+		lixue_apply_youzhu_linchao = yes
+	}
+}
+
+# 亲政：[用户 2026-11-27 第 1 项] A 方案——MTTH 事件，age = 15, days = 1。
+#   不写 is_triggered_only（原版 MTTH 事件均如此，如 Anglican_events.txt:16），
+#   引擎按 mean_time_to_happen 自触发；C 保底（on_yearly_pulse）再用
+#   country_event 显式触发同一 id（显式触发不受 MTTH 限制），两条路径并存不冲突。
+#   trigger 里加 has_country_modifier 防止无修正的国家被 MTTH 误触发。
+country_event = {
+	id = lixue_youzhu.2
+	title = lixue_youzhu.2.t
+	desc = lixue_youzhu.2.d
+	picture = COURT_eventPicture
+
+	trigger = {
+		ruler_age = 15
+		has_country_modifier = lixue_youzhu_linchao
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		remove_country_modifier = lixue_youzhu_linchao
+	}
+
+	option = {
+		name = lixue_youzhu.2.a
+	}
+}

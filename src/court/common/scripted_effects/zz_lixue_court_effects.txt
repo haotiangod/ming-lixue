@@ -1,0 +1,22 @@
+# 宫廷线脚本效果
+#
+# AGENTS.md §8.2：状态切换只走 scripted_effects，事件/决议里不许直接 add_country_modifier
+# （否则互斥修正会残留）。本文件承载宫廷线的修正挂接。
+#
+# [用户 2026-11-26 第 2 项] 小宗入嗣挂「中枢动荡」：行政效率 -10%，永久。
+
+lixue_apply_zhongshu_dongdang = {
+	add_country_modifier = {
+		name = lixue_zhongshu_dongdang
+		duration = -1
+	}
+}
+
+# [用户 2026-11-27 第 2 项] 幼主临朝挂「幼主临朝」修正，永久。
+# 由 lixue_youzhu.1 的 option 调用（悬停选项即见效果，事件正文不列数值）。
+lixue_apply_youzhu_linchao = {
+	add_country_modifier = {
+		name = lixue_youzhu_linchao
+		duration = -1
+	}
+}

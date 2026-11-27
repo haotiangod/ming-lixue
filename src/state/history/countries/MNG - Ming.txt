@@ -1,4 +1,6 @@
-government = monarchy
+# [用户 2026-11-27] 天朝改用自定义政府类型（非 monarchy）：幼主不摄政，
+# 保留继承人/配偶/联姻/王朝；只影响明朝，不动全局 AGE_OF_ADULTHOOD。
+government = lixue_celestial
 add_government_reform = celestial_empire
 government_rank = 3
 technology_group = chinese
@@ -175,8 +177,12 @@ if = {
 
 1435.1.31 = {
 	monarch = {
-		name = "Qizhen" #Zhengtong Emperor
-		dynasty = "Zhu"
+		# [用户 2026-11-27] 明君名字汉化：`name`/`dynasty` 不走 localisation，
+		# 按补充汉化包 1999055990 的写法用 `«…»` 标记，构建时编成双字节补丁字节。
+		# [用户 2026-11-27] 姓在前由 MonarchNameFix + common/cultures_name/ 配置实现；
+		# 这里只写名与 dynasty（朱），合成后显示「朱祁镇」。
+		name = "«祁镇»" #Zhengtong Emperor
+		dynasty = "«朱»"
 		adm = 1
 		dip = 1
 		mil = 1

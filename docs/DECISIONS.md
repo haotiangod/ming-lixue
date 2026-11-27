@@ -1805,7 +1805,7 @@ grep 任务文件对宗教层的引用，**只有 `lixue_vassal`（属国类型�
 
 ### 一、方案 A：`mahayana` 移出 `eastern`，新建 `mahayana_group`
 
-原因是三条实证凑出来的（详见 `docs/diagnosis-2026-11-14.md` §6–§8）：
+原因是三条实证凑出来的（详见 `docs/archive/diagnosis-2026-11-14.md` §6–§8）：
 
 1. harmony 对异教是按【组】记账（存档 `harmonized_religion_groups = { 3 }`，无单宗教列表）；
 2. 于是「融了大乘」= 整个 `eastern` 都算已融合；
@@ -1921,7 +1921,7 @@ confucianism / yangmingism / jingxueism / jingjiao_cn` **九个宗教全塞进 `
 
 ### 五、更正
 
-`docs/diagnosis-2026-11-14.md` §5 的结论「天朝日不落没有解决按组，只是把语义补全」**是错的**。
+`docs/archive/diagnosis-2026-11-14.md` §5 的结论「天朝日不落没有解决按组，只是把语义补全」**是错的**。
 它确实解决了，方法就是「理学与佛教同组」，我方当时只看到「9 教同组」这个现象，
 没推出「同组 = 异端 = 单宗教记账」这条因果，据此选了拆组，方向反了。
 
