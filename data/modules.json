@@ -59,6 +59,7 @@
     "common/cultures_name/zz_lixue_cultures_name.txt",
     "interface/countryview.gfx",
     "interface/ledger.gfx",
+    "history/advisors/ChinaKoreaJapan.txt",
     "history/countries/MNG - Ming.txt",
     "common/state_edicts/advancement_effort.txt",
     "common/state_edicts/centralisation_edict.txt",

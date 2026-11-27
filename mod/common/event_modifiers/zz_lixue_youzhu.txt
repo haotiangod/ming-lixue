@@ -11,11 +11,18 @@
 #   故改为 church_influence_modifier（原版 estate_church 即士族/教士）——
 #   原版 :2390 有 church_influence_modifier = 0.1 先例。
 #
+# [用户 2026-11-27 17:46 第 3 项] 追加两项：
+#   防御效率 +20% → defensiveness = 0.2（原版 :1200 先例）
+#   亲王影响力 +10% → nobles_influence_modifier = 0.1（原版 :2402 先例）
+#   两项与原有 church_influence_modifier（士族 +10%）并存，不互斥。
+#
 # 字段名先例（原版 common/event_modifiers/00_event_modifiers.txt）：
 #   global_unrest / build_cost：多处；
 #   stability_cost_to_declare_war = 1：:12444
 #   max_absolutism = -20：:2535
 #   church_influence_modifier = 0.1：:2390
+#   defensiveness = 0.20：:1200
+#   nobles_influence_modifier = 0.1：:2402
 
 lixue_youzhu_linchao = {
 	global_unrest = -1
@@ -23,4 +30,6 @@ lixue_youzhu_linchao = {
 	stability_cost_to_declare_war = 1
 	max_absolutism = -20
 	church_influence_modifier = 0.1
+	defensiveness = 0.2
+	nobles_influence_modifier = 0.1
 }
