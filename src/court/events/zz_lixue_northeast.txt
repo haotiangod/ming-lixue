@@ -30,7 +30,11 @@ country_event = {
 	desc = lixue_northeast.1.d
 	picture = COURT_eventPicture
 
-	fire_only_once = yes
+	# 不写 fire_only_once：本事件由「分而治之」effect 在 every_country 里逐国触发，
+	#   而 fire_only_once 是全局一次性，只会让第一个国家生效（存档 autosave.eu4 实测：
+	#   全局 fired_events 仅 1 条 lixue_northeast.1，首都在满洲的国家有 8 个）。
+	#   上层任务只完成一次、effect 不重跑，逐国各一次，无需防重
+	#   （同 zz_lixue_oir.txt:699-703 的 oir.11 处理）。
 	is_triggered_only = yes
 
 	# 选项一：维持现状——已是明属国者不动属国关系。
