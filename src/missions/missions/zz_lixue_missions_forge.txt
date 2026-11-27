@@ -1264,67 +1264,53 @@ forge_mng_1_forge_3_4 = {
 				}
 			}
 		}
-		effect = {
-			# 三国逐一：非属国且满足条件 -> 成为朝贡国；已是属国 -> +50好感 +10信任
-			if = {
-				limit = {
-					exists = KAM
-					AND = {
-						KAM = { has_opinion = { who = ROOT value = 50 } }
-						KAM = { is_subject_of = ROOT }
-					}
-					NOT = { KAM = { is_subject_of = ROOT } }
+					effect = {
+				# 四国逐一：非明属国 -> 立为朝贡；已是明属国 -> 只加好感与信任，不重设关系。
+				# 修的是两处：① 旧 KAM 分支 limit 里 AND 同时要求 is_subject_of 与外层
+				#   NOT is_subject_of，恒假，create_subject 从不执行；
+				#   ② effect 只写了 KAM/TIB/UTS，漏了 PHA（卫），任务却要在 trigger 里判它。
+				# A1 康（KAM）
+				if = {
+					limit = { exists = KAM NOT = { KAM = { is_subject_of = ROOT } } }
+					create_subject = { subject_type = tributary_state who = KAM }
 				}
-				create_subject = { subject_type = tributary_state who = KAM }
-			}
-			if = {
-				limit = {
-					exists = KAM
-					KAM = { is_subject_of = ROOT }
+				if = {
+					limit = { exists = KAM KAM = { is_subject_of = ROOT } }
+					KAM = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+					add_trust = { who = KAM value = 10 }
 				}
-				KAM = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = KAM value = 10 }
-			}
-			if = {
-				limit = {
-					exists = TIB
-					OR = {
-						TIB = { has_opinion = { who = ROOT value = 50 } }
-						TIB = { is_subject_of = ROOT }
-					}
-					NOT = { TIB = { is_subject_of = ROOT } }
+				# A2 藏（UTS）
+				if = {
+					limit = { exists = UTS NOT = { UTS = { is_subject_of = ROOT } } }
+					create_subject = { subject_type = tributary_state who = UTS }
 				}
-				create_subject = { subject_type = tributary_state who = TIB }
-			}
-			if = {
-				limit = {
-					exists = TIB
-					TIB = { is_subject_of = ROOT }
+				if = {
+					limit = { exists = UTS UTS = { is_subject_of = ROOT } }
+					UTS = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+					add_trust = { who = UTS value = 10 }
 				}
-				TIB = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = TIB value = 10 }
-			}
-			if = {
-				limit = {
-					exists = UTS
-					OR = {
-						UTS = { has_opinion = { who = ROOT value = 50 } }
-						UTS = { is_subject_of = ROOT }
-					}
-					NOT = { UTS = { is_subject_of = ROOT } }
+				# A3 卫（PHA）
+				if = {
+					limit = { exists = PHA NOT = { PHA = { is_subject_of = ROOT } } }
+					create_subject = { subject_type = tributary_state who = PHA }
 				}
-				create_subject = { subject_type = tributary_state who = UTS }
-			}
-			if = {
-				limit = {
-					exists = UTS
-					UTS = { is_subject_of = ROOT }
+				if = {
+					limit = { exists = PHA PHA = { is_subject_of = ROOT } }
+					PHA = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+					add_trust = { who = PHA value = 10 }
 				}
-				UTS = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
-				add_trust = { who = UTS value = 10 }
+				# A4 吐蕃（TIB）
+				if = {
+					limit = { exists = TIB NOT = { TIB = { is_subject_of = ROOT } } }
+					create_subject = { subject_type = tributary_state who = TIB }
+				}
+				if = {
+					limit = { exists = TIB TIB = { is_subject_of = ROOT } }
+					TIB = { add_opinion = { who = ROOT modifier = lixue_oir_three_dharma_king_favor } }
+					add_trust = { who = TIB value = 10 }
+				}
+				add_dip_power = 100
 			}
-			add_dip_power = 100
-		}
 
 		provinces_to_highlight = {
 			region = tibet_region
@@ -1432,7 +1418,26 @@ forge_mng_1_forge_3_4 = {
 				add_province_modifier = { name = lixue_oir_chama_trade duration = -1 }
 			}
 
-			# 五、明获西藏地区全部宣称（[用户 2026-11-25 追加]）
+			# 五、茶马既通，诏谕诸番：对藏地诸国得兴「强迫朝贡」之师，五十年。
+			#   CB 名与写法同本仓库 zz_lixue_missions_oir.txt:850-865（任务 effect 内
+			#   add_casus_belli，原版先例 missions/99_Hansa_Missions.txt:1872）；
+			#   cb_force_tributary_mission 定义 common/cb_types/00_cb_types.txt:1498。
+			every_country = {
+				limit = {
+					NOT = { tag = ROOT }
+					capital_scope = { region = tibet_region }
+				}
+				ROOT = {
+					add_casus_belli = {
+						type = cb_force_tributary_mission
+						target = PREV
+						months = 600
+					}
+				}
+			}
+
+
+			# 六、明获西藏地区全部宣称（[用户 2026-11-25 追加]）
 			#   区域作用域写法同 lixue_oir.5（前进）：central_asia_region = { add_permanent_claim = ROOT }。
 			tibet_region = {
 				add_permanent_claim = ROOT
