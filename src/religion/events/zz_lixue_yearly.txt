@@ -938,38 +938,10 @@ country_event = {
 	}
 }
 
-# ===========================================================================
-# 心学出现前：格物的零星积累（用户 22:18）
-#   「心学启用前只有零星 mtth 获得格物积累，心学后才能通过决议获得」
-# ===========================================================================
-country_event = {
-	id = lixue.31
-	title = lixue.31.t
-	desc = lixue.31.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
-
-	trigger = {
-		is_lixue_religion = yes
-		NOT = { has_country_flag = lixue_xinxue_active }
-		NOT = { has_country_flag = lixue_gewuxue }
-	}
-
-	# [AI 数值] 平均 60 个月一次，待调。
-	mean_time_to_happen = {
-		months = 60
-	}
-
-	# 命人试其法
-	option = {
-		name = lixue.31.a
-		change_variable = { which = lixue_gewu_count value = 1 }
-	}
-
-	# 不必
-	option = {
-		name = lixue.31.b
-	}
-}
+# [用户 2026-11-27 12:30 第 2 项] 原 lixue.31「零星积累」（命人试其法/不必）
+# 已删：它没有 debuff（选「试之」白拿格物+1），造成与 lixue.30 并行掷骰、
+# 体感格物事件连弹。现在格物积累只保留 lixue.30「格物之议」——
+# 命人实测要付 -50 行政点，是唯一有代价的 MTTH 来源。
 
 # ===========================================================================
 # 华夷偏向面板（用户 02:45：点决议要看得到当前值，不只是 tooltip）

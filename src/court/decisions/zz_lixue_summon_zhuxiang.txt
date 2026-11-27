@@ -33,6 +33,8 @@ country_decisions = {
 			set_country_flag = lixue_summon_zhuxiang_done
 			define_ruler = {
 				name = "«【姐姐】逐香»"
+				# [用户 2026-11-27 12:32] 天朝日不落先例：monarch_name 与 name 同值
+				monarch_name = "«【姐姐】逐香»"
 				dynasty = "«猫猫»"
 				adm = 6
 				dip = 6

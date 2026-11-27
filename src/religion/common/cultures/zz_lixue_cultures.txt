@@ -3,7 +3,7 @@ east_asian = {	# Chinese Group
 	vietnamese_new = {
 		#primary = DAI
 		dynasty_names = {
-			"L�" "Tran" "Mac" "Nguyen" "Trinh" "Vu" "Nguyen Phuc" "Nguyen Quang"
+			"Lê" "Tran" "Mac" "Nguyen" "Trinh" "Vu" "Nguyen Phuc" "Nguyen Quang"
 		}
 		male_names = {
 			"An" "Quy Ly" "Han Thuong" "Ngoi" "Quy Khoang" "Loi" "Nguyen Long" "Bang Co" "Nghi Dan" "Tu Thanh" "Tranh" 
@@ -54,7 +54,7 @@ east_asian = {	# Chinese Group
 			Khjungpo Dbas Mnyammed
 		}
 		male_names = {
-			"Gendun Drup" "Trakpa Chunge" "Sangye Gyantesen Pal Zangpo" "D�n-y� Dorje" "Ngawang Namgyal" "T�ndup Tseten" "Ph�ntso Namgye" "Karma Tseten" "Lhawang Dorje" "Karma Ten-Kyong" "Gusri" "Dayan" "Tenzin Dalai" 
+			"Gendun Drup" "Trakpa Chunge" "Sangye Gyantesen Pal Zangpo" "Dön-yö Dorje" "Ngawang Namgyal" "Töndup Tseten" "Phüntso Namgye" "Karma Tseten" "Lhawang Dorje" "Karma Ten-Kyong" "Gusri" "Dayan" "Tenzin Dalai" 
 			"Lhabzang" "Tsewang Arabtan" "Phola Sonam Topbgye" "Gyurme Namgyal" "Lozang Gyastro" "Tsangyang Gyatso" 
 			"Kelzang Gyatso" "Jamphel Gyatso" "Lungtok Gyatso" "Tsultrim Gyatso" "Gendun Gyastro" "Sonam Gyastro" "Desi Sangay Gyatso"
 			"Ngwaang Yeshi Gyatso" "Chang-chub" "Sakya Gyantsen" "Trakpa Richen" "Trakpa Chang-chub" 
@@ -69,21 +69,21 @@ east_asian = {	# Chinese Group
 		province = { local_has_banners = yes}
 		primary = YUA
 		male_names = {
-			Agbarjin Adai Altan Arigaba Arugtai Ayurparibhadra Bodi Bek Bahamu Bars Buyan Biligt� Dayan 
-			Delbeg Ejei Elbeg Engke G�y�k G�n Gulichi Irinchibal Jorightu Kublai K�ke Ligdan Mark�rgis M�ngke 
-			Manduulun �ljei �r�g Oyiradai �g�dei Qayshan Qoshila Sayn Suddhipala Tayisung Temujin Tem�r Toghun 
-			Tolui Toq Uskhal Yes�n Ariq Batu Eljigidei Joichi Darayisung T�men
+			Agbarjin Adai Altan Arigaba Arugtai Ayurparibhadra Bodi Bek Bahamu Bars Buyan Biligtü Dayan 
+			Delbeg Ejei Elbeg Engke Güyük Gün Gulichi Irinchibal Jorightu Kublai Köke Ligdan Markörgis Möngke 
+			Manduulun Öljei Örüg Oyiradai Ögödei Qayshan Qoshila Sayn Suddhipala Tayisung Temujin Temür Toghun 
+			Tolui Toq Uskhal Yesün Ariq Batu Eljigidei Joichi Darayisung Tümen
 		}
 		female_names = {
-			Tem�len B�rte Mandukhai Samar Zaufishan Mulan Aigiarn Borte Chabi Conchaka Doquez-khatum Goland Ho'elun 
+			Temülen Börte Mandukhai Samar Zaufishan Mulan Aigiarn Borte Chabi Conchaka Doquez-khatum Goland Ho'elun 
 			Khultulun Kokachin Mandughai Oghul Qamish Orqina Sorghaghtani Beki Toregene 
 		}
 		dynasty_names = {
 			# CKII
 			"Onggirat" "Naiman" "Kereyid" "Sartaq" "Mengu-Timur" "Uriankhai" "Bujakhin" "Besud" "Noyan" 
 			"Jochid" "Chagatayid" "Borjigin" "Chupanid" "Injuid" "Toluid" "Ganbold" "Bolormaa" "Batbayar" 
-			"Bat-Erdene" "Otgonbayar" "Enkhtuyaa" "Gantulga" "Nerg�i" "Lkhagvas�ren" "Enkhjargal" 
-			"Ganzorig" "Narantsetseg" "P�revs�ren" "Ganbaatar" "M�nkhtsetseg" "M�nkhbat" "M�nkh-Erdene" 
+			"Bat-Erdene" "Otgonbayar" "Enkhtuyaa" "Gantulga" "Nergüi" "Lkhagvasüren" "Enkhjargal" 
+			"Ganzorig" "Narantsetseg" "Pürevsüren" "Ganbaatar" "Mönkhtsetseg" "Mönkhbat" "Mönkh-Erdene" 
 			"Jalair" "Sartuul" "Olkhunut" "Khatagin" "Iljigin" "Tsookhor" "Qarakhanid"
 		}
 	}
@@ -126,367 +126,287 @@ east_asian = {	# Chinese Group
 	chihan = {	#Zhili
 		primary = YAN
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«荷英» «春梅» «恬慧» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	cantonese = {
 		primary = YUE
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «可喜» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«荷英» «春梅» «恬慧» «箜» «毛» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	jin = {
 		primary = JIN
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «傅» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «傅» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«荷英» «春梅» «天绘» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	wu = {
 		primary = WUU
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«荷英» «春梅» «恬慧» «箜» «毛» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	chimin = {
 		primary = MIN
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «毛» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	hakka = {
 		primary = HUA
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «毛» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	gan = {
 		primary = NNG
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	xiang = {
 		primary = CHC
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «卯» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	sichuanese = {
 		primary = SHU
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«荷英» «春梅» «天绘» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	jianghuai = {
 		primary = MNG
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	xibei = {
 		primary = CSH
 		male_names = {
-			Qizhen Qiyu Jianjun Youcheng Houzhao Houcong Zaihou Yijun Changluo Youjian Yousong Yujian Youlang Chenggong 
-			Kehshuan Biao Shuang Gang Su Zhen Fu Zi Qi Tan Chun Bai Gui Zhi Quan Pian Hui Song Mo Ying Jing Dang Nan 
-			Gaoxu Caosui Gauxi Youyuan Youlun Youbin Houwei Youxiao Youji Youxue Youyi Youshan Cixuan Cijiang Cizhao 
-			Cibuan Cican Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu 
-			Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan Yingfang Kekuan Mo Juren Qing Qinshun Duan 
-			Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang Ruoshui Shouyi De Ti Hongxian Shihuai Shixi 
-			Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi Kai Meng Hong Du Danian Tai Minzheng Mengyang 
-			Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi Shenzhong Panlong Youguang Weizhen Shisheng Qichang 
-			Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun 
-			Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang 
-			Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong Zhongwen Kexue Yuanjie Rucai Kexi Zhongming 
-			Jinxing Yan Yingxiang Zongmin Yuchun
+			«祁镇» «祁钰» «见深» «祐樘» «厚照» «厚熜» «载坖» «翊钧» «常洛» «由检» «由崧» «聿键» «由榔» «成功» «克塽» «标» «樉» «棡» «橚» «桢» «榑» «梓» «杞»
+			«檀» «椿» «柏» «桂» «植» «权» «楩» «橞» «松» «模» «楹» «桱» «栋» «楠» «高煦» «高燧» «高爔» «祐杬» «祐棆» «祐槟» «厚炜» «由校» «由楫» «由㰒»
+			«由栩» «由橏» «慈烜» «慈炯» «慈炤» «慈焕» «慈灿» «灌» «克勤» «榑» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «榑» «信圭» «宗琏» «骥» «湘» «豫»
+			«权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝» «理» «校» «铣» «瑭»
+			«伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡» «冕» «宗仪» «凯»
+			«蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升» «其昌» «弘道»
+			«南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴» «廷标» «允让»
+			«琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩» «迎祥» «宗敏»
+			«遇春»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou 
+			«和媖» «春梅» «恬慧» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	hubei = {
 		primary = CXI
 		male_names = {
-			Qizhen Qiyu Jianjun Youcheng Houzhao Houcong Zaihou Yijun Changluo Youjian Yousong Yujian Youlang Chenggong 
-			Kehshuan Biao Shuang Gang Su Zhen Fu Zi Qi Tan Chun Bai Gui Zhi Quan Pian Hui Song Mo Ying Jing Dang Nan 
-			Gaoxu Caosui Gauxi Youyuan Youlun Youbin Houwei Youxiao Youji Youxue Youyi Youshan Cixuan Cijiang Cizhao 
-			Cibuan Cican Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu 
-			Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan Yingfang Kekuan Mo Juren Qing Qinshun Duan 
-			Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang Ruoshui Shouyi De Ti Hongxian Shihuai Shixi 
-			Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi Kai Meng Hong Du Danian Tai Minzheng Mengyang 
-			Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi Shenzhong Panlong Youguang Weizhen Shisheng Qichang 
-			Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun 
-			Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang 
-			Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong Zhongwen Kexue Yuanjie Rucai Kexi Zhongming 
-			Jinxing Yan Yingxiang Zongmin Yuchun
+			«祁镇» «祁钰» «见深» «祐樘» «厚照» «厚熜» «载坖» «翊钧» «常洛» «由检» «由崧» «聿键» «由榔» «成功» «克塽» «标» «樉» «棡» «橚» «桢» «榑» «梓» «杞»
+			«檀» «椿» «柏» «桂» «植» «权» «楩» «橞» «松» «模» «楹» «桱» «栋» «楠» «高煦» «高燧» «高爔» «祐杬» «祐棆» «祐槟» «厚炜» «由校» «由楫» «由㰒»
+			«由栩» «由橏» «慈烜» «慈炯» «慈炤» «慈焕» «慈灿» «灌» «克勤» «榑» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «榑» «信圭» «宗琏» «骥» «湘» «豫»
+			«权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝» «理» «校» «铣» «瑭»
+			«伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡» «冕» «宗仪» «凯»
+			«蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升» «其昌» «弘道»
+			«南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴» «廷标» «允让»
+			«琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩» «迎祥» «宗敏»
+			«遇春»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou 
+			«和媖» «春梅» «恬慧» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	zhongyuan = {
 		primary = LNG
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «毛» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «尧㜢»
 		}
 	}
 	shandong_culture = {
 		primary = QIC
 		male_names = {
-			Zhanji Zhanjun Zhanyong Zhanyin Zhanshan Zhangang Zhan'ao Zhankai Zhanyan Jianrui Jianlin Jianti Jianchun 
-			Jianze Jianjun Jianzhi Jianpei Jianji Youji Youtang Youwan Youlun Youbing Youyun Youheng You'kai Houzhao 
-			Houwei Houxi Houcong Zaiji Zairui Zaihou Yiling Yijun Yiliu Changluo Changxu Changxun Changzhi Changhao 
-			Changrun Changyin Changbo Youxiao Youxue Youmo Youjian Youyi Youshan Ciran Ciyu Cijiong Cilang Ciheng 
-			Cizhao Cihuan Cican Shangbing Shanglie Shangyi Shanghong Zhijun Zhibao Gongxi Gongjian Gongtang Gongming 
-			Jixi Jiye Jihuang Jihuan Jixuan Meigui Meiyuan Zhongxuan Zhongduo Qiyuan Qiying Qirong Youdun Zishi Linmei 
-			Cijue Ciwei Cikai Youhua Linyuan Qisheng Biao Shuang Gang Su Zhen Bo Zi Chun Bo Gui Xuntan Xunquan Ying 
-			Zhanyan Zhi Quan Chenhao Bian Hui Song Mo Yin Jing Dong Nan Shouqian Xiongying Yuntong Yunjian Wengui 
-			Wenkui Gaoxu Gaosui Houyu ZhanYong Zhanshan Yousi Jianchun Jianshu Jianzhi Yourong Houjue Zailun Zaiji 
-			Changfang Changxu Changxun Changzhi Changrun Cilang Cihuan Guan Keqin Fu Dounan Chengzu Zixiang Bingyi Guan 
-			Zongren Yuan Fu Xingui Zonglian Ji Xiang Yu Quan Zhong Ji Xizheng Jian Shao'en Jiusi Song Chun Youxue Zugan 
-			Yingfang Kekuan Mo Juren Qing Qinshun Duan Zhencheng Bao Li Xiao Xian Tang Boyuan Chunyao Xianzhang Liang 
-			Ruoshui Shouyi De Ti Hongxian Shihuai Shixi Yizan Huali Zhide Yuanxi Xixue Weizhen Han Boheng Mian Zongyi 
-			Kai Meng Hong Du Danian Tai Minzheng Mengyang Jingming Zhenqing Gong Shanfu Shen Zhengming Zuo Weiqi 
-			Shenzhong Panlong Youguang Weizhen Shisheng Qichang Hongdao Nanying Shaozong Peng Wenshi Liangxiang Wannian 
-			Zongyan Tingkui Bangzuo Ruxiu Guochang Huanchun Xianming Shengdou Zhaochen Shimei Guoxi Shangzhen Daoxing 
-			Tingbiao Yunrang Wan Jin Ding Wuchang Chengzhang Jiefu Wenyong Shiming Chonghua Sanfeng Wanyan Dayong 
-			Zhongwen Kexue Yuanjie Rucai Kexi Zhongming Jinxing Yan Yingxiang Zongmin
+			«瞻基» «瞻埈» «瞻墉» «瞻垠» «瞻墡» «瞻堈» «瞻墺» «瞻垲» «瞻埏» «见深» «见潾» «见湜» «见淳» «见泽» «见浚» «见治» «见沛» «见济» «祐极» «祐樘» «祐杬»
+			«祐棆» «祐槟» «祐枟» «祐梈» «祐楷» «厚照» «厚炜» «厚熙» «厚熜» «载基» «载壡» «载坖» «翊铃» «翊钧» «翊镠» «常洛» «常溆» «常洵» «常治» «常浩» «常润»
+			«常瀛» «常溥» «由校» «由㰒» «由模» «由检» «由栩» «由橏» «慈燃» «慈焴» «慈炅» «慈烺» «慈烜» «慈炤» «慈焕» «慈灿» «尚炳» «尚烈» «尚煜» «尚灴» «志均»
+			«志堢» «公锡» «公键» «公镗» «公铭» «济熺» «济烨» «济熿» «济焕» «济炫» «美圭» «美垸» «钟铉» «钟铎» «奇源» «奇渶» «奇溶» «有燉» «子埘» «琳渼» «慈爝»
+			«慈炜» «慈熠» «由桦» «琳源» «器墭» «标» «樉» «棡» «橚» «桢» «榑» «梓» «椿» «榑» «桂» «逊燂» «逊烇» «楧» «瞻埏» «植» «权» «宸濠» «楩» «橞»
+			«松» «模» «楹» «桱» «栋» «楠» «守谦» «雄英» «允熥» «允熞» «文圭» «文奎» «高煦» «高燧» «厚煜» «瞻墉» «瞻墡» «祐楒» «见淳» «见澍» «见治» «祐榕»
+			«厚爝» «载埨» «载基» «常淓» «常溆» «常洵» «常治» «常润» «慈烺» «慈焕» «灌» «克勤» «履» «斗南» «诚祖» «子襄» «秉彝» «灌» «宗仁» «源» «履» «信圭»
+			«宗琏» «骥» «湘» «豫» «权» «衷» «骥» «希正» «坚» «绍恩» «九思» «松» «椿» «由㰒» «祖干» «应芳» «克宽» «模» «居仁» «清» «钦顺» «端» «真晟» «宝»
+			«理» «校» «铣» «瑭» «伯元» «淳耀» «献章» «谅» «若水» «守益» «德» «悌» «洪先» «时槐» «时熙» «以赞» «化鲤» «知德» «元锡» «希学» «维桢» «翰» «伯衡»
+			«冕» «宗仪» «凯» «蒙» «鸿» «度» «大年» «泰» «敏政» «梦阳» «景明» «祯卿» «贡» «善夫» «深» «徵明» «佐» «维骐» «慎中» «攀龙» «有光» «维桢» «时升»
+			«其昌» «弘道» «南英» «绍宗» «彭» «闻诗» «良相» «万年» «宗颜» «廷魁» «邦佐» «儒秀» «国昌» «还醇» «献明» «生斗» «肇坤» «士美» «国玺» «上珍» «道兴»
+			«廷标» «允让» «琬» «谨» «鼐» «五常» «成章» «介福» «文咏» «世名» «重华» «三丰» «万言» «大用» «仲文» «可学» «元节» «汝才» «可喜» «仲明» «金星» «岩»
+			«迎祥» «宗敏»
 		}
 		female_names = {
-			Heying Chunmei Tianhui Kon Mao Yuying Yuantong Yanxiang Xiurong Shouying Fuyuan Luzhen Ruirong Suzhen 
-			Xiao'e Xiaoying Xiaoyuan Xiaoji Xiaolou
+			«和媖» «春梅» «恬慧» «箜» «瑁» «玉英» «圆通» «延祥» «秀荣» «寿媖» «福媛» «禄媜» «瑞嬫» «素嫃» «尧娥» «尧媖» «尧媛» «尧姬» «晓楼»
 		}
 	}
 	dynasty_names = {

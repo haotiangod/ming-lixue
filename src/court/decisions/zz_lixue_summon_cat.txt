@@ -56,6 +56,9 @@ country_decisions = {
 			#   不摄政、也无 I —— 那一版不需要任何全局 defines 改动。
 			define_heir = {
 				name = "«【幼猫】梦蝶»"
+				# [用户 2026-11-27 12:32] 天朝日不落先例：define_heir 同时写
+				# monarch_name，即位后不补罗马序号 I（CE_ming_heir_name_scripted_effects.txt:83）
+				monarch_name = "«【幼猫】梦蝶»"
 				dynasty = "«猫猫»"
 				adm = 6
 				dip = 6

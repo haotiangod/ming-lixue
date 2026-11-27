@@ -57,8 +57,8 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			define_heir = {
-				name = "Jianshen"
-				dynasty = "Zhu"
+				name = "«见深»"
+				dynasty = "«朱»"
 				claim = 100
 				age = 0
 			}

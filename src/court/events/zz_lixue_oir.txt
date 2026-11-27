@@ -813,13 +813,13 @@ country_event = {
 				kill_heir = { allow_new_heir = no }
 			}
 			define_heir = {
-				dynasty = "Sasan"
+				dynasty = "«萨珊»"
 				claim = 100
 			}
 
 			define_ruler = {
-				name = "Piruz"
-				dynasty = "Sasan"
+				name = "«卑路斯»"
+				dynasty = "«萨珊»"
 				adm = 3
 				dip = 3
 				mil = 4
@@ -890,12 +890,12 @@ country_event = {
 				kill_heir = { allow_new_heir = no }
 			}
 			define_heir = {
-				dynasty = "Xu"
+				dynasty = "«徐»"
 				claim = 100
 			}
 
 			define_ruler = {
-				dynasty = "Xu"
+				dynasty = "«徐»"
 			}
 
 			change_tag = KJU

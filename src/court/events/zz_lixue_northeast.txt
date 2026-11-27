@@ -161,7 +161,7 @@ country_event = {
 			limit = { NOT = { exists = NUR } }
 			# define_ruler 必须在 change_tag 之前（zz_lixue_oir.txt:981-983）。
 			define_ruler = {
-				name = "Kang Wang"
+				name = "«康王»"
 				adm = 3
 				dip = 3
 				mil = 4

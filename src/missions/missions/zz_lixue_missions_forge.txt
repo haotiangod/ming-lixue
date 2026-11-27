@@ -2254,7 +2254,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
@@ -2296,7 +2296,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
@@ -2338,7 +2338,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
@@ -2380,7 +2380,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
@@ -2422,7 +2422,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
@@ -2464,7 +2464,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
@@ -2506,7 +2506,7 @@ forge_mng_1_forge_9_7 = {
 						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
 						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
 						define_ruler = {
-							name = "Kang Wang"
+							name = "«康王»"
 							adm = 3
 							dip = 3
 							mil = 4
