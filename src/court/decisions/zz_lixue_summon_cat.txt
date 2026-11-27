@@ -70,9 +70,10 @@ country_decisions = {
 			add_ruler_personality = charismatic_negotiator_personality
 			add_ruler_personality = free_thinker_personality
 			add_ruler_personality = patron_of_arts_personality
-			# [用户 2026-11-27 第 4、5 项] 小宗入嗣改由「召唤逐香」调取；
-			# 幼猫决议改触发「幼主临朝」（君主未满 15 岁）。
-			country_event = { id = lixue_youzhu.1 }
+			# [用户 2026-11-27 12:01] 幼猫不再显式触发幼主临朝：
+			# 幼猫 6 岁<15，kill_ruler 后 on_new_monarch 钩子会自然触发一次；
+			# 原来决议再显式调用一次导致弹两遍。删掉显式调用即可去重，
+			# 钩子守卫不动（不含永久 flag，后续新幼主仍可反复触发）。
 		}
 		ai_will_do = { factor = 0 }
 	}

@@ -105,7 +105,11 @@ on_new_monarch = {
 		50 = dynastic_events.5
 		25 = harem_events.7		#Failed Policy of Fratricide
 	}
-	# [用户 2026-11-27 第 4 项] 幼主临朝：继承时君主未满 15 岁即触发
+	# [用户 2026-11-27 第 4 项；12:01 说明] 幼主临朝：继承时君主未满 15 岁即触发。
+	# 弹两次的根因是幼猫决议曾显式再调用一次 .1——12:01 已删该显式调用，
+	# 现在只由本钩子触发，守卫保持原样即可。修正虽挂 option，
+	# on_new_monarch 在 kill_ruler 后只跑一次，不会重复弹；
+	# 且此守卫不含永久 flag，后续新幼主（修正解除后）仍可再次触发（用户要求可反复）。
 	if = {
 		limit = {
 			NOT = { ruler_age = 15 }

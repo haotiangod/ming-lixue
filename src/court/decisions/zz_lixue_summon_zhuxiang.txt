@@ -8,6 +8,10 @@
 #   - 15 岁：define_ruler 的 age 在原版下限内（FlavorRUS.txt/FlavorGBR.txt 有 15/16 先例），
 #     不走继承人路径，也无罗马序号 I。
 #   - 用途：替代幼猫触发「小宗入嗣」（用户第 5 项）；幼猫决议不再触发小宗入嗣。
+#   - [用户 2026-11-27 12:01 第 2 项] 三特质：征服者（conqueror_personality）、
+#     狂热（zealot_personality）、立法者（lawgiver_personality）。
+#     原版 key 见 common/ruler_personalities/00_core.txt:1646 / :844 / :965，
+#     写法照幼猫决议 add_ruler_personality（在 define_ruler 之后）。
 #
 # 小宗入嗣为 fire_only_once + 全局 flag，整局只触发一次。
 
@@ -36,6 +40,10 @@ country_decisions = {
 				age = 15
 				female = yes
 			}
+			# [用户 2026-11-27 12:01 第 2 项] 三特质：征服者 / 狂热 / 立法者。
+			add_ruler_personality = conqueror_personality
+			add_ruler_personality = zealot_personality
+			add_ruler_personality = lawgiver_personality
 			# [用户 2026-11-27 第 5 项] 小宗入嗣改由逐香调取
 			country_event = { id = lixue_xiaozong.1 }
 		}
