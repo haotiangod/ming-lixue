@@ -2,7 +2,7 @@
 # 东北线（P10）事件——用户 2026-11-24《东北任务线》文档
 #
 # 号段：lixue_northeast.1–99（M1-CONTRACT §5）。
-#   .1 明使前来      —— 「分而治之」A 路奖励，仿 lixue_oir.8（西域归附）三选项
+#   .1 明使前来      —— 「分而治之」A 路奖励，三选项；权重按东北线口径另定（b 0.8／c 0.2）
 #   .2 并入都司？    —— 「奴儿干都司」A 路奖励，发给满洲地区国家；
 #                        NUR tag 由主程序 2026-11-24 落（country_tags + countries + 旗帜 + loc）。
 #   .3 册封朝鲜      —— 「朝日鲜明」A2 路，明侧
@@ -16,12 +16,12 @@
 #
 # 用户文档：「A类完成所用（所有）位于满洲地区的国家触发事件：[明使前来]
 #   （即罢黜伪元事件条件等一样）」。
-# 故三个选项与 lixue_oir.8 逐条同构：
-#   1 维持现状 —— 已是明属国（含朝贡）
-#   2 屈从明使 —— 非属国且对明好感 > 150
-#   3 拒绝     —— 其余；明以 cb_annex 宣战
+# 三个选项结构照 lixue_oir.8，但门槛与权重按东北线口径另定（不照搬西域的 150 分档）：
+#   1 维持现状 —— 已是明属国（含朝贡）；权重 1
+#   2 屈从明使 —— 非属国且对明好感 ≥50；权重 0.8
+#   3 拒绝     —— 非属国；权重 0.2（好感不足 50 时 b 为 0，c 独占）
 # 判定口径：is_subject_of = MNG 含朝贡（docs/rules/STYLE.md §10.1）；
-#   has_opinion 的 value 是「>=」语义，「大于 150」写 151（同 lixue_oir.8 注释）。
+#   has_opinion 的 value 是「>=」语义，「至少 50」写 50。
 # 宣战写法先例：events/disaster_GeorgianCrisis.txt:103。
 # ===========================================================================
 country_event = {
@@ -30,7 +30,11 @@ country_event = {
 	desc = lixue_northeast.1.d
 	picture = COURT_eventPicture
 
-	fire_only_once = yes
+	# 不写 fire_only_once：本事件由「分而治之」effect 在 every_country 里逐国触发，
+	#   而 fire_only_once 是全局一次性，只会让第一个国家生效（存档 autosave.eu4 实测：
+	#   全局 fired_events 仅 1 条 lixue_northeast.1，首都在满洲的国家有 8 个）。
+	#   上层任务只完成一次、effect 不重跑，逐国各一次，无需防重
+	#   （同 zz_lixue_oir.txt:699-703 的 oir.11 处理）。
 	is_triggered_only = yes
 
 	# 选项一：维持现状——已是明属国者不动属国关系。
@@ -46,19 +50,19 @@ country_event = {
 		}
 	}
 
-	# 选项二：屈从明使——非属国且对明好感 > 150 者，纳为朝贡。
+	# 选项二：屈从明使——非属国且对明好感 ≥50 者，纳为朝贡；权重 0.8。
 	option = {
 		name = lixue_northeast.1.b
 
 		ai_chance = {
-			factor = 1
+			factor = 0.8
 			modifier = {
 				factor = 0
 				is_subject_of = MNG
 			}
 			modifier = {
 				factor = 0
-				NOT = { has_opinion = { who = MNG value = 151 } }
+				NOT = { has_opinion = { who = MNG value = 50 } }
 			}
 		}
 
@@ -75,19 +79,15 @@ country_event = {
 		add_opinion = { who = MNG modifier = opinion_grateful }
 	}
 
-	# 选项三：拒绝——非属国且好感 <= 150；明以吞并战争宣战。
+	# 选项三：拒绝——非属国；权重 0.2（好感不足 50 时 b 为 0，本项独占）。
 	option = {
 		name = lixue_northeast.1.c
 
 		ai_chance = {
-			factor = 1
+			factor = 0.2
 			modifier = {
 				factor = 0
 				is_subject_of = MNG
-			}
-			modifier = {
-				factor = 0
-				has_opinion = { who = MNG value = 151 }
 			}
 		}
 
@@ -123,7 +123,10 @@ country_event = {
 	desc = lixue_northeast.2.d
 	picture = DIPLOMACY_eventPicture
 
-	fire_only_once = yes
+	# 不写 fire_only_once：本事件由「奴儿干都司」effect 逐国点名发送（MHX/MJZ/NHX/
+	#   EJZ/SOL/MYR/NVK 各一条 if），fire_only_once 是全局一次性，只会让第一个生效。
+	#   上层任务只完成一次、effect 不重跑，逐国各一次，无需防重
+	#   （同 lixue_northeast.1 与 zz_lixue_oir.txt:699-703 的 oir.11 处理）。
 	is_triggered_only = yes
 
 	# 选项一：并入——割让所有省份给奴儿干都司（NUR）。
