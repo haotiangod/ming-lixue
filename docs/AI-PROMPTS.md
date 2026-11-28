@@ -9,7 +9,7 @@
 
 | AI 名 | 线 | 工作树 | 分支 | 节点 |
 |---|---|---|---|---|
-| `AI-北疆` | P2 北疆（含西陲、河套） | `../ml-b` | `feat/p2-north` | 10 |
+| `AI-北疆`（已收口） | P2 北疆（含西陲、河套） | （`ml-b` 已删，2026-11-28） | — | 10 |
 | `AI-东北` | P10 东北·日本 | `../ml-e` | `feat/p10-northeast` | 8 |
 | `AI-河漕` | P1 河漕＋养老 | `../ml-a` | `feat/p1-canal` | 15 |
 | `AI-思想` | P3 理学 ＋ P9 礼制·国本 | `../ml-c` | `feat/p3-daoxue` | 19 |
@@ -127,7 +127,7 @@ cd ../ml-e && python tools/build_module.py --all && python tools/build_loc.py
 
 | AI 名 | ⟨线名⟩ | ⟨ml-x⟩ | ⟨feat/xxx⟩ | ⟨文件前缀⟩ |
 |---|---|---|---|---|
-| `AI-北疆` | 北疆（漠北·西域·河套） | `ml-b` | `feat/p2-north` | `north` |
+| `AI-北疆`（已收口，ml-b 已删） | 北疆（漠北·西域·河套） | — | — | `north` |
 | `AI-东北` | 东北·日本 | `ml-e` | `feat/p10-northeast` | `northeast` |
 | `AI-河漕` | 河漕＋养老 | `ml-a` | `feat/p1-canal` | `canal` |
 | `AI-思想` | 理学＋礼制 | `ml-c` | `feat/p3-daoxue` | `daoxue`（礼制换分支后用 `rite`） |
