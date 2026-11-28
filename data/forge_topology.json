@@ -1,0 +1,734 @@
+{
+ "note": "由 tools/check_forge.py --update --ref <工坊包> 生成；勿手改。",
+ "source": "EU4_forge_mng_missions.zip",
+ "mission_count": 106,
+ "missions": {
+  "forge_po": {
+   "slot": 3,
+   "position": 5,
+   "requires": [
+    "forge_task_1ktdubu"
+   ]
+  },
+  "forge_task_10gvyqz": {
+   "slot": 4,
+   "position": 12,
+   "requires": []
+  },
+  "forge_task_10p2aww": {
+   "slot": 2,
+   "position": 19,
+   "requires": [
+    "forge_task_1ocwh5g",
+    "forge_task_axzdt0"
+   ]
+  },
+  "forge_task_127997u": {
+   "slot": 9,
+   "position": 6,
+   "requires": [
+    "forge_task_u0gphp",
+    "forge_task_1ni03h8"
+   ]
+  },
+  "forge_task_12ijacf": {
+   "slot": 9,
+   "position": 3,
+   "requires": [
+    "forge_task_ewbxqt"
+   ]
+  },
+  "forge_task_12m1g9l": {
+   "slot": 1,
+   "position": 2,
+   "requires": [
+    "forge_task_1phtnty"
+   ]
+  },
+  "forge_task_12xh6l5": {
+   "slot": 7,
+   "position": 24,
+   "requires": [
+    "forge_task_g6ldfl",
+    "forge_task_pzfepj"
+   ]
+  },
+  "forge_task_13i8che": {
+   "slot": 9,
+   "position": 13,
+   "requires": [
+    "forge_task_8lqlwn"
+   ]
+  },
+  "forge_task_13lk8rw": {
+   "slot": 3,
+   "position": 14,
+   "requires": [
+    "forge_task_byff9c"
+   ]
+  },
+  "forge_task_13yh61l": {
+   "slot": 6,
+   "position": 19,
+   "requires": [
+    "forge_task_xrqr1e"
+   ]
+  },
+  "forge_task_14mu8h7": {
+   "slot": 9,
+   "position": 20,
+   "requires": [
+    "forge_task_6lfod"
+   ]
+  },
+  "forge_task_158gh15": {
+   "slot": 4,
+   "position": 6,
+   "requires": [
+    "forge_task_1rw21kb"
+   ]
+  },
+  "forge_task_166d89v": {
+   "slot": 7,
+   "position": 7,
+   "requires": []
+  },
+  "forge_task_169ya0n": {
+   "slot": 4,
+   "position": 18,
+   "requires": []
+  },
+  "forge_task_17as1sg": {
+   "slot": 9,
+   "position": 1,
+   "requires": []
+  },
+  "forge_task_18e9z3s": {
+   "slot": 3,
+   "position": 3,
+   "requires": [
+    "forge_task_1kvvbk7",
+    "forge_task_1itp5jp"
+   ]
+  },
+  "forge_task_19ety02": {
+   "slot": 6,
+   "position": 13,
+   "requires": [
+    "forge_task_8lqlwn"
+   ]
+  },
+  "forge_task_19m0hnc": {
+   "slot": 10,
+   "position": 13,
+   "requires": [
+    "forge_task_8lqlwn"
+   ]
+  },
+  "forge_task_19xavyp": {
+   "slot": 1,
+   "position": 8,
+   "requires": [
+    "forge_task_99ao84"
+   ]
+  },
+  "forge_task_1afl0br": {
+   "slot": 9,
+   "position": 17,
+   "requires": []
+  },
+  "forge_task_1akq43z": {
+   "slot": 6,
+   "position": 9,
+   "requires": [
+    "forge_task_l0tfvp"
+   ]
+  },
+  "forge_task_1botbzc": {
+   "slot": 5,
+   "position": 4,
+   "requires": [
+    "forge_task_pdrwn4"
+   ]
+  },
+  "forge_task_1c68y6e": {
+   "slot": 7,
+   "position": 19,
+   "requires": [
+    "forge_task_1y9fjog"
+   ]
+  },
+  "forge_task_1e55oja": {
+   "slot": 1,
+   "position": 20,
+   "requires": [
+    "forge_task_10p2aww"
+   ]
+  },
+  "forge_task_1hqt07p": {
+   "slot": 4,
+   "position": 14,
+   "requires": [
+    "forge_task_byff9c"
+   ]
+  },
+  "forge_task_1hrxowo": {
+   "slot": 2,
+   "position": 3,
+   "requires": [
+    "forge_task_12m1g9l",
+    "forge_task_1xunsxb",
+    "forge_task_1kvvbk7"
+   ]
+  },
+  "forge_task_1i0jg74": {
+   "slot": 8,
+   "position": 10,
+   "requires": [
+    "forge_task_1ox0p9y",
+    "forge_task_xhlt45"
+   ]
+  },
+  "forge_task_1itp5jp": {
+   "slot": 4,
+   "position": 2,
+   "requires": [
+    "forge_task_1w3bsnt"
+   ]
+  },
+  "forge_task_1iynzea": {
+   "slot": 4,
+   "position": 9,
+   "requires": [
+    "forge_task_laid07"
+   ]
+  },
+  "forge_task_1jba9af": {
+   "slot": 1,
+   "position": 12,
+   "requires": []
+  },
+  "forge_task_1k0h20e": {
+   "slot": 2,
+   "position": 11,
+   "requires": [
+    "forge_task_1vz6xml"
+   ]
+  },
+  "forge_task_1kaea0": {
+   "slot": 1,
+   "position": 13,
+   "requires": [
+    "forge_task_1jba9af"
+   ]
+  },
+  "forge_task_1ke4vkx": {
+   "slot": 5,
+   "position": 8,
+   "requires": [
+    "forge_task_99ao84"
+   ]
+  },
+  "forge_task_1ktdubu": {
+   "slot": 4,
+   "position": 4,
+   "requires": [
+    "forge_task_pdrwn4"
+   ]
+  },
+  "forge_task_1kvvbk7": {
+   "slot": 3,
+   "position": 2,
+   "requires": [
+    "forge_task_1n95qn1"
+   ]
+  },
+  "forge_task_1lfxql5": {
+   "slot": 9,
+   "position": 7,
+   "requires": [
+    "forge_task_127997u"
+   ]
+  },
+  "forge_task_1lo80kn": {
+   "slot": 9,
+   "position": 18,
+   "requires": [
+    "forge_task_1afl0br"
+   ]
+  },
+  "forge_task_1ltz3lg": {
+   "slot": 2,
+   "position": 24,
+   "requires": [
+    "forge_task_wfxcuw"
+   ]
+  },
+  "forge_task_1lwtr83": {
+   "slot": 7,
+   "position": 14,
+   "requires": [
+    "forge_task_1vshqyr"
+   ]
+  },
+  "forge_task_1lzgmyt": {
+   "slot": 8,
+   "position": 22,
+   "requires": [
+    "forge_task_f0ry2"
+   ]
+  },
+  "forge_task_1mqm2id": {
+   "slot": 9,
+   "position": 5,
+   "requires": [
+    "forge_task_u0gphp"
+   ]
+  },
+  "forge_task_1n95qn1": {
+   "slot": 3,
+   "position": 1,
+   "requires": []
+  },
+  "forge_task_1ni03h8": {
+   "slot": 8,
+   "position": 5,
+   "requires": [
+    "forge_task_u0gphp"
+   ]
+  },
+  "forge_task_1ocwh5g": {
+   "slot": 1,
+   "position": 18,
+   "requires": [
+    "forge_task_pdneyf",
+    "forge_task_hdwl1y",
+    "forge_task_zfc8nt"
+   ]
+  },
+  "forge_task_1orr70o": {
+   "slot": 1,
+   "position": 14,
+   "requires": [
+    "forge_task_1kaea0"
+   ]
+  },
+  "forge_task_1ox0p9y": {
+   "slot": 7,
+   "position": 9,
+   "requires": [
+    "forge_task_l0tfvp"
+   ]
+  },
+  "forge_task_1phtnty": {
+   "slot": 2,
+   "position": 1,
+   "requires": []
+  },
+  "forge_task_1qaudl4": {
+   "slot": 3,
+   "position": 20,
+   "requires": [
+    "forge_task_10p2aww"
+   ]
+  },
+  "forge_task_1qp21iv": {
+   "slot": 10,
+   "position": 8,
+   "requires": []
+  },
+  "forge_task_1rw21kb": {
+   "slot": 4,
+   "position": 5,
+   "requires": [
+    "forge_task_1ktdubu"
+   ]
+  },
+  "forge_task_1u0zk9n": {
+   "slot": 10,
+   "position": 9,
+   "requires": [
+    "forge_task_1qp21iv"
+   ]
+  },
+  "forge_task_1vshqyr": {
+   "slot": 7,
+   "position": 13,
+   "requires": []
+  },
+  "forge_task_1vz6xml": {
+   "slot": 2,
+   "position": 10,
+   "requires": [
+    "forge_task_qv94xj"
+   ]
+  },
+  "forge_task_1w3bsnt": {
+   "slot": 4,
+   "position": 1,
+   "requires": []
+  },
+  "forge_task_1wr09da": {
+   "slot": 5,
+   "position": 14,
+   "requires": [
+    "forge_task_byff9c"
+   ]
+  },
+  "forge_task_1x6q5s2": {
+   "slot": 5,
+   "position": 9,
+   "requires": [
+    "forge_task_1ke4vkx",
+    "forge_task_l0tfvp"
+   ]
+  },
+  "forge_task_1xunsxb": {
+   "slot": 2,
+   "position": 2,
+   "requires": [
+    "forge_task_1phtnty"
+   ]
+  },
+  "forge_task_1y9fjog": {
+   "slot": 7,
+   "position": 18,
+   "requires": []
+  },
+  "forge_task_22ind5": {
+   "slot": 9,
+   "position": 14,
+   "requires": [
+    "forge_task_13i8che",
+    "forge_task_19m0hnc",
+    "forge_task_osc2s1"
+   ]
+  },
+  "forge_task_2bmju5": {
+   "slot": 3,
+   "position": 9,
+   "requires": [
+    "forge_task_8hz7ev"
+   ]
+  },
+  "forge_task_34zb2t": {
+   "slot": 5,
+   "position": 20,
+   "requires": [
+    "forge_task_10p2aww",
+    "forge_task_bfveje",
+    "forge_task_13yh61l",
+    "forge_task_1c68y6e"
+   ]
+  },
+  "forge_task_3gnxis": {
+   "slot": 6,
+   "position": 3,
+   "requires": [
+    "forge_task_1itp5jp"
+   ]
+  },
+  "forge_task_6geu8w": {
+   "slot": 8,
+   "position": 19,
+   "requires": [
+    "forge_task_1y9fjog"
+   ]
+  },
+  "forge_task_6lfod": {
+   "slot": 9,
+   "position": 19,
+   "requires": [
+    "forge_task_1lo80kn"
+   ]
+  },
+  "forge_task_7b6cpx": {
+   "slot": 4,
+   "position": 15,
+   "requires": [
+    "forge_task_13lk8rw",
+    "forge_task_1hqt07p",
+    "forge_task_1wr09da"
+   ]
+  },
+  "forge_task_8hz7ev": {
+   "slot": 2,
+   "position": 8,
+   "requires": [
+    "forge_task_99ao84"
+   ]
+  },
+  "forge_task_8lqlwn": {
+   "slot": 9,
+   "position": 12,
+   "requires": []
+  },
+  "forge_task_99ao84": {
+   "slot": 3,
+   "position": 7,
+   "requires": []
+  },
+  "forge_task_a9h0sv": {
+   "slot": 9,
+   "position": 9,
+   "requires": [
+    "forge_task_lsp7od"
+   ]
+  },
+  "forge_task_axzdt0": {
+   "slot": 3,
+   "position": 18,
+   "requires": [
+    "forge_task_pdneyf",
+    "forge_task_hdwl1y",
+    "forge_task_zfc8nt"
+   ]
+  },
+  "forge_task_bfveje": {
+   "slot": 5,
+   "position": 19,
+   "requires": [
+    "forge_task_xrqr1e"
+   ]
+  },
+  "forge_task_byff9c": {
+   "slot": 4,
+   "position": 13,
+   "requires": [
+    "forge_task_10gvyqz"
+   ]
+  },
+  "forge_task_edtga2": {
+   "slot": 4,
+   "position": 10,
+   "requires": [
+    "forge_task_1iynzea"
+   ]
+  },
+  "forge_task_ewbxqt": {
+   "slot": 9,
+   "position": 2,
+   "requires": [
+    "forge_task_17as1sg"
+   ]
+  },
+  "forge_task_f0ry2": {
+   "slot": 7,
+   "position": 21,
+   "requires": []
+  },
+  "forge_task_g6ldfl": {
+   "slot": 6,
+   "position": 23,
+   "requires": [
+    "forge_task_t60tny"
+   ]
+  },
+  "forge_task_gbdlzl": {
+   "slot": 3,
+   "position": 6,
+   "requires": [
+    "forge_task_1rw21kb"
+   ]
+  },
+  "forge_task_gxasca": {
+   "slot": 6,
+   "position": 5,
+   "requires": [
+    "forge_task_1botbzc",
+    "forge_task_rq402t"
+   ]
+  },
+  "forge_task_hc8ql": {
+   "slot": 5,
+   "position": 3,
+   "requires": [
+    "forge_task_1itp5jp"
+   ]
+  },
+  "forge_task_hdwl1y": {
+   "slot": 2,
+   "position": 17,
+   "requires": [
+    "forge_task_prf54x"
+   ]
+  },
+  "forge_task_jza1ts": {
+   "slot": 8,
+   "position": 20,
+   "requires": [
+    "forge_task_6geu8w"
+   ]
+  },
+  "forge_task_kwo9fr": {
+   "slot": 5,
+   "position": 6,
+   "requires": [
+    "forge_task_1botbzc",
+    "forge_task_1rw21kb"
+   ]
+  },
+  "forge_task_l0tfvp": {
+   "slot": 6,
+   "position": 8,
+   "requires": [
+    "forge_task_166d89v"
+   ]
+  },
+  "forge_task_laid07": {
+   "slot": 4,
+   "position": 8,
+   "requires": [
+    "forge_task_99ao84"
+   ]
+  },
+  "forge_task_lsp7od": {
+   "slot": 7,
+   "position": 8,
+   "requires": [
+    "forge_task_166d89v"
+   ]
+  },
+  "forge_task_njn22u": {
+   "slot": 4,
+   "position": 24,
+   "requires": [
+    "forge_task_wfxcuw"
+   ]
+  },
+  "forge_task_osc2s1": {
+   "slot": 8,
+   "position": 13,
+   "requires": [
+    "forge_task_8lqlwn"
+   ]
+  },
+  "forge_task_ox9hcc": {
+   "slot": 1,
+   "position": 9,
+   "requires": [
+    "forge_task_19xavyp"
+   ]
+  },
+  "forge_task_pdneyf": {
+   "slot": 1,
+   "position": 17,
+   "requires": [
+    "forge_task_prf54x"
+   ]
+  },
+  "forge_task_pdrwn4": {
+   "slot": 4,
+   "position": 3,
+   "requires": [
+    "forge_task_1itp5jp"
+   ]
+  },
+  "forge_task_prf54x": {
+   "slot": 2,
+   "position": 16,
+   "requires": []
+  },
+  "forge_task_pzfepj": {
+   "slot": 8,
+   "position": 23,
+   "requires": [
+    "forge_task_1lzgmyt"
+   ]
+  },
+  "forge_task_qv94xj": {
+   "slot": 2,
+   "position": 9,
+   "requires": [
+    "forge_task_8hz7ev"
+   ]
+  },
+  "forge_task_rq402t": {
+   "slot": 6,
+   "position": 4,
+   "requires": [
+    "forge_task_pdrwn4"
+   ]
+  },
+  "forge_task_t60tny": {
+   "slot": 6,
+   "position": 22,
+   "requires": [
+    "forge_task_f0ry2"
+   ]
+  },
+  "forge_task_u0gphp": {
+   "slot": 9,
+   "position": 4,
+   "requires": [
+    "forge_task_12ijacf"
+   ]
+  },
+  "forge_task_v3rv78": {
+   "slot": 3,
+   "position": 22,
+   "requires": [
+    "forge_task_zu5sj8"
+   ]
+  },
+  "forge_task_wfxcuw": {
+   "slot": 3,
+   "position": 23,
+   "requires": [
+    "forge_task_v3rv78"
+   ]
+  },
+  "forge_task_x98u1n": {
+   "slot": 2,
+   "position": 20,
+   "requires": [
+    "forge_task_10p2aww"
+   ]
+  },
+  "forge_task_xhlt45": {
+   "slot": 8,
+   "position": 9,
+   "requires": [
+    "forge_task_lsp7od"
+   ]
+  },
+  "forge_task_xrqr1e": {
+   "slot": 5,
+   "position": 18,
+   "requires": []
+  },
+  "forge_task_ylchuu": {
+   "slot": 9,
+   "position": 15,
+   "requires": [
+    "forge_task_22ind5"
+   ]
+  },
+  "forge_task_z3lo5v": {
+   "slot": 10,
+   "position": 10,
+   "requires": [
+    "forge_task_1u0zk9n"
+   ]
+  },
+  "forge_task_zfc8nt": {
+   "slot": 3,
+   "position": 17,
+   "requires": [
+    "forge_task_prf54x"
+   ]
+  },
+  "forge_task_zu5sj8": {
+   "slot": 3,
+   "position": 21,
+   "requires": []
+  },
+  "forge_task_zwl10r": {
+   "slot": 8,
+   "position": 11,
+   "requires": [
+    "forge_task_1i0jg74"
+   ]
+  }
+ }
+}
