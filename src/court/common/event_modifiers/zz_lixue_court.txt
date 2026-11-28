@@ -1,0 +1,48 @@
+# ===========================================================================
+# 内政线（P5）永久修正——两都悬滞 / 改革海禁
+#
+# 命名：lixue_court_*（AGENTS.md §7）。
+# 只放「任务奖励/事件效果」需要的修正。
+# 字段先例：
+#   state_maintenance_modifier  common/custom_ideas/02_newer_ideas.txt:193
+#   land_maintenance_modifier   common/advisortypes/00_advisortypes.txt:2211
+#   ship_trade_power_modifier   common/event_modifiers/01_mission_modifiers.txt:10496
+#   local_governing_cost        common/buildings/00_buildings.txt:624
+# ===========================================================================
+
+# 维持北京：任务「两都悬滞」选项一——
+#   「直属州维护费 -10%」。
+lixue_court_beidu_liushou = {
+	state_maintenance_modifier = -0.10
+}
+
+# 还都南京：任务「两都悬滞」选项二——
+#   「陆军维护费 +10%」。此键亦为任务「改革海禁」A2 的判定条件之一。
+lixue_court_huandu_nanjing = {
+	land_maintenance_modifier = 0.10
+}
+
+# 建立两都：任务「两都悬滞」选项三——
+#   「直属州维护费 +10%」。
+lixue_court_liangdu = {
+	state_maintenance_modifier = 0.10
+}
+
+# 建立两都：应天、苏州二州（南京除外）的省份治理成本 -20%。
+#   local_governing_cost 是省份修正，经 add_province_modifier 挂到各省。
+lixue_court_liangdu_prov = {
+	local_governing_cost = -0.20
+}
+
+# 建立两都：南京（应天府 1821）治理成本 -50%。
+lixue_court_nanjing_govern = {
+	local_governing_cost = -0.50
+}
+
+# 改革海禁：任务「改革海禁」奖励——
+#   「轻型战舰贸易竞争力 +20%」。
+#   引擎无 light_ship_trade_power 修正；船只贸易竞争力用 ship_trade_power_modifier
+#   （先例 01_mission_modifiers.txt:10496 = 0.2）。
+lixue_court_haijin_gaige = {
+	ship_trade_power_modifier = 0.20
+}

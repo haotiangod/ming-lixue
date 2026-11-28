@@ -1,0 +1,23 @@
+﻿l_english:
+ # [用户 2026-11-28] 本朝德运：决议 → 事件 → 三派驳五德 → 自由择色。
+
+ # ===== 决议 =====
+ lixue_dynasty_virtue_title:0 "本朝德运"
+ lixue_dynasty_virtue_desc:0 "国朝承天之命，究以何德王天下？五德终始之说，方士所造；理学诸儒以为天命在德行，不在巫祝。命礼官集议，以定一代之制。"
+
+ # ===== 事件一：本朝德运（三派驳五德） =====
+ lixue_dynasty_color.1.t:0 "本朝德运"
+ lixue_dynasty_color.1.d:0 "礼官集议于奉天殿。有倡五德终始、以五行推王者，引邹衍之说，谓朝代更迭必依木火土金水相生相克。然理学、心学、经学三派皆以为不然：天命之所在，在德不在色。今当定本朝所尚，以昭天下。"
+ lixue_dynasty_color.1.a:0 "理学：天命在德行，不在巫祝"
+ lixue_dynasty_color.1.b:0 "心学：心即理，五德乃方士之术"
+ lixue_dynasty_color.1.c:0 "经学：五德终始，出于方士，非圣人之言"
+
+ # ===== 事件二：定本朝服色（六色任择） =====
+ lixue_dynasty_color.2.t:0 "定本朝服色"
+ lixue_dynasty_color.2.d:0 "德之所尚，色亦从之。礼官请定旗色，以别一代之制。"
+ lixue_dynasty_color.2.gold:0 "尚金德，色用金"
+ lixue_dynasty_color.2.earth:0 "尚土德，色用土黄"
+ lixue_dynasty_color.2.water:0 "尚水德，色用蓝"
+ lixue_dynasty_color.2.fire:0 "尚火德，色用赤"
+ lixue_dynasty_color.2.wood:0 "尚木德，色用绿"
+ lixue_dynasty_color.2.white:0 "尚素德，色用白"

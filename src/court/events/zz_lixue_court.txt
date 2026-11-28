@@ -1,0 +1,90 @@
+# ===========================================================================
+# 内政线（P5）事件——两都之争
+#
+# 号段：lixue_court.1–99（M1-CONTRACT §5）。
+#   .1 两都之争 —— 任务「两都悬滞」（forge_task_99ao84）完成时触发，三选项。
+#
+# 字段先例：
+#   set_capital                events/ChineseFactions.txt:2398
+#   add_building               common/scripted_effects/00_scripted_effects.txt:2205-2227
+#   add_province_modifier（区域作用域）common/parliament_issues/01_english_parliament_actions.txt:253-261
+#   local_governing_cost       common/buildings/00_buildings.txt:624
+# ===========================================================================
+
+country_event = {
+	id = lixue_court.1
+	title = lixue_court.1.t
+	desc = lixue_court.1.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# 一、维持北京——仍以顺天为京师，顺天置农场；已有农场则加两点生产。
+	option = {
+		name = lixue_court.1.a
+
+		set_capital = 1816
+		if = {
+			limit = { 1816 = { has_building = farm_estate } }
+			1816 = { add_base_production = 2 }
+		}
+		else = {
+			1816 = { add_building = farm_estate }
+		}
+		add_country_modifier = {
+			name = lixue_court_beidu_liushou
+			duration = -1
+		}
+	}
+
+	# 二、还都南京——銮舆南还，应天置纺织厂；已有则加两点生产。
+	option = {
+		name = lixue_court.1.b
+
+		set_capital = 1821
+		if = {
+			limit = { 1821 = { has_building = textile } }
+			1821 = { add_base_production = 2 }
+		}
+		else = {
+			1821 = { add_building = textile }
+		}
+		add_country_modifier = {
+			name = lixue_court_huandu_nanjing
+			duration = -1
+		}
+	}
+
+	# 三、建立两都——应天、苏州二州省份治理成本 -20%（南京另计 -50%）。
+	option = {
+		name = lixue_court.1.c
+
+		suzhou_area = {
+			limit = { owned_by = ROOT }
+			add_province_modifier = {
+				name = lixue_court_liangdu_prov
+				duration = -1
+			}
+		}
+		yingtian_area = {
+			limit = {
+				owned_by = ROOT
+				NOT = { province_id = 1821 }
+			}
+			add_province_modifier = {
+				name = lixue_court_liangdu_prov
+				duration = -1
+			}
+		}
+		1821 = {
+			add_province_modifier = {
+				name = lixue_court_nanjing_govern
+				duration = -1
+			}
+		}
+		add_country_modifier = {
+			name = lixue_court_liangdu
+			duration = -1
+		}
+	}
+}

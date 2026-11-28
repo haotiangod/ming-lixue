@@ -952,7 +952,7 @@ country_event = {
 	id = lixue_oir.15
 	title = lixue_oir.15.t
 	desc = lixue_oir.15.d
-	picture = diplomacy_eventPicture
+	picture = asiangfx_DIPLOMACY_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 
@@ -986,7 +986,7 @@ country_event = {
 	id = lixue_oir.16
 	title = lixue_oir.16.t
 	desc = lixue_oir.16.d
-	picture = diplomacy_eventPicture
+	picture = asiangfx_DIPLOMACY_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 
@@ -1004,7 +1004,7 @@ country_event = {
 	id = lixue_oir.17
 	title = lixue_oir.17.t
 	desc = lixue_oir.17.d
-	picture = religion_eventPicture
+	picture = RELIGION_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1045,7 +1045,7 @@ country_event = {
 	id = lixue_oir.18
 	title = lixue_oir.18.t
 	desc = lixue_oir.18.d
-	picture = government_eventPicture
+	picture = COURT_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1085,7 +1085,7 @@ country_event = {
 	id = lixue_oir.19
 	title = lixue_oir.19.t
 	desc = lixue_oir.19.d
-	picture = diplomacy_eventPicture
+	picture = asiangfx_DIPLOMACY_eventPicture
 	hidden = yes
 	trigger = {
 		has_country_flag = enabled_great_holy_war_cb
@@ -1245,7 +1245,7 @@ country_event = {
 	id = lixue_oir.23
 	title = lixue_oir.23.t
 	desc = lixue_oir.23.d
-	picture = religion_eventPicture
+	picture = NEO_CONFUCIANISM_INCIDENT_eventPicture
 
 	fire_only_once = yes
 	is_triggered_only = yes

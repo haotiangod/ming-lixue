@@ -44,7 +44,6 @@ country_decisions = {
 		effect = {
 			set_country_flag = lixue_summon_youmao_done
 			# [用户 2026-11-27 第 4 项] 王朝必须是「猫猫」：dynasty 显式写猫猫；
-			# 姓在前的合成由 MonarchNameFix + common/cultures_name/ 配置完成
 			# （不改则引擎沿用现任君主的王朝「朱」，就是截图里的 Zhu）。
 			# [用户 2026-11-27] 6 岁只能走继承人路径：
 			#   define_ruler 的 age / min_age / max_age 受引擎年龄下限约束——实测

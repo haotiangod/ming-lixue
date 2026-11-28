@@ -1,0 +1,31 @@
+l_english:
+ # 内政线（P5）本地化——两都悬滞 / 改革海禁
+ # 任务节点的 title/desc 在共享源 _local/zz_forge_l_english.yml；
+ # 本文件只放：永久修正、事件、省份修正。
+ # 编码由 tools/build_loc.py 统一处理（UTF-8 带 BOM，产物进 mod/localisation/）。
+
+ # ---------- 永久修正 ----------
+ lixue_court_beidu_liushou:0 "北都留守"
+ desc_lixue_court_beidu_liushou:0 "京师仍驻顺天，留都之制不改：直属州维护费 −10%。"
+
+ lixue_court_huandu_nanjing:0 "还都南京"
+ desc_lixue_court_huandu_nanjing:0 "銮舆南还，定鼎应天：陆军维护费 +10%。"
+
+ lixue_court_liangdu:0 "两京并立"
+ desc_lixue_court_liangdu:0 "两京并建，各置官守：直属州维护费 +10%。"
+
+ lixue_court_liangdu_prov:0 "两都德泽"
+ desc_lixue_court_liangdu_prov:0 "应天、苏州二州之民，供亿稍宽：省份治理成本 −20%。"
+
+ lixue_court_nanjing_govern:0 "金陵首善"
+ desc_lixue_court_nanjing_govern:0 "南京为留都首善之地：省份治理成本 −50%。"
+
+ lixue_court_haijin_gaige:0 "改革海禁"
+ desc_lixue_court_haijin_gaige:0 "海禁既弛，市舶通商：轻型战舰贸易竞争力 +20%。"
+
+ # ---------- 事件：两都之争（lixue_court.1）----------
+ lixue_court.1.t:0 "两都之争"
+ lixue_court.1.d:0 "永乐迁都以来，京师在顺天，而南京留都之制未废。两京官署并设，漕粟岁输，议者以为糜费；然北都控扼九边，南都襟带江海，皆不可轻弃。\n\n今两都之议复起：主北者言形胜，主南者言财赋，主并建者言祖宗旧制。廷议纷然，惟陛下裁之。"
+ lixue_court.1.a:0 "维持北京"
+ lixue_court.1.b:0 "还都南京"
+ lixue_court.1.c:0 "建立两都"

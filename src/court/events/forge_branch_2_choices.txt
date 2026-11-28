@@ -4,6 +4,7 @@ country_event = {
  id = forge_branch_2.1
  title = forge_branch_2_event_title
  desc = forge_branch_2_event_desc
+ picture = COURT_eventPicture
  is_triggered_only = yes
  option = {
   name = forge_branch_2_option_1

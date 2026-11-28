@@ -9,6 +9,7 @@ country_event = {
 	id = lixue_sw.1
 	title = lixue_sw_start_title
 	desc = lixue_sw_start_desc
+	picture = CHINESE_GENERAL_eventPicture
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -57,6 +58,7 @@ country_event = {
 	id = lixue_sw.2
 	title = lixue_sw_yunnan_title
 	desc = lixue_sw_yunnan_desc
+	picture = GIFTS_TO_EMPEROR_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -149,6 +151,7 @@ country_event = {
 	id = lixue_sw.3
 	title = lixue_sw_burma_title
 	desc = lixue_sw_burma_desc
+	picture = asiangfx_RELIGIOUS_WARS_eventPicture
 	is_triggered_only = yes
 
 	option = {

@@ -144,6 +144,7 @@ country_event = {
 	id = lixue.3
 	title = lixue.3.t
 	desc = lixue.3.d
+	picture = asiangfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -456,6 +457,7 @@ country_event = {
 	id = lixue.4
 	title = lixue.4.t
 	desc = lixue.4.d
+	picture = asiangfx_RELIGIOUS_CONVERSION_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -476,6 +478,7 @@ country_event = {
 	id = lixue.5
 	title = lixue.5.t
 	desc = lixue.5.d
+	picture = IMPERIAL_EXAMINATION_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -566,6 +569,7 @@ country_event = {
 	id = lixue.6
 	title = lixue.6.t
 	desc = lixue.6.d
+	picture = NEO_CONFUCIANISM_INCIDENT_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -657,7 +661,7 @@ country_event = {
 	id = lixue.10
 	title = lixue.10.t
 	desc = lixue.10.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = asiangfx_PRAYING_eventPicture
 	is_triggered_only = yes
 
 	# 用户 22:26：心学要做成真宗教，且「心学出现进入第二时代（和新教一样）」。
@@ -691,7 +695,7 @@ country_event = {
 	id = lixue.11
 	title = lixue.11.t
 	desc = lixue.11.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = asiangfx_RELIGIOUS_TURMOIL_eventPicture
 	is_triggered_only = yes
 
 	# 弹压：压制清议，僵化稍退，但伤稳定
@@ -715,7 +719,7 @@ country_event = {
 	id = lixue.19
 	title = lixue.19.t
 	desc = lixue.19.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = asiangfx_UNIVERSITY_eventPicture
 	is_triggered_only = yes
 
 	# 照原版 religious_turmoil.2：清进行中 flag，置已发生 flag 防重犯。
@@ -740,7 +744,7 @@ country_event = {
 	id = lixue.20
 	title = lixue.20.t
 	desc = lixue.20.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = asiangfx_UNIVERSITY_eventPicture
 
 	# 用户 22:18/22:26：心学出现后，经学以 MTTH 读条方式出现（类似原版改革宗）。
 	# 出现条件不再要求「还停在理学」，心学国家也可以走经学。
@@ -791,7 +795,7 @@ country_event = {
 	id = lixue.21
 	title = lixue.21.t
 	desc = lixue.21.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = BIG_BOOK_eventPicture
 	is_triggered_only = yes
 
 	# 用户 22:26：实学只是 buff 面板，仍属理学，不单独成宗教。
@@ -811,7 +815,7 @@ country_event = {
 	id = lixue.30
 	title = lixue.30.t
 	desc = lixue.30.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = BIG_BOOK_eventPicture
 
 	# 用户 03:14：格物之议走 MTTH，不再由年度结算掷骰。
 	# [AI 数值] 平均 60 个月一次，待调。
@@ -886,7 +890,7 @@ country_event = {
 	id = lixue.12
 	title = lixue.12.t
 	desc = lixue.12.d
-	picture = MYSTIC_IN_PRAYER_eventPicture
+	picture = asiangfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	# 照原版 religious_turmoil.1：灾难开始时置 flag，can_end 的 9125 天兜底读它。
@@ -951,6 +955,7 @@ country_event = {
 country_event = {
 	id = lixue.41
 	title = lixue.41.t
+	picture = GIFTS_TO_EMPEROR_eventPicture
 	is_triggered_only = yes
 
 	desc = {
@@ -1004,6 +1009,7 @@ country_event = {
 	id = lixue.50
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = BUDDHISM_LAMA_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1032,6 +1038,7 @@ country_event = {
 	id = lixue.51
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = BUDDHISM_GOOD_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1060,6 +1067,7 @@ country_event = {
 	id = lixue.52
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = asiangfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1088,6 +1096,7 @@ country_event = {
 	id = lixue.53
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = NATIVES_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1116,6 +1125,7 @@ country_event = {
 	id = lixue.54
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = asiangfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1144,6 +1154,7 @@ country_event = {
 	id = lixue.55
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = muslimgfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1176,6 +1187,7 @@ country_event = {
 	id = lixue.68
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = BUDDHISM_LAMA_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1203,6 +1215,7 @@ country_event = {
 	id = lixue.69
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1230,6 +1243,7 @@ country_event = {
 	id = lixue.70
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = PROTESTANT_PRINTED_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1257,6 +1271,7 @@ country_event = {
 	id = lixue.71
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = PROTESTANT_RELIGIOUS_TENSIONS_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1284,6 +1299,7 @@ country_event = {
 	id = lixue.72
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = PROTESTANT_PRINTED_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1311,6 +1327,7 @@ country_event = {
 	id = lixue.73
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = PROTESTANT_RELIGIOUS_DOUBTS_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1338,6 +1355,7 @@ country_event = {
 	id = lixue.74
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = ORTHODOX_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1365,6 +1383,7 @@ country_event = {
 	id = lixue.75
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = ORTHODOX_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1392,6 +1411,7 @@ country_event = {
 	id = lixue.76
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = muslimgfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1419,6 +1439,7 @@ country_event = {
 	id = lixue.77
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = muslimgfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1446,6 +1467,7 @@ country_event = {
 	id = lixue.78
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = asiangfx_RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1473,6 +1495,7 @@ country_event = {
 	id = lixue.79
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = NATIVES_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1500,6 +1523,7 @@ country_event = {
 	id = lixue.80
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = TRIBES_MEETING_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1527,6 +1551,7 @@ country_event = {
 	id = lixue.81
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = NATIVES_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1554,6 +1579,7 @@ country_event = {
 	id = lixue.82
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = TRIBES_MEETING_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1581,6 +1607,7 @@ country_event = {
 	id = lixue.83
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = TRIBES_MEETING_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1608,6 +1635,7 @@ country_event = {
 	id = lixue.84
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = TRIBES_MEETING_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1635,6 +1663,7 @@ country_event = {
 	id = lixue.85
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = HORDE_ON_HORSEBACK_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1662,6 +1691,7 @@ country_event = {
 	id = lixue.86
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = NATIVES_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1689,6 +1719,7 @@ country_event = {
 	id = lixue.87
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = RELIGION_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1716,6 +1747,7 @@ country_event = {
 	id = lixue.88
 	title = lixue.50.t
 	desc = lixue.50.d
+	picture = FETISHIST_FIRE_eventPicture
 	is_triggered_only = yes
 
 	immediate = {
@@ -1743,6 +1775,7 @@ country_event = {
 	id = lixue.63
 	title = lixue.63.t
 	desc = lixue.63.d
+	picture = asiangfx_UNIVERSITY_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1801,6 +1834,7 @@ country_event = {
 	id = lixue.64
 	title = lixue.64.t
 	desc = lixue.64.d
+	picture = BIG_BOOK_eventPicture
 	is_triggered_only = yes
 
 	# 用户 2026-11-13：介绍分「历史史料 / 游戏机制」两处，点了各弹一个事件正文讲清楚，
@@ -1821,6 +1855,7 @@ country_event = {
 	id = lixue.66
 	title = lixue.66.t
 	desc = lixue.66.d
+	picture = BIG_BOOK_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1833,6 +1868,7 @@ country_event = {
 	id = lixue.67
 	title = lixue.67.t
 	desc = lixue.67.d
+	picture = asiangfx_UNIVERSITY_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1859,6 +1895,7 @@ country_event = {
 	# （引擎对 desc 多块只取第一个匹配，wiki Customizable localization 页确认
 	# defined_text 可用于 event descriptions）。
 	desc = lixue.65.d.list
+	picture = asiangfx_RELIGION_eventPicture
 
 	option = {
 		name = lixue.65.a
