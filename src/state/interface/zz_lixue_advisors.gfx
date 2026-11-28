@@ -1,0 +1,19 @@
+# 自定义名臣顾问图标：复用原版 statesman 贴图，避免缺图。
+# 对照天朝日不落 interface/CE_advisors.gfx 的 GFX_advisor_<type> 写法。
+
+spriteTypes = {
+	spriteType = {
+		name = "GFX_advisor_lixue_shoufu"
+		texturefile = "gfx//interface//advisors//statesman.tga"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.lua"
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_advisor_lixue_shoufu_female"
+		texturefile = "gfx//interface//advisors//statesman_female.tga"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.lua"
+		loadType = "INGAME"
+	}
+}

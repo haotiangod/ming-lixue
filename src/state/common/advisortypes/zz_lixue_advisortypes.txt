@@ -1,0 +1,37 @@
+# 明朝名臣：固定姓名顾问
+#
+# [用户 2026-11-28] 随机顾问的姓名顺序是引擎生成时拼死的（风云世纪两千年与天朝日不落
+# 同样显示「名 姓」），纯数据无法改；固定/历史顾问走 history 的 name 单串，天然「姓 名」。
+# 先做张居正：行政顾问，名「【首辅】张居正」，
+# 效果：行政效率 +5%、国家税收 +10%、生产效率 +10%。
+#
+# 顾问类型可挂任意 Modifier（原版 common/advisortypes/00_advisortypes.txt 头注：
+# 「Uses all 'modifiers' possible that are exported as a Modifier.」）。
+# 图标复用原版 statesman 贴图，见 interface/zz_lixue_advisors.gfx。
+
+lixue_shoufu = {
+	monarch_power = ADM
+
+	administrative_efficiency = 0.05
+	global_tax_modifier = 0.10
+	production_efficiency = 0.10
+
+	allow_only_male = yes
+	# 不随机生成，只由 history/advisors 的固定名臣投放
+	chance = { factor = 0 }
+	ai_will_do = { factor = 0 }
+}
+
+# 海瑞：清官型行政顾问（用户 2026-11-28 第 1 项「buff 可以」）
+#   腐败 -0.05/年、国家税收 +5%。原版修正键先例：yearly_corruption、global_tax_modifier。
+lixue_qingguan = {
+	monarch_power = ADM
+
+	yearly_corruption = -0.05
+	global_tax_modifier = 0.05
+
+	allow_only_male = yes
+	# 不随机生成，只由事件投放
+	chance = { factor = 0 }
+	ai_will_do = { factor = 0 }
+}

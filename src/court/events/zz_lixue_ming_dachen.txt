@@ -1,0 +1,120 @@
+# 明朝名臣事件（固定姓名顾问）
+#
+# [用户 2026-11-28 第 1、3 项]
+#   张居正：
+#     - 年份路径：year >= 1547，普通 MTTH 12 个月（事件 .1）。
+#     - 幼主临朝路径：has_country_modifier = lixue_youzhu_linchao，MTTH 1 天（事件 .2），
+#       文本与结构独立，避免读成「复刻某年史事」。
+#   海瑞：
+#     - 年份 >= 1560 或 君主带「清正廉洁」（incorruptible_personality），MTTH 12 个月（事件 .3）。
+#   所有名臣都加「只触发一次」：fire_only_once + 各自 country_flag。
+#
+# 投放方式：define_advisor 支持 name 固定名（原版 DOM_Chinese_Missions.txt:2063 先例），
+#   名称用 «…» 由构建期编码，天然「姓 名」，绕开随机顾问的顺序顽疾。
+
+namespace = lixue_ming_dachen
+
+# ===== 张居正：历史年份路径（MTTH 12 个月） =====
+country_event = {
+	id = lixue_ming_dachen.1
+	title = lixue_ming_dachen.1.t
+	desc = lixue_ming_dachen.1.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_zhangjuzheng_done }
+		year = 1547
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	immediate = {
+		set_country_flag = lixue_zhangjuzheng_done
+	}
+
+	option = {
+		name = lixue_ming_dachen.1.a
+		define_advisor = {
+			name = "«【首辅】张居正»"
+			type = lixue_shoufu
+			skill = 3
+			discount = yes
+		}
+	}
+}
+
+# ===== 张居正：幼主临朝路径（MTTH 1 天，独立文本） =====
+country_event = {
+	id = lixue_ming_dachen.2
+	title = lixue_ming_dachen.2.t
+	desc = lixue_ming_dachen.2.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_zhangjuzheng_done }
+		has_country_modifier = lixue_youzhu_linchao
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		set_country_flag = lixue_zhangjuzheng_done
+	}
+
+	option = {
+		name = lixue_ming_dachen.2.a
+		define_advisor = {
+			name = "«【首辅】张居正»"
+			type = lixue_shoufu
+			skill = 3
+			discount = yes
+		}
+	}
+}
+
+# ===== 海瑞：年份 或 君主清正廉洁（MTTH 12 个月） =====
+country_event = {
+	id = lixue_ming_dachen.3
+	title = lixue_ming_dachen.3.t
+	desc = lixue_ming_dachen.3.d
+	picture = COURT_eventPicture
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = MNG
+		NOT = { has_country_flag = lixue_hairui_done }
+		OR = {
+			year = 1560
+			ruler_has_personality = incorruptible_personality
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	immediate = {
+		set_country_flag = lixue_hairui_done
+	}
+
+	option = {
+		name = lixue_ming_dachen.3.a
+		define_advisor = {
+			name = "«海瑞»"
+			type = lixue_qingguan
+			skill = 3
+			discount = yes
+		}
+	}
+}
