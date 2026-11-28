@@ -681,12 +681,12 @@ common/event_modifiers/
 --------------------------------------------------------------------------------
 以下都是日志里能 grep 到的事实，不是判断。要不要改、怎么改由用户定。
 
-1) 13 个事件没有 picture
-   error.log:
-     Event #37500001 (lixue.1) is missing picture ...
-     Event #37500003 (lixue.3) / .4 / .5 / .6 / .2 / .41 / .50 / .51 / .52 / .53 / .54 / .55
-   影响：弹窗左侧图框空白；lixue.1 / .2 是 hidden，无所谓
-   其余 8 个有 picture = MYSTIC_IN_PRAYER_eventPicture
+1) [2026-11-28 已处理] 事件缺 picture
+   已给全部可见自定义事件补/改 picture（55 个，含西南 3、任务分支 5、理学年度 47、北线 3）。
+   hidden 事件（lixue.1/.2/.62/.89 等）不需要图；test 事件未动。
+   旧键 MYSTIC_IN_PRAYER_eventPicture 在官方 gfx 里无定义，已换成 asiangfx_* / 官方键；
+   北线 lixue_oir.17/.18/.23 的小写图名与 government_eventPicture 一并改正。
+   选图依据各事件 title/desc 与教派对应，明细见 TRACE/2026-11-28.md。未进游戏实跑。
 
 2) 两个修正名引擎不认（写了等于没写）
    error.log:
@@ -797,8 +797,9 @@ common/event_modifiers/
   lixue_oir.24「并入都司」  触发：任务「雪耻渭桥」完成 → 按乌斯藏→康→帕竹→古格→萨里吉→锡金顺序发给藏区诸国；选项一并入（首个接受者原地 change_tag 为乌斯藏都司 UTD，其余割让全部省份），选项二绝不（明得 cb_core 宣战理由）。
   lixue_oir.25「终议蒙古」  触发：任务「远征金帐」完成；选项一礼记翻倍，选项二春秋翻倍。
   lixue_xiaozong.1「小宗入嗣」  触发：on_monarch_death 且 has_heir = no（绝嗣）；选项「不为人后」（继统不继嗣）。
+  lixue_court.1「两都之争」  触发：任务「两都悬滞」完成；三选项：维持北京（顺天置农场，已有则 +2 生产，直属州维护 −10%）、还都南京（应天置纺织厂，已有则 +2 生产，陆军维护 +10%）、建立两都（应天、苏州省份治理 −20%，南京 −50%，直属州维护 +10%）。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.5, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1, lixue_youzhu.1, lixue_youzhu.2
-#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao, lixue_summon_zhuxiang
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.5, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1, lixue_youzhu.1, lixue_youzhu.2, lixue_dynasty_color.1, lixue_dynasty_color.2, lixue_ming_dachen.1, lixue_ming_dachen.2, lixue_ming_dachen.3, lixue_court.1
+#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao, lixue_summon_zhuxiang, lixue_dynasty_virtue
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

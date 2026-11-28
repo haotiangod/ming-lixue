@@ -2484,3 +2484,43 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 **后果**：`src/state/common/state_edicts/` 新增 13 份同名覆盖文件（由 `tools/build_state_edicts.py` 生成，`--check` 可比对）；`data/modules.json` 的 state 模块登记 13 路径；新增 13 条法令名 + 1 条 tooltip 本地化；任务列不再因选项分叉而隐藏西征任务。
 
 **已否的替代方案**：B 州数值包（国家层维护费/治理成本修正）——不是翻倍；内圣特权——用户明确否决；整份替换法令为「开局即双倍」——用户明确要求不能开局替换。
+
+---
+
+## D-0057 任务树拓扑只许平移，新增 check_forge 机器闸（2026-11-28）
+
+**状态**：已定　**日期**：2026-11-28　**决定人**：用户
+
+**起因**：用户原话：「为什么你上次有自己想写拓扑而不是平移，协议不是早就禁止你自己写吗，查防火墙和没有则建立」；并纠正范围：「从清查卫所和开设武科开始的一系列后续节点都动，其余不动」。
+
+**决定**：
+1. 任务树拓扑（`col→slot`、`row→position`、`requires→required_missions`）一律从参考编译包 `missions/forge_mng_missions.txt` 机械取，禁止手写；参考包新增的下游节点整块照抄（空占位也算）。
+2. 新增 `tools/check_forge.py`：把参考拓扑固化为 `data/forge_topology.json`，交付前 `--check` 逐节点比对 slot/position/required_missions，不一致 exit 1；参考包换代用 `--update --ref <zip|目录|txt>` 更新快照（工坊包只读、不进 git）。
+3. 闸门接入：`AGENTS.md` §7.1 第 9 条 + `.git/hooks/commit-msg`。
+
+**理由（用户原话）**：见上。第 1 条是既有协议的重申；第 2、3 条是用户点名「查防火墙和没有则建立」。
+
+**后果**：`data/forge_topology.json`（106 节点快照）进 git；参考包 id 改名（征伐瓦剌/理在何方/确立王化）在脚本 `RENAMES` 里显式登记并映射前置。
+
+**已否的替代方案**：只靠人工对照 `project.eu4tree.json`（无机器闸，已出过返工）；把工坊包复制进仓库（违反「只读不写、不进 git」）。
+
+---
+
+## D-0058 汉化方法与人名边界（2026-11-28）
+
+**状态**：已定　**日期**：2026-11-28　**决定人**：用户
+
+**起因**：用户原话：「我说的汉化是整个问题，包括之前一直无法汉化顾问的原因，应该都有留痕，把正确的方法提炼出来记录」；同日确认「风云和日不落也是顾问姓在后，可能是顽疾」「配偶成功了姓在前」。
+
+**决定**：
+1. 普通文本只走 `_local/*.yml`（UTF-8 BOM）→ `tools/build_loc.py`；覆盖汉化 mod 用 `localisation/replace/zzzz_*`；名字池中文必须带引号。
+2. 历史脚本姓名不走 localisation：`name`/`dynasty` 写 `«中文»`，`dynasty` 构建期自动加 `0xBF`；固定人名写成一整串。
+3. 随机人名：姓取自 `dynasty_names`（每条姓氏前 `0xBF` 才是姓在前）；`leader_names` 的 `0xBF` 在拼名时被剥掉。
+4. 名臣一律用固定名（`history/advisors` 或事件 `define_advisor` 的 `name`），并 `fire_only_once = yes`。
+5. 随机顾问姓名顺序不再尝试修复（引擎拼装顺序，纯脚本不可改；风云/天朝同样），不重新引入 DLL。
+
+**理由（用户原话）**：见上；技术证据见 `ref/notes/localization-names.md` 与 `docs/TRACE/2026-11-28.md`。
+
+**后果**：新增 `ref/notes/localization-names.md` 作为唯一方法文档；`docs/PROGRESS.md` 与 `ref/notes/ENGINE-FACTS.md` 只链接，不重复正文。
+
+**已否的替代方案**：重新引入 MonarchNameFix DLL（用户已要求卸载，本仓不引入二进制）；给随机顾问逐个写固定名（无法覆盖随机生成）。

@@ -130,3 +130,10 @@ _local/crop_*.png
 mod/common/on_actions/zz_lixue_court_on_actions.txt
 mod/common/event_modifiers/zz_lixue_xiaozong.txt
 mod/common/scripted_effects/zz_lixue_court_effects.txt
+
+# 2026-11-28 补登：新增产物目录（源码在 src/，data/modules.json 已登记；不手改）
+mod/common/cultures/
+mod/common/countries/
+mod/common/advisortypes/
+mod/common/event_modifiers/zz_lixue_court.txt
+mod/interface/zz_lixue_advisors.gfx

@@ -411,11 +411,14 @@ python tools/check_canon.py              # 5 业务口径（单教融合 / 不�
 python tools/check_scope.py --check --allow <本轮点名的每个文件>   # 6 范围对账 + 留痕对账
 python tools/check_iface.py --base origin/main   # 7 符号边界（块定义被删仍被引用 / 同名键两处定义）
 python tools/check_entities.py                  # 8 实体映射（中文国名→tag，防把金帐 GLH 当大帐 GOL）
+python tools/check_forge.py --check              # 9 任务树拓扑必须与参考工坊包一致（不许手写列/行）
 ```
 
 前四条管「代码对不对」，第 5 条管「用户裁定过的口径还成不成立」，第 6 条管「有没有越权」**与「有没有留痕」**，
 第 7 条管「名字有没有被改断」——引擎对不存在的修正名不报错，只静默失效（`PROGRESS.md` §3.2 #2），
 第 8 条管「国家实体有没有认错」——2026-11-24 把金帐(GLH)与大帐(GOL)合并成一个，奖励发错对象。
+第 9 条管「任务树拓扑是不是平移来的」——2026-11-28 出过「只搬两个根节点、下游留在旧列、series 名手写」的返工；
+快照在 `data/forge_topology.json`，参考包换代时用 `--update --ref <zip|目录|txt>` 更新（工坊包仍只读、不进 git）。
 
 **第 8 条的权威表是 `data/country_tags_cn.json`**（中文国名→tag，源自原版 `common/country_tags/`）。
 新增国名映射必须先读 `country_tags` 原文再登记，**禁止按字面推测两个名字是同一个国家**；
@@ -448,6 +451,10 @@ python tools/check_entities.py                  # 8 实体映射（中文国名�
 任务 id↔中文名↔依赖映射；代码只在 `src/` 用 `lixue_` 命名重写，工坊包**只读不写、不进 git**。
 完整固定流程 + 用户给条件的约定（缩进=层级）+ 踩过的坑，见
 `ref/mods/notes/mission-trees.md` §11。
+**拓扑只许平移，不许手写**（2026-11-28 用户命令）：`col→slot`、`row→position`、
+`requires→required_missions` 全部从参考编译包 `missions/forge_mng_missions.txt` 机械取；
+交付前 `python tools/check_forge.py --check` 必须 0 错。参考包新增的下游节点要整块照抄（空占位也算），
+不许只搬分支根节点。
 
 ---
 
@@ -824,3 +831,17 @@ ml-tumu 工作树（feat/tumu 分支）及其事件/修正/任务/本地化产�
   指向别的源不算覆盖。
 - 机器闸：`tools/ref_guard.py` 记录当轮点名源与已读源；`commit-msg` 调用它，缺读则 exit 2。
 - 这不是道歉条款，是执行约束。违反时按越权记，不以「后来读了」追认。
+
+---
+
+### 19. 禁止揣测用户测试条件（2026-11-28 用户命令，凌驾于本文其余条款）
+
+用户说「测试了」就是**在最新产物上的测试**。禁止以任何形式把失败归因于用户侧：
+
+- 禁止输出/暗示：「你在读档」「你可能没重启」「测试的是改动之前」「缓存未刷新」
+  「旧存档名字不变」「需要新开局」等一切质疑用户测试条件的说法。
+- 用户没要求解释测试环境时，不解释。失败就是代码/文件/日志层面的问题，只查这三处。
+- 违反本条按越权记，不因「后来查对了」追认。
+
+机器闸：`tools/no_blame_guard.py` 扫描当轮回复草稿，命中禁用句式即 exit 2；
+`commit-msg` 已接线。词表在 `tools/no_blame_terms.txt`。

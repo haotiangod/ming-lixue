@@ -32,7 +32,6 @@
   `name` 只写名。天朝日不落与风云世纪两千年（2935149060）的 MNG history 均为此写法
   （`bf 10 31 67` = 朱），游戏内显示「朱元璋」；基础汉化包无此字节，显示「元璋 朱」。
   已落 `tools/eu4_bytes.py`：`dynasty = "«…»"` 自动加 `0xBF`。
-  **MonarchNameFix.dll 已卸载、`eu4.exe` 已恢复原版**（`eu4.exe.bak-original`），不再依赖第三方 DLL。
 - 「召唤幼猫」年龄/亲政：`define_ruler` 的 `age` 被引擎忽略（实测 20 岁），改走
   `define_heir`（`ConsortEvents.txt:2413` `age = 6`）+ `kill_ruler`，6 岁即位；
   `kill_ruler` 掉 1 稳定，决议 `add_stability = 1` 补回。
@@ -58,6 +57,24 @@
   已知遗留：幼猫显示「梦蝶I」，`I` 是引擎给继承人的罗马序号，defines/cultures 无开关，
   `define_heir` 也不支持 `monarch_name`。
 - `docs/diagnosis-2026-11-14.md` 归档到 `docs/archive/`，不再作为必读/现行依据。
+
+**2026-11-28**：
+- **名臣改事件投放**：`src/court/events/zz_lixue_ming_dachen.txt` —— 张居正 `.1`（year ≥ 1547，MTTH 12 月）
+  / `.2`（幼主临朝 `lixue_youzhu_linchao`，MTTH 1 天）/ 海瑞 `.3`（year ≥ 1560 或君主「清正廉洁」，MTTH 12 月）；
+  全部 `fire_only_once = yes` + 各自 country_flag，顾问用 `define_advisor` 固定名（天然「姓 名」）。
+  其余名臣归档，等点名再做。
+- **任务树整条分支平移**：按参考编译包把「清查卫所」5 节点与「开设武科」6 节点全部对齐
+  （移动 4、新增 5 个空占位；`src/missions/missions/zz_lixue_missions_forge.txt`）；其余节点未动。
+- **新增拓扑机器闸** `tools/check_forge.py` + `data/forge_topology.json`（106 节点快照），
+  接入 `AGENTS.md` §7.1 第 9 条与 `commit-msg`；参考包换代用 `--update --ref <zip>`。
+- **汉化方法定稿**：`ref/notes/localization-names.md`（编码链路、历史姓名、名字池、固定名臣、失败史、边界），
+  随机顾问姓名顺序按用户结论接受现状（D-0058）。
+- **事件配图**：给 55 个可见自定义事件补/改 `picture`——西南 3、任务分支选择 5、理学与合流年度 44、
+  北线 3；全部用官方（含 Mandate of Heaven DLC）键名，按各事件文案与教派配图。
+  原 `MYSTIC_IN_PRAYER_eventPicture`（官方无定义）与北线小写图名一并改正。`build_module --check`
+  一致、`lint` 0 错、29 个图名全部能在官方 gfx 里查到。**未进游戏实跑**，见 `TRACE/2026-11-28.md`。
+- **待验证**：进游戏看两条分支的列位/连线、张居正幼主临朝 1 天事件、海瑞事件与顾问投放；
+  再看本轮补图的 55 个事件弹窗左侧是否有图。
 
 ---
 

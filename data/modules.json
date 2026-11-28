@@ -33,7 +33,7 @@
    ]
   },
   "missions": {
-   "desc": "任务树。参考编译包 forge_mng_missions.txt 原样导入（100 节点/10 列+5 分支组），已实现 16 节点填充条件效果，其余写恒假 flag",
+   "desc": "任务树。参考编译包 forge_mng_missions.txt 原样导入（106 节点/10 列+5 分支组），已实现 16 节点填充条件效果，其余为占位",
    "files": [
     "missions/00_Generic_missions.txt",
     "missions/Asian_Missions.txt",
@@ -61,6 +61,10 @@
     "interface/countryview.gfx",
     "interface/ledger.gfx",
     "history/advisors/ChinaKoreaJapan.txt",
+    "history/advisors/zz_lixue_ming_dachen.txt",
+    "common/advisortypes/zz_lixue_advisortypes.txt",
+    "interface/zz_lixue_advisors.gfx",
+    "common/countries/Ming.txt",
     "history/countries/MNG - Ming.txt",
     "common/state_edicts/advancement_effort.txt",
     "common/state_edicts/centralisation_edict.txt",
@@ -74,7 +78,47 @@
     "common/state_edicts/protect_trade.txt",
     "common/state_edicts/protect_trade_empowered.txt",
     "common/state_edicts/religion_enforced_edict.txt",
-    "common/state_edicts/religious_unity.txt"
+    "common/state_edicts/religious_unity.txt",
+    "common/countries/Ashikaga.txt",
+    "common/countries/ByzantineEmpire.txt",
+    "common/countries/ChagataiKhanate.txt",
+    "common/countries/Chu.txt",
+    "common/countries/Dali.txt",
+    "common/countries/Formosa.txt",
+    "common/countries/GreatYuan.txt",
+    "common/countries/Huai.txt",
+    "common/countries/Japan.txt",
+    "common/countries/Jin.txt",
+    "common/countries/Khorchin.txt",
+    "common/countries/Korea.txt",
+    "common/countries/Ladakh.txt",
+    "common/countries/Lanfang.txt",
+    "common/countries/Liang.txt",
+    "common/countries/Manchu.txt",
+    "common/countries/Miao.txt",
+    "common/countries/Min.txt",
+    "common/countries/MongNai.txt",
+    "common/countries/MongolEmpire.txt",
+    "common/countries/MongolKhanate.txt",
+    "common/countries/Ning.txt",
+    "common/countries/OiratHorde.txt",
+    "common/countries/Orleans.txt",
+    "common/countries/Qi.txt",
+    "common/countries/Qin.txt",
+    "common/countries/Qing.txt",
+    "common/countries/RomanEmpire.txt",
+    "common/countries/Shu.txt",
+    "common/countries/Shun.txt",
+    "common/countries/Siam.txt",
+    "common/countries/Tang.txt",
+    "common/countries/Wu.txt",
+    "common/countries/Xi.txt",
+    "common/countries/Yan.txt",
+    "common/countries/Yeren.txt",
+    "common/countries/Yi.txt",
+    "common/countries/Yue.txt",
+    "common/countries/Zhou.txt",
+    "common/countries/Zunghar.txt"
    ]
   },
   "court": {
@@ -104,7 +148,12 @@
     "common/on_actions/zz_lixue_court_on_actions.txt",
     "common/event_modifiers/zz_lixue_xiaozong.txt",
     "common/event_modifiers/zz_lixue_youzhu.txt",
-    "common/scripted_effects/zz_lixue_court_effects.txt"
+    "common/scripted_effects/zz_lixue_court_effects.txt",
+    "decisions/zz_lixue_dynasty_color.txt",
+    "events/zz_lixue_dynasty_color.txt",
+    "events/zz_lixue_ming_dachen.txt",
+    "events/zz_lixue_court.txt",
+    "common/event_modifiers/zz_lixue_court.txt"
    ]
   }
  }
