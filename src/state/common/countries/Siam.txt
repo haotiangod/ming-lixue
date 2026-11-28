@@ -1,0 +1,95 @@
+graphical_culture = asiangfx
+special_unit_culture = south_east_asian_special
+color = { 111  151  74 }
+revolutionary_colors = {
+  16
+  13
+  16
+}
+historical_idea_groups = {
+  defensive_ideas
+  offensive_ideas
+  spy_ideas
+  trade_ideas
+  economic_ideas
+  religious_ideas
+  administrative_ideas
+  quantity_ideas
+}
+historical_units = {
+  east_asian_spearmen
+  eastern_bow
+  asian_arquebusier
+  asian_charge_cavalry
+  asian_mass_infantry
+  asian_musketeer
+  reformed_asian_musketeer
+  reformed_asian_cavalry
+}
+monarch_names = {
+  "WidW– #0" = 20  # Ramaracha #0
+  "àVN–W– #0" = 20  # Intha Racha #0
+  "âl†–idW– #1" = 40  # Borommaracha #1
+  "4b±ƒmæ³u #0" = 20  # Trailokanat #0
+  "Éb›sÁ”éƒĞc #1" = 20  # Ramathibodi #1
+  "ûS™l¾ #0" = 20  # Ratsada #0
+  "sW– #0" = 20  # Chairacha #0
+  "vÕl #0" = 20  # Keo Fa #0
+  "ågKQJ^ #0" = 20  # Chakkraphat #0
+  "id1k #0" = 20  # Mahin #0
+  "fidW– #0" = 20  # Thammaracha #0
+  "³uÎ1„ #0" = 20  # Naresuen #0
+  "„SæN–™l‹V #0" = 20  # Ekathotsarot #0
+  "²R-fÇT^ #0" = 20  # Si Saowaphak #0
+  "‚˜f #0" = 20  # Songtham #0
+  "VrN– #0" = 20  # Chettha #0
+  "?–ôn6wúe #0" = 20  # Athittayawong #0
+  "ôT™l #0" = 20  # Prasat Thong #0
+  "-fÕls #0" = 20  # Chao Fa Jai #0
+  "±±ƒ #0" = 20  # Narai #0
+  "²R)R .tf›sW– #0" = 20  # Si Suthammaracha #0
+  "^µxW– #0" = 20  # Phetracha #0
+  "^-f .t #0" = 20  # Phrachao Suea #0
+  "âl†–id– #0" = 20  # Boromakot #0
+  "¾áO #0" = 20  # Taksin #0
+  "‰ Ï‚Ì‘¦uğl #0" = -1  # Sri Suriyothai #0
+}
+leader_names = {
+  "vlÆR"  # Boonmee
+  "s^TX±"  # Chaipatana
+  "N²R)Rì„"  # Chuasiriporn
+  "„SKO‹V"  # Ekaluck
+  "‰TXéƒĞc"  # Hitapot
+  "É‰†–®’"  # Kawrungruang
+  "dWĞcJœQ"  # Khuntilanont
+  ".t^s"  # Supachai
+  "± ^šN"  # Na Phayap
+  "± ›sÈTÉb"  # Na Maharat
+  "³u 	TSb"  # Na Kedah
+}
+ship_names = {
+  "âl†–idW–"  # Borommaracha
+  "åz^"  # Thong Chan
+  "ûS™l¾"  # Ratsada
+  "sW–"  # Chairacha
+  "ågKQJ^"  # Chakkraphat
+  "id1k"  # Mahin
+  "ª‹iO"  # Sanpet
+  "³uÎ1„"  # Naresuan
+  "„SæN–™l‹V"  # Ekathotsarot
+  "²R-fÇT^"  # Si Saowaphak
+  "‚˜f"  # Songtham
+  "‚˜·V ^"  # Somdet Phra
+  "ôT™l"  # Prasat Thong
+  ".tf›sW–"  # Suthammaracha
+  "±±ƒ"  # Narai
+  "^µxW–"  # Petratcha
+  ".t"  # Süa
+  "nffN–W–"  # Phumintharacha
+}
+
+army_names = {
+  "$PROVINCE$›Q" 
+}
+
+fleet_names = { "$PROVINCE$0‚–" "$PROVINCE$9‚–" }

@@ -1,0 +1,403 @@
+graphical_culture = asiangfx
+color = { 252 190 3 }
+revolutionary_colors = {
+  5
+  8
+  13
+}
+historical_idea_groups = {
+	quality_ideas
+	quantity_ideas
+	offensive_ideas
+	defensive_ideas
+	bajun_ideas
+	economic_ideas
+	expansion_ideas
+	humanist_ideas
+	influence_ideas
+}
+historical_units = {
+  steppe_riders
+  steppe_lancers
+  steppe_mounted_raiders
+  steppe_cavalry
+  steppe_uhlans
+  steppe_raiders
+  steppe_footmen
+  steppe_musketeers
+  steppe_infantry
+  steppe_rifles
+  reformed_steppe_rifles
+}
+monarch_names = {
+  ")n #0" = -1  # Wen #0
+  "cRâR #0" = -1  # Jian #0
+  "ål #0" = -1  # Fen #0
+  "üî”k #0" = 0  # Zhongyu #0
+  "ÚNÕñ #0" = 0  # Zhongyong #0
+  "ÚNHQ #0" = 0  # Zhongxian #0
+  "ÚN&å #0" = 0  # Zongqian #0
+  "ÚNÚs #0" = 0  # Zhonghung #0
+  "ÚNNÜ #0" = 0  # Zhonghu #0
+  "ÚNïW #0" = 0  # Zhongho #0
+  "ÚNØu #0" = 0  # Zhongchun #0
+  "ÚNb #0" = 0  # Zhongcheng #0
+  "ckcÉ #0" = 0  # Zhengrong #0
+  "ck%t #0" = 0  # Zhenghu #0
+  "‡z<h #0" = 0  # Zhanhung #0
+  "8l8ê #0" = 0  # Yongyi #0
+  "6wãV #0" = 0  # Yelu #0
+  "-PåT #0" = 0  # Wehe #0
+  "TX“R·n #0" = 0  # Talman #0
+  "LRÍè #0" = 0  # Radi #0
+  "°eÃë #0" = 0  # Oori #0
+  "Fz%m #0" = 0  # Mujin #0
+  "Fz˝êÃë #0" = 0  # Muduri #0
+  "®XS9h #0" = 0  # Mergen #0
+  "Üñ #0" = 10  # Lung #0
+  "PNÍN #0" = 0  # Liyi #0
+  "PN<y #0" = 0  # Leli #0
+  "-gKQ9N #0" = 0  # Jakdan #0
+  "-g^ÑU #0" = 0  # Jabsan #0
+  "NNπR #0" = 0  # Hurong #0
+  "uªw #0" = 0  # Ganzhan #0
+  "u«R #0" = 0  # Ganyong #0
+  "èyÑy #0" = 0  # Fulu #0
+  "9ç®ô #0" = 0  # Fisin #0
+  "i`âV®N #0" = 0  # Encehen #0
+  "ùòÚT #0" = 0  # Eje #0
+  "YSNm∑V #0" = 0  # Dorgide #0
+  "bµî #0" = 0  # Chengjun #0
+  "ùR%t #0" = 0  # Baohu #0
+  "?ñfV #0" = 0  # Ayan #0
+  "?ñKQ`S #0" = 0  # Akjan #0
+  "Ñ^Yó #0" = -5  # Zhuangjing #0
+  "åTkR #0" = -5  # Hexiao #0
+  "åT	V #0" = -5  # Hejia #0
+  "åTYó #0" = -5  # Hejing #0
+  "8l*t #0" = 5  # Yongqi #0
+  "V<f #0" = 5  # Hongzhou #0
+  "Vˆe #0" = 5  # Hongshi #0
+  "‰wüy #0" = 5  # Yintang #0
+  "‰w©y #0" = 5  # Yinsi #0
+  "‰wey #0" = 5  # Yinxiang #0
+  "YŒî #0" = 5  # Dodo #0
+  "?ñNm<h #0" = 5  # Ajige #0
+  "?ñÙTl #0" = 5  # Abatai #0
+  "„NÑU #0" = 5  # Daisan #0
+  "‰wµy #0" = 10  # Yinti #0
+  "‰wKy #0" = 10  # Yinreng #0
+  "‰wîy #0" = 10  # Yinzhi #0
+  "·w<hS #0" = 10  # Hoogle #0
+  "·QﬂR #0" = 10  # Fanca #0
+  "˚eÅR #0" = 20  # Min Ning #0
+  "ôò0t #0" = 20  # Yong Yan #0
+  "VÜS #0" = 20  # Hung Li #0
+  "‰wõy #0" = 20  # In Jen #0
+  "ÑsËp #0" = 20  # Hiowan Yei #0
+  "èy4N #0" = 20  # Fulin #0
+  "jå<h #0" = 10  # Hooge #0
+  "YSnà #0" = 10  # Dorgon #0
+  "áv*YÅg #0" = 20  # Huang Taiji #0
+  "™RS»Tdç #0" = 20  # Nurhachi #0
+  "TXKQN #0" = 20  # Taksi #0
+  "…âfâR #0" = 10  # Giocangga #0
+  "èy·n #0" = 10  # Fuman #0
+  "!ïùRPü«r‰S #0" = 10  # Sibeoci Fiyanggu #0
+  "•YW #0" = 10  # Tolo #0
+  "EQÑU #0" = 10  # Cungsan #0
+  "˝êcwmRyrFz #1" = 10  # Dudu Mengtemu #1
+  "^ì^ÃëÕñzò #1" = 10  # Bukuri Yongson #1
+}
+leader_names = {
+  "ø1r∞e…âW "  # Aisin Gioro
+  "øwtÚs"  # Aihui
+  "ø?ñ…bKQTX "  # Arakta
+  "ø‹bﬂR"  # Baica
+  "øZS˝êÈT "  # Boduri
+  "øâVFznà "  # Cemgun
+  "øPü^Pü™Ryr "  # Cibukinut
+  "øæèsO"  # Dagiya
+  "ømOsO"  # Donggiya
+  "øëuW "  # Ecolo
+  "øùòS	T "  # Ergi
+  "ø9ç≈ñ"  # Feiya
+  "øÃRTX"  # Futa
+  "ø	Tå`"  # Git
+  "økçsO"  # Hegiya
+  "økçÇÃë "  # Heseri
+  "øm"  # Io
+  "øùOS9h…âW "  # Irgen Gioro
+  "øÂgì^TX "  # Jakuta
+  "ø1gSKQ "  # Jurk
+  "øNYfèÃëKQ "  # Kuicelik
+  "ø“R,r" # Ledi
+  "øFñ"  # Lu
+  "øåKQ÷b "  # Moketo
+  "ø±ê(g˛V "  # Namutu
+  "øÆîjyÑy "  # Niohuru
+  "øXo"  # Pan
+  "øFZ"  # Po
+  "øvô"  # Rao
+  "øÅú^ÈT "  # Ruburi
+  "ø0tuW "  # Socoro
+  "ølZiyr "  # Taicut
+  "øÇm<hfe "  # Tukdun
+  "øLN…b"  # Ula
+  "øãs"  # Wang
+  "ø¡	Tyr "  # Wenggit
+  "ø%N"  # Yan
+  "øˆSkç"  # Yehe
+  "ø?ñFzáU "  # Amura
+  "ø?ñúò…âW "  # Ayan gioro
+  "ø?ñœÇ<y "  # Asuri
+  "ø?ñ»T…âW "  # Aha gioro
+  "ø?ñKQ`S "  # Akjan
+  "ø1r∞e"  # Aisin
+  "øZSSNm&ï "  # Borjigin
+  "øÙTwyr "  # Bayot
+  "øÙT≈ñáU " # Bayara
+  "øZSkç<y "  # Boheri
+  "øZS"  # Be
+  "ø^NmS9h "  # Bugirgen
+  "øZSœÇyr "  # Besut
+  "ø’kÑy"  # Biru
+  "ø^≈ñPü "  # Buyaci
+  "ø=OõR"  # Bohori
+  "ø^iç"  # Busai
+  "ø^SÂg "  # Bulca
+  "ø^(Ñ"  # Busa
+  "ø^^"  # Buhi
+  "ø≈VLR"  # Bira
+  "øZS–cØe "  # Botis
+  "øZSSNmKQ "  # Borjik
+  "ø‹b<h"  # Baige
+  "ø=OœÇ"  # Besu
+  "øÙTÃë"  # Bari
+  "øÂgáU…b "  # Carala
+  "øﬂRKQ¶î "  # Cakcin
+  "øÂgsO"  # Cygiya
+  "øT"  # Cui
+  "ø4bsO" # Daigiya
+  "øNÌê"  # Donggo
+  "ømOsO" # Dunggiya
+  "øæèsO"  # Dagiya
+  "øYSnà " # Dorgun
+  "ø∑V˝ê˜T "  # Dedure
+  "ø˝êKQTX "  # Dukta
+  "ø˝êKQTXÈT " # Duktari
+  "øëS<h "  # Elge
+  "øùòœÇÈT "  # Esuri
+  "øùòS˛VÖV "  # Ertut
+  "øÃRﬂR"  # Fuca
+  "ø9çid"  # Foimo
+  "ø9ç≈ñ" # Fiya
+  "øÃR‡sÈT "  # Fujuri
+  "ø‹tSsO "  # Guwalgiya
+  "ø…âW"  # Gioro
+  "ø…âSﬂR "  # Giorca
+  "ø…âW»TáU "  # Gioro Hala
+  "ø…âSÖy "  # Giorcan
+  "ø<hNm“R " # Gejile
+  "ø‹tSÂg "  # Guwalca
+  "øÌêSm "  # Gorlo
+  "øNmg	TÊtSéU "  # Giranggi Warka
+  "ø<h&O…âW " # Gerungioro
+  "ø—ë"  # Gin
+  "ø…âWúR "  # Gioroi
+  "øÌêS,g "  # Gorben
+  "øÌêPüS "  # Gocir
+  "ø	T)R"  # Giri
+  "øåòS"  # Gour
+  "ø	TNm“R "  # Gijile
+  "øIQ	VáU "  # Guwanggiyara
+  "øúUTXJÅ "  # Hitara
+  "øVVeu "  # Hunggoco
+  "øVVe" # Hunggo
+  "øUOùOåT "  # Hoiho
+  "øåTS»TÇ "  # Hurhasu
+  "ø»T(ÑáU "  # Hasara
+  "ø·wS|T "  # Hulhu
+  "ø|TKQôl»T<y "  # Huk Sahari
+  "øV	T)R "  # Hunggiri
+  "øtQúò"  # Hinggiyan
+  "ø|T`»T<y "  # Hushari
+  "øtQsO"  # Hinggiya
+  "øÈó"  # Han
+  "ø|TS»T "  # Hurha
+  "øVW"  # Hunglo
+  "ø*múg"  # Hoggo
+  "ø|T≈ñ"  # Huya
+  "øâèW"  # Huilo
+  "økçÇ"  # Menu
+  "øùOáU…b "  # Ilara
+  "øúRáU<y "  # Itari
+  "ø1uSì^“R "  # Iork Ule
+  "ø1uì^<y "  # Iokuri
+  "øOS9h ÙT˛VÅú "  # Irgen Baturu
+  "øùO˛Võs "  # Ituma
+  "øùOáU"  # Ira
+  "øuçsO"  # Joogiya
+  "ø-gáUt "  # Jalari
+  "ø‡zsO"  # Janggiya
+  "ø‡zPü"  # Jangci
+  "øÚTSóV "  # Jerde
+  "ø-gyrkç "  # Jathe
+  "ø-g`|TÃë "  # Jash Uri
+  "øÚT+R"  # Jebe
+  "ø1gsO"  # Jugiya
+  "ø¯ãœÇ"  # Jusu
+  "øof<h<y "  # Jinggeri
+  "ø-gÅúÂg "  # Jaruca
+  "ø‡s“R9h "  # Julgen
+  "ø‡s<h"  # Juge
+  "ø‡sjV"  # Juru
+  "øSSyr"  # Jot
+  "øSSYFz "  # Jodomu
+  "øGY"  # Ki
+  "øKQS∑V "  # Kerde
+  "øì^≈ñáU "  # Kuyala
+  "ø—yGY<y "  # Kocili
+  "øéUSáU "  # Karla
+  "øéUSæèÇ "  # Kardasu
+  "øì^^Åú "  # Kubulu
+  "øNgsO"  # Ligiya
+  "øVç^"  # Laibu
+  "øbS^<y "  # Lumburi
+  "ø˜ñ"  # Lei
+  "øáUì^“R "  # Lak Ule
+  "øbS^úR "  # Lubui
+  "ølösO"  # Magiya
+  "ømRVe<y "  # Monggori
+  "ø(g"  # Mu
+  "øFzSÖy "  # Murcan
+  "øôÑÂT"  # Monggo
+  "ømR"  # Meng
+  "ømRVe≥R "  # Menggoro
+  "øFzSÂg "  # Murca
+  "øFzS	T“R "  # Muljire
+  "ø·n-g"
+  "ø´ÉSPü "
+  "øôÑVe≥R "
+  "øFzˆ^"
+  "ø±ê…b" # Nara
+  "øÅR‰STX "  # Ningguta
+  "ø<SõsÂg "  # Nimaca
+  "ø±ê(g˝êÑy "  # Namduru
+  "ø<SGY<y "  # Nikiri
+  "ø<Sôl"  # Nisa
+  "øÆîgsO "  # Niowanggiya
+  "ø±êúò" # Noyan
+  "ø≥u»TTX "  # Nahata
+  "ø<Sõs»T "  # Nimaha
+  "ø≥uTX"  # Nata
+  "ø≥u≈ñ"  # Naya
+  "ø≥u(g˝êÅú "  # Namdolu
+  "øë´ÉXb " # Omoto
+  "øë	T" # Oji
+  "øÇFzÑy "  # Sumuru
+  "ø(ÑKQæè " # Sakda
+  "øâóg…âW "  # Sirin gioro
+  "ø'Ñ:ç<y "  # Sioheri
+  "ø(ÑS˛V "  # Sartu
+  "ørÇ%VáU "  # Semira
+  "øâKQyr<y "  # Sikteri
+  "ø(ÑﬂR"  # Saca
+  "ø(ÑõsS	T "  # Samargi
+  "ø(ÑKQæèåTPN "  # Sakdaholo
+  "øSsO"  # Sanggiya
+  "ø!ïTX…b "  # Sitara
+  "øågsO"  # Sunggiya
+  "øœÇsO"  # Sugiya
+  "ø(Ñlö…b "  # Samara
+  "øÂusO"  # Suigiya
+  "øâKQyr<y "  # Sikteli
+  "ø(ÑKQÂg "  # Sakca
+  "ø0tÂgáU "  # Socara
+  "ø(Ñ»T	T)R "  # Sahajiri
+  "ø0tuS "  # Socor
+  "ø0tS	T "  # Sorgi
+  "ø0tsO"  # Sogiya
+  "ø0tSsO "  # Sorgiya
+  "øûRsO"  # Sigiya
+  "øiç%V“R "  # Saimire
+  "øÇS˛V "  # Surtu
+  "ørÇkçÈT "  # Seheri
+  "øôlæèáU "  # Sadara
+  "øœÇ.O"  # Suru
+  "øÇKQæè "  # Sikda
+  "øTXTXáU "  # Tatara
+  "ømOsO"  # Tunggiya
+  "øTX-g…âSÂg "  # Tajagiorca
+  "øXb—yW "  # Tokoro
+  "øfsO"  # Tsanggiya
+  "øXb´É"  # Tomo
+  "øvñÀz"  # Tooli
+  "øàQrÇ<y "  # Tuseri
+  "øXbFz"  # Tomu
+  "øàQKQfW "  # Tuktan
+  "øê	T"  # Tunggi
+  "ø˛VËï"
+  "øXbWyr "
+  "øl®PÑy "
+  "ø)nyrkç "
+  "øLN-g…b "
+  "øLNS‰SÖy "
+  "ø4T™R|T‰R " # Unuhucin
+  "øLN∞e" # Usin
+  "øNQÅú"  # Ulu
+  "øLNœÇ" # Usu
+  "øLN≈ñ"  # Uya
+  "ø)n˝ê"  # Undu
+  "øLNS‰SÂg "  # Urguca
+  "øLNNbì^ "  # Ujaku
+  "ø)n…â“V "  # Unggiot
+  "ø)nâVR` "  # Uncehen
+  "ø¡NmS—ë "  # Unggirgin
+  "øLNSæè "  # Urda
+  "øLNì^ÈT "  # Ukuri
+  "øLNÃQ?ñ "  # Ulingga
+  "øLNKQê "  # Uksun
+  "øLNœÇ`S "  # Usujan
+  "øLNûR…b "  # Usila
+  "øLNrÇ"  # Use
+  "øåRúò"  # Wanggiya
+  "økSì^˛V "  # Weikutu
+  "øÊó"  # Wei
+  "øÊó‰Syr "  # Weigute
+  "øÉl˜T"  # Were
+  "ø°erÇ"  # Wase
+  "ø˙e-gjS "  # Wangjab
+  "øÊtõR"  # Wali
+  "ø≥S˙ãXb "  # Yonoto
+  "øˆ^Nb"  # Yanja
+  "øhgsO"  # Yanggiya
+  "øˆSkçS "  # Yeher
+  "øúò	T"  # Yanji
+  "øéNì^<y "  # Yukuri
+  "øAQ∑V"  # Yunde
+  "ø’àS"  # Yur
+  "ø≈ñœÇ"  # Yasu
+}
+ship_names = {
+  "1r∞e…âW"  # Aisin Gioro
+  "ÆîjyÑy"  # Niuhuru
+  "ˆSkç±ê…b"  # Yehenala
+  "kçÇÃë"  # Heseri
+  "LN≈ñ"  # Uya
+  "N	t»T"  # Waliuha
+  "‡zsO"  # Janggiya
+  "‹tSsO"  # Guwalgiya
+  "mOsO"  # Tunggiya
+  "lösO"  # Magiya
+  "»Tæè"  # Hata
+  "LN…b"  # Ula
+  "âè—S"  # Huifa
+  "wmâ"  # Haixi
+}
+
+army_names = { 
+"$PROVINCE$sâRåKQ" "$PROVINCE$ˇu%Ñ"
+}
+
+fleet_names = { "$PROVINCE$4l^" "$PROVINCE$9Çñ" }

@@ -1,0 +1,310 @@
+graphical_culture = asiangfx
+color = {
+  26
+  53
+  177
+}
+revolutionary_colors = {
+  0
+  5
+  13
+}
+historical_idea_groups = {
+  naval_ideas
+  offensive_ideas
+  maritime_ideas
+  trade_ideas
+  spy_ideas
+  diplomatic_ideas
+  economic_ideas
+  quality_ideas
+}
+historical_units = {
+  east_asian_spearmen
+  eastern_bow
+  asian_arquebusier
+  asian_charge_cavalry
+  asian_mass_infantry
+  asian_musketeer
+  reformed_asian_musketeer
+  reformed_asian_cavalry
+}
+monarch_names = {
+  ",P #0" = 0  # Tak #0
+  "Fz #0" = 0  # Mok #0
+  "Ïo #0" = 0  # Jun #0
+  "˙^ #0" = 0  # Geon #0
+  "˚N #0" = 0  # Im #0
+  "O #0" = 0  # Wi #0
+  "h #0" = 0  # Yul #0
+  "GW #0" = 0  # Gyun #0
+  "IQ´p #0" = 0  # Gwanghyeon #0
+  "¡NÑU #0" = 0  # In-seon #0
+  "êxQ #0" = 0  # Tong-jeon #0
+  "‡V.s #0" = 0  # Chung-heon #0
+  "Øê^ç #0" = 0  # Gam-chan #0
+  "ˆeOe #0" = 0  # Si-min #0
+  "øNzy #0" = 0  # Eok-gi #0
+  "'Y(u #0" = 0  # Dae-yong #0
+  "(W!ï #0" = 0  # Jae-suk #0
+  "'YGS #0" = 0  # Dae-seung #0
+  "fim #0" = 0  # Chang-ho #0
+  "Ç„Å #0" = 0  # Sun-sin #0
+  "bZf #0" = 0  # Seung-man #0
+  "T&å #0" = 0  # Sung-gyeom #0
+  "É±R #0" = 0  # Museon #0
+  "ï%f #0" = 0  # Jangchun #0
+  "óR^t #0" = 0  # Jong-seo #0
+  "CQóR #0" = 0  # Wonjong #0
+  "æ^·O #0" = 0  # Yu-sin #0
+  "…T¯v #0" = 0  # Jae-sang #0
+  "…n #0" = 0  # Hwang #0
+  "…yôq #0" = 0  # Byong-hi #0
+  "”lôq #0" = 0  # Honghi #0
+  "POGï #0" = 0  # Chwa-jin #0
+  "«ëim #0" = 0  # Chae-ho #0
+  "ãT∞e #0" = 0  # Myung-shin #0
+  "AQÍN #0" = 0  # Yun-ui #0
+  "ÒÇûR #0" = 0  # Yeong-sil #0
+  "ckôq #0" = 0  # Chung-hee #0
+  "˜^i` #0" = 0  # Jong-un #0
+  "ôüèy #0" = 0  # Yong-bok #0
+  "VSê #0" = 0  # Hongdo #0
+  "‘SÇ #0" = 0  # Sukju #0
+  "IQVy #0" = 0  # Gwangjo #0
+  "æçên #0" = 0  # Jiwon #0
+  "ÃR|è #0" = 0  # Busik #0
+  "ôqëN #0" = 0  # Hee-woon #0
+  "áe¿y #0" = 0  # Munsu #0
+  "∑V˙W #0" = 0  # Deokgi #0
+  "VÀz #0" = 0  # Hong-rip #0
+  "N8l #0" = 0  # Se-young #0
+  "ŒNÉ #0" = 0  # Jongmu #0
+  "ÂÇiï #0" = 0  # Yakyong #0
+  "bôü #0" = 0  # Seong-ryong #0
+  "çQPy #0" = 0  # Jae-u #0
+  "∑^ #0" = 10  # Kang #0
+  "1Ñ #0" = 10  # Hwon #0
+  "x^ #0" = 10  # Haeng #0
+  "•n #0" = 10  # Bu #0
+  "FQ #0" = 10  # Cho #0
+  "†W #0" = 10  # Un #0
+  "0fî^ #0" = 10  # Ha-eung #0
+  "ãTèy #0" = 10  # Myeongbok #0
+  "*f #0" = 10  # Byeon #0
+  "m` #0" = 10  # Gong #0
+  "Xy #0" = 10  # San #0
+  "f #0" = 10  # Geum #0
+  "AQ #0" = 10  # Yeon #0
+  "óR #0" = 10  # Jong #0
+  "Ús #0" = 10  # Hon #0
+  "ÿS #0" = 10  # Hwan #0
+  "¸S #0" = 10  # Ho #0
+  "?` #0" = 10  # Yeok #0
+  "ï9 #0" = 10  # Yung #0
+  "Z #0" = 10  # Hyeol #0
+  "Df #0" = 10  # Gwang #0
+  "jq #0" = 10  # Yu #0
+  "Vpÿ)‹ #0" = 10  # Hongwi #0
+  "åò #0" = 10  # Gu #0
+  "Nt #0" = 0  # U #0
+  "◊V #0" = 10  # Ji #0
+  "Rï #0" = 0  # Il #0
+  ",x #0" = 0  # Rip #0
+  "YR #0" = 10  # Sun #0
+  "çf #0" = -1  # Jeongmyeong #0
+  "çÀV #0" = -1  # Jeonghyu #0
+  "çâR #0" = -1  # Jeong-an #0
+  "ç—m #0" = -1  # Jeongsuk #0
+  "çNa #0" = -1  # Jeongsin #0
+  "¡Nzò #0" = -1  # Insun #0
+  "le>f #0" = -1  # Gyeonghyeon #0
+  "kRzò #0" = -1  # Hyosun #0
+  "ˇa‡` #0" = -1  # Uihye #0
+  "kR‡` #0" = -1  # Hyohye #0
+  "‡`Yó #0" = -1  # Hyejeong #0
+  "‡`zò #0" = -1  # Hyesun #0
+  "ˇi‡` #0" = -1 
+  "ˇi‰N #0" = -1 
+  "zòPR #0" = -1 
+  "≤sPR #0" = -1
+  "âs—m #0" = -1
+  "cÉâs #0" = -1
+  "ÏYPï #0" = -1
+  "ãTzò #0" = -1
+  "ÒÇÓO #0" = -1
+  "àRS #0" = -1
+  "Mbzò #0" = -1
+  "âs¨Ç #0" = -1
+  "ÒÇ #0" = 10  # Yeong #0
+  ">f #0" = 10  # Hyeon #0
+  "±R #0" = 10  # Seon #0
+  "-WY #0" = 0  #
+  "óeq #0" = 0  #
+  "ckÂe #0" = 0  #
+  "Âeb #0" = 0  #
+  "üîÚT #0" = 0  #
+  "leq #0" = 0  #
+  "la #0" = 0  #
+  "Ûl	N #0" = 0  #
+  "'Y-N #0" = 0  #
+  "üîÃl #0" = 0  #
+  "ãè-W #0" = 0  #
+  "li #0" = 0  #
+  "ck!j #0" = 0  #
+  "ØpÌe #0" = 0  #
+  "πR2u #0" = 0  #
+  "BhCQ #0" = 0  #
+  "zfào #0" = 0  #
+  "ãè…î #0" = 0  #
+  "◊VZf #0" = 0  #
+  "üî-W #0" = 0  #
+  "öSm #0" = 0  #
+  "ôü7u #0" = 0  #
+  "1W˙W #0" = 0  #
+  "zòæè #0" = 0  #
+  "ç»p #0" = 0  #
+  "¶mPï #0" = 0  #
+  "-WIQ #0" = 0  #
+  "-WN #0" = 0  #
+  "∫q'` #0" = 0  #
+  "8lèy #0" = 0  #
+  "ÙÅ»p #0" = 0  #
+  "ãoÑU #0" = 0  #
+  "NN #0" = 0  #
+  "Pï∂n #0" = 0  #
+  "dûgc #0" = 0  #
+  "·O8l #0" = 0  #
+  "(W v #0" = 0  #
+  "äOm #0" = 0  #
+  "…îªx #0" = 0  #
+  "WSÑU #0" = 0  #
+  "˙W˝l #0" = 0  #
+  "l©s #0" = 0  #
+  "tQÒg #0" = 0  #
+  "ÑUim #0" = 0  #
+  "É!ï #0" = 0  #
+  "åTs^ #0" = 0  #
+  "	NàR #0" = 0  #
+  "≥p2ç #0" = 0  #
+  "üîq #0" = 0  #
+  "GSåT #0" = 0  #
+  "ÚTôq #0" = 0  #
+  "ÚTfV #0" = 0  #
+  "NÙv #0" = 0  #
+  "ôqSê #0" = 0  #
+  "Nf #0" = 0  #
+  "áeSê #0" = 0  #
+  "8lˆe #0" = 0  #
+  "fR1W #0" = 0  #
+  "-W™R #0" = 0  #
+  "ëN˝l #0" = 0  #
+  " O≥p #0" = 0  #
+  " …î #0" = 0  #
+}
+leader_names = {
+  "øNg"  # Yi
+  "øãs"  # Wang
+  "ø—ë"  # Kim
+  "ø4g"  # Pak
+  "ø3u"  # Shin
+  "øãR"  # Song
+  "ø!Ö"  # Chae
+  "ø‹Y"  # Gang
+  "øck"  # Jeong
+  "ø.V"  # Jang
+  "ø9S"  # Yun
+  "øÈó"  # Han
+  "øV"  # Hong
+  "øÛg"  # Yu
+  "øGY"  # Ki
+  "øT"  # Choi
+  "ø>ç"  # Ga
+  "øBh"  # Gye
+  "øÿö"  # Go
+  "øW"  # Na
+  "øbS"  # Noh
+  "øéN"  # Woo
+  "ø˝ê"  # Do
+  "øjg"  # Du
+  "øXo"  # Ban
+  "ølö"  # Ma
+  "øıï"  # Min
+  "øáe"  # Mun
+  "øêV"  # Seo
+  "øYR"  # Son
+  "øàl"  # Sim
+  "øâR"  # An
+  "øÅh"  # Yang
+  "øhQ"  # Jeon
+  "øuç"  # Cho
+  "øHñ"  # Jin
+  "ø≥l"  # Ha
+  "øV"  # Hong
+  "ø∏ã"  # Heo
+  "øÌê"  # Kwak
+  "øóg"  # Lim
+  "øCQ"  # Won
+  "øCg"  # Kwon
+  "øƒû"  # Hwang
+  "øÙà"  # Bae
+  "øÛw"  # Seok
+  "øπe"  # Bang
+  "ø„N"  # Dae
+  "øof"  # Gyeong
+  "øWS"  # Nam
+  "ø€v"  # Sung
+  "øãv"  # Baek
+  "ø—ê"  # 
+  "øfè"  # 
+  "øhT"  #
+  "øFñ"  #
+  "øﬁO"  #
+}
+ship_names = {
+  "ãv4Y"  # Baekdu
+  "åvNm"  # Baekje
+  "vbYO"  # Buyeo
+  "NùRqS"  # Chilbosan
+  "Få·n"  # Duman
+  "'Y∑V"  # Daedeok
+  "Nf1W"  # Dongmyeongseong
+  "YN=eáe∑V"  # Eulji Mundeok
+  "KOIPqS"  # Gayasan
+  "—ëR"  # Geumgang
+  "&ïVn"  # Geumho
+  "ÿöÂSKN"  # Goguryeo
+  "kN>S–r"  # Gumiho
+  "u1Ñ"  # Gyeon Hwon
+  "4N%mml"  # Imjingang
+  "∫Nbóû"  # Inmyeonjo
+  "ïãv"  # Jangbaek
+  ".V›Oãv"  # Jang Bogo
+  "zfVqS"  # Jirisan
+  "öRóR"  # Jeongjong
+  "—ëRqS"  # Kumgangsan
+  "ôYôôqS"  # Myohyangsan
+  "mN"  # Nakdong
+  "	N≥çLN"  # Samjogo
+  "∞e›T"  # Sincheon
+  "∞eW"  # Silla
+  "Sãv"  # Sobaek
+  "*Yãv"  # Taebaek
+  "*YVy"  # Taejo
+  "IlŒW"  # Hanseong
+  "„âUa1o"  # Haemosu
+  "≥l=O"  # Habaek
+  "NS%N˙R"  # Hwaeomsa
+  "g≥S"  # Worak
+  "Ûg±Ç"  # Yuhwa
+  "ÒÇ"  # Yeong
+  "n÷vœÇáe"  # Yeon Gaesomun
+  "—êSê.O"  # Jeong Do-jeon
+  "NgbBh"  # Yi Seong-gye
+}
+
+army_names = { 
+"$PROVINCE$õQ" "$PROVINCE$aN«R"
+}
+
+fleet_names = { "$PROVINCE$4l^" "$PROVINCE$9Çñ" }

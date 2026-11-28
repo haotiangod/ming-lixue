@@ -1,0 +1,566 @@
+graphical_culture = asiangfx
+color = {
+  250
+  50
+  50
+}
+revolutionary_colors = { 5  0  1 }
+historical_score = 1300
+historical_idea_groups = {
+	bajun_ideas #MOD
+	wenshi_ideas #MOD
+	chaogong_ideas #MOD
+	infrastructure_ideas
+	defensive_ideas
+	administrative_ideas 
+	humanist_ideas
+	influence_ideas
+}
+historical_units = {
+  chinese_longspear
+  eastern_bow
+  chinese_footsoldier
+  chinese_steppe
+  asian_arquebusier
+  asian_charge_cavalry
+  asian_mass_infantry
+  manchu_banner
+  han_banner
+  asian_musketeer
+  chinese_dragoon
+  reformed_asian_musketeer
+  reformed_asian_cavalry
+  reformed_manchu_rifle
+}
+monarch_names = {
+  "S»p #0" = 10  # Shanglie #0
+  "Sjq #0" = 10  # Shangyi #0
+  "Stp #0" = 10  # Shanghong #0
+  "◊VGW #0" = 10  # Zhijun #0
+  "◊V0X #0" = 10  # Zhibao #0
+  "lQ!ï #0" = 10  # Gongxi #0
+  "lQ.ï #0" = 10  # Gongjian #0
+  "lQWï #0" = 10  # Gongtang #0
+  "lQÌî #0" = 10  # Gongming #0
+  "NmËp #0" = 10  # Jiye #0
+  "Nmøq #0" = 10  # Jihuang #0
+  "Nmq #0" = 10  # Jihuan #0
+  "Nm´p #0" = 10  # Jixuan #0
+  "é-W #0" = 10  # Meigui #0
+  "é∏W #0" = 10  # Meiyuan #0
+  "üî…î #0" = 10  # Zhongxuan #0
+  "üîŒî #0" = 10  # Zhongduo #0
+  "GYên #0" = 10  # Qiyuan #0
+  "GY6n #0" = 10  # Qiying #0
+  "GY∂n #0" = 10  # Qirong #0
+  "PRÿW #0" = 10  # Zishi #0
+  "ìh #0" = 10  # Zi #0
+  "ê¬q #0" = 10  # Xuntan #0
+  "ê«p #0" = 10  # Xunquan #0
+  "ii #0" = 10  # Bian #0
+  "åg #0" = 10  # Song #0
+  "!j #0" = 10  # Mo #0
+  "yi #0" = 10  # Yin #0
+  "qh #0" = 10  # Jing #0
+  "h #0" = 10  # Dong #0
+  "`i #0" = 10  # Nan #0
+  "àR&å #0" = 10  # Shouqian #0
+  "Lp #0" = 10  # Guan #0
+  "KQ‰R #0" = 10  # Keqin #0
+  "óeWS #0" = 10  # Dounan #0
+  "⁄ãVy #0" = 10  # Chengzu #0
+  "PRDâ #0" = 10  # Zixiang #0
+  "…ykV #0" = 10  # Bingyi #0
+  "óR∫N #0" = 10  # Zongren #0
+  "ên #0" = 10  # Yuan #0
+  "·O-W #0" = 10  # Xingui #0
+  "óRt #0" = 10  # Zonglian #0
+  "•ö #0" = 10  # Ji #0
+  "Xn #0" = 10  # Xiang #0
+  "kå #0" = 10  # Yu #0
+  "wà #0" = 10  # Zhong #0
+  "^ck #0" = 10  # Xizheng #0
+  "ZW #0" = 10  # Jian #0
+  "Õui` #0" = 10  # Shao'en #0
+  "kN` #0" = 10  # Jiusi #0
+  "Vyr^ #0" = 10  # Zugan #0
+  "î^≥Ç #0" = 10  # Yingfang #0
+  "KQÀR #0" = 10  # Kekuan #0
+  "ES¡N #0" = 10  # Juren #0
+  "n #0" = 10  # Qing #0
+  "¶îzò #0" = 10  # Qinshun #0
+  "Ôz #0" = 10  # Duan #0
+  "wmf #0" = 10  # Zhencheng #0
+  "ùR #0" = 10  # Bao #0
+  "t #0" = 10  # Li #0
+  "!h #0" = 10  # Xiao #0
+  "„î #0" = 10  # Xian #0
+  "mt #0" = 10  # Tang #0
+  "=OCQ #0" = 10  # Boyuan #0
+  "Ûmw #0" = 10  # Chunyao #0
+  ".s‡z #0" = 10  # Xianzhang #0
+  "å #0" = 10  # Liang #0
+  "ÂÇ4l #0" = 10  # Ruoshui #0
+  "àR v #0" = 10  # Shouyi #0
+  "∑V #0" = 10  # De #0
+  "å` #0" = 10  # Ti #0
+  "*mHQ #0" = 10  # Hongxian #0
+  "ˆe–i #0" = 10  # Shihuai #0
+  "ˆeôq #0" = 10  # Shixi #0
+  "ÂN^ç #0" = 10  # Yizan #0
+  "S≤ú #0" = 10  # Huali #0
+  "Âw∑V #0" = 10  # Zhide #0
+  "CQ!ï #0" = 10  # Yuanxi #0
+  "^fR #0" = 10  # Xixue #0
+  "Ùubh #0" = 10  # Weizhen #0
+  " #0" = 10  # Han #0
+  "=Oaà #0" = 10  # Boheng #0
+  "ïQ #0" = 10  # Mian #0
+  "óRÍN #0" = 10  # Zongyi #0
+  "ÔQ #0" = 10  # Kai #0
+  "ôÑ #0" = 10  # Meng #0
+  "?û #0" = 10  # Hong #0
+  "¶^ #0" = 10  # Du #0
+  "'Yt^ #0" = 10  # Danian #0
+  "l #0" = 10  # Tai #0
+  "Oe?e #0" = 10  # Minzheng #0
+  "¶h3ñ #0" = 10  # Mengyang #0
+  "off #0" = 10  # Jingming #0
+  "oyS #0" = 10  # Zhenqing #0
+  "!ç #0" = 10  # Gong #0
+  "ÑU+Y #0" = 10  # Shanfu #0
+  "Òm #0" = 10  # Shen #0
+  "µVf #0" = 10  # Zhengming #0
+  "PO #0" = 10  # Zuo #0
+  "Ùuêö #0" = 10  # Weiqi #0
+  "Na-N #0" = 10  # Shenzhong #0
+  "eôü #0" = 10  # Panlong #0
+  "	gIQ #0" = 10  # Youguang #0
+  "ˆeGS #0" = 10  # Shisheng #0
+  "vQf #0" = 10  # Qichang #0
+  "èRSê #0" = 10  # Hongdao #0
+  "WSÒÇ #0" = 10  # Nanying #0
+  "ÕuóR #0" = 10  # Shaozong #0
+  "mV #0" = 10  # Peng #0
+  "˚ï◊ã #0" = 10  # Wenshi #0
+  "oÇ¯v #0" = 10  # Liangxiang #0
+  "Nt^ #0" = 10  # Wannian #0
+  "óRúò #0" = 10  # Zongyan #0
+  "˜^Aõ #0" = 10  # Tingkui #0
+  "¶êPO #0" = 10  # Bangzuo #0
+  "Q¿y #0" = 10  # Ruxiu #0
+  "˝Vf #0" = 10  # Guochang #0
+  "ÿèáë #0" = 10  # Huanchun #0
+  ".sf #0" = 10  # Xianming #0
+  "uóe #0" = 10  # Shengdou #0
+  "áwdW #0" = 10  # Zhaochen #0
+  "ÎXé #0" = 10  # Shimei #0
+  "˝V∫s #0" = 10  # Guoxi #0
+  "NÕs #0" = 10  # Shangzhen #0
+  "SêtQ #0" = 10  # Daoxing #0
+  "˜^h #0" = 10  # Tingbiao #0
+  "AQ©ã #0" = 10  # Yunrang #0
+  ",t #0" = 10  # Wan #0
+  "(å #0" = 10  # Jin #0
+  "ü #0" = 10  # Ding #0
+  "îN8^ #0" = 10  # Wuchang #0
+  "b‡z #0" = 10  # Chengzhang #0
+  "ÀNèy #0" = 10  # Jiefu #0
+  "áeèT #0" = 10  # Wenyong #0
+  "NT #0" = 10  # Shiming #0
+  "ÕëNS #0" = 10  # Chonghua #0
+  "	N0N #0" = 10  # Sanfeng #0
+  "Nä #0" = 10  # Wanyan #0
+  "'Y(u #0" = 10  # Dayong #0
+  "ÚNáe #0" = 10  # Zhongwen #0
+  "ÔSfR #0" = 10  # Kexue #0
+  "CQÇÇ #0" = 10  # Yuanjie #0
+  "klMb #0" = 10  # Rucai  #0
+  "ÔSúU #0" = 10  # Kexi  #0
+  "ÚNf #0" = 10  # Zhongming  #0
+  "—ëf #0" = 10  # Jinxing  #0
+  "©S #0" = 10  # Yan  #0
+  "Œèey #0" = 10  # Yingxiang  #0
+  "óROe #0" = 10  # Zongmin  #0
+  "8lâR #0" = 10  # Guan #0
+  " S #0" = 10  # Keqin #0
+  "ckb #0" = 10  # Dounan #0
+  " ÀR #0" = 10  # Chengzu #0
+  "Rl #0" = 10  # Zixiang #0
+  "8lèy #0" = 10  # Bingyi #0
+  "áe	ê #0" = 10  # Zongren #0
+  "åTIN #0" = 10  # Yuan #0
+  "Óh #0" = 10  # Xingui #0
+  "ùÇôü #0" = 10  # Zonglian #0
+  "nöR #0" = 10  # Ji #0
+  "ÙÅ‹è #0" = 10  # Xiang #0
+  "aåu #0" = 10  # Yu #0
+  "tQ¶ê #0" = 10  # Zhong #0
+  "Ü^óg #0" = 10  # Xizheng #0
+  "fIN #0" = 10  # Jian #0
+  "Ü^KN #0" = 10  # Shao'en #0
+  "'Y7s #0" = 10  # Jiusi #0
+  "N‡V #0" = 10  # Zugan #0
+  "ö^ #0" = 10  # Yingfang #0
+  "ÔS’l #0" = 10  # Kekuan #0
+  "‡V2ç #0" = 10  # Juren #0
+  "…yIN #0" = 10  # Qing #0
+  "ëNqS #0" = 10  # Qinshun #0
+  "…y‡V #0" = 10  # Duan #0
+  "…y<y #0" = 10  # Zhencheng #0
+  "…yÇÇ #0" = 10  # Bao #0
+  "s^åT #0" = 10  # Li #0
+  "…y¿T #0" = 10  # Xiao #0
+  ")náe #0" = 10  # Xian #0
+  "∑V¶m #0" = 10  # Tang #0
+  "ZS’à #0" = 10  # Boyuan #0
+  "úRÓO #0" = 10  # Chunyao #0
+  "åTâR #0" = 10  # Xianzhang #0
+  "ŒdáR #0" = 10  # Liang #0
+  "Øe=O #0" = 10  # Ruoshui #0
+  "Vó #0" = 10  # Shouyi #0
+  "CQoÇ #0" = 10  # De #0
+  "imR #0" = 10  # Ti #0
+  "ÓOO #0" = 10  # Hongxian #0
+  "hg #0" = 10  # Shihuai #0
+  "æè #0" = 10  # Shixi #0
+  "åT #0" = 10  # Yizan #0
+  "≈k #0" = 10  # Huali #0
+  "≠S #0" = 10  # Zhide #0
+  "Vn #0" = 10  # Yuanxi #0
+  "˝l #0" = 10  # Xixue #0
+  "4N #0" = 10  # Weizhen #0
+  "ŒW #0" = 10  # Han #0
+  "t #0" = 10  # Boheng #0
+  "ÑU #0" = 10  # Mian #0
+  "óRÍN #0" = 10  # Zongyi #0
+  "˚V #0" = 10  # Kai #0
+  "Åz #0" = 10  # Meng #0
+  "Òh #0" = 10  # Hong #0
+  "¸ #0" = 10  # Du #0
+  "áw #0" = 10  # Danian #0
+  "l #0" = 10  # Tai #0
+  "∞e…â #0" = 10  # Minzheng #0
+  "åTå` #0" = 10  # Mengyang #0
+  "∑^=O #0" = 10  # Jingming #0
+  "8l8ê #0" = 10  # Zhenqing #0
+  "oÇVr #0" = 10  # Gong #0
+  "ÑU+Y #0" = 10  # Shanfu #0
+  "	Vâä #0" = 10  # Shen #0
+  "µVf #0" = 10  # Zhengming #0
+  "ﬁò±c #0" = 10  # Zuo #0
+  "IQ4N #0" = 10  # Weiqi #0
+  "∏R #0" = 10  # Shenzhong #0
+  "CQRó #0" = 10  # Panlong #0
+  "bâR #0" = 10  # Youguang #0
+  "CQyö #0" = 10  # Shisheng #0
+  "Oû≤ú #0" = 10  # Hongdao #0
+  "åtjt #0" = 10  # Nanying #0
+  "É∑V #0" = 10  # Shaozong #0
+  "	VUa #0" = 10  # Peng #0
+  "Œûf #0" = 10  # Wenshi #0
+  "◊VS #0" = 10  # Liangxiang #0
+  "PRjt #0" = 10  # Wannian #0
+  "CQ2m #0" = 10  # Zongyan #0
+  "`l #0" = 10  # Tingkui #0
+  "imha #0" = 10  # Ruxiu #0
+  "	V–è #0" = 10  # Xianming #0
+  "bck #0" = 10  # Shengdou #0
+  "	Væy #0" = 10  # Zhaochen #0
+  "Ëp†q #0" = 10  # Shimei #0
+  "SfxU #0" = 10  # Guoxi #0
+  "NÚT #0" = 10  # Shangzhen #0
+  "∑VtQ #0" = 10  # Daoxing #0
+  "˜^N #0" = 10  # Tingbiao #0
+  "AQ^ #0" = 10  # Yunrang #0
+  "bNm #0" = 10  # Wan #0
+  "jO∫N #0" = 10  # Jin #0
+  "Tπe #0" = 10  # Ding #0
+  "=cwm #0" = 10  # Wuchang #0
+  "off #0" = 10  # Chengzhang #0
+  "ÀNoÇ #0" = 10  # Jiefu #0
+  "áe	V #0" = 10  # Wenyong #0
+  "Næè #0" = 10  # Shiming #0
+  "ckNS #0" = 10  # Chonghua #0
+  " O0N #0" = 10  # Sanfeng #0
+  "NâR #0" = 10  # Wanyan #0
+  "'Yw #0" = 10  # Dayong #0
+  "ÊyŒò #0" = 10  # Rucai  #0
+  "´rQR #0" = 10  # Kexi  #0
+  "Íñwm #0" = 10  # Zhongming  #0
+  "ÊyÓm #0" = 10  # Jinxing  #0
+  "nŒò #0" = 10  # Guan #0
+  "Òb #0" = 10  # Jinxing  #0
+  "iT #0" = 10  # Yan  #0
+  "ﬁò #0" = 10  # Yingxiang  #0
+  "Êy #0" = 10  # Zongmin  #0
+  "∑Q #0" = 10  # Chengzu #0
+  "ce #0" = 10  # Zixiang #0
+  "üS #0" = 10  # Bingyi #0
+  "ãv #0" = 10  # Zongren #0
+  "î^˜ñ #0" = 10  # Yuan #0
+  "7z #0" = 10  # Xingui #0
+  "˛V #0" = 10  # Zhong #0
+  "8lPN #0" = 10  # Zhong #0
+  "S #0" = 10  # Xizheng #0
+  "tçS #0" = 10  # Xizheng #0
+  "Æf #0" = 10  # Jian #0
+  "åTñZ #0" = -1  # Heying #0
+  "l`ga #0" = -1  # Tianhui #0
+  "úr #0" = -1  # Kon #0
+  "iOsY #0" = -1  # Xiaolou #0
+  "âsÒÇ #0" = -1  # Yuying #0
+  "ˆ^ey #0" = -1  # Yanxiang #0
+  "¿ycÉ #0" = -1  # Xiurong #0
+  "ˇRñZ #0" = -1  # Shouying #0
+  "èyõZ #0" = -1  # Fuyuan #0
+  "ÑyúZ #0" = -1  # Luzhen #0
+  "^t+R #0" = -1  # Ruirong #0
+  ".t√Z #0" = -1  # Suzhen #0
+  "'S%Z #0" = -1  # Xiao'e #0
+  "'SñZ #0" = -1  # Xiaoying #0
+  "ièñZ #0" = -1  # Xiaolou #0
+  "iè´Y #0" = -1  # Xiaolou #0
+  "iè›Y #0" = -1  # Xiaolou #0
+  "ièƒZ #0" = -1  # Xiaolou #0
+  "iè⁄Y #0" = -1  # Xiaolou #0
+  "ièﬁY #0" = -1  # Xiaolou #0
+  "ièR #0" = -1  # Xiaolou #0
+  "iè∫Z #0" = -1  # Xiaolou #0
+  "ÀVZ #0" = -1  # Xiaolou #0
+  "ÀVÓY #0" = -1  # Xiaolou #0
+  "ÀVŸZ #0" = -1  # Xiaolou #0
+  "ÀVçY #0" = -1  # Xiaolou #0
+  "ÀVgZ #0" = -1  # Xiaolou #0
+  "ÀVIZ #0" = -1  # Xiaolou #0
+  "ÀVûZ #0" = -1  # Xiaolou #0
+  "ÀV±Y #0" = -1  # Xiaolou #0
+  "∫ZZ #0" = -1  # Xiaolou #0
+  "âsát #0" = -1  
+  "RóRó #0" = -1  
+  "Ha≈ñ #0" = -1 
+  "+tcà #0" = -1 
+  "+t‡l #0" = -1  
+  "“g?Q #0" = -1 
+  "ıVáÖ #0" = -1 
+  "øT #0" = -1  
+  "IZn #0" = -1 
+  "KNNS #0" = -1 
+  "‡eÃS #0" = -1 
+  "|^áÖ #0" = -1 
+  "ÇY¡ñ #0" = -1  
+  "!`T #0" = -1  
+  "ÒÇS #0" = -1  
+  "dRpQ #0" = -1 
+  "R®X #0" = -1
+  "ÇYó #0" = -1
+  "ÇYâs #0" = -1
+  "XnëN #0" = -1
+  "Ëñ„Z #0" = -1
+  "&ï>û #0" = -1
+  "+t1Ñ #0" = -1
+  "πRNS #0" = -1
+  "—mS #0" = -1
+  "ôôâs #0" = -1
+  "*g.Y #0" = -1
+  "ôY&ï #0" = -1
+  "≤s—s #0" = -1
+  "+tó #0" = -1
+  "KNëN #0" = -1
+  "KN≤s #0" = -1
+  "%fZ #0" = -1
+  "YóÔñ #0" = -1
+  "¿y≤s #0" = -1
+  "¶hËñ #0" = -1
+  "KNS #0" = -1
+  "ëN%Z #0" = -1
+  "¨Q?Q #0" = -1
+  "¸m¸m #0" = -1
+  "≈ñLk #0" = -1
+  "ZiZi #0" = -1
+  "ÇY=f #0" = -1
+  "XnpQ #0" = -1
+  "Ñs?Q #0" = -1
+  "gZ #0" = -1
+  "ôôT #0" = -1
+  "fg #0" = -1
+  "èTLk #0" = -1  
+  "ﬂpËñ #0" = -1  
+  "®ô #0" = -1
+  "át #0" = -1
+  "IZ #0" = -1
+  "pQ #0" = -1
+  "∑Ç #0" = -1
+  "Ål #0" = -1
+  "Xn #0" = -1  
+  "Êf #0" = -1
+  "πÉ #0" = -1
+  ">û #0" = -1
+  "áÖ #0" = -1
+  "◊ã #0" = -1
+  "Z #0" = -1
+  "%Z #0" = -1
+  "∏Ç #0" = -1
+  "…Ñ #0" = -1
+  "èî #0" = -1
+}
+leader_names = {
+  "ø1g"  # Zhu
+  "øâ"  # Zhu
+  "ø4T"  # Wu
+  "øfk"  # Wu
+  "ø?w"  # Geng
+  "øS"  # Shang
+  "ø—ê"  # Zheng
+  "øuç"  # Zhao
+  "øNg"  # Li
+  "øŒû"  # Li
+  "øÀe"  # Shi
+  "øR"  # Liu
+  "øÛg"  # Liu
+  "øÌê"  # Guo
+  "øhg"  # Yang
+  "øãs"  # Wang
+  "øjl"  # Wang
+  "ø±î"  # Qian
+  "ølö"  # Ma
+  "ømR"  # Meng
+  "øôÑ"  # Meng
+  "øÿö"  # Gao
+  "øHñ"  # Chen
+  "øYR"  # Sun
+  "ø¯Slö"  # Sima
+  "ø˘f"  # Cao
+  "ø'Ñ"  # Xiao
+  "øñw"  # Xiao
+  "øPü"  # Qi
+  "øVy"  # Zu
+  "øhT"  # Zhou
+  "øπê"  # Zou
+  "øƒû"  # Huang
+  "øãv"  # Bai
+  "øœg"  # Bai
+  "ø±ê"  # Qiu
+  "ødl"  # Tang
+  "øU"  # Tang
+  "øFñ"  # Lu
+  "øÔç"  # Lu
+  "øÅú"  # Lu
+  "øbS"  # Lu
+  "ø∏ã"  # Xu
+  "ø8^"  # Chang
+  "øØQ"  # Feng
+  "øìê"  # Deng
+  "øNS"  # Hua
+  "ø±Ç"  # Hua
+  "øåò"  # Gu
+  "ø9ç"  # Fei
+  "øÖP"  # Fu
+  "ø·w"  # Hu
+  "øHb"  # Hu
+  "øÖh"  # Mei
+  "øõÖ"  # Xue
+  "ø÷^"  # Liao
+  "ø—ë"  # Jin
+  "øˆS"  # Ye
+  "øUO"  # He
+  "ø:ç"  # He
+  "ø›Ñ"  # Lan
+  "øjg"  # Du
+  "øπe"  # Fang
+  "ø?b"  # Fang
+  "ø€k"  # Mao
+  "øÉ"  # Mao
+  "ø›ê"  # Hao
+  "øTR"  # Kong
+  "ø&q"  # Jiao
+  "øXo"  # Pan
+  "øÊT"  # Zuo
+  "øN"  # Ding
+  "øS"  # Bao
+  "ø%N"  # Yan
+  "ø-å"  # Tan
+  "øÈó"  # Han
+  "øW"  # Luo
+  "ø0å"  # Xie
+  "øÅà"  # Yuan
+  "øÊy"  # Qin
+  "øÉâ"  # Qin
+  "ø.ñ"  # Ruan
+  "øir"  # Niu
+  "ø˛f"  # Zeng
+  "øcÑ"  # Dong
+  "øóg"  # Lin
+  "øàl"  # Shen
+  "ø3u"  # Shen
+  "øœÇ"  # Su
+  "øéN"  # Yu
+  "ø˚N"  # Ren
+  "øÙg"  # Chai
+  "øY"  # Xia
+  "ø´É"  # Mo
+  "ø4b"  # Dai
+  "ø‹Y"  # Jiang
+  "øml"  # Jiang
+  "ø≥S"  # Yue
+  "ø>ç"  # Jia
+  "øäq"  # Xiong
+  "øT"  # Cui
+  "øπy" "øW" "ø.V" "ø*P" "øêV" "øS" "øãÑ" "øb" "øﬁO" "ø˜ñ" "øT" "ø◊Ç" "ø…^" "øôü"
+  "øëS" "ø4l" "øÉ" "øÚS" "øçú" "øÊó" "ø2S" "øëN" "øiÑ" "ø¶z" "økS" "ø¯S" "øj"
+  "øÑÖ" "øãv" "øTN" "ø4ñ" "øÏY" "øâQ" "ø∑^" "øYO" "øƒû" "øFz" "ø9S" "ø⁄Y"
+  "ø’q" "ø∑k" "ø’k" "øâR" "øÆv" "øƒr" "øs|" "øç" "øf" "øãR" "øû^" "øÃQ" "øõè"
+  "ø™u" "øyò" "øky" "øÅh" "øZ" "øÂz" "øúò" "øÖh" "ø€v" "øüî" "øÜö" "ø!Ö" "ø0u" "ø∑Q"
+  "øó" "ø^Ü" "øN" "øÔg" "ø´É" "øìê" "ømg" "ø*m" "øÛw" "øöü" "øz" "ø¢ê" "øÙà" "øOf"
+  "øS" "øµk" "øgr" "øØO" "øO" "ø´R" "øfk" "ø&r" "øR" "øof" "øyä" "ø)n" "øÑ^"
+  "øñ" "øUa" "øﬁè" "ø`N" "øåÇ" "øT" "ø‰S" "øf" "ø÷^" "øek" "ø·n" "øáe" "ø'k" "øBw" "øAf" "øVe"  
+  "ø±ê" "øvô" "ø˛f" "ø†ó" "ø0N" "øsQ" "ø8n" "øCg" "ø÷v" "øSh" "ø4R" "øàÇ" "ø´Y" "ø“Y" "ø€k"
+  "øNòR" "øYØO" "ø¯ãiÑ" "øNπe" "øáv+u" "ø	Sﬂè" "ølQä" "øπoS" "ølQYR" "øièïè" "ø‰N–r" "ø¯SíV" "ø¯Szz" "øÔz(g" "øPNck" "øåvÃë" "ø|Tˆ^" "øÅhN" "øâËï" "øWS´R"
+}
+
+ship_names = {
+  "€VÖè"  # Sifu
+  "˛RHñ"  # Gouchen
+  ")YÒg"  # Tianzhu
+  "ÒgÚS"  # Zhushi
+  ")Y™g"  # Tianqiang
+  "Ñsb"  # Xuange
+  "*YS"  # Taizun
+  "Sóe"  # Beidou
+  "	NS"  # Santai
+  ")Yës"  # Tianji
+  "áef"  # Wenchang
+  "ëö5ñSõQ"  # Qizhenjiangjun
+  "åÅ«Ü"  # Tenshe
+  "SKÑ^Ëï"  # Beiluoshimen
+  "âsïN"  # Yujing
+  "Vˆe"  # Hongshi
+  "W¯Szz" ")Y'YSõQ" "ôü>S" "*YÆV" ")Y^" ")Y—Ç" "NN¯v" ")Yn" "'V‚w" "nS" "wmÛw" "^ml"
+  "V¿ñ" "4l‘Y" "Dñãv" "Sóe" "ôü`l" "‰Qñ" "NS÷v" "∏T`l" "dR∞è" "ãv˝l" "wzGY" "üîqS^y" "r"
+  "Yir" "‰QQ" "íûüû" "ºhLg" "ºr" "Õëfû" "’kπe" "Uô.ô" "SÅSÅ" "¯ãçr" "˜mål" "Ü^ÃV" "‡eLe'YSõQ˜S"
+  "ÑyXR" ")Ylö" "ÊTÖè" "ÛS<V" "áeÚf" ")YAõ" ")Y∫î" "kpf" "√îf" "Œdä" "NñW" ")Yzz" "0W´R" "Róû"
+  ")Y¢g" "*ç¸r" ")Yát" "ËTËï" ")Yës" "ÑyXR" ")YCg" "áeÚf" "âsaà" "…^ç" "V3ñ" "fkÚf" "GdIQ" "4xõQ" 
+  "=Tf" "SÅg" "Sóe" "≤åT" "8^Êf" "8^ÍN" "+táÖ" "*Yn" "?ûôÑ" "'YRÉ" "qQÂT" "kyçá" "æ|kS"
+  "^yZ" "^yfk" "åNn" "Gï˝V" "óV‹w" "QRWS" "gHh" "NS÷v" "±Rfk" "Táe" "^.n" "2VŒò" "âsZÜ"
+  "€pgq" "ã^gÉ" "Róôü" "ãvNÜ" "1g¿ñ" "Ñsfk" "RólÜ" "ãv≠á" "î^ôü" "ƒûôü" "¯vÛg" "8óN" "XNŒò"
+  "ˆ^s^" "8lNm" "n‹è" "èyü" "-ffk" "WSâR" "tQS" "ôü™n" "ôü…l" "ØOòR" "Kfml" "ôüµö" "NÜ2ç"
+  "NS≠N" "¿y4l" "OKz" "±îXX" "9N3ñ" "ÅR‚l" "öRwm" "âRöR" "'YÀl" "†öëö" "öRµl" "°Vóg" "ÕÇµh"
+  "qSwm" "	VÍS" "¡ñËï" "+tFÉ" "«Ç˝l" "ŸNó" "QRËï" "QRñ" "˝Q7å" "'ÑsQ" "fksQ" "ãv4lm" "ÕÇµh"
+  "zò)Y" "î^)Y" "b)Y" "NmWS" "*YüS" "ââR" "≥lWS" "‰Q3ñ" "fkf" "b˝ê" "ïôl" "ëNWS" "Bhóg" "^ﬁT"
+  "èyﬁT" "WSf" "mgﬁT" "≤NﬁT" "—ëuñ" "Ss^" "’qëN" "m≠^" "ó˝l" "1ë3ñ" "âwm" "Swm" "—û4lm"
+  "LNØeœÖ" "5gu`" "tY?Qr^" ")YVrSõQ" "Z‹è'YSõQ" "≤NÀR kS" "CS+Yï" "Œd)YËTup" "µxKÑƒû…l"
+  "^ﬂWYóÿû" "öRŒò‚l" "lbﬁT" "Tm3ñ" "ÙgQh" "O≤" "^y:g" "ëeìe" "Œò‚l" "WS)YËï" "kN)YÑsf"
+  "NÅS" "‚TVn" "8lPN‡eÜu" "ïPN*g.Y" "^yôüâvÅg" "Üâwm" "s^µl" "4Nµl" "kå‡z" "8l	V" "8löR"
+  "8lâR" "wm∑^" "wmWS" "WSqS" "núo" "^y5u" "ÅR›T" "wmg" "^wm" "WSwm" "'YOû" "s^wm" "wc‹w"
+  "Vówm" "wmËï" "WSœã" "‹îqS" "mQÃú" "Gïwm" "Tfk" "èyhQ" "—ëËï" "8lÅR" "NâR" "óN" "ÿvÛw"
+  "¬âwm" "4NqS" "wmÅR" "Tf" "Nwm" "âRN" "upqS" "Zwm" "ÃúqS" "'YiT" ")Y%m" "f˝V" "±xÛw"
+  "	N4T" "kQ˝ï" "2N^" "ÏÑ±É" "p2m" "πeN" "kNﬁT" "^yﬁT" "dçøS" "FÉZi" "	NÊy" "	NKf" "PüÅú"
+  "†QõQ" "SX" "O‚l" "öRπe" "fkFz" "'Yf" "ªykp" "4xOÜ" "s^OÜ" "YóâR" ")Y‚l" "ÃQµl" "Àóg"
+  "*mfk" "8lPN" "ëesö" "Çå&ï" "Õëëö" "0êTõ" "STX" "Wê˝l" ")Yg" "ÂeNKÑ" ")YãT" "lb‚l"
+}
+
+army_names = { 
+"$PROVINCE$kSNb" "$PROVINCE$%Ñ" "$PROVINCE$‚V√u"
+}
+
+fleet_names = { "$PROVINCE$4l^" "$PROVINCE$9Çñ" }

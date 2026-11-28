@@ -1,0 +1,324 @@
+graphical_culture = asiangfx
+color = {
+  162
+  32
+  65
+}
+revolutionary_colors = {
+  0
+  13
+  0
+}
+historical_idea_groups = {
+  offensive_ideas
+  defensive_ideas
+  naval_ideas
+  trade_ideas
+  quality_ideas
+  spy_ideas
+  diplomatic_ideas
+  administrative_ideas
+}
+historical_units = {
+  japanese_archer
+  eastern_bow
+  japanese_footsoldier
+  japanese_samurai
+  asian_arquebusier
+  asian_charge_cavalry
+  asian_mass_infantry
+  asian_musketeer
+  reformed_asian_musketeer
+  reformed_asian_cavalry
+}
+monarch_names = {
+  "Sl #0" = 10  # Takauji #0
+  "IN‡ã #0" = 50  # Yoshiakira #0
+  "IN·n #0" = 50  # Yoshimitsu #0
+  "INc #0" = 50  # Yoshimochi #0
+  "INœë #0" = 50  # Yoshikazu #0
+  "INR #0" = 50  # Yoshinori #0
+  "IN‹w #0" = 50  # Yoshikatsu #0
+  "IN?e #0" = 50  # Yoshimasa #0
+  "INEN #0" = 50  # Yoshihisa #0
+  "IN∆â #0" = 30  # Yoshimi #0
+  "IN‰w #0" = 50  # Yoshitane #0
+  "INOO #0" = 50  # Yoshizumi #0
+  "IN%f #0" = 50  # Yoshiharu #0
+  "INâè #0" = 50  # Yoshiteru #0
+  "IN¿y #0" = 50  # Yoshihide #0
+  "IN-f #0" = 50  # Yoshiaki #0
+  "bl #0" = 10  # Shigeuji #0
+  "?el #0" = 10  # Masauji #0
+  "ÜñCQ #0" = 10  # Takamoto #0
+  "%fl #0" = 10  # Haruuji #0
+  "INl #0" = 10  # Yoshiuji #0
+  "cw #0" = -5  # Toku #0
+  "CS #0" = -5  # Sen #0
+  "‡s #0" = -5  # Tama #0
+  "Îu #0" = -5  # Aya #0
+  "Iz #0" = -5  # Ina #0
+}
+leader_names = {
+  "ødçåg"  # Akamatsu
+  "øfzf"  # Akechi
+  "ø≥ç)R"  # Ashikaga
+  "ø<SPR"  # Amago
+  "ø¨NÅg"  # Kyogoku
+  "ømQ“â"  # Rokkaku
+  "øg”N"  # Asakura
+  "øEmŒë"  # Asano
+  "ø?ñœÇ"  # Aso
+  "øïóRbËê"  # Chosokabe
+  "øOæè"  # Date
+  "øáâò:ç"  # Hachisuka
+  "ø`uqS"  # Hatakeyama
+  "øSag"  # Hojo
+  "ø∆u›T"  # Hosokawa
+  "øNag"  # Ichijo
+  "ø€k0u"  # Keda
+  "ø N›T"  # Imagawa
+  "øNrÇ"  # Isshiki
+  "øON"  # Ito
+  "ø^y›O"  # Jinbo
+  "ø É`l"  # Kikuchi
+  "ø≥lŒë"  # Kono
+  "øMR0u"  # Maeda
+  "øåg8l"  # Matsunaga
+  "ø	NQg"  # Mimura
+  "ø	NãY"  # Miyoshi
+  "øgN"  # Mogami
+  "ø€k)R"  # Mori
+  "øïõS"  # Nabeshima
+  "øï>S"  # Nagao
+  "ø«u0u"  # Oda
+  "øS.rüS"  # Ogasawara
+  "ø'YÀS"  # Otomo
+  "ø'YÖQ"  # Ouchi
+  "øôü.ê˙R"  # Ryuzoji
+  "ø¯voÇ"  # Sagara
+  "øãe‰Ö"  # Saito
+  "øw0u"  # Sanada
+  "øPO˘z"  # Satake
+  "øÃë¡â"  # Satomi
+  "øØe‚l"  # Shiba
+  "øÙg0u"  # Shibata
+  "øõS%m"  # Shimazu
+  "øS0ç"  # Shoni
+  "øfk0u"  # Takeda
+  "øWêS"  # Toki
+  "ø∑V›T"  # Tokugawa
+  "øågs^"  # Matsudaira
+  "ø0N„Å"  # Toyotomi
+  "øRrïN"  # Tsutsui
+  "øNIg"  # Uesugi
+  "øfmN"  # Uragami
+  "øqST"  # Yamana
+  "øqSÖQ"  # Yamauchi
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø≥ç)R"  # Ashikaga
+  "ø∆u›T"  # Hosokawa
+  "ø∆u›T"  # Hosokawa
+  "ø∆u›T"  # Hosokawa
+  "ø∆u›T"  # Hosokawa
+  "ø∆u›T"  # Hosokawa
+  "ø`uqS"  # Hatakeyama
+  "ø`uqS"  # Hatakeyama
+  "ø`uqS"  # Hatakeyama
+  "ø`uqS"  # Hatakeyama
+  "ø`uqS"  # Hatakeyama
+  "øØe‚l"  # Shiba
+  "øØe‚l"  # Shiba
+  "øØe‚l"  # Shiba
+  "øØe‚l"  # Shiba
+  "øØe‚l"  # Shiba
+  "ø N›T"  # Imagawa
+  "ø N›T"  # Imagawa
+  "ø N›T"  # Imagawa
+  "ø N›T"  # Imagawa
+  "ø N›T"  # Imagawa
+  "ø	ToÇ"  # Kira
+  "ø	ToÇ"  # Kira
+  "ø	ToÇ"  # Kira
+  "øOøR"  # Ise
+  "øOøR"  # Ise
+  "øOøR"  # Ise
+  "øOøR"  # Ise
+  "øOøR"  # Ise
+  "ø7á›T"  # Ninagawa
+  "ø7á›T"  # Ninagawa
+  "ø7á›T"  # Ninagawa
+  "ø7á›T"  # Ninagawa
+  "ø7á›T"  # Ninagawa
+  "øS`u"  # Kitabatake
+  "ø(g.ê"  # Kozukuri
+  "økN<õ"  # Kuki
+  "øsQ"  # Seki
+  "ø^y7b"  # Kanbe
+  "øïŒë"  # Nagano
+  "øÿgi"  # Tsuge
+  "øÿöÂw"  # Okouchi
+  "øgËê"  # Hattori
+  "ø`i(g"  # Kusunoki
+  "ømQ“â"  # Rokkaku
+  "ø¨NÅg"  # Kyogoku
+  "øÿöõS"  # Takashima
+  "øKg(g"  # Kutsuki
+  "ø≤Ñu"  # Gamo
+  "øEmïN"  # Azai
+  "ø NïN"  # Imai
+  "øˆwŒë"  # Isono
+  "øi,g"  # Mikumo
+  "øåT0u"  # Wada
+  "øËñÓh"  # Amamori
+  "ø0u-N"  # Tanaka
+  "ø-NQg"  # Nakamura
+  "øÛw0u"  # Ishida
+  "ø‰ÖX"  # Todo
+  "øGrPh"  # Katagiri
+  "ø≥ç)R"  # Ashikaga
+  "ø∆u›T"  # Hosokawa
+  "øOøR"  # Ise
+  "ø7á›T"  # Ninagawa
+  "øÿö"  # Ko
+  "øNrÇ"  # Isshiki
+  "øÖQ‰Ö"  # Naito
+  "ødlEm"  # Yuasa
+  "øäçzf"  # Ochi
+  "øRrïN"  # Tsutsui
+  "øAS^"  # Toichi
+  "ø‰S^"  # Furuichi
+  "øOY"  # Ido
+  "øåg8l"  # Matsunaga
+  "øåg”N"  # Matsukura
+  "øÛgu"  # Yagyu
+  "ø`uqS"  # Hatakeyama
+  "ø`l0u"  # Ikeda
+  "øO9N"  # Itami
+  "ø˝wøR"  # Nose
+  "ø•Ç›T"  # Akutagawa
+  "øRÉ(g"  # Araki
+  "øâR¡â"  # Yasumi
+  "ø-N›T"  # Nakagawa
+  "ø8nPO"  # Yusa
+  "øÿöqS"  # Takayama
+  "øSâ"  # Konishi
+  "ø,g?a˙R"  # Honganji
+  "øNl"  # Shimozuma
+  "øXÖQ"  # Horiuchi
+  "øâs(g"  # Tamaki
+  "ødçïN"  # Akai
+  "ø‚lYŒë"  # Hatano
+  "øRÉ(g"  # Araki
+  "øqST"  # Yamana
+  "øˇg7å"  # Kakiya
+  "ø+RNb"  # Bessho
+  "øfÛw"  # Akashi
+  "ødçåg"  # Akamatsu
+  "øS˙R"  # Kodera
+  "ø—û0u"  # Kuroda
+  "øâRÖR"  # Atagi
+}
+ship_names = {
+  "FñeY8N"  # Mutsu Maru
+  "˙QÀ8N"  # Dewa Maru
+  "NŒë8N"  # Shimotsuke Maru
+  "8^Fñ8N"  # Hitachi Maru
+  "NI`8N"  # Kazusa Maru
+  "NI`8N"  # Shimousa Maru
+  "fkœÖ8N"  # Musashi Maru
+  "NŒë8N"  # Kozuke Maru
+  "OFå8N"  # Izu Maru
+  "äçT8N"  # Echigo Maru
+  "äç-N8N"  # Ettchu Maru
+  "†R:ç8N"  # Kaga Maru
+  "˝wâv8N"  # Noto Maru
+  "èö≥l8N"  # Suruga Maru
+  "‹èml8N"  # Totomi Maru
+  "NﬁT8N"  # Joshu Maru
+  "‹èﬁT8N"  # Enshu Maru
+  "fkﬁT8N"  # Bushu Maru
+  "äçﬁT8N"  # Esshu Maru
+  "	N≥l8N"  # Mikawa Maru
+  "ÀﬁT8N"  # Ushu Maru
+  "¯vﬁT8N"  # Soushu Maru
+  "2ñﬁT8N"  # Boushu Maru
+  "2uêe8N"  # Kai Maru
+  "·OﬁT8N"  # Shinshu Maru
+  "2uﬁT8N"  # Koshu Maru
+  ">S.V8N"  # Owari Maru
+  ">SﬁT8N"  # Bishu Maru
+  "éSm8N"  # Mino Maru
+  "äçMR8N"  # Echizen Maru
+  "OøR8N"  # Ise Maru
+  "◊Vid8N"  # Shima Maru
+  "—èml8N"  # Omi Maru
+  "mlﬁT8N"  # Goushu Maru
+  "qSŒW8N"  # Yamashiro Maru
+  "ÂÇÌr8N"  # Wakasa Maru
+  "9N‚l8N"  # Tanba Maru
+  "9NT8N"  # Tango Maru
+  "'YåT8N"  # Yamato Maru
+  "™uO8N"  # Kii Maru
+  "™uﬁT8N"  # Kishu Maru
+  "O:ç8N"  # Iga Maru
+  "?ñ‚l8N"  # Awa Maru
+  "^çêS8N"  # Sanuki Maru
+  "WPO8N"  # Tosa Maru
+  "OàN8N"  # Iyo Maru
+  "≠dËx8N"  # Harima Maru
+  "≠dﬁT8N"  # Banshu Maru
+  "=Ow8N"  # Hoki Maru
+  "‡Va^8N"  # Inaba Maru
+  "YMR8N"  # Bizen Maru
+  "éjOàR8N"  # Mimasaka Maru
+  "YﬁT8N"  # Binshu Maru
+  "YT8N"  # Bingo Maru
+  "Y-N8N"  # Bittchu Maru
+  "âRzÇ8N"  # Aki Maru
+  "˙QëN8N"  # Izumo Maru
+  "Ûw¡â8N"  # Iwami Maru
+  "hT2ñ8N"  # Suou Maru
+  "ïËï8N"  # Nagato Maru
+  "0NT8N"  # Bungo Maru
+  "0NMR8N"  # Buzen Maru
+  "QrMR8N"  # Chikuzen Maru
+  "QrT8N"  # Chikugo Maru
+  "•wMR8N"  # Hizen Maru
+  "•wT8N"  # Higo Maru
+  "QrﬁT8N"  # Chikushu Maru
+  "ÂeT8N"  # Hyuga Maru
+  "'YÖñ8N"  # Osumi Maru
+  "(Ñid8N"  # Satsuma Maru
+  "(ÑﬁT8N"  # Sasshu Maru
+}
+army_names = {
+  "≥ç)RõQ"  # Ashikaga Gun
+  "$PROVINCE$õQ"  # $PROVINCE$ Gun
+  "$PROVINCE$øR"  # $PROVINCE$ Zei
+  "$PROVINCE$‚V"  # $PROVINCE$ Dan
+}
+fleet_names = {
+  "≥ç)R4lõQ"  # Ashikaga Suigun
+  "$PROVINCE$4lõQ"  # $PROVINCE$ Suigun
+  "$PROVINCE$9Çñ"  # $PROVINCE$ Sendan
+  "$PROVINCE$ñ"  # $PROVINCE$ Tai
+}

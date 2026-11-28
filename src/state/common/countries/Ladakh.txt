@@ -1,0 +1,184 @@
+#Country Name: See the Name of this File.
+
+graphical_culture = asiangfx
+color = { 23  110  90 }
+revolutionary_colors = { 8 10 0 }
+historical_idea_groups = {
+	religious_ideas
+	trade_ideas
+	defensive_ideas
+	economic_ideas
+	administrative_ideas
+	offensive_ideas
+	spy_ideas
+	diplomatic_ideas
+}
+
+historical_units = {
+	indian_footsoldier
+	indian_archers
+	indian_arquebusier
+	sikh_hit_and_run
+	indian_rifle
+	tipu_sultan_rocket
+}
+monarch_names = {
+  "pg^ #0" = 10 	# Gyalpo #0
+  "…bXX#0" = 10 	# Lotus #0
+  "Nb?0" = 10 	# Tashi #0
+  "VrÑY #0" = 20 	# Tsewang #0
+  "†R.Y #0" = 10 	# Jamyang #0
+  "õè<h #0" = 10 	# Singye #0
+  "∑V9N #0" = 10 	# Deldan #0
+  "CNõs #0" = 10 	# Nyuma #0
+  "∑V8l #0" = 10 	# Deskyong #0
+  "mV™c #0" = 10 	# Phuntsog #0
+  "!kÊe #0" = 10 	# Tsetan #0
+  "!kÙT #0" = 10 	# Tsepel #0
+  "QhœÖ #0" = -1 	# Skalzang #0
+  "<SNb #0" = -1 	# Nilza #0
+  "!k!k #0" = -1 	# Zizi #0
+  "!?Qh #0" = -1 	# Kunzang #0
+  "õsY #0" = -1 	# Mandok #0
+  "mQh#0" = 10	#Lobsang#0
+  "0?9N#0" = 10	#Shertan#0
+  "Óh<h#0" = 10	#Sangay#0
+  "∑Vãv#0" = 10	#Depal#0
+  "W^#0" = 10	#Norbu#0
+  "Y	T#0" = 10	#Dorji#0
+  "!kÕs#0" = 10	#Tsedom#0
+  "ÚfÒÇ#0" = 10	#Choying#0
+  "ÚfûX#0" = 10	#Chozen#0
+  "??#0" = 10	#Tok Mey#0
+  "âsÕs#0" = 10	#Yuldom#0
+  ".Y—ë#0" = 10	#Yangchen#0
+  "??˙e#0" = 10	#Ngawang#0
+  "?Ìp#0" = 10	#She Rab#0
+  "˙eX#0" = 10	#Wangdue#0
+  "nf<t#0" = 10	#Bhuchung#0
+  "Œv?0" = 10	#Yeshe#0
+  "pg^#0" = 10	#Gyalpo#0
+  "`∆Y#0" = 10	#Phagmo#0
+  "!?mt#0" = 10	#Kunsel#0
+  "!?Qh#0" = 10	#Kunsang#0
+  ".Y	T#0" = 10	#Yangkey#0
+  "ÌpÊe#0" = 10	#Rabten#0
+  "s^™c#0" = 10	#Phuntsok#0
+  "Ìppg#0" = 10	#Rabgyal#0
+  "<hÊe#0" = 10	#Kaldon#0
+  "	T<t#0" = 10	#Kyi Chung#0
+  "¶îÌp#0" = 10	#Kyenrab#0
+  "NbX#0" = 10	#Damdui#0
+  "	TãR#0" = 10	#Kyizom#0
+  "NbÙT#0" = 10	#Dakpa#0
+  "<tæè#0" = 10	#Chungdak#0
+  "Úfpg#0" = 10	#Choegyal#0
+  "ÚfãR#0" = 10	#Choezom#0
+  "	TNb#0" = 10	#Jigdak#0
+  "<t	T#0" = 10	#Chuangkyi#0
+  "ÚfNb#0" = 10	#Choedak#0
+  "Qh∆Y#0" = 10	#Sangmo#0
+  ".YÕs#0" = -1	#Yangdrom#0
+  "ÌpÊe#0" = 10	#Rabten#0
+  "0tÙT#0" = 10	#Sopa#0
+  "Ìpr?0" = 10	#Rabsel#0
+  "ÜñY#0" = 10	#Lungdok#0
+  "Qh˘W#0" = 10	#Samphel#0
+  "Qh9N#0" = 10	#Samden#0
+  ":VÙT#0" = 10	#Champa#0
+  "Úf˘W#0" = 10	#Choephel#0
+  "'kZW#0" = 10	#Ugen#0
+  "WûX#0" = 10	#Norzin#0
+  "Rs|#0" = 10	#Lekmey#0
+  "R0?0" = 10	#Lek She#0
+  "ÙT∆Y#0" = 10	#Palmo#0
+  "!?˘W#0" = 10	#Kunpal#0
+  "˙epg#0" = 10	#Wangyal#0
+  "¡NR?0" = 10	#Rinchen#0
+  "gUS#0" = 10	#Namdol#0
+  "gæè#0" = 10	#Namdal#0
+  "<t…b#0" = 10	#Jung La#0
+  "…b˙e#0" = 10	#Lhawang#0
+  "R0?0" = 10	#Legshey#0
+  "…bÙT#0" = 10	#Lhakpa#0
+  "Qh9N#0" = 10	#Samten#0
+  "Úf<S#0" = 10	#Choenyi#0
+  "Qh‡s#0" = -1	#Samdrup#0
+  "©ãSS#0" = 10	#Rangdol#0
+  "SSõs#0" = -1	#DolMa#0
+  "?Qh#0" = 10	#Metok#0
+  "9NûX#0" = 10	#Tenzin#0
+  "Nb…b#0" = 10	#Ta Lha#0
+  "!k¡N#0" = 10	#Tsering#0
+  "™c∆Y#0" = 10	#Tsomo#0
+  "!k˙e#0" = 10	#Tsewang#0
+  "Wâv#0" = 10	#Thubten#0
+  " v?0" = 10	#Yeshe#0
+  "ãvõs#0" = 10	#Pema#0
+  "ÙTQh#0" = 10	#Pasang#0
+  "ÙT9N#0" = 10	#Pelden#0
+  "nf^#0" = 10	#Phurbu#0
+  "ãv	T#0" = 10	#Palkyi#0
+  "Qh9N#0" = 10	#Samten#0
+  "0tWS#0" = 10	#Sonam#0
+  "˙e∆Y#0" = 10	#Wangmo#0
+  "˙eEN#0" = 10	#Wangchuk#0
+  "WSpg#0" = 10	#Namgyal#0
+  "†R^#0" = 10	#Gyalpo#0
+  "M?.Y#0" = 10	#Jamyang#0
+  "Kf?#0" = 10	#Jigme#0
+  "mlãv#0" = 10	#Jampal#0
+  "ãvãR#0" = 10	#Palzom#0
+  "ãvQh#0" = 10	#Palsang#0
+  "^<t#0" = 10	#Buchung#0
+  "s|EN#0" = 10	#Migyun#0
+  "s|R#0" = 10	#Tinlay#0
+  "…b	T#0" = 10	#Lhakyi#0
+  "…b<t#0" = 10	#Lhachuang#0
+  "WY#0" = 10	#Thurop#0
+  "Y	T#0" = -1	#Dorje#0
+  "TXÜ^#0" = 10	#Tharchin#0
+  "TXpg#0" = 10	#Thargye#0
+  "ãvÕs#0" = -1	#Paldom#0
+
+}
+leader_names = {
+  "R" 	# Leh
+  "aS^Åú" 	# Khaplu
+  "^<hS" 	# Shigar
+  "ÙT“R–c" 	# Balti
+  "…bnfœÇ" 	# Rupshu
+  "iOaSS" 	# Phokar
+  "ujR" 	# Kartse
+  "FzKQ?S" 	#Mulbek
+  "QhéU" #Zanskar
+  "—ûØeéUyr" # Heniskat
+  "e?Âe" 	# Purig
+  "0t" #Sot
+  "’kï^" 	# Spiti
+  "“uÇÑ"
+  "˙WÃëØe"
+  "(?óg"
+  "r?†RS"
+  "fe…b"
+}
+ship_names = {
+  "R" 	# Leh
+  "aS^Åú" 	# Khaplu
+  "^<hS" 	# Shigar
+  "ÙT“R–c" 	# Balti
+  "…bnfœÇ" 	# Rupshu
+  "iOaSS" 	# Phokar
+  "ujR" 	# Kartse
+  "FzKQ?S" 	#Mulbek
+  "QhéU" #Zanskar
+  "—ûØeéUyr" # Heniskat
+  "e?Âe" 	# Purig
+  "0t" #Sot
+  "’kï^" 	# Spiti
+  "“uÇÑ"
+  "˙WÃëØe"
+  "(?óg"
+  "r?†RS"
+  "fe…b"
+}

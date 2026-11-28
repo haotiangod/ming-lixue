@@ -1,0 +1,189 @@
+graphical_culture = asiangfx
+color = {
+  205
+  104
+  18
+}
+historical_score = 0
+historical_idea_groups = {
+  defensive_ideas
+  spy_ideas
+  trade_ideas
+  offensive_ideas
+  economic_ideas
+  diplomatic_ideas
+  religious_ideas
+  quantity_ideas
+}
+historical_units = {
+  chinese_longspear
+  eastern_bow
+  chinese_footsoldier
+  chinese_steppe
+  asian_arquebusier
+  asian_charge_cavalry
+  asian_mass_infantry
+  manchu_banner
+  han_banner
+  asian_musketeer
+  chinese_dragoon
+  reformed_asian_musketeer
+  reformed_asian_cavalry
+  reformed_manchu_rifle
+}
+monarch_names = {
+  "ONbëZ #0" = -20  # Mao #0
+  "SY #0" = -20  # Kon #0
+  "òSZ #0" = -20  # Tianhui #0
+  "™l¢u #0" = -20  # Chunmei #0
+  "Ì‘Z #0" = -20  # Heying #0
+  "åeœg #0" = -20  # Tianhui #0
+  "ËS?–(g #0" = -20  # Chunmei #0
+  "PRBg #0" = -20  # Heying #0
+  "‡R%f #0" = 0  # Yuchun #0
+  "PRåe #0" = 0  # Da #0
+  "KQ^ #0" = 0  # Ji #0
+  "KQäS #0" = 0  # He #0
+  "KQ•^ #0" = 10  # Cican #0
+  "KQwT #0" = 10  # Cihuan #0
+  "KQO #0" = 10  # Cizhao #0
+  "KQÈT #0" = 10  # Cijiang #0
+  "KQw #0" = 10  # Cixuan #0
+  "KQàQ #0" = 10  # Youshan #0
+  "KQm #0" = 10  # Youyi #0
+  "Éb™Ÿ #0" = 10  # Youji #0
+  "åeO #0" = 10  # Youxiao #0
+  "ÄOR #0" = 10  # Houwei #0
+  "ÉbÈT #0" = 10  # Youbin #0
+  "^ı #0" = 10  # Youlun #0
+  "^	T #0" = 10  # Youyuan #0
+  "^ÈT #0" = 10  # Gauxi #0
+  "^¾ #0" = 10  # Caosui #0
+  "^N #0" = 10  # Gaoxu #0
+  "^O #0" = 10  # Nan #0
+  "S•^ #0" = 10  # Dang #0
+  "SÈT #0" = 10  # Jing #0
+  "SäS #0" = 10  # Ying #0
+  "S^ #0" = 10  # Mo #0
+  "mbwT #0" = 10  # Song #0
+  "mbäS #0" = 10  # Hui #0
+  "¦uåe #0" = 10  # Pian #0
+  "?–(g #0" = 10  # Quan #0
+  "OÍk #0" = 10  # Zhi #0
+  "OÄO #0" = 10  # Gui #0
+  "KQ•^O #0" = 10  # Bai #0
+  "S•^O #0" = 10  # Chun #0
+  "mbr‚œg #0" = 10  # Tan #0
+  "¦ur‚œg #0" = 10  # Qi #0
+  "àQ5X #0" = 10  # Zi #0
+  "?–Ôk #0" = 10  # Fu #0
+  "(gwT #0" = 10  # Zhen #0
+  "(gir #0" = 10  # Su #0
+  "ÉbÑ #0" = 10  # Gang #0
+  "Ébåe #0" = 10  # Shuang #0
+  "h #0" = 10  # Biao #0
+  "¦u¾ #0" = 20
+  "wzf #0" = 20
+  "?–jg #0" = 20
+  "™l•N #0" = 20
+  "åe #0" = 20
+  "?–1n #0" = 20
+  "?–S #0" = 20
+  "Í‘R #0" = 20
+  "ZòS #0" = 20
+  "?–Ñ #0" = 20
+  "TQlš #0" = 20
+  "	gåe #0" = 20
+  "cˆS #0" = 20
+  "dPR #0" = 20
+  "ZBg #0" = 20
+  "ÈTÔk #0" = 20
+  "d!k #0" = 20
+  "^Nb #0" = 20
+  "d«ƒ #0" = 20
+  "òSY #0" = 20
+  "ÄOY #0" = 20
+  "Ì‘Y #0" = 20
+}
+leader_names = {
+  "hg" "Ûk" "lš" "(g" "«ƒ" "™„" "‹v" "Šq" "R" "„y"
+  "œgúW" "yQ«ƒ" "wT‰¦u" "?–·Q" "?–^" "ôT«ƒ" "ŠbLN" "ôTáw" "8|" 
+  "âlù`" "âleˆ" "ZSòS" "|Vf" "|VyQ" "|VVy" "|Vòf" "eˆù`" "^UO"
+  "^4T" "^Œ˜" "ŒeÑ‘" "ôT–s" "ôTS" "jweˆ" "jwŸ" "dk" "ågS"
+  "©†ù`" "YÁT" "SÉ‰" "Seˆ" "S.P" "š^ù`" "?w•N" "?wS" "?wåe"
+  "Œ˜œ" "•Neˆ" "•Nf" "•NKQ" "•Nœ" "•N(g" "•NäS" "•NÅ‹" "•NŒe"
+  "¯w=T" "¯w¯e" "KQù`" "KQR" "êES" "NbäS" "kyœ" "êES" "NbäS"
+  "kyœ" "™llš" "CNİO" "?–¦u" "	T(g" "?–›R" "d" "ÈTlš"
+}
+ship_names = {
+  "?–nfrUa"  # Gaodi
+  "CNÏ‚"  # Huidi
+  "³uÏ‚"  # Wendi
+  "³uÏ‚‡˜"  # Zhaodi
+  "ÒRÄOyrO"  # Zhangdi
+  "ofN"  # Da Ming Guo
+  "%VÒR"  # Beijing
+  "ów^y"  # Zeng He
+  "0W^y"  # Ji'nan
+  "4l^y"  # Nanjing
+  "qS^y"  # Hangzhou
+  "kp^yır‚"  # Wuchang
+  "g^y"  # Fuzhou
+  "*Y3–éƒ(„"  # Nanchang
+  "V“^uS"  # Guilin
+  "(gäSSVO"  # Guangzhou
+  "OcƒOàQ"  # Guiyang
+  "Õkid"  # Yunnan
+  "kVo‚"  # Chendo
+  "ÉQqS"  # Xi'an
+  "LN™„"  # Taiyuan
+  "lšVn"  # Huang He
+  "1gĞc"  # Chang Jiang
+  "N†óáS"  # Xijiang
+  "BwÏ‚"  # Kung-fu tzu
+  "ï|Ï‚"  # Mencius
+  "³u"  # Xun Zi
+  "ú‹"  # Yan Hui
+  "Bw"  # Min Sun
+  "ú‹Ï‚"  # Ran Geng
+  "ÆR’d"  # Ran Yong
+  "JÏ‚"  # Zi-you
+  "îoÉbül"  # Zi-lu
+  "<Sîo"  # Zi-wo
+  "›ı"  # Zi-gong
+  "ff"  # Yan Yan
+  "³Rxm"  # Zi-xia
+  "a—«ƒ"  # Zi-zhang
+  "Çn"  # Zeng Shen
+  "ú‹åN"  # Dantai Mieming
+  "òfåN"  # Fu Buji
+  "òNmr1u"  # Yuan Xian
+  "fk"  # Gungye Chang
+  "MN"  # Nangong Guo
+  "^"  # Gongxi Ai
+  "ï|"  # Zeng Dian
+  "R`"  # Yan Wuyao
+  "™„‚Ï‹"  # Shang Zhu
+  "WSÏ‹"  # Gao Chai
+  "W8u"  # Qidiao Kai
+  "‘NWS‹s"  # Gongbo Liao
+  "•QRkVwm"  # Sima Geng
+  "ïWS"  # Fan Xu
+  "fkšR"  # You Ruo
+  "äS:…"  # Gongxi Chi
+  "èS¹"  # Wuma Shi
+  "÷–âl"  # Liang Zhan
+  "OSqS"  # Yan Xing
+  "yQ«ƒ"  # Ran Ru
+  "òfú‹"  # Cao Xu
+  "ú‹T"  # Bo Qian
+  "™„<h"  # Gongsun Long
+  "Æ–SÆ–Á”"  # Gongsun Long
+  "‚‚Z"  # Gongsun Long
+}
+
+army_names = { 
+"$PROVINCE$WøSuQ"
+}
+
+fleet_names = { "$PROVINCE$4l^" "$PROVINCE$9‚–" }

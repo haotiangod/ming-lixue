@@ -179,8 +179,7 @@ if = {
 	monarch = {
 		# [用户 2026-11-27] 明君名字汉化：`name`/`dynasty` 不走 localisation，
 		# 按补充汉化包 1999055990 的写法用 `«…»` 标记，构建时编成双字节补丁字节。
-		# [用户 2026-11-27] 姓在前由 MonarchNameFix + common/cultures_name/ 配置实现；
-		# 这里只写名与 dynasty（朱），合成后显示「朱祁镇」。
+		# 这里写名与 dynasty（朱），dynasty 编码时自动加 0xBF，显示「朱祁镇」。
 		name = "«祁镇»" #Zhengtong Emperor
 		dynasty = "«朱»"
 		adm = 1
@@ -188,8 +187,22 @@ if = {
 		mil = 1
 	}
 	clear_scripted_personalities = yes
-	add_ruler_personality = craven_personality
-	add_ruler_personality = naive_personality
+		add_ruler_personality = craven_personality
+		add_ruler_personality = naive_personality
+	# [用户 2026-11-28] 1444 开局皇后：照天朝日不落 1442 段写法，
+	# name 中文纯名、dynasty 带 0xBF（姓在前），使宫廷面板显示「钱锦鸾」而非占位「朱棣媳妇」。
+	queen = {
+		country_of_origin = MNG
+		name = "«锦鸾»"
+		monarch_name = "«锦鸾»"
+		dynasty = "«钱»"
+		birth_date = 1426.1.1
+		death_date = 1468.6.26
+		adm = 1
+		dip = 1
+		mil = 1
+		female = yes
+	}
 }
 
 # [mod 2026-11-11 00:38] 用户：开局空位，不要继承人。
