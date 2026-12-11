@@ -33,7 +33,7 @@
    ]
   },
   "missions": {
-   "desc": "任务树。参考编译包 forge_mng_missions.txt 原样导入（106 节点/10 列+5 分支组），已实现 16 节点填充条件效果，其余为占位",
+   "desc": "任务树。参考编译包 forge_mng_missions.txt 原样导入（106 节点/10 列+5 分支组），106 个任务已具条件、奖励及描述初稿，待游戏实测与数值精修",
    "files": [
     "missions/00_Generic_missions.txt",
     "missions/Asian_Missions.txt",
@@ -44,7 +44,11 @@
     "common/subject_types/zz_lixue_subject_types.txt",
     "interface/countrymissionsview.gui",
     "interface/countrymissionsview.gfx",
-    "missions/zz_lixue_missions_forge.txt"
+    "missions/zz_lixue_missions_forge.txt",
+    "common/event_modifiers/zz_lixue_forge_rewards.txt",
+    "interface/zz_lixue_mission_icons.gfx",
+    "gfx/interface/missions/lixue_ryukyu.dds",
+    "gfx/interface/missions/lixue_siam.dds"
    ]
   },
   "state": {
@@ -58,6 +62,7 @@
     "common/tradenodes/00_tradenodes.txt",
     "common/defines/zz_lixue_defines.lua",
     "common/cultures_name/zz_lixue_cultures_name.txt",
+    "common/great_projects/zz_lixue_great_projects.txt",
     "interface/countryview.gfx",
     "interface/ledger.gfx",
     "history/advisors/ChinaKoreaJapan.txt",
@@ -125,6 +130,7 @@
    "desc": "宫廷与内政事件：继承人、自治度平衡决议、测试事件、西南任务链事件、瓦剌寇边",
    "files": [
     "events/zz_lixue_heir.txt",
+    "decisions/zz_lixue_heir_education.txt",
     "events/zz_lixue_test.txt",
     "events/zz_lixue_southwest.txt",
     "events/zz_lixue_oir.txt",
@@ -153,7 +159,9 @@
     "events/zz_lixue_dynasty_color.txt",
     "events/zz_lixue_ming_dachen.txt",
     "events/zz_lixue_court.txt",
-    "common/event_modifiers/zz_lixue_court.txt"
+    "common/event_modifiers/zz_lixue_court.txt",
+    "events/zz_lixue_zhihe.txt",
+    "common/event_modifiers/zz_lixue_zhihe.txt"
    ]
   }
  }

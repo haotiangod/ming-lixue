@@ -1,0 +1,732 @@
+# 淮河天险 / 京杭大运河（2026-11-30，按 mod/map/area.txt 实际省份）
+# 淮河天险：归德 2176、徐州 2141、凤阳 2143、淮安 2142、扬州 685。
+# 京杭大运河：自建北京 1816、河间 695、济南 691、兖州 2140、徐州 2141、淮安 2142、扬州 685；
+# 原版杭州 684/苏州 1822/镇江 2145/南京 1821 由 on_startup 升 3 级。
+
+
+# 淮河天险·归德段
+lixue_huai_guide = {
+	start = 2176
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			local_defender_dice_roll_bonus = 2
+			local_defensiveness = 2.0
+			fort_level = 2
+		}
+		area_modifier = {
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 淮河天险·徐州段
+lixue_huai_xuzhou = {
+	start = 2141
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			local_defender_dice_roll_bonus = 2
+			local_defensiveness = 2.0
+			fort_level = 2
+		}
+		area_modifier = {
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 淮河天险·凤阳段
+lixue_huai_fengyang = {
+	start = 2143
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			local_defender_dice_roll_bonus = 2
+			local_defensiveness = 2.0
+			fort_level = 2
+		}
+		area_modifier = {
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 淮河天险·淮安段
+lixue_huai_huaian = {
+	start = 2142
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			local_defender_dice_roll_bonus = 2
+			local_defensiveness = 2.0
+			fort_level = 2
+		}
+		area_modifier = {
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 淮河天险·扬州段
+lixue_huai_yangzhou = {
+	start = 685
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			local_defender_dice_roll_bonus = 2
+			local_defensiveness = 2.0
+			fort_level = 2
+		}
+		area_modifier = {
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·北京段
+lixue_yunhe_beijing = {
+	start = 1816
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·天津段
+lixue_yunhe_hejian = {
+	start = 695
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·济南段
+lixue_yunhe_jinan = {
+	start = 691
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·济宁段
+lixue_yunhe_yanzhou = {
+	start = 2140
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·徐州段
+lixue_yunhe_xuzhou = {
+	start = 2141
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·淮安段
+lixue_yunhe_huaian = {
+	start = 2142
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}
+
+# 京杭大运河·扬州段
+lixue_yunhe_yangzhou = {
+	start = 685
+	date = 1444.11.11
+	time = { months = 0 }
+	build_cost = 0
+	can_be_moved = no
+	move_days_per_unit_distance = 1
+	starting_tier = 3
+	type = monument
+
+	build_trigger = { always = no }
+	on_built = { }
+	on_destroyed = { }
+	can_use_modifiers_trigger = { always = yes }
+	can_upgrade_trigger = { always = yes }
+	keep_trigger = { }
+
+	tier_0 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_1 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_2 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = { }
+		area_modifier = { }
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+
+	tier_3 = {
+		upgrade_time = { months = 0 }
+		cost_to_upgrade = { factor = 0 }
+		province_modifiers = {
+			trade_goods_size = 1
+			trade_value_modifier = 0.25
+		}
+		area_modifier = {
+			local_monthly_devastation = -0.33
+			local_development_cost = -0.1
+		}
+		country_modifiers = { }
+		on_upgraded = { }
+	}
+}

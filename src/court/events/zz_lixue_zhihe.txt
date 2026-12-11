@@ -1,0 +1,157 @@
+# 黄河决堤 / 治河（2026-11-30）
+# 史实骨架：弘治二年（1489）五月黄河大决于开封、封丘荆隆口；白昂、刘大夏行「北堤南分」，
+# 保漕运而夺淮，淮河泥沙淤积、天险渐失；若复山东故道（利津入海），工程更巨而淮河得全。
+namespace = lixue_zhihe
+
+country_event = {
+	id = lixue_zhihe.1
+	title = lixue_zhihe.1.t
+	desc = lixue_zhihe.1.d
+	picture = COURT_eventPicture
+
+	trigger = {
+		tag = MNG
+		is_year = 1489
+		NOT = { mission_completed = forge_task_19xavyp }
+		NOT = { has_country_flag = lixue_zhihe_breached }
+	}
+	mean_time_to_happen = {
+		months = 3
+	}
+	fire_only_once = yes
+	major = yes
+
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_zhihe_breached }
+	}
+
+	option = {
+		name = lixue_zhihe.1.a
+		add_mandate = -50
+		add_stability = -5
+		country_event = {
+			id = lixue_zhihe.2
+			days = 0
+		}
+	}
+}
+
+country_event = {
+	id = lixue_zhihe.2
+	title = lixue_zhihe.2.t
+	desc = lixue_zhihe.2.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		NOR = {
+			has_country_flag = lixue_zhihe_nanliu
+			has_country_flag = lixue_zhihe_beiliu
+		}
+	}
+
+	# 南流：保漕运，牺牲淮河。淮河天险被毁。
+	option = {
+		name = lixue_zhihe.2.a
+		custom_tooltip = lixue_zhihe_nanliu_tt
+		add_treasury = -3000
+		if = {
+			limit = { has_dlc = "Leviathan" }
+			2176 = {
+				destroy_great_project = { type = lixue_huai_guide }
+			}
+			2141 = {
+				destroy_great_project = { type = lixue_huai_xuzhou }
+			}
+			2143 = {
+				destroy_great_project = { type = lixue_huai_fengyang }
+			}
+			2142 = {
+				destroy_great_project = { type = lixue_huai_huaian }
+			}
+			685 = {
+				destroy_great_project = { type = lixue_huai_yangzhou }
+			}
+		}
+		# 淮扬（扬州/淮安/徐州）与凤阳（含合肥/安庆/滁州/和州）两区，按 mod/map/area.txt 实际区域。
+		# 注意：every_province_in_area 在原版脚本无先例，改用 every_province + area 触发器。
+		every_province = {
+			limit = { area = huaiyang_area }
+			add_base_tax = -2
+			add_province_modifier = {
+				name = lixue_zhihe_nanliu_devcost
+				duration = -1
+			}
+		}
+		every_province = {
+			limit = { area = fengyang_area }
+			add_base_tax = -2
+			add_province_modifier = {
+				name = lixue_zhihe_nanliu_devcost
+				duration = -1
+			}
+		}
+		# 归德 2176、开封 688/5062：黄河决口直接侵蚀，不在淮扬/凤阳区内，单独列。
+		2176 = {
+			add_base_tax = -2
+			add_province_modifier = {
+				name = lixue_zhihe_nanliu_devcost
+				duration = -1
+			}
+		}
+		688 = {
+			add_base_tax = -2
+			add_province_modifier = {
+				name = lixue_zhihe_nanliu_devcost
+				duration = -1
+			}
+		}
+		5062 = {
+			add_base_tax = -2
+			add_province_modifier = {
+				name = lixue_zhihe_nanliu_devcost
+				duration = -1
+			}
+		}
+		hidden_effect = { set_country_flag = lixue_zhihe_nanliu }
+	}
+
+	# 北流：复山东故道，经武定（利津一带）入渤海。工程费更巨，淮河天险得全，
+	# 但会通河（北京—济南段）被冲毁，沿线三个运河节点随之摧毁。
+	# 需已完成「再起海运」（可绕开运河）或已「还都南京」（政治重心南移）。
+	option = {
+		name = lixue_zhihe.2.b
+		trigger = {
+			OR = {
+				mission_completed = forge_task_edtga2
+				has_country_modifier = lixue_court_huandu_nanjing
+			}
+		}
+		custom_tooltip = lixue_zhihe_beiliu_tt
+		add_treasury = -5000
+		if = {
+			limit = { has_dlc = "Leviathan" }
+			1816 = {
+				destroy_great_project = { type = lixue_yunhe_beijing }
+			}
+			695 = {
+				destroy_great_project = { type = lixue_yunhe_hejian }
+			}
+			691 = {
+				destroy_great_project = { type = lixue_yunhe_jinan }
+			}
+		}
+		2138 = {
+			add_province_modifier = {
+				name = lixue_zhihe_beiliu_devcost
+				duration = -1
+			}
+		}
+		2139 = {
+			add_province_modifier = {
+				name = lixue_zhihe_beiliu_devcost
+				duration = -1
+			}
+		}
+		hidden_effect = { set_country_flag = lixue_zhihe_beiliu }
+	}
+}

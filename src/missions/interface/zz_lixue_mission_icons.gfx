@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = "lixue_mission_ryukyu_flag"
+		texturefile = "gfx//interface//missions//lixue_ryukyu.dds"
+	}
+	spriteType = {
+		name = "lixue_mission_siam_flag"
+		texturefile = "gfx//interface//missions//lixue_siam.dds"
+	}
+}

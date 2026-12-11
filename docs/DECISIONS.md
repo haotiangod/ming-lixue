@@ -2524,3 +2524,63 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 **后果**：新增 `ref/notes/localization-names.md` 作为唯一方法文档；`docs/PROGRESS.md` 与 `ref/notes/ENGINE-FACTS.md` 只链接，不重复正文。
 
 **已否的替代方案**：重新引入 MonarchNameFix DLL（用户已要求卸载，本仓不引入二进制）；给随机顾问逐个写固定名（无法覆盖随机生成）。
+
+---
+
+## D-0059 淮河天险奇观与「黄河决堤 / 治河」事件（2026-11-30）
+
+**状态**：已定　**日期**：2026-11-30　**决定人**：用户
+
+**起因**：用户原话（见 `AUTHORITY.md` I 2026-11-30）要求：淮河重点城市建「淮河天险」奇观（守方骰子 +2、
+防御效率 +200%、堡垒 +2，默认 3 级满级）；1489 年后、未完成「南北治河」触发黄河决堤（−50 天命、−5 稳定）；
+治河南流毁奇观、−3000 金、淮河诸府（含开封）−2 发展度且本地发展成本 +200%；
+完成后「再起海运」或拥有「还都南京」修正可选北流（−5000 金、山东入海口周边发展成本 +50%）。
+
+**决定**：
+1. 淮河天险做 5 段奇观（`local_defender_dice_roll_bonus = 2`、`local_defensiveness = 2.0`、
+   `fort_level = 2`，全部 `starting_tier = 3`）：归德 `2176`、徐州 `2141`、凤阳 `2143`、
+   淮安 `2142`、扬州 `685`。按 `mod/map/area.txt` 的 `huaiyang_area`/`fengyang_area` 与
+   `kaifeng_area` 成员选取，不照搬原版江苏/安徽区。
+1b. 京杭大运河采用「原版 4 段 + 自建 7 段」：
+   原版杭州 `684`、苏州 `1822`、镇江 `2145`、南京 `1821` 保留原位，`on_startup` 用
+   `add_great_project_tier` 由 1 级升到 3 级；自建北京 `1816`、河间/天津 `695`、济南 `691`、
+   兖州/济宁 `2140`、徐州 `2141`、淮安 `2142`、扬州 `685` 七段，开局 3 级，效果照原版 tier_3
+   （`trade_goods_size = 1`、`trade_value_modifier = 0.25`、区域 `local_monthly_devastation = -0.33`、
+   `local_development_cost = -0.1`）。南京不在真实运河线上，属原版遗留，暂留。
+2. 决堤事件 `lixue_zhihe.1`：`tag = MNG`、`year = 1489`、`NOT = { mission_completed = forge_task_19xavyp }`，
+   MTTH **3 月**、`fire_only_once`；`add_mandate = -50`、`add_stability = -5`，转 `lixue_zhihe.2`。
+3. 治河南流：`-3000` 金，摧毁淮河天险 5 段（2176/2141/2143/2142/685）；惩罚用 mod 实际区域
+   `huaiyang_area`（685/2142/2141）+ `fengyang_area`（1838/686/2143/2144/4972/4973）
+   + 归德 `2176` + 开封 `688`/`5062`，各 `add_base_tax = -2`（vanilla 无 `add_development`），
+   并永久 `lixue_zhihe_nanliu_devcost`（`local_development_cost = 2.0`）。
+   用 `every_province + limit = { area = ... }`（`every_province_in_area` 无原版先例，实测不生效）。
+   不整体套用 `kaifeng_area`，避免误伤河南府 `4956`、汝州 `4957`。
+4. 治河北流：需 `mission_completed = forge_task_edtga2`（再起海运）或
+   `has_country_modifier = lixue_court_huandu_nanjing`（还都南京）；`-5000` 金，
+   `1816/695/691` 摧毁 `lixue_yunhe_beijing/hejian/jinan`（北京—济南段），
+   `2138`（武定/利津）+ `2139`（莱州）永久 `lixue_zhihe_beiliu_devcost`（`local_development_cost = 0.5`）。
+5. 史实取向：北流工程费更巨，但保住淮河天险；南流省费，却淤坏淮扬、毁天险，故北流实际危害轻得多。
+6. 治河前的「河工维护」代价**暂不实现**（用户 2026-11-30「先不定，可以给我方案」）；当前两奇观并存、无额外惩罚。
+
+**理由（史实）**：弘治二年（1489）黄河决开封、封丘荆隆口；白昂、刘大夏「北堤南分」，1495 筑塞黄陵冈、
+荆隆口阻断北流，全河夺淮，淮阴以下淤成地上河；北流故道经武定府利津入渤海。来源见 `TRACE/2026-11-30.md`。
+原版 4 段只覆盖江南（杭州/苏州/镇江/南京），P 社路线不完整；真实京杭运河自北京至杭州，
+故补齐北京、河间/天津、济南、兖州/济宁、徐州、淮安、扬州七段。
+
+**后果**：新增 `src/state/common/great_projects/zz_lixue_great_projects.txt`、
+`src/court/events/zz_lixue_zhihe.txt`、`src/court/common/event_modifiers/zz_lixue_zhihe.txt` 与本地化；
+`EVENTS-INDEX`、`modules.json` 已登记。
+
+**已否的替代方案**：用 `jiangsu_area`/`anhui_area`（mod 地图里是空区，惩罚不生效）；
+整体套用 `kaifeng_area`（会误伤河南府 4956、汝州 4957）；用 `defender_dice_bonus`
+（游戏 `common` 下 0 命中，且不是省份修正）；用 `add_development = -2`（本版本无此 effect）；
+重定义原版 `grand_canal_1..4`（同名键覆盖风险，改用 `on_startup` 升级）；用 `type = canal`
+（运河必须海到海，京杭运河两端都不是海）。
+
+## D-0060 皇嗣教育奖励与决议
+
+**状态**：已定　**日期**：2026-12-11　**决定人**：用户
+
+**决定**：嫡长房之制采用原版君主三项能力各 +1 的永久修正。国本不易解锁东宫讲读决议并立即调用首次事件，每位储君仅能接受一次讲读训练，额外获三点能力，可均衡或集中分配。以继承人自身旗标防重。
+
+**出处**：`AUTHORITY.md` J 节。

@@ -137,3 +137,56 @@ on_yearly_pulse = {
 	}
 
 }
+
+
+# ===== 开局：原版京杭大运河 4 段升满（用户 2026-11-30）=====
+# 复制原版 on_startup 全文后追加，避免覆盖原版开局事件目标与初始化。
+on_startup = {
+	emperor = {
+		save_global_event_target_as = Emperor
+	}
+	if = {
+		limit = {
+			has_dlc = "Mandate of Heaven"
+		}
+		if = {
+			limit = { is_emperor_of_china = yes }
+			save_global_event_target_as = EmperorOfChina
+		}
+	}
+	else = {
+		if = {
+			limit = { has_reform = celestial_empire }
+			save_global_event_target_as = EmperorOfChina
+		}
+	}
+	events = {
+		muslim_school_events.20 #Pick School
+		flavor_got.1 #Event for Gotland to select their mission tree
+		flavor_mng.42 #Event for the starting situation of the Ming
+		flavor_mos.1 #Event regarding the Tatar Yoke
+		flavor_fra.206 # Setup the general for missions
+		flavor_geo.1 # Disaster info
+		flavor_mam.111 # Mamluks-Syria relations
+	}
+	on_startup_effect = yes
+	on_startup_dlc_cleanup_effect = yes
+	initialize_schools_effect = yes
+
+	# 原版 4 段（杭州/苏州/镇江/南京）开局由 1 级升到 3 级。
+	if = {
+		limit = { has_dlc = "Leviathan" }
+		684 = {
+			add_great_project_tier = { type = grand_canal_1 tier = 2 }
+		}
+		1822 = {
+			add_great_project_tier = { type = grand_canal_2 tier = 2 }
+		}
+		2145 = {
+			add_great_project_tier = { type = grand_canal_3 tier = 2 }
+		}
+		1821 = {
+			add_great_project_tier = { type = grand_canal_4 tier = 2 }
+		}
+	}
+}

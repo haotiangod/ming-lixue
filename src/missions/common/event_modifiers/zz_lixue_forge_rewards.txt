@@ -1,0 +1,341 @@
+# Forge 任务奖励。制度与终端修正多为永久，期限由任务 effect 指定。
+
+lixue_reward_19xavyp = {
+	local_monthly_devastation = -0.10
+	local_build_cost = -0.10
+}
+
+lixue_reward_ox9hcc = {
+	local_tax_modifier = 0.15
+	local_manpower_modifier = 0.10
+}
+
+lixue_reward_1kaea0 = {
+	prestige_decay = -0.005
+}
+
+lixue_reward_1orr70o = {
+	global_prosperity_growth = 0.20
+	global_unrest = -0.25
+}
+
+lixue_reward_pdneyf = {
+	stability_cost_modifier = -0.10
+}
+
+lixue_reward_1ocwh5g = {
+	advisor_pool = 1
+	prestige = 0.25
+}
+
+lixue_reward_1e55oja = {
+	culture_conversion_cost = -0.15
+	years_of_nationalism = -2
+}
+
+lixue_reward_8hz7ev = {
+	local_monthly_devastation = -0.10
+	local_production_efficiency = 0.10
+}
+
+lixue_reward_qv94xj = {
+	local_production_efficiency = 0.20
+}
+
+lixue_reward_1vz6xml = {
+	local_development_cost = -0.10
+	trade_goods_size_modifier = 0.10
+}
+
+lixue_reward_1k0h20e = {
+	production_efficiency = 0.05
+	global_unrest = -0.5
+}
+
+lixue_reward_hdwl1y = {
+	tolerance_own = 1
+	church_loyalty_modifier = 0.05
+}
+
+lixue_reward_10p2aww = {
+	advisor_cost = -0.05
+	idea_cost = -0.025
+}
+
+lixue_reward_x98u1n = {
+	tolerance_heathen = 1
+}
+
+lixue_reward_1ltz3lg = {
+	artillery_cost = -0.10
+	land_attrition = -0.10
+}
+
+lixue_reward_2bmju5 = {
+	local_development_cost = -0.15
+	local_production_efficiency = 0.15
+}
+
+lixue_reward_13lk8rw = {
+	inflation_reduction = 0.08
+}
+
+lixue_reward_axzdt0 = {
+	global_institution_spread = 0.10
+}
+
+lixue_reward_1qaudl4 = {
+	improve_relation_modifier = 0.15
+	diplomatic_upkeep = 1
+}
+
+lixue_reward_zu5sj8 = {
+	global_manpower_modifier = 0.10
+}
+
+lixue_reward_v3rv78 = {
+	mercenary_cost = -0.10
+	mercenary_manpower = 0.10
+}
+
+lixue_reward_wfxcuw = {
+	drill_gain_modifier = 0.20
+	global_regiment_recruit_speed = -0.15
+}
+
+lixue_reward_laid07 = {
+	local_production_efficiency = 0.15
+	local_monthly_devastation = -0.05
+}
+
+lixue_reward_10gvyqz = {
+	global_tax_modifier = 0.05
+}
+
+lixue_reward_byff9c = {
+	global_tax_modifier = 0.10
+	state_maintenance_modifier = -0.10
+}
+
+lixue_reward_7b6cpx = {
+	trade_efficiency = 0.075
+	inflation_reduction = 0.05
+}
+
+lixue_reward_njn22u = {
+	defensiveness = 0.15
+	fort_maintenance_modifier = -0.10
+}
+
+lixue_reward_1ke4vkx = {
+	province_trade_power_value = 3
+	local_ship_cost = -0.10
+}
+
+lixue_reward_1x6q5s2 = {
+	range = 0.15
+	naval_attrition = -0.10
+}
+
+lixue_reward_1wr09da = {
+	interest = -0.5
+	inflation_reduction = 0.05
+}
+
+lixue_reward_34zb2t = {
+	reform_progress_growth = 0.15
+}
+
+lixue_reward_l0tfvp = {
+	diplomatic_annexation_cost = -0.05
+}
+
+lixue_reward_1akq43z = {
+	diplomatic_reputation = 0.5
+	envoy_travel_time = -0.10
+}
+
+lixue_reward_19ety02 = {
+	yearly_corruption = -0.03
+	all_estate_influence_modifier = -0.025
+}
+
+lixue_reward_t60tny = {
+	army_tradition_decay = -0.005
+}
+
+lixue_reward_lsp7od = {
+	naval_maintenance_modifier = -0.10
+	navy_tradition_decay = -0.005
+}
+
+lixue_reward_1ox0p9y = {
+	diplomatic_reputation = 1
+}
+
+lixue_reward_1vshqyr = {
+	state_governing_cost = -0.05
+}
+
+lixue_reward_f0ry2 = {
+	leader_land_shock = 1
+}
+
+lixue_reward_12xh6l5 = {
+	yearly_army_professionalism = 0.003
+	land_morale = 0.10
+}
+
+lixue_reward_edtga2 = {
+	global_sailors_modifier = 0.10
+	naval_maintenance_modifier = -0.05
+}
+
+lixue_reward_xhlt45 = {
+	global_ship_trade_power = 0.10
+}
+
+lixue_reward_1i0jg74 = {
+	trade_steering = 0.20
+}
+
+lixue_reward_zwl10r = {
+	monarch_power_tribute = 1
+	diplomatic_reputation = 1
+	reduced_liberty_desire = 10
+}
+
+lixue_reward_osc2s1 = {
+	governing_capacity_modifier = 0.10
+}
+
+lixue_reward_1lzgmyt = {
+	technology_cost = -0.025
+}
+
+lixue_reward_pzfepj = {
+	siege_ability = 0.15
+	artillery_barrage_cost = -0.10
+	artillery_power = 0.05
+}
+
+lixue_reward_a9h0sv = {
+	trade_range_modifier = 0.15
+	trade_efficiency = 0.05
+	merchants = 1
+}
+
+lixue_reward_8lqlwn = {
+	monthly_reform_progress_modifier = 0.10
+}
+
+lixue_reward_13i8che = {
+	advisor_cost = -0.05
+}
+
+lixue_reward_ylchuu = {
+	all_estate_loyalty_equilibrium = 0.05
+	reform_progress_growth = 0.10
+}
+
+lixue_reward_1lo80kn = {
+	local_institution_spread = 0.10
+	local_development_cost = -0.05
+}
+
+lixue_reward_6lfod = {
+	innovativeness_gain = 0.20
+	technology_cost = -0.025
+}
+
+lixue_reward_14mu8h7 = {
+	idea_cost = -0.05
+	global_institution_spread = 0.15
+	advisor_pool = 1
+}
+
+lixue_reward_1u0zk9n = {
+	global_tax_modifier = 0.03
+}
+
+lixue_reward_z3lo5v = {
+	liberty_desire_from_subject_development = -0.15
+	vassal_income = 0.10
+}
+
+lixue_reward_19m0hnc = {
+	yearly_corruption = -0.03
+	advisor_pool = 1
+}
+
+lixue_reward_xrqr1e = {
+	imperial_mandate = 0.025
+	prestige = 0.25
+}
+
+lixue_reward_bfveje = {
+	stability_cost_modifier = -0.05
+	prestige_decay = -0.005
+}
+
+lixue_reward_13yh61l = {
+	legitimacy = 0.5
+	meritocracy = 0.25
+}
+
+lixue_reward_1y9fjog = {
+	church_loyalty_modifier = 0.05
+}
+
+lixue_reward_1c68y6e = {
+	advisor_cost = -0.05
+}
+
+lixue_reward_g6ldfl = {
+	army_tradition = 0.25
+	advisor_pool = 1
+}
+
+lixue_reward_1lwtr83 = {
+	global_autonomy = -0.03
+}
+
+lixue_reward_1iynzea = {
+	yearly_corruption = -0.02
+}
+
+lixue_reward_169ya0n = {
+	religious_unity = 0.05
+}
+
+lixue_reward_1afl0br = {
+	local_institution_spread = 0.15
+	local_development_cost = -0.05
+}
+
+lixue_reward_axzdt0_print = {
+	trade_goods_size_modifier = 0.15
+	local_institution_spread = 0.25
+}
+
+lixue_reward_13lk8rw_mines = {
+	trade_goods_size = 1
+	local_gold_depletion_chance_modifier = -0.25
+}
+
+lixue_reward_1x6q5s2_ports = {
+	local_sailors_modifier = 0.25
+	province_trade_power_value = 3
+}
+
+lixue_reward_6geu8w = {
+	monarch_admin_power = 1
+	monarch_diplomatic_power = 1
+	monarch_military_power = 1
+}
+
+# [AI 数值] 宗禄有常、王府支给有籍。
+lixue_reward_1qp21iv = {
+	state_maintenance_modifier = -0.1
+	nobles_loyalty_modifier = 0.05
+}

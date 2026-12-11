@@ -42,98 +42,275 @@ forge_mng_1 = {
 	}
 
 	forge_task_19xavyp = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_tame_china_sorrow
 		position = 8
 		required_missions = { forge_task_99ao84 }
 		trigger = {
-
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = lixue_forge_tt_zhihe_selected
+					OR = {
+						has_country_flag = lixue_zhihe_nanliu
+						has_country_flag = lixue_zhihe_beiliu
+					}
+				}
+				AND = {
+					custom_trigger_tooltip = {
+						tooltip = lixue_forge_tt_zhihe_no_breach
+						NOT = {
+							has_country_flag = lixue_zhihe_breached
+						}
+					}
+					688 = {
+						owned_by = ROOT
+						num_of_times_improved = 3
+					}
+					691 = {
+						owned_by = ROOT
+						num_of_times_improved = 3
+					}
+				}
+			}
 		}
 		effect = {
-
+			add_adm_power = 30
+			688 = {
+				if = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = lixue_reward_19xavyp
+						duration = 3650
+					}
+				}
+			}
+			691 = {
+				if = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_province_modifier = {
+						name = lixue_reward_19xavyp
+						duration = 3650
+					}
+				}
+			}
+			custom_tooltip = lixue_forge_tt_zhihe_event
+			custom_tooltip = lixue_forge_tt_zhihe_north
+			hidden_effect = {
+				if = {
+					limit = {
+						NOR = {
+							has_country_flag = lixue_zhihe_nanliu
+							has_country_flag = lixue_zhihe_beiliu
+						}
+					}
+					country_event = {
+						id = lixue_zhihe.2
+						days = 0
+					}
+				}
+			}
 		}
 	}
 
 	forge_task_ox9hcc = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = qng_north_china
 		position = 9
 		required_missions = { forge_task_19xavyp }
 		trigger = {
-
+			custom_trigger_tooltip = {
+				tooltip = lixue_forge_tt_zhihe_selected
+				OR = {
+					has_country_flag = lixue_zhihe_nanliu
+					has_country_flag = lixue_zhihe_beiliu
+				}
+			}
+			688 = {
+				owned_by = ROOT
+				NOT = {
+					devastation = 5
+				}
+			}
+			691 = {
+				owned_by = ROOT
+				NOT = {
+					devastation = 5
+				}
+			}
+			num_of_owned_provinces_with = {
+				region = north_china_region
+				has_tax_building_trigger = yes
+				value = 10
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_ox9hcc_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_ox9hcc
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = kaifeng_area
+							area = jinan_area
+						}
+					}
+					add_province_modifier = {
+						name = lixue_reward_ox9hcc
+						duration = -1
+					}
+					add_devastation = -10
+				}
+			}
+			custom_tooltip = lixue_forge_tt_upgrade_shu
+			hidden_effect = {
+				set_country_flag = lixue_up_shu_1
+				lixue_sync_jing_upgrades = yes
+			}
 		}
 	}
 
 	forge_task_1jba9af = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_kowtow
 		position = 12
 		required_missions = {  }
 		trigger = {
-
+			stability = 1
+			treasury = 150
 		}
 		effect = {
-
+			add_stability_or_adm_power = yes
 		}
 	}
 
 	forge_task_1kaea0 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_shengshi_zhishi
 		position = 13
 		required_missions = { forge_task_1jba9af }
 		trigger = {
-
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 70
+			}
+			else = {
+				legitimacy_equivalent = 70
+			}
+			num_of_owned_provinces_with = {
+				has_tax_building_trigger = yes
+				value = 6
+			}
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 15
+			}
+			add_country_modifier = {
+				name = lixue_reward_1kaea0
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1orr70o = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_pol_develop_countryside
 		position = 14
 		required_missions = { forge_task_1kaea0 }
 		trigger = {
-
+			stability = 2
+			treasury = 250
 		}
 		effect = {
-
+			capital_scope = {
+				add_base_tax = 1
+			}
+			add_country_modifier = {
+				name = lixue_reward_1orr70o
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_pdneyf = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_hands_praying
 		position = 17
 		required_missions = { forge_task_prf54x }
 		trigger = {
-
+			has_adm_advisor = yes
+			stability = 1
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+			add_country_modifier = {
+				name = lixue_reward_pdneyf
+				duration = 1825
+			}
 		}
 	}
 
 	forge_task_1ocwh5g = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_expand_yongle_dadian
 		position = 18
 		required_missions = { forge_task_pdneyf forge_task_hdwl1y forge_task_zfc8nt }
 		trigger = {
-
+			has_adm_advisor_3 = yes
+			1816 = {
+				owned_by = ROOT
+				development = 25
+				has_tax_building_trigger = yes
+			}
+			1821 = {
+				owned_by = ROOT
+				development = 25
+				has_tax_building_trigger = yes
+			}
 		}
 		effect = {
-
+			1816 = {
+				add_or_upgrade_university_building = yes
+			}
+			1821 = {
+				add_or_upgrade_university_building = yes
+			}
+			add_innovativeness_small_effect = yes
+			add_country_modifier = {
+				name = lixue_reward_1ocwh5g
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1e55oja = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_inward_perfection
 		position = 20
 		required_missions = { forge_task_10p2aww }
 		trigger = {
-
+			religious_unity = 0.90
+			stability = 2
 		}
 		effect = {
-
+			add_dip_power = 50
+			add_country_modifier = {
+				name = lixue_reward_1e55oja
+				duration = -1
+			}
 		}
 	}
 }
@@ -367,109 +544,266 @@ forge_mng_1_forge_2_1 = {
 	}
 
 	forge_task_8hz7ev = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_jing_hang_grand_canal
 		position = 8
 		required_missions = { forge_task_99ao84 }
 		trigger = {
-
+			2172 = {
+				owned_by = ROOT
+				num_of_times_improved = 2
+			}
+			4990 = {
+				owned_by = ROOT
+				num_of_times_improved = 2
+			}
+			1821 = {
+				owned_by = ROOT
+				num_of_times_improved = 2
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_8hz7ev_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_8hz7ev
+					duration = 3650
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = jingzhou_area
+							area = wuchang_area
+							area = yingtian_area
+						}
+					}
+					add_province_modifier = {
+						name = lixue_reward_8hz7ev
+						duration = 3650
+					}
+					add_devastation = -10
+				}
+			}
 		}
 	}
 
 	forge_task_qv94xj = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_rice_field
 		position = 9
 		required_missions = { forge_task_8hz7ev }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					area = changsha_area
+					area = hengyong_area
+				}
+				has_production_building_trigger = yes
+				base_production = 5
+				value = 5
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_qv94xj_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_qv94xj
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = changsha_area
+							area = hengyong_area
+						}
+						has_production_building_trigger = yes
+						base_production = 5
+					}
+					add_province_modifier = {
+						name = lixue_reward_qv94xj
+						duration = -1
+					}
+					add_base_production = 1
+				}
+			}
 		}
 	}
 
 	forge_task_1vz6xml = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_have_manufactories
 		position = 10
 		required_missions = { forge_task_qv94xj }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					area = suzhou_area
+					area = yingtian_area
+				}
+				has_production_building_trigger = yes
+				base_production = 6
+				value = 5
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_1vz6xml_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_1vz6xml
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = suzhou_area
+							area = yingtian_area
+						}
+						has_production_building_trigger = yes
+						base_production = 6
+					}
+					add_province_modifier = {
+						name = lixue_reward_1vz6xml
+						duration = -1
+					}
+					add_base_production = 1
+				}
+			}
 		}
 	}
 
 	forge_task_1k0h20e = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = reaffirm_civil_values
 		position = 11
 		required_missions = { forge_task_1vz6xml }
 		trigger = {
-
+			stability = 2
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 80
+			}
+			else = {
+				legitimacy_equivalent = 80
+			}
+			NOT = {
+				corruption = 1
+			}
+			num_of_owned_provinces_with = {
+				area = suzhou_area
+				has_courthouse_building_trigger = yes
+				value = 3
+			}
 		}
 		effect = {
-
+			change_government_reform_progress = 30
+			add_country_modifier = {
+				name = lixue_reward_1k0h20e
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_prf54x = {
+		# [AI 草案] 条件和奖励待复核。
 		icon = mission_crisis_ming_dynasty
 		position = 16
 		required_missions = {  }
 		trigger = {
-
+			custom_trigger_tooltip = {
+				tooltip = lixue_forge_tt_xinxue
+				has_global_flag = lixue_xinxue_appeared
+			}
 		}
 		effect = {
 			country_event = { id = forge_branch_5.1 }
 		}
 	}
 	forge_task_hdwl1y = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_pure_land
 		position = 17
 		required_missions = { forge_task_prf54x }
 		trigger = {
-
+			religious_unity = 0.9
+			has_adm_advisor = yes
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 10
+			}
+			add_country_modifier = {
+				name = lixue_reward_hdwl1y
+				duration = 1825
+			}
 		}
 	}
 
 	forge_task_10p2aww = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_court_education
 		position = 19
 		required_missions = { forge_task_1ocwh5g forge_task_axzdt0 }
 		trigger = {
-
+			has_adm_advisor_3 = yes
+			stability = 2
+			prestige = 25
 		}
 		effect = {
-
+			add_innovativeness_small_effect = yes
+			add_country_modifier = {
+				name = lixue_reward_10p2aww
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_x98u1n = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_dharma_mission_religious_harmony
 		position = 20
 		required_missions = { forge_task_10p2aww }
 		trigger = {
-
+			religious_unity = 0.9
+			stability = 2
 		}
 		effect = {
-
+			change_government_reform_progress = 25
+			add_country_modifier = {
+				name = lixue_reward_x98u1n
+				duration = -1
+			}
+			custom_tooltip = lixue_forge_tt_upgrade_li
+			hidden_effect = {
+				set_country_flag = lixue_up_li_1
+				lixue_sync_jing_upgrades = yes
+			}
 		}
 	}
 
 	forge_task_1ltz3lg = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_gunpowder_warfare
 		position = 24
 		required_missions = { forge_task_wfxcuw }
 		trigger = {
-
+			mil_tech = 10
+			num_of_artillery = 15
+			army_professionalism = 0.15
 		}
 		effect = {
-
+			add_army_professionalism = 0.03
+			add_country_modifier = {
+				name = lixue_reward_1ltz3lg
+				duration = -1
+			}
 		}
 	}
 }
@@ -531,8 +865,11 @@ forge_mng_1_forge_4_2 = {
 			# 其余（A1 交战中、A3 瓦剌已亡）给 100 金。
 			if = {
 				limit = {
-					has_country_flag = lixue_oir_koubian_fired
-					has_country_flag = lixue_oir_south_first
+					custom_trigger_tooltip = {
+						tooltip = lixue_oir_tt_koubian_south_first
+						has_country_flag = lixue_oir_koubian_fired
+						has_country_flag = lixue_oir_south_first
+					}
 					manpower = 50
 					army_size = 150
 					OIR = {
@@ -657,7 +994,7 @@ forge_mng_1_forge_4_2 = {
 			}
 		}
 		effect = {
-			set_country_flag = lixue_pichu_weiyuan_done
+			hidden_effect = { set_country_flag = lixue_pichu_weiyuan_done }
 			# 西域归附（用户 2026-11-15 追加）：任务完成后，东察合台/叶尔羌/
 			# 哈密/撒里畏兀儿四国「只要存在就触发事件」明使前来（lixue_oir.8）。
 			# exists 判断保证国已灭亡时不发空事件（用户原话「如果存在就触发」）。
@@ -774,7 +1111,7 @@ forge_mng_1_forge_4_2 = {
 			}
 
 			# ③ 无条件升诗：flag 永久留；已尊诗者当场换进阶版，否则等日后尊诗时由 sync 补上。
-			set_country_flag = lixue_up_shi_1
+			hidden_effect = { set_country_flag = lixue_up_shi_1 }
 			if = {
 				limit = { has_personal_deity = lixue_jing_shi }
 				change_personal_deity = lixue_jing_shi_up
@@ -925,118 +1262,227 @@ forge_mng_1_forge_4_2 = {
 	}
 
 	forge_task_laid07 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_a_million_rice_fields
 		position = 8
 		required_missions = { forge_task_99ao84 }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					area = huaiyang_area
+					area = fengyang_area
+				}
+				NOT = {
+					devastation = 10
+				}
+				base_production = 5
+				value = 6
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_laid07_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_laid07
+					duration = 7300
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = huaiyang_area
+							area = fengyang_area
+						}
+					}
+					add_province_modifier = {
+						name = lixue_reward_laid07
+						duration = 7300
+					}
+					add_devastation = -10
+				}
+			}
 		}
 	}
 
 	forge_task_1iynzea = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_royal_roads
 		position = 9
 		required_missions = { forge_task_laid07 }
 		trigger = {
-
+			has_adm_advisor = yes
+			NOT = {
+				corruption = 2
+			}
 		}
 		effect = {
-
-		}
-	}
-
-	forge_task_edtga2 = {
-		icon = mission_assemble_an_army
-		position = 10
-		required_missions = { forge_task_1iynzea }
-		trigger = {
-
-		}
-		effect = {
-
+			add_corruption = -1
+			add_country_modifier = {
+				name = lixue_reward_1iynzea
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_10gvyqz = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_african_gold
 		position = 12
 		required_missions = {  }
 		trigger = {
-
+			treasury = 200
+			capital_scope = {
+				has_tax_building_trigger = yes
+			}
 		}
 		effect = {
-
+			add_years_of_income = 0.10
+			add_country_modifier = {
+				name = lixue_reward_10gvyqz
+				duration = 1825
+			}
 		}
 	}
 
 	forge_task_byff9c = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_high_income
 		position = 13
 		required_missions = { forge_task_10gvyqz }
 		trigger = {
-
+			adm_tech = 10
+			NOT = {
+				inflation = 4
+			}
+			NOT = {
+				corruption = 2
+			}
+			num_of_owned_provinces_with = {
+				has_tax_building_trigger = yes
+				value = 20
+			}
 		}
 		effect = {
-
+			add_inflation = -1
+			change_government_reform_progress = 30
+			add_country_modifier = {
+				name = lixue_reward_byff9c
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1hqt07p = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_establish_mint_towns
 		position = 14
 		required_missions = { forge_task_byff9c }
 		trigger = {
-
+			treasury = 250
+			capital_scope = {
+				has_production_building_trigger = yes
+			}
 		}
 		effect = {
-
+			add_treasury = 100
+			add_mercantilism = 1
 		}
 	}
 
 	forge_task_7b6cpx = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_iron_and_copper
 		position = 15
 		required_missions = { forge_task_13lk8rw forge_task_1hqt07p forge_task_1wr09da }
 		trigger = {
-
+			treasury = 500
+			NOT = {
+				inflation = 2
+			}
+			mercantilism = 15
 		}
 		effect = {
-
+			add_inflation = -2
+			add_mercantilism = 2
+			add_country_modifier = {
+				name = lixue_reward_7b6cpx
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_169ya0n = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_temple_patronage
 		position = 18
 		required_missions = {  }
 		trigger = {
-
+			NOT = {
+				religious_unity = 0.9
+			}
+			development_in_provinces = {
+				value = 50
+				owned_by = ROOT
+				OR = {
+					religion_group = muslim
+					religion_group = christian
+					religion_group = jewish_group
+				}
+			}
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 15
+			}
+			add_country_modifier = {
+				name = lixue_reward_169ya0n
+				duration = -1
+			}
 		}
 	}
 
-
-
 	forge_task_njn22u = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_outer_city_beijing
 		position = 24
 		required_missions = { forge_task_wfxcuw }
 		trigger = {
-
+			mil_tech = 10
+			696 = {
+				owned_by = ROOT
+				has_fort_building_trigger = yes
+			}
+			697 = {
+				owned_by = ROOT
+				has_fort_building_trigger = yes
+			}
+			698 = {
+				owned_by = ROOT
+				has_fort_building_trigger = yes
+			}
 		}
 		effect = {
-
+			add_army_tradition = 10
+			696 = {
+				add_or_upgrade_fort_building = yes
+			}
+			697 = {
+				add_or_upgrade_fort_building = yes
+			}
+			698 = {
+				add_or_upgrade_fort_building = yes
+			}
+			add_country_modifier = {
+				name = lixue_reward_njn22u
+				duration = -1
+			}
 		}
 	}
 }
 
 # @forge_group forge_mng_1_forge_6_3
-forge_mng_1_forge_6_3 = {
+forge_mng_1_forge_6_5 = {
 	slot = 6
 	generic = no
 	ai = yes
@@ -1139,7 +1585,10 @@ forge_mng_1_forge_6_3 = {
 			#   DOM_Chinese_Missions.txt:808 先判 is_emperor_of_china，MNG 恒为帝，故直写）
 			meritocracy = 100
 			# A2 元统之论已完成。任务树无「已完成某任务」触发器，用任务 effect 落的旗标判。
-			has_country_flag = lixue_yuantong_done
+			custom_trigger_tooltip = {
+				tooltip = lixue_yuantong_done
+				has_country_flag = lixue_yuantong_done
+			}
 			# A3 稳定度 ≥ 3
 			stability = 3
 		}
@@ -1166,74 +1615,158 @@ forge_mng_1_forge_6_3 = {
 	}
 
 	forge_task_l0tfvp = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_asian_city
 		position = 8
 		required_missions = { forge_task_166d89v }
 		trigger = {
-
+			OR = {
+				613 = {
+					owned_by = ROOT
+				}
+				DAI = {
+					is_subject_of = ROOT
+				}
+			}
 		}
 		effect = {
-
+			613 = {
+				if = {
+					limit = {
+						owned_by = ROOT
+					}
+					add_base_tax = 1
+				}
+			}
+			add_country_modifier = {
+				name = lixue_reward_l0tfvp
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_1akq43z = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_a_million_elephants
 		position = 9
 		required_missions = { forge_task_l0tfvp }
 		trigger = {
-
+			is_at_war = no
+			OR = {
+				614 = {
+					owned_by = ROOT
+				}
+				LXA = {
+					is_subject_of = ROOT
+				}
+				LXA = {
+					has_opinion = {
+						who = ROOT
+						value = 100
+					}
+				}
+			}
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 20
+			}
+			add_country_modifier = {
+				name = lixue_reward_1akq43z
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_19ety02 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_censorate
 		position = 13
 		required_missions = { forge_task_8lqlwn }
 		trigger = {
-
+			has_adm_advisor = yes
+			NOT = {
+				corruption = 2
+			}
 		}
 		effect = {
-
+			add_corruption = -1
+			add_country_modifier = {
+				name = lixue_reward_19ety02
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_13yh61l = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = secure_the_succession
 		position = 19
 		required_missions = { forge_task_xrqr1e }
 		trigger = {
-
+			has_heir = yes
+			has_regency = no
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 80
+			}
+			else = {
+				legitimacy_equivalent = 80
+			}
 		}
 		effect = {
-
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				add_meritocracy = 10
+			}
+			else = {
+				add_legitimacy = 10
+			}
+			add_country_modifier = {
+				name = lixue_reward_13yh61l
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_t60tny = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_vedic_education
 		position = 22
 		required_missions = { forge_task_f0ry2 }
 		trigger = {
-
+			has_mil_advisor_3 = yes
+			army_tradition = 35
 		}
 		effect = {
-
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = lixue_reward_t60tny
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_g6ldfl = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_thirteen_provinces
 		position = 23
 		required_missions = { forge_task_t60tny }
 		trigger = {
-
+			has_adm_advisor = yes
+			has_mil_advisor = yes
+			army_professionalism = 0.1
 		}
 		effect = {
-
+			change_government_reform_progress = 30
+			add_country_modifier = {
+				name = lixue_reward_g6ldfl
+				duration = 3650
+			}
 		}
 	}
 }
@@ -1495,7 +2028,10 @@ forge_mng_1_forge_3_4 = {
 						full_idea_group = influence_ideas
 					}
 					# A2 罢黜伪元已完成（任务树无「已完成」触发器，用旗标）
-					has_country_flag = lixue_pichu_weiyuan_done
+					custom_trigger_tooltip = {
+						tooltip = lixue_pichu_weiyuan_done
+						has_country_flag = lixue_pichu_weiyuan_done
+					}
 					# A3 全藏属明或其属国（含朝贡）
 					tibet_region = {
 						type = all
@@ -1520,7 +2056,7 @@ forge_mng_1_forge_3_4 = {
 					}
 					tibet_region = {
 						type = all
-						separatism = 0
+						NOT = { nationalism = 1 }
 					}
 				}
 			}
@@ -1757,105 +2293,296 @@ forge_mng_1_forge_3_4 = {
 	}
 
 	forge_task_2bmju5 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_rice_field
 		position = 9
 		required_missions = { forge_task_8hz7ev }
 		trigger = {
-
+			679 = {
+				owned_by = ROOT
+				num_of_times_improved = 3
+			}
+			chuanxi_area = {
+				type = all
+				owned_by = ROOT
+				NOT = {
+					devastation = 10
+				}
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_2bmju5_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_2bmju5
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						area = chuanxi_area
+					}
+					add_province_modifier = {
+						name = lixue_reward_2bmju5
+						duration = -1
+					}
+					add_devastation = -10
+				}
+			}
+			679 = {
+				if = {
+					limit = {
+						has_dlc = "Leviathan"
+						has_great_project = {
+							type = dujiangyan
+							tier = 0
+						}
+						NOT = {
+							has_great_project = {
+								type = dujiangyan
+								tier = 3
+							}
+						}
+					}
+					add_great_project_tier = {
+						type = dujiangyan
+						tier = 1
+					}
+				}
+				else = {
+					add_base_tax = 2
+					add_base_production = 2
+				}
+			}
 		}
 	}
 
 	forge_task_13lk8rw = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_jawal_silver_mine
 		position = 14
 		required_missions = { forge_task_byff9c }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				trade_goods = gold
+				base_production = 6
+				value = 2
+			}
 		}
 		effect = {
-
+			add_years_of_income = 0.15
+			add_country_modifier = {
+				name = lixue_reward_13lk8rw
+				duration = 3650
+			}
+			custom_tooltip = lixue_forge_region_13lk8rw_mines_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_13lk8rw_mines
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						trade_goods = gold
+						base_production = 6
+					}
+					add_province_modifier = {
+						name = lixue_reward_13lk8rw_mines
+						duration = -1
+					}
+				}
+			}
 		}
 	}
 
 	forge_task_zfc8nt = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_court_education
 		position = 17
 		required_missions = { forge_task_prf54x }
 		trigger = {
-
+			has_adm_advisor_3 = yes
+			capital_scope = {
+				num_of_times_improved = 3
+			}
 		}
 		effect = {
-
+			add_innovativeness_small_effect = yes
+			if = {
+				limit = {
+					has_dlc = "Rights of Man"
+					NOT = {
+						num_of_ruler_traits = {
+							amount = 3
+						}
+					}
+					NOT = {
+						ruler_has_personality = scholar_personality
+					}
+				}
+				add_ruler_personality = scholar_personality
+			}
+			else_if = {
+				limit = {
+					has_dlc = "Rights of Man"
+					NOT = {
+						num_of_ruler_traits = {
+							amount = 3
+						}
+					}
+					NOT = {
+						ruler_has_personality = patron_of_arts_personality
+					}
+				}
+				add_ruler_personality = patron_of_arts_personality
+			}
+			else = {
+				change_ruler_stat = {
+					type = adm
+					amount = 1
+				}
+			}
 		}
 	}
 
 	forge_task_axzdt0 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_book_of_royal_degrees
 		position = 18
 		required_missions = { forge_task_pdneyf forge_task_hdwl1y forge_task_zfc8nt }
 		trigger = {
-
+			has_adm_advisor_3 = yes
+			num_of_owned_provinces_with = {
+				trade_goods = paper
+				has_production_building_trigger = yes
+				base_production = 6
+				value = 4
+			}
 		}
 		effect = {
-
+			add_adm_power = 50
+			add_country_modifier = {
+				name = lixue_reward_axzdt0
+				duration = -1
+			}
+			custom_tooltip = lixue_forge_region_axzdt0_print_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_axzdt0_print
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						trade_goods = paper
+						has_production_building_trigger = yes
+						base_production = 6
+					}
+					add_province_modifier = {
+						name = lixue_reward_axzdt0_print
+						duration = -1
+					}
+					if = {
+						limit = {
+							NOT = {
+								has_institution = printing_press
+							}
+						}
+						add_institution_embracement = {
+							which = printing_press
+							value = 100
+						}
+					}
+				}
+			}
 		}
 	}
 
 	forge_task_1qaudl4 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = personal_diplomacy
 		position = 20
 		required_missions = { forge_task_10p2aww }
 		trigger = {
-
+			num_of_allies = 2
+			prestige = 35
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 20
+			}
+			add_country_modifier = {
+				name = lixue_reward_1qaudl4
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_zu5sj8 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_mnd_dai_control_the_army
 		position = 21
 		required_missions = {  }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				region = north_china_region
+				has_manpower_building_trigger = yes
+				value = 12
+			}
 		}
 		effect = {
-
+			add_manpower = 5
+			add_country_modifier = {
+				name = lixue_reward_zu5sj8
+				duration = -1
+			}
 		}
 	}
 
 
 	forge_task_v3rv78 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_chinese_general_riding
 		position = 22
 		required_missions = { forge_task_zu5sj8 }
 		trigger = {
-
+			army_size_percentage = 0.8
+			num_of_hired_mercenary_companies = 2
 		}
 		effect = {
-
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = lixue_reward_v3rv78
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_wfxcuw = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_son_military_expertise
 		position = 23
 		required_missions = { forge_task_v3rv78 }
 		trigger = {
-
+			army_professionalism = 0.20
+			army_size_percentage = 0.9
 		}
 		effect = {
-
+			add_army_professionalism = 0.03
+			add_country_modifier = {
+				name = lixue_reward_wfxcuw
+				duration = -1
+			}
 		}
 	}
 }
 
 # @forge_group forge_mng_1_forge_7_5
-forge_mng_1_forge_7_5 = {
+forge_mng_1_forge_7_6 = {
 	slot = 7
 	generic = no
 	ai = yes
@@ -1888,104 +2615,187 @@ forge_mng_1_forge_7_5 = {
 	}
 
 	forge_task_lsp7od = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_survey_ocean_shores
 		position = 8
 		required_missions = { forge_task_166d89v }
 		trigger = {
-
+			navy_size = 45
+			num_of_admirals = 1
+			num_of_light_ship = 20
 		}
 		effect = {
-
+			add_navy_tradition = 15
+			add_country_modifier = {
+				name = lixue_reward_lsp7od
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_1ox0p9y = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = lixue_mission_siam_flag
 		position = 9
 		required_missions = { forge_task_l0tfvp }
 		trigger = {
-
+			600 = {
+				country_or_subject_holds = ROOT
+			}
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 15
+			}
+			add_country_modifier = {
+				name = lixue_reward_1ox0p9y
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_1vshqyr = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_pol_develop_countryside
 		position = 13
 		required_missions = {  }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					region = north_china_region
+					region = south_china_region
+					region = xinan_region
+				}
+				has_tax_building_trigger = yes
+				value = 25
+			}
 		}
 		effect = {
-
+			add_years_of_income = 0.10
+			add_country_modifier = {
+				name = lixue_reward_1vshqyr
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1lwtr83 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_censorate
 		position = 14
 		required_missions = { forge_task_1vshqyr }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					region = north_china_region
+					region = south_china_region
+					region = xinan_region
+				}
+				has_courthouse_building_trigger = yes
+				value = 20
+			}
+			NOT = {
+				corruption = 2
+			}
 		}
 		effect = {
-
+			change_government_reform_progress = 40
+			add_country_modifier = {
+				name = lixue_reward_1lwtr83
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1y9fjog = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_kowtow
 		position = 18
 		required_missions = {  }
 		trigger = {
-
+			stability = 1
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 70
+			}
+			else = {
+				legitimacy_equivalent = 70
+			}
 		}
 		effect = {
-
+			add_stability_or_adm_power = yes
+			add_country_modifier = {
+				name = lixue_reward_1y9fjog
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1c68y6e = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_expand_yongle_dadian
 		position = 19
 		required_missions = { forge_task_1y9fjog }
 		trigger = {
-
+			adm_tech = 6
+			num_of_owned_provinces_with = {
+				has_tax_building_trigger = yes
+				value = 15
+			}
 		}
 		effect = {
-
+			add_innovativeness_small_effect = yes
+			add_country_modifier = {
+				name = lixue_reward_1c68y6e
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_f0ry2 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_chinese_general_riding
 		position = 21
 		required_missions = {  }
 		trigger = {
-
+			num_of_generals = 2
+			army_tradition = 35
+			army_professionalism = 0.10
 		}
 		effect = {
-
+			add_army_tradition = 10
+			add_country_modifier = {
+				name = lixue_reward_f0ry2
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_12xh6l5 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = jap_bugeijuuhappan
 		position = 24
 		required_missions = { forge_task_g6ldfl forge_task_pzfepj }
 		trigger = {
-
+			mil_tech = 12
+			num_of_generals = 2
+			army_tradition = 50
+			army_professionalism = 0.30
 		}
 		effect = {
-
+			add_army_professionalism = 0.05
+			add_country_modifier = {
+				name = lixue_reward_12xh6l5
+				duration = -1
+			}
 		}
 	}
 }
 
 # @forge_group forge_mng_1_forge_5_6
-forge_mng_1_forge_5_6 = {
+forge_mng_1_forge_5_7 = {
 	slot = 5
 	generic = no
 	ai = yes
@@ -2034,17 +2844,18 @@ forge_mng_1_forge_5_6 = {
 			}
 		}
 		effect = {
-			set_country_flag = lixue_yuantong_done
+			hidden_effect = { set_country_flag = lixue_yuantong_done }
 			country_event = { id = lixue_oir.18 }
 		}
 
 		ai_weight = { factor = 100 }
 	}
+
 	forge_task_kwo9fr = {
 		# 远征金帐（第二阶段第 5 条）
 		icon = mission_steppe_warriors
 		position = 6
-		required_missions = { forge_task_1rw21kb forge_task_1botbzc }
+		required_missions = { forge_task_1botbzc forge_task_1rw21kb }
 		trigger = {
 			# 大帐（GOL）与金帐（GLH）在 EU4 是两个国家，逐条判，不得合并。
 			OR = { NOT = { exists = GOL } GOL = { is_subject_of = ROOT } }
@@ -2067,81 +2878,198 @@ forge_mng_1_forge_5_6 = {
 	}
 
 	forge_task_1ke4vkx = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_se_along_the_river
 		position = 8
 		required_missions = { forge_task_99ao84 }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					area = guangzhou_area
+					area = zhaoqing_area
+				}
+				has_trade_building_trigger = yes
+				value = 4
+			}
+			667 = {
+				owned_by = ROOT
+				development = 20
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_1ke4vkx_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_1ke4vkx
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							area = guangzhou_area
+							area = zhaoqing_area
+						}
+						has_port = yes
+					}
+					add_province_modifier = {
+						name = lixue_reward_1ke4vkx
+						duration = -1
+					}
+				}
+			}
+			667 = {
+				add_base_production = 2
+			}
 		}
 	}
 
 	forge_task_1x6q5s2 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_to_the_south_china_sea
 		position = 9
 		required_missions = { forge_task_1ke4vkx forge_task_l0tfvp }
 		trigger = {
-
+			num_of_light_ship = 20
+			num_of_owned_provinces_with = {
+				region = malaya_region
+				has_port = yes
+				value = 2
+			}
 		}
 		effect = {
-
+			add_sailors = 2000
+			add_country_modifier = {
+				name = lixue_reward_1x6q5s2
+				duration = -1
+			}
+			custom_tooltip = lixue_forge_region_1x6q5s2_ports_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_1x6q5s2_ports
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						region = malaya_region
+						has_port = yes
+					}
+					add_province_modifier = {
+						name = lixue_reward_1x6q5s2_ports
+						duration = -1
+					}
+				}
+			}
 		}
 	}
 
 	forge_task_1wr09da = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_bankers_of_cambay
 		position = 14
 		required_missions = { forge_task_byff9c }
 		trigger = {
-
+			treasury = 500
+			NOT = {
+				inflation = 2
+			}
+			NOT = {
+				num_of_loans = 1
+			}
 		}
 		effect = {
-
+			add_inflation = -2
+			add_country_modifier = {
+				name = lixue_reward_1wr09da
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_xrqr1e = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = qng_balance_mandate
 		position = 18
 		required_missions = {  }
 		trigger = {
-
+			stability = 1
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 70
+			}
+			else = {
+				legitimacy_equivalent = 70
+			}
 		}
 		effect = {
-
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				add_mandate = 8
+			}
+			else = {
+				add_legitimacy = 10
+			}
+			add_country_modifier = {
+				name = lixue_reward_xrqr1e
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_bfveje = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_book_of_royal_degrees
 		position = 19
 		required_missions = { forge_task_xrqr1e }
 		trigger = {
-
+			has_adm_advisor = yes
+			prestige = 25
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 20
+			}
+			add_country_modifier = {
+				name = lixue_reward_bfveje
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_34zb2t = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_scholar_officials
 		position = 20
 		required_missions = { forge_task_10p2aww forge_task_bfveje forge_task_13yh61l forge_task_1c68y6e }
 		trigger = {
-
+			stability = 2
+			prestige = 40
+			has_adm_advisor = yes
 		}
 		effect = {
-
+			change_government_reform_progress = 45
+			add_country_modifier = {
+				name = lixue_reward_34zb2t
+				duration = -1
+			}
+			custom_tooltip = lixue_forge_tt_upgrade_yi
+			hidden_effect = {
+				set_country_flag = lixue_up_yi_1
+				lixue_sync_jing_upgrades = yes
+			}
 		}
 	}
-
 }
 
 # @forge_group forge_mng_1_forge_9_7
-forge_mng_1_forge_9_7 = {
+forge_mng_1_forge_9_8 = {
 	slot = 9
 	generic = no
 	ai = yes
@@ -2372,7 +3300,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2414,7 +3342,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2456,7 +3384,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2498,7 +3426,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2540,7 +3468,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2582,7 +3510,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2624,7 +3552,7 @@ forge_mng_1_forge_9_7 = {
 							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
 							change_primary_culture = manchu_new
 							change_religion = confucianism
-							set_country_flag = lixue_nur_court_appointed
+							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -2835,116 +3763,305 @@ forge_mng_1_forge_9_7 = {
 	}
 
 	forge_task_a9h0sv = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_asian_trader
 		position = 9
 		required_missions = { forge_task_lsp7od }
 		trigger = {
-
+			num_of_light_ship = 25
+			596 = {
+				trade_share = {
+					country = ROOT
+					share = 15
+				}
+			}
 		}
 		effect = {
-
+			add_mercantilism = 2
+			add_country_modifier = {
+				name = lixue_reward_a9h0sv
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_8lqlwn = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_thirteen_provinces
 		position = 12
 		required_missions = {  }
 		trigger = {
-
+			adm_tech = 5
+			stability = 1
 		}
 		effect = {
-
+			change_government_reform_progress = 25
+			add_country_modifier = {
+				name = lixue_reward_8lqlwn
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_13i8che = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = qng_junji_chu
 		position = 13
 		required_missions = { forge_task_8lqlwn }
 		trigger = {
-
+			adm_tech = 6
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 75
+			}
+			else = {
+				legitimacy_equivalent = 75
+			}
 		}
 		effect = {
-
+			change_government_reform_progress = 35
+			add_country_modifier = {
+				name = lixue_reward_13i8che
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_22ind5 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_scholar_officials
 		position = 14
 		required_missions = { forge_task_13i8che forge_task_19m0hnc forge_task_osc2s1 }
 		trigger = {
-
+			stability = 2
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 80
+			}
+			else = {
+				legitimacy_equivalent = 80
+			}
 		}
 		effect = {
-
+			add_corruption = -1
+			add_prestige_or_monarch_power = {
+				amount = 15
+			}
 		}
 	}
 
 	forge_task_ylchuu = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = balance_the_estates
 		position = 15
 		required_missions = { forge_task_22ind5 }
 		trigger = {
-
+			stability = 3
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 85
+			}
+			else = {
+				legitimacy_equivalent = 85
+			}
 		}
 		effect = {
-
+			add_stability_or_adm_power = yes
+			add_country_modifier = {
+				name = lixue_reward_ylchuu
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1afl0br = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_vedic_education
 		position = 17
 		required_missions = {  }
 		trigger = {
-
+			688 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			683 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			669 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			679 = {
+				owned_by = ROOT
+				has_tax_building_trigger = yes
+			}
+			stability = 1
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_1afl0br_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_1afl0br
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							province_id = 688
+							province_id = 683
+							province_id = 669
+							province_id = 679
+						}
+					}
+					add_province_modifier = {
+						name = lixue_reward_1afl0br
+						duration = -1
+					}
+					add_base_tax = 1
+				}
+			}
 		}
 	}
 
 	forge_task_1lo80kn = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = the_great_school
 		position = 18
 		required_missions = { forge_task_1afl0br }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				OR = {
+					region = north_china_region
+					region = south_china_region
+					region = xinan_region
+				}
+				has_tax_building_trigger = yes
+				NOT = {
+					local_autonomy = 25
+				}
+				value = 25
+			}
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_region_1lo80kn_tt
+			tooltip = {
+				add_province_modifier = {
+					name = lixue_reward_1lo80kn
+					duration = -1
+				}
+			}
+			hidden_effect = {
+				every_owned_province = {
+					limit = {
+						OR = {
+							region = north_china_region
+							region = south_china_region
+							region = xinan_region
+						}
+						has_tax_building_trigger = yes
+						NOT = {
+							local_autonomy = 25
+						}
+					}
+					add_province_modifier = {
+						name = lixue_reward_1lo80kn
+						duration = -1
+					}
+				}
+			}
 		}
 	}
 
 	forge_task_6lfod = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = fra_educational_reforms
 		position = 19
 		required_missions = { forge_task_1lo80kn }
 		trigger = {
-
+			adm_tech = 7
+			has_adm_advisor_3 = yes
+			4985 = {
+				owned_by = ROOT
+				development = 12
+				has_tax_building_trigger = yes
+			}
+			671 = {
+				owned_by = ROOT
+				development = 12
+				has_tax_building_trigger = yes
+			}
+			2174 = {
+				owned_by = ROOT
+				development = 12
+				has_tax_building_trigger = yes
+			}
+			2150 = {
+				owned_by = ROOT
+				development = 12
+				has_tax_building_trigger = yes
+			}
 		}
 		effect = {
-
+			4985 = {
+				add_or_upgrade_university_building = yes
+			}
+			671 = {
+				add_or_upgrade_university_building = yes
+			}
+			2174 = {
+				add_or_upgrade_university_building = yes
+			}
+			2150 = {
+				add_or_upgrade_university_building = yes
+			}
+			add_innovativeness_small_effect = yes
+			add_country_modifier = {
+				name = lixue_reward_6lfod
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_14mu8h7 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_arts_and_letters
 		position = 20
 		required_missions = { forge_task_6lfod }
 		trigger = {
-
+			adm_tech = 10
+			stability = 2
+			has_adm_advisor_3 = yes
+			num_of_owned_provinces_with = {
+				has_building = university
+				value = 6
+			}
 		}
 		effect = {
-
+			add_innovativeness_small_effect = yes
+			add_country_modifier = {
+				name = lixue_reward_14mu8h7
+				duration = -1
+			}
+			custom_tooltip = lixue_forge_tt_upgrade_bupian
+			hidden_effect = {
+				set_country_flag = lixue_up_bupian_1
+				lixue_sync_jing_upgrades = yes
+			}
 		}
 	}
 }
 
-# @forge_group forge_mng_1_forge_8_8
-forge_mng_1_forge_8_8 = {
+# @forge_group forge_mng_1_forge_8_3
+forge_mng_1_forge_8_3 = {
 	slot = 8
 	generic = no
 	ai = yes
@@ -2952,7 +4069,7 @@ forge_mng_1_forge_8_8 = {
 	potential = { tag = MNG }
 
 	forge_task_1ni03h8 = {
-		icon = mission_diplomatic_relation
+		icon = lixue_mission_ryukyu_flag
 		position = 5
 		required_missions = { forge_task_u0gphp }
 		# 判词（用户 2026-11-24《东北任务线》第二份文档）：
@@ -3006,99 +4123,207 @@ forge_mng_1_forge_8_8 = {
 		}
 	}
 
+	forge_task_edtga2 = {
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_galleys_in_port
+		position = 8
+		required_missions = { forge_task_166d89v }
+		trigger = {
+			num_of_owned_provinces_with = {
+				has_port = yes
+				has_trade_building_trigger = yes
+				value = 8
+			}
+			num_of_light_ship = 25
+		}
+		effect = {
+			add_sailors = 3000
+			add_navy_tradition = 10
+			add_country_modifier = {
+				name = lixue_reward_edtga2
+				duration = -1
+			}
+		}
+	}
+
 	forge_task_xhlt45 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_junk_boat
 		position = 9
 		required_missions = { forge_task_lsp7od }
 		trigger = {
-
+			622 = {
+				country_or_subject_holds = ROOT
+			}
 		}
 		effect = {
-
+			add_dip_power = 50
+			add_country_modifier = {
+				name = lixue_reward_xhlt45
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_1i0jg74 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_portuguese_malacca
 		position = 10
 		required_missions = { forge_task_1ox0p9y forge_task_xhlt45 }
 		trigger = {
-
+			596 = {
+				trade_share = {
+					country = ROOT
+					share = 20
+				}
+			}
 		}
 		effect = {
-
+			add_mercantilism = 2
+			add_country_modifier = {
+				name = lixue_reward_1i0jg74
+				duration = 3650
+			}
 		}
 	}
 
 	forge_task_zwl10r = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_expand_bogue
 		position = 11
 		required_missions = { forge_task_1i0jg74 }
 		trigger = {
-
+			is_at_war = no
+			indo_china_region = {
+				type = all
+				OR = {
+					country_or_subject_holds = ROOT
+					is_empty = yes
+				}
+			}
 		}
 		effect = {
-
+			add_prestige_or_monarch_power = {
+				amount = 25
+			}
+			add_country_modifier = {
+				name = lixue_reward_zwl10r
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_osc2s1 = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_censorate
 		position = 13
 		required_missions = { forge_task_8lqlwn }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				has_courthouse_building_trigger = yes
+				value = 25
+			}
 		}
 		effect = {
-
+			change_government_reform_progress = 35
+			add_country_modifier = {
+				name = lixue_reward_osc2s1
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_6geu8w = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_book_of_royal_degrees
 		position = 19
 		required_missions = { forge_task_1y9fjog }
 		trigger = {
-
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 80
+			}
+			else = {
+				legitimacy_equivalent = 80
+			}
+			stability = 2
 		}
 		effect = {
-
+			add_country_modifier = {
+				name = lixue_reward_6geu8w
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_jza1ts = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_restore_faith_in_the_throne
 		position = 20
 		required_missions = { forge_task_6geu8w }
 		trigger = {
-
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 90
+			}
+			else = {
+				legitimacy_equivalent = 90
+			}
+			stability = 2
+			has_heir = yes
 		}
 		effect = {
-
+			custom_tooltip = lixue_forge_tt_heir_education
+			hidden_effect = {
+				if = {
+					limit = {
+						has_heir = yes
+						NOT = { has_heir_flag = lixue_heir_educated }
+					}
+					country_event = { id = lixue_heir.2 }
+				}
+			}
 		}
 	}
 
 	forge_task_1lzgmyt = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_lit_jesuit_academy
 		position = 22
 		required_missions = { forge_task_f0ry2 }
 		trigger = {
-
+			dip_tech = 10
+			num_of_light_ship = 20
+			has_adm_advisor_3 = yes
 		}
 		effect = {
-
+			add_innovativeness_small_effect = yes
+			add_country_modifier = {
+				name = lixue_reward_1lzgmyt
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_pzfepj = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_asian_cannon
 		position = 23
 		required_missions = { forge_task_1lzgmyt }
 		trigger = {
-
+			mil_tech = 12
+			num_of_artillery = 20
 		}
 		effect = {
-
+			add_mil_power = 50
+			add_country_modifier = {
+				name = lixue_reward_pzfepj
+				duration = -1
+			}
 		}
 	}
 }
@@ -3112,50 +4337,100 @@ forge_mng_1_forge_10_9 = {
 	potential = { tag = MNG }
 
 	forge_task_1qp21iv = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_crisis_ming_dynasty
 		position = 8
 		required_missions = {  }
 		trigger = {
-
+			if = {
+				limit = {
+					is_emperor_of_china = yes
+				}
+				meritocracy = 75
+			}
+			else = {
+				legitimacy_equivalent = 75
+			}
+			treasury = 200
+			stability = 1
+			NOT = { corruption = 2 }
 		}
 		effect = {
-
+			change_government_reform_progress = 20
+			add_country_modifier = {
+				name = lixue_reward_1qp21iv
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_1u0zk9n = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mng_form_depots
 		position = 9
 		required_missions = { forge_task_1qp21iv }
 		trigger = {
-
+			num_of_owned_provinces_with = {
+				has_tax_building_trigger = yes
+				value = 15
+			}
+			treasury = 300
 		}
 		effect = {
-
+			add_years_of_income = 0.15
+			add_country_modifier = {
+				name = lixue_reward_1u0zk9n
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_z3lo5v = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = mission_malayan_viceroyalty
 		position = 10
 		required_missions = { forge_task_1u0zk9n }
 		trigger = {
-
+			any_subject_country = {
+				capital_scope = {
+					OR = {
+						region = malaya_region
+						region = moluccas_region
+					}
+				}
+			}
+			num_of_ports = 15
 		}
 		effect = {
-
+			add_dip_power = 50
+			add_country_modifier = {
+				name = lixue_reward_z3lo5v
+				duration = -1
+			}
 		}
 	}
 
 	forge_task_19m0hnc = {
-		icon = mission_assemble_an_army
+		# [AI 草案] 条件和奖励待复核。
+		icon = establish_the_chancellorship
 		position = 13
 		required_missions = { forge_task_8lqlwn }
 		trigger = {
-
+			adm_tech = 8
+			num_of_owned_provinces_with = {
+				has_courthouse_building_trigger = yes
+				value = 15
+			}
+			NOT = {
+				corruption = 2
+			}
 		}
 		effect = {
-
+			change_government_reform_progress = 30
+			add_country_modifier = {
+				name = lixue_reward_19m0hnc
+				duration = -1
+			}
 		}
 	}
 }
@@ -3166,16 +4441,6 @@ forge_mng_2 = {
 	ai = yes
 	has_country_shield = yes
 	potential = { tag = MNG }
-}
-
-# @forge_group forge_mng_2_forge_5_1
-forge_mng_2_forge_5_1 = {
-	slot = 5
-	generic = no
-	ai = yes
-	has_country_shield = yes
-	potential = { tag = MNG }
-
 }
 
 forge_mng_3 = {

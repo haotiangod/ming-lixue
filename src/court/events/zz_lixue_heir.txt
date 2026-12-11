@@ -70,3 +70,47 @@ country_event = {
 		add_legitimacy = 5
 	}
 }
+
+# 东宫讲读：国本不易完成时首次调用，之后每位新储君均可由决议培养一次。
+country_event = {
+	id = lixue_heir.2
+	title = lixue_heir.2.t
+	desc = lixue_heir.2.d
+	picture = NEW_HEIR_eventPicture
+	is_triggered_only = yes
+
+	trigger = {
+		has_heir = yes
+		NOT = { has_heir_flag = lixue_heir_educated }
+	}
+
+	immediate = {
+		hidden_effect = { set_heir_flag = lixue_heir_educated }
+	}
+
+	option = {
+		name = lixue_heir.2.a
+		change_heir_adm = 1
+		change_heir_dip = 1
+		change_heir_mil = 1
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = lixue_heir.2.b
+		change_heir_adm = 3
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = lixue_heir.2.c
+		change_heir_dip = 3
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = lixue_heir.2.mil
+		change_heir_mil = 3
+		ai_chance = { factor = 15 }
+	}
+}

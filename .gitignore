@@ -80,6 +80,7 @@ mod/common/tradenodes/00_tradenodes.txt
 mod/decisions/zz_lixue_balance_decisions.txt
 mod/decisions/zz_lixue_schools_decisions.txt
 mod/events/zz_lixue_heir.txt
+mod/decisions/zz_lixue_heir_education.txt
 mod/events/zz_lixue_oir.txt
 mod/events/zz_lixue_qiancheng.txt
 mod/events/zz_lixue_southwest.txt
@@ -100,6 +101,10 @@ mod/missions/zz_lixue_missions_sw.txt
 mod/missions/zz_lixue_missions_oir.txt
 # 东北线（P10）产物（2026-11-24）
 mod/missions/zz_lixue_missions_forge.txt
+mod/common/event_modifiers/zz_lixue_forge_rewards.txt
+mod/interface/zz_lixue_mission_icons.gfx
+mod/gfx/interface/missions/lixue_ryukyu.dds
+mod/gfx/interface/missions/lixue_siam.dds
 mod/events/zz_lixue_northeast.txt
 mod/common/event_modifiers/zz_lixue_northeast.txt
 # 2026-11-26 补登：以下 8 个产物已在 data/modules.json 登记，此前 .gitignore 漏行导致常驻未跟踪
@@ -136,4 +141,6 @@ mod/common/cultures/
 mod/common/countries/
 mod/common/advisortypes/
 mod/common/event_modifiers/zz_lixue_court.txt
+mod/common/event_modifiers/zz_lixue_zhihe.txt
 mod/interface/zz_lixue_advisors.gfx
+mod/common/great_projects/

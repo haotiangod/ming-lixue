@@ -1,0 +1,22 @@
+country_decisions = {
+	lixue_heir_education = {
+		potential = {
+			tag = MNG
+			mission_completed = forge_task_jza1ts
+		}
+
+		allow = {
+			has_heir = yes
+			custom_trigger_tooltip = {
+				tooltip = lixue_heir_not_educated
+				NOT = { has_heir_flag = lixue_heir_educated }
+			}
+		}
+
+		effect = {
+			country_event = { id = lixue_heir.2 }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+}

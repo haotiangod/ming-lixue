@@ -499,10 +499,10 @@
    ]
   },
   "forge_task_edtga2": {
-   "slot": 4,
-   "position": 10,
+   "slot": 8,
+   "position": 8,
    "requires": [
-    "forge_task_1iynzea"
+    "forge_task_166d89v"
    ]
   },
   "forge_task_ewbxqt": {

@@ -88,6 +88,32 @@ def parse_tree(text):
     return out
 
 
+def check_layout(text):
+    """EU4 会按 series 和任务定义顺序排版，检查同列同条件分组及行序。"""
+    tree, _ = parse(tokens(strip_comments(text)), 0)
+    active_series = {}
+    errors = []
+    for name, body in tree:
+        if not isinstance(body, list):
+            continue
+        fields = dict(body)
+        if "slot" not in fields:
+            continue
+        rows = [(mid, int(dict(node)["position"])) for mid, node in body
+                if isinstance(node, list) and "position" in dict(node)]
+        if not rows:
+            continue
+        key = (fields["slot"], repr(fields.get("potential", [])), fields.get("generic", "no"))
+        if key in active_series:
+            errors.append("同列同条件的任务分组重复：%s 与 %s" % (active_series[key], name))
+        else:
+            active_series[key] = name
+        for (previous, a), (current, b) in zip(rows, rows[1:]):
+            if b <= a:
+                errors.append("任务行序冲突：%s 内 %s(%d) 在 %s(%d) 前" % (name, previous, a, current, b))
+    return errors
+
+
 def norm(ref_missions):
     """参考 id → mod id，并同步映射 required_missions。"""
     out = {}
@@ -126,8 +152,9 @@ def check(ref_path=None):
         expected = snap["missions"]
         source = SNAPSHOT
 
-    actual = parse_tree(open(MOD, encoding="utf-8-sig").read())
-    errors = []
+    text = open(MOD, encoding="utf-8-sig").read()
+    actual = parse_tree(text)
+    errors = check_layout(text)
     for mid in sorted(expected):
         e = expected[mid]
         a = actual.get(mid)
