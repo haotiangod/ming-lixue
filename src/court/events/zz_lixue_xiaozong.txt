@@ -27,7 +27,13 @@ country_event = {
 	# [用户 2026-11-26] 全局只触发一次：fire_only_once 只保证每国一次，
 	# 再加 global flag 保证整局游戏只走一次（先例 events/Catholic.txt:82）。
 	trigger = {
-		NOT = { has_global_flag = lixue_xiaozong_fired }
+		tag = MNG
+		NOT = {
+			OR = {
+				has_global_flag = lixue_xiaozong_fired
+				has_country_flag = lixue_succession_law_enacted
+			}
+		}
 	}
 
 	immediate = {
@@ -44,4 +50,180 @@ country_event = {
 		set_country_flag = lixue_daliyi_bucong
 		lixue_apply_zhongshu_dongdang = yes
 	}
+}
+
+# 大礼议：续小宗入嗣。史料：《明史》卷十七、卷一九〇杨廷和传、卷一九六张璁传。
+country_event = {
+	id = lixue_xiaozong.2
+	title = lixue_xiaozong.2.t
+	desc = lixue_xiaozong.2.d
+	picture = ADVISOR_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+	}
+	mean_time_to_happen = { months = 6 }
+	option = {
+		name = lixue_xiaozong.2.a
+		lixue_change_huangquan = { AMOUNT = -5 TOOLTIP = lixue_huangquan_minus5_tt }
+		add_meritocracy = 10
+	}
+	option = {
+		name = lixue_xiaozong.2.b
+		lixue_change_huangquan = { AMOUNT = 5 TOOLTIP = lixue_huangquan_plus5_tt }
+		add_meritocracy = -10
+	}
+}
+
+country_event = {
+	id = lixue_xiaozong.3
+	title = lixue_xiaozong.3.t
+	desc = lixue_xiaozong.3.d
+	picture = UNIVERSITY_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+		had_country_flag = { flag = lixue_daliyi_bucong days = 180 }
+	}
+	mean_time_to_happen = { months = 10 }
+	option = {
+		name = lixue_xiaozong.3.a
+		lixue_change_huangquan = { AMOUNT = 5 TOOLTIP = lixue_huangquan_plus5_tt }
+		add_prestige = 5
+	}
+	option = {
+		name = lixue_xiaozong.3.b
+		lixue_change_huangquan = { AMOUNT = -5 TOOLTIP = lixue_huangquan_minus5_tt }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = 5 }
+		}
+	}
+}
+
+# [AI 数值] 最早在动荡两年后，已有中旨时更易触发。
+country_event = {
+	id = lixue_xiaozong.4
+	title = lixue_xiaozong.4.t
+	desc = lixue_xiaozong.4.d
+	picture = DEBATE_REPUBLICAN_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+		had_country_flag = { flag = lixue_daliyi_bucong days = 730 }
+	}
+	mean_time_to_happen = {
+		months = 18
+		modifier = {
+			factor = 0.5
+			has_country_flag = lixue_zhongzhi_issued
+		}
+	}
+	option = {
+		name = lixue_xiaozong.4.a
+		lixue_change_huangquan = { AMOUNT = 10 TOOLTIP = lixue_huangquan_plus10_tt }
+		add_stability = -1
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = -10 }
+		}
+	}
+	option = {
+		name = lixue_xiaozong.4.b
+		lixue_change_huangquan = { AMOUNT = -5 TOOLTIP = lixue_huangquan_minus5_tt }
+		add_meritocracy = 10
+	}
+}
+
+# 皇权超过二十即可结束廷争。整二十点仍为僵局。
+country_event = {
+	id = lixue_xiaozong.5
+	title = lixue_xiaozong.5.t
+	desc = lixue_xiaozong.5.d
+	picture = IMPORTANT_STATUE_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+		check_variable = { which = lixue_huangquan value = 21 }
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_daliyi_resolution_pending }
+	}
+	option = {
+		name = lixue_xiaozong.5.a
+		lixue_end_daliyi = { RESULT = lixue_chaotang_chongsu }
+	}
+}
+
+# 初次低于二十从小宗入嗣算起。中途到过二十则按最近一次跌回低位的日期算。
+country_event = {
+	id = lixue_xiaozong.6
+	title = lixue_xiaozong.6.t
+	desc = lixue_xiaozong.6.d
+	picture = COURT_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+		NOT = { check_variable = { which = lixue_huangquan value = 20 } }
+		OR = {
+			had_country_flag = { flag = lixue_daliyi_low_since days = 3650 }
+			AND = {
+				NOT = { has_country_flag = lixue_daliyi_low_interrupted }
+				had_country_flag = { flag = lixue_daliyi_bucong days = 3650 }
+			}
+		}
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_daliyi_resolution_pending }
+	}
+	option = {
+		name = lixue_xiaozong.6.a
+		lixue_end_daliyi = { RESULT = lixue_shiren_shengli }
+		add_stability_or_adm_power = yes
+	}
+}
+
+# [AI 数值] 大礼议任务的中旨路线。触发后即使廷争结算也保留任命。
+country_event = {
+	id = lixue_xiaozong.7
+	title = lixue_xiaozong.7.t
+	desc = lixue_xiaozong.7.d
+	picture = ADVISOR_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = MNG }
+	option = {
+		name = lixue_xiaozong.7.a
+		lixue_back_zhang_cong = yes
+	}
+}
+
+# 旧版结局用 add_ruler_modifier。依原版 flavor_gbr.111 先移除，再按国家永久修正重挂。
+country_event = {
+	id = lixue_xiaozong.8
+	title = lixue_xiaozong.5.t
+	desc = lixue_xiaozong.5.d
+	picture = COURT_eventPicture
+	hidden = yes
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		OR = {
+			has_ruler_modifier = lixue_chaotang_chongsu
+			has_ruler_modifier = lixue_shiren_shengli
+		}
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		if = {
+			limit = { has_ruler_modifier = lixue_chaotang_chongsu }
+			lixue_make_daliyi_result_permanent = { RESULT = lixue_chaotang_chongsu }
+		}
+		else = {
+			lixue_make_daliyi_result_permanent = { RESULT = lixue_shiren_shengli }
+		}
+	}
+	option = { }
 }

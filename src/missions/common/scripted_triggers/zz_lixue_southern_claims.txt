@@ -1,0 +1,7 @@
+# 省份作用域。自主朝贡国的土地也可成为经略目标。
+lixue_can_claim_southern_province = {
+	is_empty = no
+	NOT = { is_core = ROOT }
+	NOT = { is_permanent_claim = ROOT }
+	NOT = { country_or_non_sovereign_subject_holds = ROOT }
+}

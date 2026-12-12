@@ -6,6 +6,7 @@
 # [用户 2026-11-26 第 2 项] 小宗入嗣挂「中枢动荡」：行政效率 -10%，永久。
 
 lixue_apply_zhongshu_dongdang = {
+	hidden_effect = { set_variable = { which = lixue_huangquan value = 0 } }
 	add_country_modifier = {
 		name = lixue_zhongshu_dongdang
 		duration = -1
@@ -19,4 +20,114 @@ lixue_apply_youzhu_linchao = {
 		name = lixue_youzhu_linchao
 		duration = -1
 	}
+}
+
+# 皇权记录整数点数，范围 0–100。动荡开始、变动和结局均走此文件。
+lixue_change_huangquan = {
+	custom_tooltip = $TOOLTIP$
+	hidden_effect = {
+		# 已在二十点或以上的既有存档，也从本次跌回低位重新计时。
+		if = {
+			limit = { check_variable = { which = lixue_huangquan value = 20 } }
+			set_country_flag = lixue_daliyi_low_interrupted
+		}
+		change_variable = { which = lixue_huangquan value = $AMOUNT$ }
+		if = {
+			limit = { NOT = { check_variable = { which = lixue_huangquan value = 0 } } }
+			set_variable = { which = lixue_huangquan value = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { which = lixue_huangquan value = 100 } }
+			set_variable = { which = lixue_huangquan value = 100 }
+		}
+		if = {
+			limit = { check_variable = { which = lixue_huangquan value = 20 } }
+			set_country_flag = lixue_daliyi_low_interrupted
+			clr_country_flag = lixue_daliyi_low_since
+		}
+		else_if = {
+			limit = {
+				has_country_flag = lixue_daliyi_low_interrupted
+				NOT = { has_country_flag = lixue_daliyi_low_since }
+			}
+			set_country_flag = lixue_daliyi_low_since
+		}
+	}
+}
+
+lixue_issue_zhongzhi_effect = {
+	add_meritocracy = $MERITOCRACY_CHANGE$
+	add_mandate = $MANDATE_CHANGE$
+	hidden_effect = { set_country_flag = $ISSUED_FLAG$ }
+	lixue_change_huangquan = { AMOUNT = 5 TOOLTIP = lixue_huangquan_plus5_tt }
+}
+
+lixue_end_daliyi = {
+	remove_country_modifier = lixue_zhongshu_dongdang
+	add_country_modifier = { name = $RESULT$ duration = -1 }
+}
+
+lixue_make_daliyi_result_permanent = {
+	remove_country_modifier = $RESULT$
+	add_country_modifier = { name = $RESULT$ duration = -1 }
+}
+
+lixue_apply_succession_law = {
+	hidden_effect = { set_country_flag = lixue_succession_law_enacted }
+	add_country_modifier = { name = lixue_succession_law duration = -1 }
+}
+
+lixue_award_daliyi_mission = {
+	if = {
+		limit = { has_country_flag = lixue_succession_law_enacted }
+		add_prestige = 15
+		add_country_modifier = { name = lixue_stable_dynastic_succession duration = -1 }
+	}
+	else = { country_event = { id = lixue_xiaozong.7 } }
+}
+
+lixue_back_zhang_cong = {
+	add_country_modifier = { name = lixue_zhang_cong_temporary duration = 3650 }
+	define_advisor = {
+		type = lixue_zhang_cong
+		name = "«张璁»"
+		skill = 3
+		cost_multiplier = 0.5
+	}
+}
+
+lixue_keep_vermilion_brush = {
+	hidden_effect = {
+		set_country_flag = lixue_siling_dingju
+		clr_country_flag = lixue_siling_dingzhi
+	}
+	if = {
+		limit = { has_estate_privilege = estate_eunuchs_lixue_pihong }
+		remove_estate_privilege = estate_eunuchs_lixue_pihong
+	}
+	if = {
+		limit = { has_estate = estate_eunuchs }
+		add_estate_loyalty = { estate = estate_eunuchs loyalty = -10 }
+	}
+	add_country_modifier = { name = lixue_yubi_qincai duration = -1 }
+}
+
+lixue_grant_pihong = {
+	if = {
+		limit = { NOT = { has_estate_privilege = estate_eunuchs_lixue_pihong } }
+		set_estate_privilege = estate_eunuchs_lixue_pihong
+	}
+}
+
+lixue_confirm_siling = {
+	hidden_effect = {
+		set_country_flag = lixue_siling_dingju
+		set_country_flag = lixue_siling_dingzhi
+	}
+	lixue_grant_pihong = yes
+	custom_tooltip = lixue_siling_dingzhi_tt
+}
+
+lixue_apply_ming_flavor = {
+	add_country_modifier = { name = $MODIFIER$ duration = $DAYS$ }
 }

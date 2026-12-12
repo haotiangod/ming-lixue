@@ -26,7 +26,8 @@ country_event = {
 	trigger = {
 		tag = MNG
 		NOT = { has_country_flag = lixue_zhangjuzheng_done }
-		year = 1547
+		is_year = 1547
+		NOT = { has_country_modifier = lixue_youzhu_linchao }
 	}
 
 	mean_time_to_happen = {
@@ -95,7 +96,7 @@ country_event = {
 		tag = MNG
 		NOT = { has_country_flag = lixue_hairui_done }
 		OR = {
-			year = 1560
+			is_year = 1560
 			ruler_has_personality = incorruptible_personality
 		}
 	}

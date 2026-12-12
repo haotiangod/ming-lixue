@@ -40,12 +40,16 @@ MOD = os.path.join(ROOT, "mod")
 
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from eu4_bytes import encode_marked  # noqa: E402
+from build_court_overlays import OVERLAYS, build_overlay  # noqa: E402
 
 
 def _source_bytes(path):
     """读源码；.txt 里 `«中文»` 编成 EU4 双字节字节（history/define_ruler 名字不走 loc）。"""
     with open(path, "rb") as f:
         data = f.read()
+    relative = os.path.relpath(path, os.path.join(SRC, "court")).replace(os.sep, "/")
+    if relative in OVERLAYS:
+        data = build_overlay(relative, data)
     if path.endswith(".txt"):
         return encode_marked(data)
     return data
@@ -78,7 +82,7 @@ def cmd_plan(modules):
             s = src_path(name, f)
             m = mod_path(f)
             if os.path.exists(s) and os.path.exists(m):
-                same = _same_bytes(s, m)
+                same = _same_src_product(s, m)
                 mark = "同" if same else "★ 不一致"
             elif os.path.exists(s):
                 mark = "仅 src"
@@ -89,19 +93,6 @@ def cmd_plan(modules):
             print(f"      [{mark:<6}] {f}")
         print()
     print(f"合计 {total} 个文件。")
-
-
-def _same_bytes(a, b):
-    if os.path.getsize(a) != os.path.getsize(b):
-        return False
-    with open(a, "rb") as fa, open(b, "rb") as fb:
-        while True:
-            ca = fa.read(65536)
-            cb = fb.read(65536)
-            if ca != cb:
-                return False
-            if not ca:
-                return True
 
 
 def _same_src_product(src, product):

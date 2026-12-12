@@ -35,3 +35,13 @@ lixue_qingguan = {
 	chance = { factor = 0 }
 	ai_will_do = { factor = 0 }
 }
+
+# [AI 数值] 张璁。清厘庄田，约束侵占。由大礼议任务任用。
+lixue_zhang_cong = {
+	monarch_power = ADM
+	global_autonomy = -0.025
+	yearly_corruption = -0.05
+	allow_only_male = yes
+	chance = { factor = 0 }
+	ai_will_do = { factor = 0 }
+}

@@ -73,6 +73,7 @@ mod/common/state_edicts/religion_enforced_edict.txt
 mod/common/state_edicts/religious_unity.txt
 mod/common/scripted_effects/zz_lixue_effects.txt
 mod/common/scripted_effects/zz_lixue_removed_areas.txt
+mod/common/scripted_triggers/zz_lixue_southern_claims.txt
 mod/common/scripted_triggers/zz_lixue_removed_areas.txt
 mod/common/scripted_triggers/zz_lixue_religion_triggers.txt
 mod/common/static_modifiers/zzz_lixue_static_modifiers.txt
@@ -80,6 +81,7 @@ mod/common/tradenodes/00_tradenodes.txt
 mod/decisions/zz_lixue_balance_decisions.txt
 mod/decisions/zz_lixue_schools_decisions.txt
 mod/events/zz_lixue_heir.txt
+mod/common/scripted_triggers/zz_lixue_succession.txt
 mod/decisions/zz_lixue_heir_education.txt
 mod/events/zz_lixue_oir.txt
 mod/events/zz_lixue_qiancheng.txt
@@ -144,3 +146,6 @@ mod/common/event_modifiers/zz_lixue_court.txt
 mod/common/event_modifiers/zz_lixue_zhihe.txt
 mod/interface/zz_lixue_advisors.gfx
 mod/common/great_projects/
+mod/decisions/zz_lixue_daliyi.txt
+mod/common/estates/09_eunuchs.txt
+mod/common/estate_privileges/zz_lixue_pihong.txt

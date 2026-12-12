@@ -1,0 +1,187 @@
+# 市井风味。地域风味借晚明饮馔文献造景，正文不使用后世的菜系分类法。
+namespace = lixue_ming_flavor
+
+# [AI 数值] 商贸与升平促成奢风。参见《长物志·服饰》及《金瓶梅词话》宴饮场面。
+country_event = {
+	id = lixue_ming_flavor.1
+	title = lixue_ming_flavor.1.t
+	desc = lixue_ming_flavor.1.d
+	picture = MERCHANTS_TALKING_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1490
+		is_at_war = no
+		treasury = 300
+		capital_scope = { development = 25 }
+	}
+	mean_time_to_happen = { months = 60 }
+	option = {
+		name = lixue_ming_flavor.1.a
+		lixue_apply_ming_flavor = { MODIFIER = lixue_qiluo_chengfeng DAYS = 3650 }
+		add_prestige = 5
+	}
+	option = {
+		name = lixue_ming_flavor.1.b
+		lixue_apply_ming_flavor = { MODIFIER = lixue_sujian_zhilian DAYS = 3650 }
+		add_inflation = -0.5
+	}
+}
+
+# [AI 数值] 四方厨艺在京交会。以留都及齐鲁、蜀中、岭南三地的实际持地判定。
+country_event = {
+	id = lixue_ming_flavor.2
+	title = lixue_ming_flavor.2.t
+	desc = lixue_ming_flavor.2.d
+	picture = FEAST_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1510
+		is_at_war = no
+		owns = 1821 # 应天
+		any_owned_province = { area = jinan_area }
+		any_owned_province = { area = chuanxi_area }
+		any_owned_province = { area = guangzhou_area }
+	}
+	mean_time_to_happen = { months = 48 }
+	option = {
+		name = lixue_ming_flavor.2.a
+		add_years_of_income = -0.1
+		add_prestige = 10
+		add_dip_power = 25
+	}
+	option = {
+		name = lixue_ming_flavor.2.b
+		capital_scope = { add_base_production = 1 }
+		lixue_apply_ming_flavor = { MODIFIER = lixue_sifang_zhuan DAYS = 3650 }
+	}
+}
+
+# [AI 数值] 参见高濂《遵生八笺·饮馔服食笺》与晚明养生书刊刻。
+country_event = {
+	id = lixue_ming_flavor.3
+	title = lixue_ming_flavor.3.t
+	desc = lixue_ming_flavor.3.d
+	picture = UNIVERSITY_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1530
+		has_institution = renaissance
+	}
+	mean_time_to_happen = { months = 60 }
+	option = {
+		name = lixue_ming_flavor.3.a
+		add_years_of_income = -0.05
+		add_adm_power = 30
+		add_prestige = 5
+	}
+	option = {
+		name = lixue_ming_flavor.3.b
+		add_dip_power = 20
+	}
+}
+
+# [AI 数值] 吴门画派。取沈周《庐山高图》（成化三年）为题材。
+country_event = {
+	id = lixue_ming_flavor.4
+	title = lixue_ming_flavor.4.t
+	desc = lixue_ming_flavor.4.d
+	picture = PAINTER_ARTIST_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1467
+		owns = 1822
+	}
+	mean_time_to_happen = { months = 72 }
+	option = {
+		name = lixue_ming_flavor.4.a
+		add_prestige = 5
+		define_advisor = { type = artist name = "«沈周»" skill = 2 cost_multiplier = 0.5 }
+	}
+	option = {
+		name = lixue_ming_flavor.4.b
+		1822 = { add_base_tax = 1 }
+		add_dip_power = 15
+	}
+}
+
+# [AI 数值] 叶淇开中折银见《明史》卷八十食货志。具体商人和场景均为拟写。
+country_event = {
+	id = lixue_ming_flavor.5
+	title = lixue_ming_flavor.5.t
+	desc = lixue_ming_flavor.5.d
+	picture = TRADEGOODS_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1492
+		owns = 2147
+		any_owned_province = { trade_goods = salt }
+	}
+	mean_time_to_happen = { months = 72 }
+	option = {
+		name = lixue_ming_flavor.5.a
+		add_years_of_income = 0.10
+		add_corruption = 0.5
+	}
+	option = {
+		name = lixue_ming_flavor.5.b
+		add_manpower = 3
+		add_adm_power = 20
+	}
+}
+
+# [AI 数值] 昆山腔与魏良辅水磨调。礼部观演为拟写。
+country_event = {
+	id = lixue_ming_flavor.6
+	title = lixue_ming_flavor.6.t
+	desc = lixue_ming_flavor.6.d
+	picture = THEATRE_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1540
+		is_at_war = no
+		owns = 1822
+	}
+	mean_time_to_happen = { months = 60 }
+	option = {
+		name = lixue_ming_flavor.6.a
+		add_years_of_income = -0.05
+		add_prestige = 8
+		add_dip_power = 30
+	}
+	option = {
+		name = lixue_ming_flavor.6.b
+		1822 = { add_base_production = 1 }
+		add_prestige = 3
+	}
+}
+
+# [AI 数值] 漳州月港。官验船引参照张燮《东西洋考·饷税考》。
+country_event = {
+	id = lixue_ming_flavor.7
+	title = lixue_ming_flavor.7.t
+	desc = lixue_ming_flavor.7.d
+	picture = SHIP_SAILING_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_year = 1567
+		owns = 1829
+	}
+	mean_time_to_happen = { months = 48 }
+	option = {
+		name = lixue_ming_flavor.7.a
+		1829 = { add_base_production = 1 }
+		lixue_apply_ming_flavor = { MODIFIER = lixue_yuegang_ship_dues DAYS = 3650 }
+	}
+	option = {
+		name = lixue_ming_flavor.7.b
+		add_dip_power = 25
+		add_corruption = -0.25
+	}
+}

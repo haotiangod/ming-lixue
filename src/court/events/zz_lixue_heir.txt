@@ -46,6 +46,8 @@ country_event = {
 	trigger = {
 		tag = MNG
 		is_year = 1447
+		NOT = { has_country_flag = lixue_adoption_pending }
+		NOT = { has_country_modifier = lixue_heir_chance_test }
 		NOT = { is_year = 1454 }
 		NOT = { has_heir = yes }
 	}
@@ -112,5 +114,270 @@ country_event = {
 		name = lixue_heir.2.mil
 		change_heir_mil = 3
 		ai_chance = { factor = 15 }
+	}
+}
+
+# 嫡长诞辰。全国出生几率按 120/(1+heir_chance) 月折算，常见区间每 5 点一档。
+# 联姻已计入全国修正。极端负值及高值分别在 -75% 和 +400% 封顶。
+country_event = {
+	id = lixue_heir.3
+	title = lixue_heir.3.t
+	desc = lixue_heir.3.d
+	picture = NEW_HEIR_eventPicture
+
+	trigger = {
+		tag = MNG
+		has_government_attribute = heir
+		ruler_age = 15
+		has_regency = no
+		has_heir = no
+		NOT = { has_country_modifier = lixue_heir_chance_test }
+		NOT = { has_country_flag = lixue_adoption_pending }
+	}
+
+	mean_time_to_happen = {
+		months = 120
+		modifier = {
+			NOT = { has_global_modifier_value = { which = heir_chance value = -0.50 } }
+			factor = 4.00000
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = -0.50 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = -0.25 } }
+			factor = 2.00000
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = -0.25 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = -0.10 } }
+			factor = 1.33333
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = -0.10 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.00 } }
+			factor = 1.11111
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.05 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.10 } }
+			factor = 0.95238
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.10 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.15 } }
+			factor = 0.90909
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.15 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.20 } }
+			factor = 0.86957
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.20 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.25 } }
+			factor = 0.83333
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.25 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.30 } }
+			factor = 0.80000
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.30 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.35 } }
+			factor = 0.76923
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.35 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.40 } }
+			factor = 0.74074
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.40 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.45 } }
+			factor = 0.71429
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.45 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.50 } }
+			factor = 0.68966
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.50 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.55 } }
+			factor = 0.66667
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.55 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.60 } }
+			factor = 0.64516
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.60 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.65 } }
+			factor = 0.62500
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.65 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.70 } }
+			factor = 0.60606
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.70 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.75 } }
+			factor = 0.58824
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.75 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.80 } }
+			factor = 0.57143
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.80 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.85 } }
+			factor = 0.55556
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.85 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.90 } }
+			factor = 0.54054
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.90 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 0.95 } }
+			factor = 0.52632
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 0.95 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 1.00 } }
+			factor = 0.51282
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 1.00 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 1.25 } }
+			factor = 0.50000
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 1.25 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 1.50 } }
+			factor = 0.44444
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 1.50 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 2.00 } }
+			factor = 0.40000
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 2.00 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 3.00 } }
+			factor = 0.33333
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 3.00 }
+			NOT = { has_global_modifier_value = { which = heir_chance value = 4.00 } }
+			factor = 0.25000
+		}
+		modifier = {
+			has_global_modifier_value = { which = heir_chance value = 4.00 }
+			factor = 0.20000
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			define_heir = {
+				dynasty = ROOT
+				male = yes
+				age = 0
+				claim = 100
+			}
+		}
+	}
+	option = { name = lixue_heir.3.a }
+}
+
+# 后宫诸子，由中宫择一收养。只在选定时生成该子，宗姓从今上。
+country_event = {
+	id = lixue_heir.4
+	title = lixue_heir.4.t
+	desc = lixue_heir.4.d
+	picture = 3_SONS_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		lixue_can_adopt_heir = yes
+		NOT = { has_country_flag = lixue_adoption_pending }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = lixue_adoption_pending
+			set_ruler_flag = lixue_opened_adoption
+			set_consort_flag = lixue_opened_adoption
+		}
+	}
+
+	option = {
+		name = lixue_heir.4.a
+		trigger = { lixue_adoption_still_valid = yes }
+		if = {
+			limit = { lixue_adoption_still_valid = yes }
+			define_heir = {
+				dynasty = ROOT
+				male = yes
+				age = 12
+				change_adm = 1
+				claim = 100
+			}
+			hidden_effect = { set_heir_flag = lixue_adopted_by_empress }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = lixue_heir.4.b
+		trigger = { lixue_adoption_still_valid = yes }
+		if = {
+			limit = { lixue_adoption_still_valid = yes }
+			define_heir = {
+				dynasty = ROOT
+				male = yes
+				age = 10
+				change_dip = 1
+				claim = 100
+			}
+			hidden_effect = { set_heir_flag = lixue_adopted_by_empress }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = lixue_heir.4.c
+		trigger = { lixue_adoption_still_valid = yes }
+		if = {
+			limit = { lixue_adoption_still_valid = yes }
+			define_heir = {
+				dynasty = ROOT
+				male = yes
+				age = 8
+				change_mil = 1
+				claim = 100
+			}
+			hidden_effect = { set_heir_flag = lixue_adopted_by_empress }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = lixue_heir.4.defer
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 lixue_adoption_still_valid = yes }
+		}
+	}
+	after = {
+		clr_country_flag = lixue_adoption_pending
+		clr_ruler_flag = lixue_opened_adoption
+		if = {
+			limit = { has_consort = yes }
+			clr_consort_flag = lixue_opened_adoption
+		}
 	}
 }

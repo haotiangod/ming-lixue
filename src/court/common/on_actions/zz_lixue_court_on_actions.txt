@@ -14,8 +14,12 @@ on_monarch_death = {
 	if = {
 		limit = {
 			tag = MNG
-			government = monarchy
+			OR = {
+				government = monarchy
+				government = lixue_celestial
+			}
 			has_heir = no
+			NOT = { has_country_flag = lixue_succession_law_enacted }
 			NOT = { has_global_flag = lixue_xiaozong_fired }
 			# [用户 2026-11-27 第 3 项] 幼猫豁免：召唤幼猫走「立继承人再 kill_ruler」，
 			# 该决议已置 lixue_summon_youmao_done；即使引擎在 kill_ruler 那一刻
@@ -26,6 +30,24 @@ on_monarch_death = {
 			id = lixue_xiaozong.1
 			days = 1
 		}
+	}
+	on_monarch_death_effect = yes
+	burgundian_inheritance_start_effect = yes
+	ladislaus_postumus_king_died_effect = yes
+	joan_de_trastamara_king_died_effect = yes
+	events = {
+		flavor_wal.1 # Vlad the Impaler. So that he doesn't try to usurp his father.
+		flavor_nav.4 # Navarra succession event
+		flavor_sax.8 # Treaty of Leipzig
+		flavor_pap.16 # Borgia Pope
+		flavor_pap.19 # death of borgia pope
+		flavor_tus.22 # Medici Pope
+		flavor_tus.24 # death of the Medici Pope
+		majapahit.8 # Majapahit pretenders
+		flavor_mal.11 # Mali pretenders
+		flavor_mal.47 # Pilgrimage ends prematurely
+		government_events.3	# Election of a new Ruler
+		flavor_inc.27 # Mummification of the Dead
 	}
 }
 

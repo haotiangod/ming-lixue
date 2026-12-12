@@ -47,7 +47,10 @@ country_decisions = {
 			add_ruler_personality = zealot_personality
 			add_ruler_personality = lawgiver_personality
 			# [用户 2026-11-27 第 5 项] 小宗入嗣改由逐香调取
-			country_event = { id = lixue_xiaozong.1 }
+			if = {
+				limit = { NOT = { has_country_flag = lixue_succession_law_enacted } }
+				country_event = { id = lixue_xiaozong.1 }
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}

@@ -10,3 +10,53 @@
 lixue_zhongshu_dongdang = {
 	administrative_efficiency = -0.1
 }
+
+lixue_yubi_qincai = {
+	eunuchs_influence_modifier = -0.20
+	monarch_lifespan = -0.20
+	administrative_efficiency = 0.05
+}
+
+lixue_chaotang_chongsu = {
+	max_absolutism = 20
+	administrative_efficiency = 0.05
+}
+
+lixue_shiren_shengli = {
+	advisor_cost = -0.10
+	yearly_corruption = -0.05
+	max_absolutism = -10
+}
+
+lixue_succession_law = {
+	global_unrest = -0.5
+}
+
+# [AI 数值] 定礼后的任务奖励，嫡长诞辰按全国 heir_chance 折算。
+lixue_stable_dynastic_succession = {
+	heir_chance = 0.50
+}
+
+# [AI 数值] 张璁辅政，厘饬章程。顾问在职效果另列。
+lixue_zhang_cong_temporary = {
+	reform_progress_growth = 0.20
+	advisor_cost = -0.10
+}
+
+# [AI 数值] 市井风味。
+lixue_qiluo_chengfeng = {
+	production_efficiency = 0.05
+	yearly_corruption = 0.05
+}
+lixue_sujian_zhilian = {
+	yearly_corruption = -0.05
+}
+lixue_sifang_zhuan = {
+	trade_efficiency = 0.05
+}
+
+# [AI 数值] 船引纳饷。
+lixue_yuegang_ship_dues = {
+	trade_efficiency = 0.05
+	global_ship_trade_power = 0.10
+}

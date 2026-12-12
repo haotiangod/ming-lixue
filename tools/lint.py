@@ -22,6 +22,7 @@
 import os
 import re
 import sys
+from build_court_overlays import EVENT_OVERLAYS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mod")
 INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "EVENTS-INDEX.txt")
@@ -91,8 +92,11 @@ def check_docs_consistency(txt_files):
     for p in txt_files:
         if os.sep + "events" + os.sep not in p:
             continue
+        relative = os.path.relpath(p, ROOT).replace(os.sep, "/")
+        overlay = EVENT_OVERLAYS.get(relative)
         for eid in re.findall(r"^\s*id\s*=\s*([a-z0-9_]+\.[0-9]+)", read_text(p), re.M):
-            actual_events.add(eid)
+            if overlay is None or eid in overlay:
+                actual_events.add(eid)
     if "EVENTS" in decl:
         want = set(decl["EVENTS"])
         for eid in sorted(want - actual_events):

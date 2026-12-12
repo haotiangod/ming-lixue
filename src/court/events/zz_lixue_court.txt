@@ -11,6 +11,8 @@
 #   local_governing_cost       common/buildings/00_buildings.txt:624
 # ===========================================================================
 
+namespace = lixue_court
+
 country_event = {
 	id = lixue_court.1
 	title = lixue_court.1.t
@@ -85,6 +87,58 @@ country_event = {
 		add_country_modifier = {
 			name = lixue_court_liangdu
 			duration = -1
+		}
+	}
+}
+
+country_event = {
+	id = lixue_court.2
+	title = lixue_court.2.t
+	desc = lixue_court.2.d
+	picture = EUNUCH_ESTATE_upset_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = MNG }
+	option = {
+		name = lixue_court.2.a
+		lixue_keep_vermilion_brush = yes
+	}
+	option = {
+		name = lixue_court.2.b
+		trigger = { has_estate = estate_eunuchs }
+		lixue_confirm_siling = yes
+	}
+}
+
+# 大明以此事件替换原版与「中朝柱石」联动的 flavor_mng.57。
+country_event = {
+	id = lixue_court.3
+	title = lixue_siling_jian_t
+	desc = lixue_siling_jian_d
+	picture = EUNUCH_ESTATE_upset_eventPicture
+	fire_only_once = yes
+	trigger = {
+		tag = MNG
+		is_emperor_of_china = yes
+		has_estate = estate_eunuchs
+		NOT = { has_country_flag = lixue_siling_dingju }
+	}
+	mean_time_to_happen = {
+		months = 3
+		modifier = {
+			factor = 0.1
+			is_year = 1450
+		}
+	}
+	option = {
+		name = lixue_siling_jian_a
+		hidden_effect = { set_country_flag = had_eunuch_info_event }
+		if = {
+			limit = {
+				has_estate = estate_eunuchs
+				NOT = { has_country_flag = lixue_siling_dingju }
+			}
+			lixue_grant_pihong = yes
 		}
 	}
 }

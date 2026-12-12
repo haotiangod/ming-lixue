@@ -331,6 +331,10 @@ forge_mng_1_forge_2_1 = {
 			war_with = MMA
 		}
 		effect = {
+			burma_region = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_treasury = -100
 			add_manpower = 5
 		}
@@ -1622,7 +1626,13 @@ forge_mng_1_forge_6_5 = {
 		trigger = {
 			OR = {
 				613 = {
-					owned_by = ROOT
+					OR = {
+						country_or_subject_holds = ROOT
+						owner = {
+							alliance_with = ROOT
+							has_opinion = { who = ROOT value = 150 }
+						}
+					}
 				}
 				DAI = {
 					is_subject_of = ROOT
@@ -1630,6 +1640,22 @@ forge_mng_1_forge_6_5 = {
 			}
 		}
 		effect = {
+			vientiane_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
+			north_laos_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
+			central_thai_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
+			north_malaya_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			613 = {
 				if = {
 					limit = {
@@ -1653,9 +1679,7 @@ forge_mng_1_forge_6_5 = {
 		trigger = {
 			is_at_war = no
 			OR = {
-				614 = {
-					owned_by = ROOT
-				}
+				614 = { country_or_subject_holds = ROOT }
 				LXA = {
 					is_subject_of = ROOT
 				}
@@ -1668,6 +1692,10 @@ forge_mng_1_forge_6_5 = {
 			}
 		}
 		effect = {
+			champasak_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_prestige_or_monarch_power = {
 				amount = 20
 			}
@@ -1695,6 +1723,7 @@ forge_mng_1_forge_6_5 = {
 				name = lixue_reward_19ety02
 				duration = -1
 			}
+			country_event = { id = lixue_court.2 }
 		}
 	}
 
@@ -2607,6 +2636,14 @@ forge_mng_1_forge_7_6 = {
 			dip = 5
 		}
 		effect = {
+			red_river_delta_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
+			vietnam_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_country_modifier = {
 				name = lixue_court_haijin_gaige
 				duration = -1
@@ -2625,6 +2662,10 @@ forge_mng_1_forge_7_6 = {
 			num_of_light_ship = 20
 		}
 		effect = {
+			south_sumatra_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_navy_tradition = 15
 			add_country_modifier = {
 				name = lixue_reward_lsp7od
@@ -2640,10 +2681,20 @@ forge_mng_1_forge_7_6 = {
 		required_missions = { forge_task_l0tfvp }
 		trigger = {
 			600 = {
-				country_or_subject_holds = ROOT
+				OR = {
+					country_or_subject_holds = ROOT
+					owner = {
+						alliance_with = ROOT
+						has_opinion = { who = ROOT value = 150 }
+					}
+				}
 			}
 		}
 		effect = {
+			malacca_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_prestige_or_monarch_power = {
 				amount = 15
 			}
@@ -2713,24 +2764,12 @@ forge_mng_1_forge_7_6 = {
 		position = 18
 		required_missions = {  }
 		trigger = {
-			stability = 1
-			if = {
-				limit = {
-					is_emperor_of_china = yes
-				}
-				meritocracy = 70
-			}
-			else = {
-				legitimacy_equivalent = 70
+			OR = {
+				lixue_daliyi_has_issued_decree = yes
+				lixue_succession_law_enacted = yes
 			}
 		}
-		effect = {
-			add_stability_or_adm_power = yes
-			add_country_modifier = {
-				name = lixue_reward_1y9fjog
-				duration = -1
-			}
-		}
+		effect = { lixue_award_daliyi_mission = yes }
 	}
 
 	forge_task_1c68y6e = {
@@ -2932,10 +2971,29 @@ forge_mng_1_forge_5_7 = {
 		required_missions = { forge_task_1ke4vkx forge_task_l0tfvp }
 		trigger = {
 			num_of_light_ship = 20
-			num_of_owned_provinces_with = {
-				region = malaya_region
-				has_port = yes
-				value = 2
+			OR = {
+				num_of_owned_provinces_with = {
+					region = malaya_region
+					has_port = yes
+					value = 2
+				}
+				custom_trigger_tooltip = {
+					tooltip = lixue_southern_allied_ports_tt
+					any_country = {
+						OR = {
+							is_subject_of = ROOT
+							AND = {
+								alliance_with = ROOT
+								has_opinion = { who = ROOT value = 150 }
+							}
+						}
+						num_of_owned_provinces_with = {
+							region = malaya_region
+							has_port = yes
+							value = 2
+						}
+					}
+				}
 			}
 		}
 		effect = {
@@ -3847,6 +3905,7 @@ forge_mng_1_forge_9_8 = {
 			}
 		}
 		effect = {
+			add_country_modifier = { name = lixue_reward_22ind5 duration = -1 }
 			add_corruption = -1
 			add_prestige_or_monarch_power = {
 				amount = 15
@@ -4137,6 +4196,10 @@ forge_mng_1_forge_8_3 = {
 			num_of_light_ship = 25
 		}
 		effect = {
+			tenasserim_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_sailors = 3000
 			add_navy_tradition = 10
 			add_country_modifier = {
@@ -4153,10 +4216,20 @@ forge_mng_1_forge_8_3 = {
 		required_missions = { forge_task_lsp7od }
 		trigger = {
 			622 = {
-				country_or_subject_holds = ROOT
+				OR = {
+					country_or_subject_holds = ROOT
+					owner = {
+						alliance_with = ROOT
+						has_opinion = { who = ROOT value = 150 }
+					}
+				}
 			}
 		}
 		effect = {
+			johor_area = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_dip_power = 50
 			add_country_modifier = {
 				name = lixue_reward_xhlt45
@@ -4172,13 +4245,17 @@ forge_mng_1_forge_8_3 = {
 		required_missions = { forge_task_1ox0p9y forge_task_xhlt45 }
 		trigger = {
 			596 = {
-				trade_share = {
-					country = ROOT
-					share = 20
+				OR = {
+					trade_share = { country = ROOT share = 20 }
+					country_or_subject_holds = ROOT
 				}
 			}
 		}
 		effect = {
+			indo_china_region = {
+				limit = { lixue_can_claim_southern_province = yes }
+				add_permanent_claim = ROOT
+			}
 			add_mercantilism = 2
 			add_country_modifier = {
 				name = lixue_reward_1i0jg74
@@ -4239,16 +4316,10 @@ forge_mng_1_forge_8_3 = {
 		position = 19
 		required_missions = { forge_task_1y9fjog }
 		trigger = {
-			if = {
-				limit = {
-					is_emperor_of_china = yes
-				}
-				meritocracy = 80
+			OR = {
+				lixue_daliyi_has_ended = yes
+				lixue_succession_law_enacted = yes
 			}
-			else = {
-				legitimacy_equivalent = 80
-			}
-			stability = 2
 		}
 		effect = {
 			add_country_modifier = {

@@ -19,4 +19,34 @@ country_decisions = {
 
 		ai_will_do = { factor = 1 }
 	}
+
+	lixue_toggle_heir_test = {
+		potential = { tag = MNG ai = no }
+		allow = { always = yes }
+		effect = {
+			if = {
+				limit = { has_country_modifier = lixue_heir_chance_test }
+				remove_country_modifier = lixue_heir_chance_test
+			}
+			else = {
+				add_country_modifier = {
+					name = lixue_heir_chance_test
+					duration = -1
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	lixue_adopt_heir = {
+		potential = {
+			tag = MNG
+			has_government_attribute = heir
+			has_heir = no
+			NOT = { has_country_flag = lixue_adoption_pending }
+		}
+		allow = { lixue_can_adopt_heir = yes }
+		effect = { country_event = { id = lixue_heir.4 } }
+		ai_will_do = { factor = 1 }
+	}
 }

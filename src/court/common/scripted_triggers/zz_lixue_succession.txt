@@ -1,0 +1,72 @@
+# 国家作用域，决议和选嗣事件共用。
+lixue_can_adopt_heir = {
+	tag = MNG
+	has_government_attribute = heir
+	ruler_age = 45
+	has_regency = no
+	has_heir = no
+	has_consort = yes
+	has_female_consort = yes
+}
+
+# 开议后若帝后易人或已有储君，旧议不得再行册立。
+lixue_adoption_still_valid = {
+	lixue_can_adopt_heir = yes
+	custom_trigger_tooltip = {
+		tooltip = lixue_adoption_same_court_tt
+		has_ruler_flag = lixue_opened_adoption
+		has_consort_flag = lixue_opened_adoption
+	}
+}
+
+lixue_daliyi_active = {
+	tag = MNG
+	has_country_modifier = lixue_zhongshu_dongdang
+	NOT = { has_country_flag = lixue_daliyi_resolution_pending }
+}
+
+lixue_zhongzhi_potential = {
+	lixue_daliyi_active = yes
+	is_emperor_of_china = yes
+}
+
+lixue_zhongzhi_authorized = {
+	has_regency = no
+	OR = {
+		adm = 5
+		has_estate_privilege = estate_eunuchs_lixue_pihong
+	}
+	custom_trigger_tooltip = {
+		tooltip = lixue_zhongzhi_huangquan_tt
+		NOT = { check_variable = { which = lixue_huangquan value = 100 } }
+	}
+}
+
+lixue_zhongzhi_ai_ready = {
+	imperial_mandate = 65
+	meritocracy = 70
+	NOT = { check_variable = { which = lixue_huangquan value = 21 } }
+}
+
+lixue_daliyi_has_issued_decree = {
+	custom_trigger_tooltip = {
+		tooltip = lixue_daliyi_has_issued_decree_tt
+		lixue_daliyi_active = yes
+		has_country_flag = lixue_zhongzhi_issued
+	}
+}
+
+lixue_succession_law_enacted = {
+	custom_trigger_tooltip = {
+		tooltip = lixue_succession_law_enacted_tt
+		has_country_flag = lixue_succession_law_enacted
+	}
+}
+
+lixue_daliyi_has_ended = {
+	custom_trigger_tooltip = {
+		tooltip = lixue_daliyi_has_ended_tt
+		has_country_flag = lixue_daliyi_resolution_pending
+		NOT = { has_country_modifier = lixue_zhongshu_dongdang }
+	}
+}

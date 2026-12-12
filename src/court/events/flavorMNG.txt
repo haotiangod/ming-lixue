@@ -1,0 +1,59 @@
+country_event = { #The Eunuchs of the [Root.GetName] Empire
+	id = flavor_mng.57
+	title = flavor_mng.57.t
+	desc = flavor_mng.57.d
+	picture = EUNUCH_ESTATE_upset_eventPicture
+	trigger = {
+		NOT = { tag = MNG }
+		is_emperor_of_china = yes
+		normal_or_historical_nations = yes
+		has_estate = estate_eunuchs
+		NOT = { has_country_flag = had_eunuch_info_event }
+	}
+	immediate = {
+		hidden_effect = {
+			set_country_flag = had_eunuch_info_event
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 24
+	}
+
+	option = {
+		name = flavor_mng.57.a #Impose Restrictions
+		if = {
+			limit = {
+				OR = {
+					has_mission = mng_cornerstone_empire
+					has_mission = mng_cornerstone_empire2
+					has_mission = mng_cornerstone_empire3
+				}
+			}
+			custom_tooltip = flavor_mng.57.a.tt
+		}
+		hidden_effect = {
+			set_country_flag = mng_kept_restrictions_flag
+		}
+		add_estate_loyalty = {
+			estate = estate_eunuchs
+			loyalty = -20
+		}
+
+		change_estate_land_share = {
+			estate = estate_eunuchs
+			share = -5
+		}
+
+		if = {
+			limit = { tag = MNG }
+			add_stability = -2
+		}
+	}
+
+	option = {
+		name = flavor_mng.57.b
+		add_stability_or_adm_power = yes
+		add_corruption = 1
+	}
+}

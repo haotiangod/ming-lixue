@@ -1,4 +1,4 @@
-﻿================================================================================
+================================================================================
 MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 ================================================================================
 对应提交   不写死提交号（行号与数量都会漂移，需要时用 `git log` 查）
@@ -27,7 +27,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 文件 → 模块（与 data/modules.json 对齐）
   mod/events/zz_lixue_yearly.txt       religion   26 条
   mod/events/zz_lixue_qiancheng.txt    religion    1 条
-  mod/events/zz_lixue_heir.txt         court       2 条
+  mod/events/zz_lixue_heir.txt         court       4 条
   mod/events/zz_lixue_oir.txt          court       7 条
   mod/events/zz_lixue_southwest.txt    court       3 条
   mod/events/zz_lixue_test.txt         court       5 条（测试，不面向玩家）
@@ -39,7 +39,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
           lixue.55 :777  lixue.63 :800  lixue.64 :837  lixue.66 :857  lixue.67 :869
           lixue.65 :885
   qiancheng lixue.62 :22
-  heir    lixue_heir.1 :36  lixue_heir.2（国本不易 → 东宫讲读；每位储君一次，另由决议调用）
+  heir    lixue_heir.1 :36  lixue_heir.2（国本不易、东宫讲读决议）  lixue_heir.3（嫡长诞辰，联姻缩短 MTTH）  lixue_heir.4（立嗣决议，择子入继中宫）
   sw      lixue_sw.1 :9  lixue_sw.2 :57  lixue_sw.3 :135
   test    lixue_test.1 :8  .2 :30  .3 :53  .4 :74  .5 :96
 （补齐时按现有格式加 `[17]…[37]` 条目，别改上面已写的 16 条。）
@@ -51,7 +51,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
                          lixue.52  lixue.53  lixue.54  lixue.55
   三教竞争 / 灾难 / 实学 lixue.10 lixue.11 lixue.12 lixue.19 lixue.20
                          lixue.21 lixue.30
-  宫廷                   lixue_heir.1  lixue_heir.2
+  宫廷                   lixue_heir.1  lixue_heir.2  lixue_heir.3  lixue_heir.4
   测试                   lixue_test.1
 
 统计：yearly 21（2+2+9+8）+ qiancheng 1 + heir 1 + test 1 = 24 条。
@@ -801,7 +801,18 @@ common/event_modifiers/
   lixue_zhihe.1「黄河决堤」  触发：MNG、year≥1489、未完成「南北治河」；失 50 天命、5 稳定，转 .2。
   lixue_zhihe.2「治河方略」  南流：−3000 金、毁「淮河天险」（归德/徐州/凤阳/淮安/扬州 5 段）、淮扬+凤阳+归德+开封 −2 发展度且本地发展成本 +200%；北流：需「再起海运」完成或「还都南京」修正，−5000 金、毁京杭大运河北京—济南段（3 节点）、武定/莱州本地发展成本 +50%。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.5, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_heir.2, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1, lixue_youzhu.1, lixue_youzhu.2, lixue_dynasty_color.1, lixue_dynasty_color.2, lixue_ming_dachen.1, lixue_ming_dachen.2, lixue_ming_dachen.3, lixue_court.1, lixue_zhihe.1, lixue_zhihe.2
-#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao, lixue_summon_zhuxiang, lixue_dynasty_virtue, lixue_heir_education
+  lixue_xiaozong.2「封还御批」、.3「圣人复起」、.4「左顺门伏阙」，在中枢动荡期间发生。
+  lixue_xiaozong.5「重塑朝堂」，皇权超过二十点时以 1 天 MTTH 结算。
+  lixue_xiaozong.6「士人胜利」，皇权连续低于二十点满十年时以 1 天 MTTH 结算。
+  lixue_issue_zhongzhi 及 _2 至 _9「颁布中旨」，按次解锁，后续两项代价各递增十点。
+  lixue_xiaozong.7「擢张璁入阁」由大礼议任务的中旨路线触发，任用张璁并给予十年辅政修正。
+  lixue_xiaozong.8 静默迁移尚在生效的旧版君主结局修正。
+  lixue_enact_succession_law「定继统之礼」在 1500 年起定礼，可走大礼议任务的另一条路线。
+  lixue_court.3「司礼监批红」，大明专用，替代该国的原版 flavor_mng.57，授予披红权。
+  lixue_court.2「朱笔所归」，完成「钳制宦官」后裁定披红去留。
+  lixue_ming_flavor.1「绮罗成风」、.2「四方之馔」、.3「饮馔成书」，独立的风味 MTTH 事件。
+
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.5, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_heir.2, lixue_heir.3, lixue_heir.4, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1, lixue_youzhu.1, lixue_youzhu.2, lixue_dynasty_color.1, lixue_dynasty_color.2, lixue_ming_dachen.1, lixue_ming_dachen.2, lixue_ming_dachen.3, lixue_court.1, lixue_zhihe.1, lixue_zhihe.2, lixue_xiaozong.2, lixue_xiaozong.3, lixue_xiaozong.4, lixue_xiaozong.5, lixue_xiaozong.6, lixue_xiaozong.7, lixue_xiaozong.8, lixue_ming_flavor.1, lixue_ming_flavor.2, lixue_ming_flavor.3, lixue_ming_flavor.4, lixue_ming_flavor.5, lixue_ming_flavor.6, lixue_ming_flavor.7, lixue_court.2, lixue_court.3, flavor_mng.57
+#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao, lixue_summon_zhuxiang, lixue_dynasty_virtue, lixue_heir_education, lixue_toggle_heir_test, lixue_adopt_heir, lixue_issue_zhongzhi, lixue_issue_zhongzhi_2, lixue_issue_zhongzhi_3, lixue_issue_zhongzhi_4, lixue_issue_zhongzhi_5, lixue_issue_zhongzhi_6, lixue_issue_zhongzhi_7, lixue_issue_zhongzhi_8, lixue_issue_zhongzhi_9, lixue_enact_succession_law
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

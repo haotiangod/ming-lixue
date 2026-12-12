@@ -1,0 +1,266 @@
+# 前一档执行后才显示下一档。首档沿用既有中旨标记，兼容已颁旨存档。
+# 贤能上限为 100，递增代价至第九档。
+country_decisions = {
+	lixue_enact_succession_law = {
+		potential = {
+			tag = MNG
+			has_government_attribute = heir
+			NOT = { has_country_flag = lixue_succession_law_enacted }
+		}
+		allow = {
+			is_year = 1500
+			has_regency = no
+			adm = 5
+		}
+		effect = { lixue_apply_succession_law = yes }
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				has_country_modifier = lixue_zhongshu_dongdang
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			NOT = { has_country_flag = lixue_zhongzhi_issued }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 50
+			imperial_mandate = 50
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -20
+				MANDATE_CHANGE = -10
+				ISSUED_FLAG = lixue_zhongzhi_issued
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_2 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued
+			NOT = { has_country_flag = lixue_zhongzhi_issued_2 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 50
+			imperial_mandate = 50
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -30
+				MANDATE_CHANGE = -20
+				ISSUED_FLAG = lixue_zhongzhi_issued_2
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_3 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_2
+			NOT = { has_country_flag = lixue_zhongzhi_issued_3 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 50
+			imperial_mandate = 50
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -40
+				MANDATE_CHANGE = -30
+				ISSUED_FLAG = lixue_zhongzhi_issued_3
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_4 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_3
+			NOT = { has_country_flag = lixue_zhongzhi_issued_4 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 50
+			imperial_mandate = 50
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -50
+				MANDATE_CHANGE = -40
+				ISSUED_FLAG = lixue_zhongzhi_issued_4
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_5 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_4
+			NOT = { has_country_flag = lixue_zhongzhi_issued_5 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 60
+			imperial_mandate = 50
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -60
+				MANDATE_CHANGE = -50
+				ISSUED_FLAG = lixue_zhongzhi_issued_5
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_6 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_5
+			NOT = { has_country_flag = lixue_zhongzhi_issued_6 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 70
+			imperial_mandate = 60
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -70
+				MANDATE_CHANGE = -60
+				ISSUED_FLAG = lixue_zhongzhi_issued_6
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_7 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_6
+			NOT = { has_country_flag = lixue_zhongzhi_issued_7 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 80
+			imperial_mandate = 70
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -80
+				MANDATE_CHANGE = -70
+				ISSUED_FLAG = lixue_zhongzhi_issued_7
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_8 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_7
+			NOT = { has_country_flag = lixue_zhongzhi_issued_8 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 90
+			imperial_mandate = 80
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -90
+				MANDATE_CHANGE = -80
+				ISSUED_FLAG = lixue_zhongzhi_issued_8
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+
+	lixue_issue_zhongzhi_9 = {
+		potential = {
+			lixue_zhongzhi_potential = yes
+			has_country_flag = lixue_zhongzhi_issued_8
+			NOT = { has_country_flag = lixue_zhongzhi_issued_9 }
+		}
+		allow = {
+			lixue_zhongzhi_authorized = yes
+			meritocracy = 100
+			imperial_mandate = 90
+		}
+		effect = {
+			lixue_issue_zhongzhi_effect = {
+				MERITOCRACY_CHANGE = -100
+				MANDATE_CHANGE = -90
+				ISSUED_FLAG = lixue_zhongzhi_issued_9
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { lixue_zhongzhi_ai_ready = yes }
+			}
+		}
+	}
+}

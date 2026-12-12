@@ -1,0 +1,39 @@
+﻿l_english:
+ lixue_ming_flavor.1.t:0 "绮罗成风"
+ lixue_ming_flavor.1.d:0 "吴中新样传入京师，曳罗者相望于廛市。富家一席，器用皆出名匠。织户因之添机，贫家亦有借贷治衣以赴婚宴者。有司请令贵家先从俭约。"
+ lixue_ming_flavor.1.a:0 "市井工巧，自可听其所好。"
+ lixue_ming_flavor.1.b:0 "先省内府衣料，毋使外间相竞。"
+ lixue_qiluo_chengfeng:0 "绮罗成风"
+ lixue_sujian_zhilian:0 "素俭之廉"
+
+ lixue_ming_flavor.2.t:0 "四方之馔"
+ lixue_ming_flavor.2.d:0 "会于京师者，各夸乡味。齐鲁客称葱豉炙肉，江南人携盐渍鲈鱼，蜀客以椒辛入馔，岭南舟中带来干蚝。酒家各延其善庖者，同一街巷而四方之味俱备。"
+ lixue_ming_flavor.2.a:0 "备四方之馔，以燕来使。"
+ lixue_ming_flavor.2.b:0 "听京师酒肆各售乡味。"
+ lixue_sifang_zhuan:0 "四方之馔"
+
+ lixue_ming_flavor.3.t:0 "饮馔成书"
+ lixue_ming_flavor.3.d:0 "江南书坊收诸家饮馔方，具载腌藏、造曲、制茶之法。旧日惟庖人相授，今汲水炊粥之家，亦可按卷试作。书坊请刻成一编，散售诸郡。"
+ lixue_ming_flavor.3.a:0 "择其便民者刊行。"
+ lixue_ming_flavor.3.b:0 "交书坊自印，听四方传抄。"
+
+ lixue_ming_flavor.4.t:0 "吴门丹青"
+ lixue_ming_flavor.4.d:0 "沈周为师作庐山图，峰峦峻叠，飞泉出于石罅。吴中后学携卷登门，所问或在笔墨，或在丘壑。今有官使过苏州，欲延之入京，士友亦请留画于郡。"
+ lixue_ming_flavor.4.a:0 "以礼延请，为内府写山川。"
+ lixue_ming_flavor.4.b:0 "留卷吴中，听后学临摹。"
+
+ lixue_ming_flavor.5.t:0 "盐引折银"
+ lixue_ming_flavor.5.d:0 "旧例商人输粟于边，始得盐引。新安贾客言道远转输，费有倍于粟值者，愿就运司纳银，凭引支盐。边臣则奏，银可入库，军仓尚待实粟。"
+ lixue_ming_flavor.5.a:0 "许输银于运司，照引支盐。"
+ lixue_ming_flavor.5.b:0 "仍令纳粟，先实边仓。"
+
+ lixue_ming_flavor.6.t:0 "昆山清曲"
+ lixue_ming_flavor.6.d:0 "昆山清曲新成。度曲者出字徐缓，笛与弦相和，一折既终，坐中犹静。教坊欲择善歌者习之，吴中曲师亦请留乡授徒。"
+ lixue_ming_flavor.6.a:0 "召曲师入教坊，习其新声。"
+ lixue_ming_flavor.6.b:0 "留教吴中，任乡人传习。"
+
+ lixue_ming_flavor.7.t:0 "月港验引"
+ lixue_ming_flavor.7.d:0 "漳郡月港，海舶候潮而集。归者报其所至，出者以船具、舟人数请引。有司奏请置簿验之，计舶征饷。亦有言引额过繁，徒使商人多费于关津。"
+ lixue_ming_flavor.7.a:0 "置簿验引，按舶征饷。"
+ lixue_ming_flavor.7.b:0 "简其关文，听商自相保结。"
+ lixue_yuegang_ship_dues:0 "月港验引"

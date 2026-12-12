@@ -1,0 +1,26 @@
+estate_eunuchs_lixue_pihong = {
+	icon = estate_eunuchs_imperial_council_privilege
+	is_valid = { tag = MNG }
+	can_select = {
+		custom_trigger_tooltip = { tooltip = lixue_pihong_grant_tt always = no }
+	}
+	can_revoke = {
+		custom_trigger_tooltip = { tooltip = lixue_pihong_revoke_tt always = no }
+	}
+	benefits = {
+		monarch_lifespan = 0.20
+	}
+	penalties = {
+		yearly_corruption = 0.05
+		church_influence_modifier = -0.10
+	}
+	conditional_modifier = {
+		trigger = { has_country_flag = lixue_siling_dingzhi }
+		modifier = { monarch_lifespan = 0.20 }
+	}
+	conditional_modifier = {
+		trigger = { has_country_flag = lixue_siling_dingzhi }
+		modifier = { yearly_corruption = 0.05 }
+		is_bad = yes
+	}
+}

@@ -67,8 +67,7 @@ lixue_reward_x98u1n = {
 }
 
 lixue_reward_1ltz3lg = {
-	artillery_cost = -0.10
-	land_attrition = -0.10
+	shock_damage_received = -0.10
 }
 
 lixue_reward_2bmju5 = {
@@ -259,6 +258,7 @@ lixue_reward_1u0zk9n = {
 }
 
 lixue_reward_z3lo5v = {
+	colonists = 1
 	liberty_desire_from_subject_development = -0.15
 	vassal_income = 0.10
 }
@@ -338,4 +338,8 @@ lixue_reward_6geu8w = {
 lixue_reward_1qp21iv = {
 	state_maintenance_modifier = -0.1
 	nobles_loyalty_modifier = 0.05
+}
+
+lixue_reward_22ind5 = {
+	administrative_efficiency = 0.05
 }

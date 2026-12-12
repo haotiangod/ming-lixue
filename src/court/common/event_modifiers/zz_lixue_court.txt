@@ -46,3 +46,8 @@ lixue_court_nanjing_govern = {
 lixue_court_haijin_gaige = {
 	ship_trade_power_modifier = 0.20
 }
+
+# 玩家测试决议的开关。原版每段联姻用 0.05 表示 +5%。
+lixue_heir_chance_test = {
+	heir_chance = 20.0
+}

@@ -1,0 +1,89 @@
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_adm
+		trigger = { tag = MNG adm = 3 }
+		influence = -5
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_adm
+		trigger = { tag = MNG adm = 4 }
+		influence = -2
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_adm
+		trigger = { tag = MNG adm = 5 }
+		influence = -3
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_adm
+		trigger = { tag = MNG adm = 6 }
+		influence = -5
+	}
+
+	loyalty_modifier = {
+		desc = EST_VAL_CAPABLE_ADM_RULER
+		trigger = { NOT = { tag = MNG } adm = 3 }
+		loyalty = -5
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_dip
+		trigger = { tag = MNG dip = 3 }
+		influence = -5
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_dip
+		trigger = { tag = MNG dip = 4 }
+		influence = -2
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_dip
+		trigger = { tag = MNG dip = 5 }
+		influence = -3
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_dip
+		trigger = { tag = MNG dip = 6 }
+		influence = -5
+	}
+
+	loyalty_modifier = {
+		desc = EST_VAL_CAPABLE_DIP_RULER
+		trigger = { NOT = { tag = MNG } dip = 3 }
+		loyalty = -5
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_mil
+		trigger = { tag = MNG mil = 3 }
+		influence = -5
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_mil
+		trigger = { tag = MNG mil = 4 }
+		influence = -2
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_mil
+		trigger = { tag = MNG mil = 5 }
+		influence = -3
+	}
+
+	influence_modifier = {
+		desc = lixue_eunuchs_capable_mil
+		trigger = { tag = MNG mil = 6 }
+		influence = -5
+	}
+
+	loyalty_modifier = {
+		desc = EST_VAL_CAPABLE_MIL_RULER
+		trigger = { NOT = { tag = MNG } mil = 3 }
+		loyalty = -5
+	}
