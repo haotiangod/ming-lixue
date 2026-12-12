@@ -375,7 +375,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 
 [41] lixue_oir.5「前进」            events/zz_lixue_oir.txt（.4 之后）
     触发    仅由任务 lixue_wonanheyuan（斡难河源）的 A1 路径触发；is_triggered_only
-    选项    乘胜深入（唯一选项）：挂 lixue_oir_qianjin（省份战争分数花费 −10%，730 天）；
+    选项    乘胜深入（唯一选项）：挂 lixue_oir_qianjin（省份战争分数花费 −10%，1825 天）；
             蒙古地区逐省 add_permanent_claim（跳过已属己有的省）
     注      A1 = 与瓦剌交战 + 控制哈拉和林 + 控制瓦剌都城 + 控制蒙古汗国都城；
             A2（瓦剌已亡）不给事件，改在任务 effect 里给蒙古全境减十年分离主义。

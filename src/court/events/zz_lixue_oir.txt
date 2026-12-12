@@ -166,7 +166,7 @@ country_event = {
 # （战斗加成 + 蒙古宣称），没有可权衡的分叉——与其造一个假选项，不如直接给一条。
 #
 # province_warscore_cost 在 common/event_modifiers 里有多处用例（-0.05 / -0.1），
-#   正值会更贵，故取负；两年 = 730 天。
+#   正值会更贵，故取负。持续 5 年（1825 天）。
 # ===========================================================================
 country_event = {
 	id = lixue_oir.5
@@ -182,7 +182,7 @@ country_event = {
 
 		add_country_modifier = {
 			name = lixue_oir_qianjin
-			duration = 730
+			duration = 1825
 		}
 
 		# 宣称逐省给。已属己有的省不必再宣——permanent claim 落在自有省上是多余的。

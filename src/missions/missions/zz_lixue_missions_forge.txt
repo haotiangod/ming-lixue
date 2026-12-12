@@ -964,10 +964,10 @@ forge_mng_1_forge_4_2 = {
 				# :1486 / :5816 均取 −10，人文主义理念 indirect_rule
 				# （00_basic_ideas.txt:1580）同值；没有 effect 位用例，
 				# add_separatism 已被 error.log:542 实证为未知效果。
-				# 故定义为 lixue_oir_menggu_anfu 修正后挂 1 年（365 天）。
+				# 以「漠北绥抚」修正持续 5 年（1825 天）。
 				add_country_modifier = {
 					name = lixue_oir_menggu_anfu
-					duration = 365
+					duration = 1825
 				}
 			}
 		}
