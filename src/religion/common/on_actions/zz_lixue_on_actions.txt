@@ -9,6 +9,11 @@ on_yearly_pulse_2 = {
 #   lixue.2  检查「心学是否出现」（僵化 100 起按月掷骰，120 必触发）
 #   lixue.62 虔诚按意识形态摆动（用户 2026-11-11 01:02：只能被动积累）
 on_monthly_pulse = {
+	# 给旧存档中已有的正式储君补记身份。
+	if = {
+		limit = { tag = MNG has_heir = yes NOT = { has_heir_flag = lixue_recognized_heir } }
+		set_heir_flag = lixue_recognized_heir
+	}
 	# [用户 2026-11-15 00:46] 已合流宗教省份改奉：月度兜底（战和/吞并另有实时钩子）。
 	lixue_sync_he_provinces = yes
 	# 六经升级档跟随当前所尊：兜底（任何方式换神，一月内纠正）

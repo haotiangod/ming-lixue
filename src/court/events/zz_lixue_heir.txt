@@ -26,10 +26,7 @@ namespace = lixue_heir
 # 上界 1453 年：用户 2026-11-13 指定。若到 1453 年仍未补上继承人，
 # 说明局面已与该事件的前提（英宗一系尚在）不符，不再补。
 #
-# 字段依据（不是猜的）：
-#   - define_heir 支持 name / dynasty / claim / age
-#     （原版 events/flavorZAN.txt:328-334 就是 name = "Suleiman" + age = 50 的写法）
-#   - 它不支持 adm/dip/mil，所以三维由引擎随机；要固定得另想办法，见汇报。
+# 固定能力字段同原版 FlavorHAB.txt 的马克西米利安继承人事件。
 # ===========================================================================
 
 country_event = {
@@ -63,7 +60,11 @@ country_event = {
 				dynasty = "«朱»"
 				claim = 100
 				age = 0
+				adm = 5
+				dip = 3
+				mil = 4
 			}
+			set_heir_flag = lixue_recognized_heir
 		}
 	}
 

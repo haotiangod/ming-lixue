@@ -1,14 +1,8 @@
 # 君主更替钩子（用户 2026-11-25 第 2/4 项）
 #
-# 太子继承 vs 非太子继承的区分：
-#   在 on_monarch_death 里读 `has_heir`——为 yes 是「有太子（继承人）承统」，
-#   为 no 是「绝嗣，旁支入继」。先例：工坊 mod 2935149060 的 on_monarch_death 直接用
-#   `has_heir = no` 判绝嗣并触发事件；原版 on_monarch_death_effect 里也在该钩子内读
-#   `dynasty = "von Wettin"`（01_scripted_effects_for_on_actions.txt:4975 起），
-#   说明钩子执行时国家态（君主/王朝/继承人）仍可读。
-#
-# 本 mod 只对大明、君主制、绝嗣这一支触发「小宗入嗣」；
-# 有太子承统时不触发（大礼仪的前提就是非太子入继）。
+# on_monarch_death 有时在储君已升为君主后才读取国家状态。
+# 储君旗标随即位转成君主旗标，延时事件以即位后的身份复核。
+# 旗标随人物保存，储君死亡或被废时不会传给下一位。
 
 on_monarch_death = {
 	if = {
@@ -210,5 +204,25 @@ on_startup = {
 		1821 = {
 			add_great_project_tier = { type = grand_canal_4 tier = 2 }
 		}
+	}
+}
+
+# 保留原版新储君清理与护符逻辑，再登记大明储君。
+on_new_heir = {
+	if = {
+		limit = { has_any_heir_cult_active = yes }
+		remove_heir_cult = yes
+	}
+	if = {
+		limit = { has_country_flag = enabled_cult_for_heirs }
+		country_event = { id = fetishist_flavor.600 }
+	}
+	if = {
+		limit = { has_country_flag = had_bmv }
+		clr_country_flag = had_bmv
+	}
+	if = {
+		limit = { tag = MNG has_heir = yes }
+		set_heir_flag = lixue_recognized_heir
 	}
 }

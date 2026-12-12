@@ -9,9 +9,9 @@
 #   「沈阳中卫本地防御效率 +100%，要塞等级 +1」。
 # 字段同块先例：common/event_modifiers/00_event_modifiers.txt:1676-1679
 #   tripitaka_koreana_defenses（fort_level = 1 / local_defensiveness = 0.15）。
-# 本修正用 defensiveness（省份本地防御效率），不用 local_defensiveness（国家级全域）。
+# 由 726 号省份挂载，只在当地增加防御效率。
 lixue_northeast_shenyang_fort = {
-	defensiveness = 1.0
+	local_defensiveness = 1.0
 	fort_level = 1
 }
 

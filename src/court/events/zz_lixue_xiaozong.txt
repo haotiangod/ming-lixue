@@ -1,10 +1,8 @@
 # 小宗入嗣（用户 2026-11-25 第 4 项）
 #
-# 触发：
-#   1) on_monarch_death + has_heir = no（绝嗣）——见 common/on_actions/zz_lixue_court_on_actions.txt
-#      先例：工坊 mod 2935149060 的 on_monarch_death 用 `has_heir = no` 判绝嗣并触发事件
-#   2) 「召唤幼猫」决议显式调用（用户第 5 项：作为不绝嗣的保底）
-#
+# 驾崩钩子延迟一天调用，储君升为君主后沿用自己的旗标。
+# 「召唤逐香」可显式调用。已有存档的朱见深按君主名复核。
+
 # 文本出处（史料）：
 #   《皇明祖训》：「凡朝廷无皇子，必兄终弟及。」
 #   张璁《正典礼》疏（《明史·张璁传》卷一九六）：
@@ -32,6 +30,13 @@ country_event = {
 			OR = {
 				has_global_flag = lixue_xiaozong_fired
 				has_country_flag = lixue_succession_law_enacted
+				has_ruler_flag = lixue_recognized_heir
+				has_ruler = "«见深»"
+				has_ruler = "«见深» I"
+				has_ruler = "«朱见深»"
+				has_ruler = "«朱见深» I"
+				has_ruler = "«见濡»"
+				has_ruler = "«见濡» I"
 			}
 		}
 	}
