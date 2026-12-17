@@ -1,0 +1,93 @@
+# [AI 数值] D-0061。地方试行、三年覆核与十年成例分开结算。
+
+lixue_book_compiled = {
+	advisor_cost = -0.05
+	prestige = 0.5
+}
+
+lixue_book_annotated = {
+	idea_cost = -0.03
+	global_unrest = 0.5
+}
+
+lixue_book_redacted = {
+	stability_cost_modifier = -0.05
+	prestige = -0.25
+}
+
+lixue_book_survey = {
+	production_efficiency = 0.05
+	global_tax_modifier = -0.025
+}
+
+lixue_book_lectures = {
+	global_unrest = -1
+	global_tax_modifier = -0.05
+}
+
+lixue_book_register = {
+	global_manpower_modifier = 0.05
+	global_unrest = 0.5
+}
+
+lixue_book_estates = {
+	global_tax_modifier = 0.05
+	tolerance_heathen = -1
+}
+
+lixue_book_restraint = {
+	tolerance_heathen = 1
+}
+
+lixue_book_exclusion = {
+	global_missionary_strength = 0.01
+	tolerance_heathen = -2
+	global_unrest = 1
+}
+
+lixue_book_schools = {
+	advisor_cost = -0.05
+	production_efficiency = 0.05
+}
+
+lixue_book_conduct = {
+	global_unrest = -1
+	land_morale = 0.03
+}
+
+lixue_book_use = {
+	governing_capacity_modifier = 0.05
+	production_efficiency = 0.05
+}
+
+lixue_book_office = {
+	idea_cost = -0.05
+	prestige = 0.5
+}
+
+lixue_book_strict = {
+	global_missionary_strength = 0.01
+	tolerance_heathen = -1
+}
+
+lixue_book_revise = {
+	build_cost = -0.05
+}
+
+lixue_book_memorial = {
+	prestige = 0.5
+}
+
+lixue_book_recite = {
+	stability_cost_modifier = -0.05
+}
+
+lixue_book_local = {
+	local_unrest = -2
+	local_autonomy = -0.05
+}
+
+lixue_book_measure = {
+	local_production_efficiency = 0.1
+	local_development_cost = -0.05
+}

@@ -1,0 +1,203 @@
+# [AI 建议][AI 数值] D-0061。国家作用域。
+
+lixue_refresh_debate = {
+	lixue_clamp_yishi = yes
+	lixue_update_huayi = yes
+	lixue_set_qiancheng_mag = yes
+}
+
+lixue_test_shixue = {
+	if = {
+		limit = { NOT = { has_country_flag = lixue_gewuxue } NOT = { has_country_flag = lixue_shixue_pending } check_variable = { which = lixue_gewu_count value = 20 } }
+		set_country_flag = lixue_shixue_pending
+		country_event = { id = lixue.21 days = 1 }
+	}
+}
+
+lixue_keep_classic = {
+	clr_country_flag = lixue_book_keep_bupian
+	if = {
+		limit = { lixue_reveres_bupian = yes }
+		set_country_flag = lixue_book_keep_bupian
+	}
+	clr_country_flag = lixue_book_keep_chunqiu
+	if = {
+		limit = { lixue_reveres_chunqiu = yes }
+		set_country_flag = lixue_book_keep_chunqiu
+	}
+	clr_country_flag = lixue_book_keep_yi
+	if = {
+		limit = { lixue_reveres_yi = yes }
+		set_country_flag = lixue_book_keep_yi
+	}
+	clr_country_flag = lixue_book_keep_shu
+	if = {
+		limit = { lixue_reveres_shu = yes }
+		set_country_flag = lixue_book_keep_shu
+	}
+	clr_country_flag = lixue_book_keep_shi
+	if = {
+		limit = { lixue_reveres_shi = yes }
+		set_country_flag = lixue_book_keep_shi
+	}
+	clr_country_flag = lixue_book_keep_li
+	if = {
+		limit = { lixue_reveres_li = yes }
+		set_country_flag = lixue_book_keep_li
+	}
+}
+
+lixue_restore_classic = {
+	if = {
+		limit = { has_country_flag = lixue_book_keep_bupian }
+		if = {
+			limit = { has_country_flag = lixue_up_bupian_1 }
+			change_personal_deity = lixue_jing_bupian_up
+		}
+		else = { change_personal_deity = lixue_jing_bupian }
+		clr_country_flag = lixue_book_keep_bupian
+	}
+	if = {
+		limit = { has_country_flag = lixue_book_keep_chunqiu }
+		if = {
+			limit = { has_country_flag = lixue_up_chunqiu_1 }
+			change_personal_deity = lixue_jing_chunqiu_up
+		}
+		else = { change_personal_deity = lixue_jing_chunqiu }
+		clr_country_flag = lixue_book_keep_chunqiu
+	}
+	if = {
+		limit = { has_country_flag = lixue_book_keep_yi }
+		if = {
+			limit = { has_country_flag = lixue_up_yi_1 }
+			change_personal_deity = lixue_jing_yi_up
+		}
+		else = { change_personal_deity = lixue_jing_yi }
+		clr_country_flag = lixue_book_keep_yi
+	}
+	if = {
+		limit = { has_country_flag = lixue_book_keep_shu }
+		if = {
+			limit = { has_country_flag = lixue_up_shu_1 }
+			change_personal_deity = lixue_jing_shu_up
+		}
+		else = { change_personal_deity = lixue_jing_shu }
+		clr_country_flag = lixue_book_keep_shu
+	}
+	if = {
+		limit = { has_country_flag = lixue_book_keep_shi }
+		if = {
+			limit = { has_country_flag = lixue_up_shi_1 }
+			change_personal_deity = lixue_jing_shi_up
+		}
+		else = { change_personal_deity = lixue_jing_shi }
+		clr_country_flag = lixue_book_keep_shi
+	}
+	if = {
+		limit = { has_country_flag = lixue_book_keep_li }
+		if = {
+			limit = { has_country_flag = lixue_up_li_1 }
+			change_personal_deity = lixue_jing_li_up
+		}
+		else = { change_personal_deity = lixue_jing_li }
+		clr_country_flag = lixue_book_keep_li
+	}
+	lixue_sync_jing_upgrades = yes
+	lixue_refresh_debate = yes
+}
+
+lixue_close_old_ruling = {
+	clr_country_flag = lixue_path_lixue
+	clr_country_flag = lixue_path_xinxue
+	clr_country_flag = lixue_path_jingxue
+	clr_country_flag = lixue_path_yiduan
+	clr_country_flag = lixue_jingxue
+	remove_country_modifier = lixue_path_yiduan
+	remove_country_modifier = lixue_path_lixue
+}
+
+lixue_rule_lixue = {
+	lixue_close_old_ruling = yes
+	if = {
+		limit = { NOT = { religion = confucianism } }
+		lixue_keep_classic = yes
+		change_religion = confucianism
+		lixue_restore_classic = yes
+	}
+	set_country_flag = lixue_path_lixue
+	set_country_flag = lixue_li_resolved
+}
+
+lixue_rule_xinxue = {
+	lixue_close_old_ruling = yes
+	if = {
+		limit = { NOT = { religion = xinxue } }
+		lixue_keep_classic = yes
+		enable_religion = xinxue
+		change_religion = xinxue
+		lixue_restore_classic = yes
+	}
+	set_country_flag = lixue_path_xinxue
+	set_country_flag = lixue_li_resolved
+}
+
+lixue_rule_jingxue = {
+	lixue_close_old_ruling = yes
+	if = {
+		limit = { NOT = { religion = jingxue } }
+		lixue_keep_classic = yes
+		enable_religion = jingxue
+		change_religion = jingxue
+		lixue_restore_classic = yes
+	}
+	set_country_flag = lixue_path_jingxue
+	set_country_flag = lixue_jingxue
+	set_country_flag = lixue_li_resolved
+}
+
+lixue_rule_yiduan = {
+	lixue_close_old_ruling = yes
+	if = {
+		limit = { NOT = { religion = confucianism } }
+		lixue_keep_classic = yes
+		change_religion = confucianism
+		lixue_restore_classic = yes
+	}
+	set_country_flag = lixue_path_yiduan
+	set_country_flag = lixue_li_resolved
+}
+
+lixue_convene_jingxue = {
+	if = {
+		limit = { NOT = { has_country_flag = lixue_jingxue_offered } NOT = { has_country_flag = lixue_jingxue_queued } NOT = { has_country_flag = lixue_jingxue } }
+		set_country_flag = lixue_jingxue_queued
+		country_event = { id = lixue.20 days = 1 }
+	}
+}
+
+lixue_publish_book = {
+	set_country_flag = lixue_book_fixed
+	set_country_flag = lixue_book_review_pending
+	clr_country_flag = lixue_book_call
+}
+
+lixue_field_xinxue = {
+	random_owned_province = {
+		limit = { is_lixue_religion = yes is_capital = no NOT = { is_reformation_center = yes } NOT = { religion = xinxue } }
+		change_religion = xinxue
+	}
+}
+
+lixue_field_jingxue = {
+	random_owned_province = {
+		limit = { is_lixue_religion = yes is_capital = no NOT = { is_reformation_center = yes } NOT = { religion = jingxue } }
+		change_religion = jingxue
+	}
+}
+
+lixue_field_lixue = {
+	random_owned_province = {
+		limit = { is_lixue_religion = yes is_capital = no NOT = { is_reformation_center = yes } NOT = { religion = confucianism } }
+		change_religion = confucianism
+	}
+}

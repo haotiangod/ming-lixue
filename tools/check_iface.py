@@ -58,6 +58,21 @@ def is_block_def(line: str, sym: str) -> bool:
     return re.match(r"^" + re.escape(sym) + r"\s*=\s*\{", text) is not None
 
 
+def is_parameter_call(line: str, sym: str, depth: int) -> bool:
+    """Only a nested, complete, uppercase named-argument list is a call.
+
+    Keep top-level declarations, nested definitions such as religions and
+    unfamiliar syntaxes in the definition check. Calls stay in refs.
+    """
+    if depth < 1:
+        return False
+    return re.fullmatch(
+        r"\s*" + re.escape(sym) +
+        r"\s*=\s*\{(?:\s*[A-Z][A-Z0-9_]*\s*=\s*[^\s{}=]+)+\s*\}\s*",
+        strip_comment(line),
+    ) is not None
+
+
 def parse_diff(text: str):
     """从 `git diff --unified=0` 取增删两边的符号集合。"""
     removed, added = set(), set()
@@ -108,12 +123,15 @@ def scan():
                         lines = fh.readlines()
                 except OSError:
                     continue
+                depth = 0
                 for i, line in enumerate(lines, 1):
                     for sym in symbols_in(line):
                         node = index.setdefault(sym, {"defs": [], "refs": []})
                         node["refs"].append((rel, i))
-                        if is_block_def(line, sym):
+                        if is_block_def(line, sym) and not is_parameter_call(line, sym, depth):
                             node["defs"].append((rel, i))
+                    code = re.sub(r'"[^"]*"', '', strip_comment(line))
+                    depth += code.count("{") - code.count("}")
     return index
 
 
@@ -162,6 +180,13 @@ def self_test() -> int:
     check("块定义", is_block_def("lixue_x = {", "lixue_x"))
     check("缩进块定义", is_block_def("\t\tlixue_x = {", "lixue_x"))
     check("引用不算定义", not is_block_def("\t\tname = lixue_x", "lixue_x"))
+
+    call = "\t lixue_x = { AMOUNT = -5 TOOLTIP = lixue_label }"
+    check("具名参数调用仍是引用", is_parameter_call(call, "lixue_x", 2)
+          and "lixue_x" in symbols_in(call))
+    check("顶层同形块仍当定义", not is_parameter_call(call, "lixue_x", 0))
+    check("嵌套宗教定义仍当定义", not is_parameter_call("lixue_x = { icon = 9 }", "lixue_x", 1))
+    check("多行开块仍当定义", not is_parameter_call("lixue_x = {", "lixue_x", 1))
 
     removed, added = parse_diff(
         "--- a/x\n+++ b/x\n-lixue_old = 1\n+lixue_new = 1\n-lixue_both = 2\n+lixue_both = 2\n"

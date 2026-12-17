@@ -141,6 +141,7 @@ def widen_gfx(text):
             return m.group(0)
         sx, sy = BG_SIZES[name]
         body = m.group(0).replace("spriteType = {", "corneredTileSpriteType = {", 1)
+        body = re.sub(r"(?m)^[ \t]*transparencecheck[ \t]*=.*\n", "", body)
         body = body.rstrip()
         assert body.endswith("}")
         body = body[:-1].rstrip()

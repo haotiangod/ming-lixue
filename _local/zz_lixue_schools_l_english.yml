@@ -18,8 +18,8 @@
  lixue_current_school_li:0 "本朝所尊：遵从礼"
 
  # ---------- decision 3: re-establish the venerated classic ----------
- lixue_change_jing_title:0 "重尊经学"
- lixue_change_jing_desc:0 "重议本朝所尊之经，于五经中择一。行之十年，可再议。"
+ lixue_change_jing_title:0 "重议所尊"
+ lixue_change_jing_desc:0 "于五经中择一专尊，亦可不偏一经。重议后须待十年。所尊之经与取士所奉三学各自为政。"
  # ---------- 六经「学说」：个人主神（personal_deity）----------
  # 键名必须等于 common/personal_deities 里的 deity 标签，否则面板上显示原始键名。
  lixue_jing_chunqiu:0 "春秋"
@@ -39,31 +39,31 @@
  # 引文出处：胡传隐公二年「中国而夷狄则狄之，夷狄猾夏则膺之，此《春秋》之旨也」；
  # 《礼记·王制》「修其教，不易其俗」；蔡沈《书集传》之《禹贡》《洪范》篇；
  # 《论语·子路》「使于四方，能专对」；《易·系辞》「穷则变，变则通」。
- lixue_jing_chunqiu_desc:0 "本朝《春秋》用胡安国传。胡氏曰：中国而夷狄则狄之，夷狄猾夏则膺之，此《春秋》之旨也。尊王攘夷，故兴师有名、索地省其分数；兵威既加，则以我之教易其俗，传教亦易为功。"
- lixue_jing_bupian_desc:0 "五经各补一偏，不专尊一经，则惟守四书之常。学有定本，故理念省；不偏不倚，两端皆可往，民心之月涨落倍之。"
- lixue_jing_yi_desc:0 "本朝《易》用程传朱义。穷则变，变则通；设卦观象以决疑，故临大事不惑，谋士亦易致。"
- lixue_jing_shu_desc:0 "本朝《尚书》用蔡沈集传。《禹贡》随山浚川以别九州，《洪范》陈九畴以叙彝伦。治水即治土，治土即治民，故疆理愈广而政令可达，兴作愈省。"
- lixue_jing_shi_desc:0 "本朝《诗》用朱熹集传。诗以道志，温柔敦厚；诵之者使于四方，能专对。故声誉日起，邻邦易附。"
- lixue_jing_li_desc:0 "本朝《礼记》用陈澔集说。其解《王制》曰：修其教，不易其俗；齐其政，不易其宜。导之以礼而不迫，故民不思乱、异教皆可容；教化既行，则设官治地不以为难。"
+ lixue_jing_chunqiu_desc:0 "《春秋》重名分。诸家传义不一，今取尊王之旨以正征伐。尊此经，华夷偏向每年加一。"
+ lixue_jing_bupian_desc:0 "五经各明一义，诸生兼习，毋专主一家。民心随原有方向涨落，每月所变之数加倍。"
+ lixue_jing_yi_desc:0 "《易》有变通之义。事有所疑，遍询于众，既得其宜而后行。"
+ lixue_jing_shu_desc:0 "《禹贡》载山川贡赋，《洪范》陈治世之法。阅一郡之图，兼考其地利与民力，乃可兴工。"
+ lixue_jing_shi_desc:0 "学《诗》者出使四方，主人赋诗相问，能引旧章以对，虽一语亦可达两国之意。"
+ lixue_jing_li_desc:0 "《礼记·王制》论各地风俗，先问土地所宜。礼有所通，远人易安。尊此经，华夷偏向每年减一。"
 
  # ---------- 六经进阶版（任务「确立王化」升级后替换，见 personal_deities/zz_lixue_jing.txt 末尾）----------
  # 效果由 deity 自身给出，面板直接显示；这里只给名字与一句由来。
  lixue_jing_chunqiu_up:0 "春秋（进阶）"
- lixue_jing_bupian_up:0 "不偏不倚（进阶）"
+ lixue_jing_bupian_up:0 "不偏不移（进阶）"
  lixue_jing_yi_up:0 "易（进阶）"
  lixue_jing_shu_up:0 "书（进阶）"
  lixue_jing_shi_up:0 "诗（进阶）"
  lixue_jing_li_up:0 "礼（进阶）"
- lixue_jing_chunqiu_up_desc:0 "本朝《春秋》之学既立于学官，复以胡氏之传断狱决事，故征伐之权、索地之价益重于旧。"
- lixue_jing_bupian_up_desc:0 "五经既备，复不专一经，学有定本而益精，故理念之省倍于旧。"
+ lixue_jing_chunqiu_up_desc:0 "诸家传义既经校定，出师告庙，先明其故。尊此经，华夷偏向仍每年加一。"
+ lixue_jing_bupian_up_desc:0 "兼采五经，广为讲习。民心每月涨落仍加倍。"
  lixue_jing_yi_up_desc:0 "《易》学既明，复以象数决大事，故临事愈不惑，谋士亦愈易致。"
  lixue_jing_shu_up_desc:0 "《尚书》既治，复以《禹贡》疆理天下，故政令所及愈广，工程之费愈省。"
  lixue_jing_shi_up_desc:0 "《诗》教既行，复遣使四方、诵诗专对，故声誉益起，邻邦益易附。"
- lixue_jing_li_up_desc:0 "《礼记》既明，复以王制齐政，故民愈不思乱，异教愈可容。"
+ lixue_jing_li_up_desc:0 "礼例既定，州县得按各地风俗行之。尊此经，华夷偏向仍每年减一。"
 
  # ---------- 六经学说：两条不是修正的效果，要用 tooltip 说明 ----------
- lixue_jing_chunqiu_tt:0 "每年意识形态 +1（朝华夷大防方向）；到容量上限即止。"
+ lixue_jing_chunqiu_tt:0 "华夷偏向每年 §Y+1§!，至上限而止。"
  lixue_jing_bupian_tt:0 "民心的月涨落翻倍。"
- lixue_jing_li_tt:0 "每年意识形态 -1（往夷夏归一方向）；到容量下限即止。"
+ lixue_jing_li_tt:0 "华夷偏向每年 §Y−1§!，至下限而止。"
 # 重尊经学冷却 flag（lixue_change_jing）：has/had_country_flag tooltip 显示名
-lixue_jing_cd:0 "经学已定"
+lixue_jing_cd:0 "近十年已重议所尊"

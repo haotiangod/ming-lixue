@@ -66,7 +66,24 @@ lixue_succession_law_enacted = {
 lixue_daliyi_has_ended = {
 	custom_trigger_tooltip = {
 		tooltip = lixue_daliyi_has_ended_tt
-		has_country_flag = lixue_daliyi_resolution_pending
-		NOT = { has_country_modifier = lixue_zhongshu_dongdang }
+		OR = {
+			has_country_flag = lixue_succession_law_settled_by_daliyi
+			AND = {
+				has_country_flag = lixue_daliyi_resolution_pending
+				NOT = { has_country_modifier = lixue_zhongshu_dongdang }
+			}
+		}
+	}
+}
+
+# 先送达中旨指定的议礼弹窗，再检定终局。
+lixue_daliyi_edict_debates_delivered = {
+	OR = {
+		NOT = { has_country_flag = lixue_zhongzhi_issued_3 }
+		has_country_flag = lixue_daliyi_titles_seen
+	}
+	OR = {
+		NOT = { has_country_flag = lixue_zhongzhi_issued_4 }
+		has_country_flag = lixue_daliyi_temple_seen
 	}
 }

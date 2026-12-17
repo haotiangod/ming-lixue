@@ -32,7 +32,6 @@ spriteTypes = {
 		name = "GFX_country_mission_view_bg"
 		texturefile = "gfx//interface//country_mission_view_bg.dds"
 		loadType = "INGAME"
-		transparencecheck = yes
 		size = { x = 1096 y = 590 }
 		borderSize = { x = 40 y = 40 }
 	}
@@ -40,7 +39,6 @@ spriteTypes = {
 		name = "GFX_country_mission_view_bg_large"
 		texturefile = "gfx//interface//country_mission_view_bg_large.dds"
 		loadType = "INGAME"
-		transparencecheck = yes
 		size = { x = 1103 y = 743 }
 		borderSize = { x = 40 y = 40 }
 	}
@@ -48,7 +46,6 @@ spriteTypes = {
 		name = "GFX_country_mission_view_bg_huge"
 		texturefile = "gfx//interface//country_mission_view_bg_huge.dds"
 		loadType = "INGAME"
-		transparencecheck = yes
 		size = { x = 1130 y = 928 }
 		borderSize = { x = 40 y = 40 }
 	}		

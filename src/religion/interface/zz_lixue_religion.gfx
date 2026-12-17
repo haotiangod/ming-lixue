@@ -9,4 +9,31 @@ spriteTypes = {
 		texturefile = "gfx/interface/lixue_deities_strip.tga"
 		noOfFrames = 18
 	}
+	spriteType = {
+		name = "LIXUE_LIXUE_eventPicture"
+		texturefile = "gfx/event_pictures/lixue/lixue.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "LIXUE_XINXUE_eventPicture"
+		texturefile = "gfx/event_pictures/lixue/xinxue.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "LIXUE_JINGXUE_eventPicture"
+		texturefile = "gfx/event_pictures/lixue/jingxue.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_lixue_center_xinxue"
+		texturefile = "gfx/interface/lixue_center_xinxue.dds"
+		noOfFrames = 2
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "GFX_lixue_center_jingxue"
+		texturefile = "gfx/interface/lixue_center_jingxue.dds"
+		noOfFrames = 2
+		loadType = "INGAME"
+	}
 }

@@ -2,8 +2,8 @@
 MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 ================================================================================
 对应提交   不写死提交号（行号与数量都会漂移，需要时用 `git log` 查）
-覆盖范围   mod/events/ 下全部事件 id（数量以本表 `#@ EVENTS` 声明为准，会漂移不写死）+ 9 个决议 + 1 个灾难
-           + 10 个脚本效果（`zz_lixue_effects.txt`；另有 12 个 area 空实现属兼容桩，不在此表）
+覆盖范围   mod/events/ 下全部事件 id（数量以本表 `#@ EVENTS` 声明为准，会漂移不写死）+ 决议（见末尾声明） + 1 个灾难
+           另列常用脚本效果，完整定义以 src/religion/common/scripted_effects 为准。
 不覆盖     任务树、省份细化、宗教定义（那些见 docs/ 里各自的 spec）
 
 这份表的来历：
@@ -24,7 +24,15 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
   文件级 → 决定代码放哪（data/modules.json，src/<模块>/...）
   事件级 → 只服务阅读，按主题把 id 排在一起，不改代码
 
-文件 → 模块（与 data/modules.json 对齐）
+0.1.8-local 快速索引
+  年度与民心  zz_lixue_yearly.txt 有 47 项。决议「三学与民心」进入 lixue.63，民心月变动另由 lixue.62 执行。
+  取士与覆议  zz_lixue_book.txt 有 12 项。见下文 [9a]。各项定位如下。
+  lixue_book.1:6  lixue_book.2:70  lixue_book.3:110  lixue_book.4:146  lixue_book.5:204  lixue_book.6:233
+  lixue_book.8:263  lixue_book.9:298  lixue_book.10:325  lixue_book.11:354  lixue_book.12:387  lixue_book.13:427
+  五次议事    forge_branch_1.1 至 forge_branch_5.1，由任务调起。三学首讲不锁其余两题。
+  装包检查    python tools/check_schools.py 读取事件、图像和任务。游戏验证步骤见 TEST-01.md。
+
+以下是早期文件清单和覆盖缺口的历史记录。逐文件旧计数只作当时快照，实际完整 ID 见文末声明。
   mod/events/zz_lixue_yearly.txt       religion   26 条
   mod/events/zz_lixue_qiancheng.txt    religion    1 条
   mod/events/zz_lixue_heir.txt         court       4 条
@@ -64,20 +72,19 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【0】三分钟上手：怎么验
 --------------------------------------------------------------------------------
-1. 装：bash tools/install.sh  （写 Documents/Paradox Interactive/EU4/mod/ming_lixue.mod，
-   path 指向本仓库 mod/，改仓库即改游戏，不用复制文件）
+1. 本机测试选择独立的「大明理学 · 三学本地测试 0.1.8」，由根目录进入。描述符指向测试副本。
 2. 开局选大明，非铁人，按 ` 开控制台（铁人档打不开）。
 3. 一条条敲（每条都会立刻弹窗，除非表里标了 hidden）：
 
    event lixue.5     本朝经学：六选一
-   event lixue.6     重尊经学：六选一
-   event lixue.3     夷夏归一：六个合流目标 + 暂缓
+   event lixue.6     重议所尊：六选一
+   event lixue.3     夷夏归一：按条件过滤 27 教目标及暂缓
    event lixue.4     用夏变夷：按意识形态档位转接壤省份
    event lixue.10    心学登场（会改一个省宗教 + 立宗教中心）
    event lixue.11    士林之争
-   event lixue.12    理在何方：四选一（需先跑了 lixue.10 才有经学选项）
+   event lixue.12    理在何方：定本前可暂断，经学选项先经 lixue.20
    event lixue.19    学术既定（灾难结束）
-   event lixue.20    经学复起（需 lixue_xinxue_active）
+   event lixue.20    经生问政（开馆或在野）
    event lixue.21    实学
    event lixue.30    格物之议
    event lixue.41    华夷偏向面板
@@ -85,11 +92,9 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
    event lixue_test.1 虔诚 +100 / -100（测拉条用）
 
    隐藏事件不想直接点：event lixue.1（年度结算）/ event lixue.2（月度结算）
-   这两条点了没窗口，看效果只能开决议「改革呼声」读数值。
-
-4. 看数值只走两条决议（tooltip 里直接打印变量）：
-   决议「改革呼声」→ 理学僵化 [Root.lixue_rigidity.GetValue]
-   决议「华夷偏向」→ 意识形态 [Root.lixue_yishi.GetValue] + 当前所尊之经 + 已相融之教
+   隐藏事件不弹窗。数值见决议「三学与民心」。
+   event lixue_book.1   直看钦定经义。会略过前置任务奖励，先存档。选后推进一日查看本派行法。
+4. 查正学、经馆和已选刊本用第一项，华夷与经典用第二项，合流与剩余年数用第三项。
 
 5. 每次跑完看 logs/error.log，只 grep 这几类（字体、图片那几万行是原版噪音）：
    grep -E "lixue|Unknown modifier|Missing province adjective|not assigned to a continent" error.log
@@ -98,14 +103,13 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【0.5】测的时候注意（原 docs/EVENTS.md 并入，2026-11-09）
 --------------------------------------------------------------------------------
-1. 控制台要先开调试模式（启动器 → 游戏 → 启用调试模式），否则 `event` 命令不认。
-2. lixue.12 的选项是**按条件显示**的：格物 <10 只有「言之有理」；经学没出现就没有「返于注疏」；
-   格物 ≥20 才有「理学正道」。想看全部选项，先 `event lixue.30` 几次把格物堆到 20。
+1. 控制台仅作非铁人测试副本的快进手段。自然触发、任务兑现和实机显示仍分开验。
+2. lixue.12 先看是否已颁定本。未定时心学总可选，经学须已兴，禁学须格物十，实学须格物二十。已定则只议弭争。
 3. lixue.10 会改一个省份的宗教并立宗教中心，测前先存盘。
 4. 时代只看全局 flag `lixue_xinxue_appeared`（lixue.10 置）；不看 is_religion_enabled ——
    自定义宗教开局就是 enabled，会误触发。
-5. 灾难要出现在面板需要同时满足：心学已出现 + 统一度 < 0.75 + 无其它灾难。
-   直接 `event lixue.12` 只测四选一，不会把灾难挂上面板（它只置 lixue_disaster_active）。
+5. 灾难潜在条件与起动条件分开核对。已出现心学还要查本国标志、自由或朝贡、强改记录、既往灾难。
+   起动需统一度低于 75%、无其他灾难、未完成人文理念且有非国教的三学省份。event lixue.12 只查选项。
 6. lixue.4 转几个省**不是固定 10 个**，按意识形态档位 0/2/4/6/10；旧文档写「转 10 个」已过时。
 
 
@@ -128,25 +132,25 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 一览（id / 行号 / 界面 / 触发者）：
 
   lixue.1    yearly.txt:7    hidden   on_startup + on_yearly_pulse_2（每年 1 月）
-  lixue.2    yearly.txt:602  hidden   on_monthly_pulse（每月）
-  lixue.5    yearly.txt:296  弹窗     由 lixue.1 在未择经时调用
-  lixue.6    yearly.txt:356  弹窗     决议 lixue_change_jing
-  lixue.3    yearly.txt:168  弹窗     决议 lixue_fuse_now（虔诚 < -75）
-  lixue.4    yearly.txt:272  弹窗     决议 lixue_convert_now（虔诚 >= 75）
-  lixue.10   yearly.txt:417  弹窗     lixue.2（僵化 100 起每月 2%，120 必发）
-  lixue.20   yearly.txt:498  弹窗     MTTH 120 月（心学已出现后）
-  lixue.21   yearly.txt:545  弹窗     lixue.1：格物 >= 20 且未成实学
-  lixue.12   yearly.txt:681  弹窗     灾难 on_start
-  lixue.11   yearly.txt:449  弹窗     灾难 on_monthly：random_events 10/1210
-  lixue.19   yearly.txt:473  弹窗     灾难 on_end
-  lixue.30   yearly.txt:565  弹窗     MTTH 60 月
-  lixue.41   yearly.txt:775  弹窗     决议 lixue_state → lixue.63 选项 b
-  lixue.50   yearly.txt:833  弹窗     lixue_tick_fuse：小乘倒计时归零
-  lixue.51   yearly.txt:851  弹窗     同上，大乘
-  lixue.52   yearly.txt:869  弹窗     同上，神道
-  lixue.53   yearly.txt:887  弹窗     同上，泛灵
-  lixue.54   yearly.txt:905  弹窗     同上，印度教
-  lixue.55   yearly.txt:923  弹窗     同上，天方教（逊尼）
+  lixue.2    yearly.txt:880  hidden   on_monthly_pulse（每月）
+  lixue.5    yearly.txt:474  弹窗     由 lixue.1 在未择经时调用
+  lixue.6    yearly.txt:571  弹窗     决议 lixue_change_jing
+  lixue.3    yearly.txt:137  弹窗     决议 lixue_fuse_now（民心 <= -75）
+  lixue.4    yearly.txt:451  弹窗     决议 lixue_convert_now（虔诚 >= 75）
+  lixue.10   yearly.txt:669  弹窗     lixue.2（僵化 100 起每月 2%，120 必发）
+  lixue.20   yearly.txt:757  弹窗     MTTH 120 月或会讲提请
+  lixue.21   yearly.txt:820  弹窗     lixue.1：格物 >= 20 且未成实学
+  lixue.12   yearly.txt:919  弹窗     灾难 on_start
+  lixue.11   yearly.txt:708  弹窗     灾难 on_monthly：random_events 10/1210
+  lixue.19   yearly.txt:732  弹窗     灾难 on_end
+  lixue.30   yearly.txt:841  弹窗     MTTH 60 月
+  lixue.41   yearly.txt:978  弹窗     决议 lixue_state → lixue.63 选项 b
+  lixue.50   yearly.txt:1047  弹窗     lixue_tick_fuse：小乘倒计时归零
+  lixue.51   yearly.txt:1076  弹窗     同上，大乘
+  lixue.52   yearly.txt:1105  弹窗     同上，神道
+  lixue.53   yearly.txt:1134  弹窗     同上，泛灵
+  lixue.54   yearly.txt:1163  弹窗     同上，印度教
+  lixue.55   yearly.txt:1192  弹窗     同上，天方教（逊尼）
   lixue_test.1  test.txt:8   弹窗     手动
 
 
@@ -157,20 +161,19 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     界面    hidden（无窗口，跑完什么都不弹）
     触发    on_actions/zz_lixue_on_actions.txt → on_startup + on_yearly_pulse_2
             挂着空槽 on_yearly_pulse_2，不覆盖原版 on_yearly_pulse
-    条件    religion_group = lixue_group（理学一族都跑；2026-11-09 从 religion = confucianism 改过来，
-            否则国家改宗心学/经学后年度层整个停摆）
+    条件    is_lixue_religion = yes，三派均可。
     干什么  ① 未择经 → 调 lixue.5
             ② 首次运行初始化变量（用 flag 判，不用 check_variable 判）
                lixue_yishi=0 / lixue_qiancheng=0 / lixue_gewu_count=0
                lixue_rigidity=40（1394 孟节文 +0.5%×21 年 + 1415 性理大全 +1%×29 年）
             ③ 僵化：非首次每年 +1，上限 120
-            ④ 意识形态：所尊春秋 → lixue_yishi +2/年；上下限 -100..100
-            ⑤ 调 lixue_update_huayi（按 yishi 挂五档国家修正）
-            ⑥ 调 lixue_tick_fuse（合流倒计时 -1，归零触发 lixue.50–55）
-            ⑦ 格物 >= 20 且没成实学、没走完「理在何方」→ lixue.21
-    验证    event lixue.1 连点两次，开决议「改革呼声」看僵化 41 → 42
+            ④ 尊春秋每年 +1，尊礼每年 −1，初始界限 ±30，部分任务放宽界限。
+            ⑤ lixue_refresh_debate 校正当前值、重挂华夷档位、刷新民心涨落幅度。
+            ⑥ lixue_tick_fuse 每年倒计时，归零触发 lixue.50–55 或 lixue.68–88。
+            ⑦ 格物至少 20，未成实学、未在等待时排至次日 lixue.21。开局大乘按镜像组处理。
+    验证    event lixue.1 连点两次，开决议「三学与民心」看僵化 41 → 42
 
-[2] lixue.2「岁计」               events/zz_lixue_yearly.txt:602
+[2] lixue.2「岁计」               events/zz_lixue_yearly.txt:880
     界面    hidden
     触发    on_monthly_pulse（每月，整个国家每月跑一次）
     条件    religion_group = lixue_group
@@ -190,19 +193,13 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【3】B 档 · 择经
 --------------------------------------------------------------------------------
-[3] lixue.5「本朝经学」           events/zz_lixue_yearly.txt:296
+[3] lixue.5「本朝经学」           events/zz_lixue_yearly.txt:474
     触发    lixue.1 检查到没有 lixue_jing_chosen 时调用（即开局第一次年度结算）
-    界面    六选一
-    选项    不偏不移 → lixue_school_bupian
-            遵从春秋 → lixue_school_chunqiu   （之后每年 lixue_yishi +2，向大防漂）
-            遵从易   → lixue_school_yi
-            遵从书   → lixue_school_shu
-            遵从诗   → lixue_school_shi
-            遵从礼   → lixue_school_li
-    共同    置 lixue_jing_chosen
-    验证    event lixue.5，选「遵从春秋」，次年开「改革呼声」看 yishi 涨 2
+    界面    五经与不偏不移六选一，均记录 lixue_jing_chosen。
+    验证    春秋每年使偏向 +1，礼每年 −1，不偏不移使每月民心变化翻倍。基础与进阶分别检查。
+            本朝做注升级春秋，确立王化升级诗。核对任务前后及改奉后所尊之经。
 
-[4] lixue.6「重尊经学」           events/zz_lixue_yearly.txt:356
+[4] lixue.6「重议所尊」           events/zz_lixue_yearly.txt:571
     触发    决议 lixue_change_jing（decisions:37），10 年冷却（flag lixue_jing_cd，3650 天）
     界面    同上六选一，效果相同
     验证    决议里点一次，事件弹出后换一个经，再点决议应被冷却挡住
@@ -211,58 +208,35 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【4】C 档 · 阈值行动（行动层，两个端点）
 --------------------------------------------------------------------------------
-[5] lixue.3「夷夏归一」           events/zz_lixue_yearly.txt:168
-    触发    决议 lixue_fuse_now（虔诚 < -75，无冷却）
-    界面    七项：融小乘佛教 / 融大乘佛教 / 融神道教 / 融泛灵信仰 / 融印度教 /
-            融天方教 / 暂缓
-    选项门槛 每项都要求：没有 lixue_fusing、本国有该教省份、尚未 has_harmonized_with 该教
-    选中后  lixue_set_fuse_years（按 yishi 档位写入 3/10/20/40/200 年）
-            置 lixue_fusing + lixue_fuse_<教名>
-            add_piety +0.5（把拉条推回中间）
-    然后    每年 lixue_tick_fuse 减 1，归零触发 lixue.50–55 真正 add_harmonized_religion
-    验证    event lixue.3 选佛教 → 决议「理学状态」→「查看合流状态」应出现「正在合流：佛教，还需 N 年」
-            N 年后再看应该消失、宗教面板多了合流条目
+[5] lixue.3「夷夏归一」           events/zz_lixue_yearly.txt:137
+    触发    民心至多 −75，有未合流候选且无进行中的合流。决议先加 50 民心。
+    界面    按各教省份与对应合流标志过滤 27 个目标。暂缓会扣回 50 民心。
+    选中后  按华夷档位写入 3/10/20/40/200 年，置 lixue_fusing 与 lixue_fuse_<教名>。
+    验证    查「三学与民心」第三项。已合流一教不牵连同组的另一教。
 
-[6] lixue.4「用夏变夷」           events/zz_lixue_yearly.txt:272
-    触发    lixue.1：虔诚 >= 0.74 且冷却满；或决议 lixue_convert_now（decisions:76，需虔诚 >= 0.74）
-    界面    两项：行之于接壤诸省，耗虔诚五十 / 暂缓
-    选第一项 add_piety -0.5 + lixue_convert_tier
-    转几个  按 yishi 档位：< -60 转 0 个（禁传教）/ -60..-20 转 2 / -20..20 转 4 /
-            20..60 转 6 / >= 60 转 10
-    转哪个  脚本效果 lixue_convert_one：本国、非理学、且与本国省份接壤的省份，随机一个改 confucianism
-    验证    event lixue.4 选第一项，地图上应有若干邻省变理学（靠肉眼，日志无输出）
+[6] lixue.4「用夏变夷」           events/zz_lixue_yearly.txt:451
+    触发    民心至少 75 且有合格省份。决议先扣 50 民心，暂缓归还。
+    作用    按华夷档位试转 0/2/4/6/10 省，限非国教且与本国省份相邻的自有省份，目标随现奉正学。
 
 
 --------------------------------------------------------------------------------
 【5】D 档 · 学派出现
 --------------------------------------------------------------------------------
-[7] lixue.10「心学」              events/zz_lixue_yearly.txt:417
-    触发    lixue.2（僵化 >= 100 每月 2%；>= 120 必发）
-    界面    单选项「其说可行」
-    自动做  enable_religion = xinxue（照新教 2001 的写法）
-            random_owned_province（限 confucianism）→ change_religion = xinxue
-            add_reform_center = xinxue（不立中心心学不会自己扩散；
-            中心要显示/传播，还必须有 common/religious_conversions 里 xinxue_center_of_reformation 块）
-            set_global_flag = lixue_xinxue_appeared
-    点了后  set_country_flag = lixue_xinxue_active（后续 lixue.12 / lixue.20 / 决议都读它）
-    验证    event lixue.10，宗教面板应出现心学，地图上某省变心学
-
-[8] lixue.20「经学复起」          events/zz_lixue_yearly.txt:498
-    触发    MTTH 120 个月
-    条件    lixue_xinxue_active 且没 lixue_jingxue 且没 lixue_jingxue_offered
-    自动做  enable_religion = jingxue + 一个理学一族省改 jingxue + add_reform_center = jingxue
-            + 置 lixue_jingxue_appeared
-            （2026-11-09 补：原来没有 add_reform_center，经学永远没有中心；用户 03:07 报「心学没有传教中心」时一并补上）
-    界面    两项：从经学（change_religion = jingxue，置 lixue_jingxue）/ 仍主心学
-    验证    event lixue.20 直接点；点了本国宗教会变经学，之后年度层仍在（trigger 已改 lixue_group）
-
-[9] lixue.21「实学」              events/zz_lixue_yearly.txt:545
-    触发    lixue.1 检查格物 >= 20 且无 lixue_gewuxue 且无 lixue_li_resolved
-    界面    单选项「甚善」
-    效果    set_country_flag = lixue_gewuxue + add_country_modifier lixue_shixue（永久）
-    注      实学只是 buff，不是宗教（paths.txt:28 定义修正）
-    验证    需要先攒 20 点格物（决议「加强向外探索」每次 +5），否则看不到
-
+[7] lixue.10「本心之辨」  僵化一百起每月 2%，一百二十必发。置全球出现与本国讲学标记。
+    在三学省中优先择非首都、非传教中心设心学讲席。没有可用省份时仍能继续会讲。
+[8] lixue.20「经生问政」  MTTH 120 月，亦可由「理在何方」提请。经学中心同上，设讲席不改国教。
+    耗二十五行政点开馆，三十日后议胡传，或任民间访求、格物加二。两者都保留本朝做注三选一。
+[9] lixue.21「实学初成」  积格物达二十，发一次，获实学修正，三学皆可。
+    触发、在途、完成由 lixue_test_shixue、lixue_shixue_pending、lixue_gewuxue 管理。
+[9a] 经筵（0.1.8-local）  events/zz_lixue_book.txt，国家事件，皆为触发式。
+    forge_branch_5.1 经筵首讲，仅定次第。另四组分别从严查漂没、右文抑武、改革海禁、票拟相权进入。
+    lixue_book.9 渡子案（心外无物），.6 度牒与僧田（尽去佛老），.10 量水尺（格物致知）。
+    lixue_book.5 胡传去留，开馆与经学校雠共用，只议一次。.8 祭如在议，影响华夷或格物。
+    lixue_book.1 钦定经义（本朝做注）→ 次日 .2 / .3 / .4 → 1095 日后 .11 / .12 / .13。
+    理学考石准与岁课，心学辨乡约善恶簿，经学可走河防赋役、校经、辟异三途。
+    已颁官注以 lixue_book_fixed 为记，旧档完成任务而尚未选定可用决议 lixue_book_reopen。
+    试读用独立非铁人档，event lixue.10，event forge_branch_5.1，event lixue.20，event lixue_book.1。
+    各事件调用不代替任务本身，勿在长期档用控制台推进。
 
 --------------------------------------------------------------------------------
 【6】E 档 · 灾难线「理在何方」
@@ -281,23 +255,17 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
     on_end      lixue.19
     注          整套照原版 religious_turmoil.txt 改写；没有年份门槛
 
-[10] lixue.12「理在何方」          events/zz_lixue_yearly.txt:681
-    触发    灾难 on_start
-    自动做  set_country_flag = lixue_disaster_active（can_end 的 9125 天兜底读它）
-    界面    四选一，后三个有门槛：
-            a 言之有理      无条件         → change_religion = xinxue
-            b 返于注疏      需 lixue_jingxue_appeared → change_religion = jingxue
-            c 异端学说      需格物 >= 10   → 永久修正 lixue_path_yiduan
-            d 理学正道      需格物 >= 20   → 永久修正 lixue_path_lixue + lixue_shixue
-    共同    都置 lixue_li_resolved（挡掉 lixue.21 的实学自动触发）
-    验证    先 event lixue.10 再 event lixue.12，b 选项才可选
+[10] lixue.12「理在何方」  由灾难挂起，置 lixue_disaster_active。
+     定本前暂断。心学，或已出现的经学，或格物十以上以心学为异端，或格物二十以上仍宗程朱修实学。
+     定本后只处置私讲与纷争。临时裁决与定本共用转宗脚本，结算时清理互斥状态，保留实学和六经升级。
+     条件测试先触发 lixue.10 和 lixue.20，另以定本已颁的副本检查两种弭争选项。
 
-[11] lixue.11「士林之争」          events/zz_lixue_yearly.txt:449
+[11] lixue.11「士林之争」          events/zz_lixue_yearly.txt:708
     触发    灾难 on_monthly，random_events 权重 10/1210（≈每月 0.8%）
     界面    两项：禁其讲学（-1 稳定，僵化 -3）/ 听其自论（僵化 +2）
     验证    event lixue.11 直接点，两条都能看到效果
 
-[12] lixue.19「学术既定」          events/zz_lixue_yearly.txt:473
+[12] lixue.19「学术既定」          events/zz_lixue_yearly.txt:732
     触发    灾难 on_end
     自动做  clr_country_flag lixue_disaster_active + set_country_flag had_lixue_li（防重犯）
     界面    单选项「甚善」
@@ -307,7 +275,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【7】F 档 · 随机积累（MTTH）
 --------------------------------------------------------------------------------
-[13] lixue.30「格物之议」          events/zz_lixue_yearly.txt:565
+[13] lixue.30「格物之议」          events/zz_lixue_yearly.txt:841
     触发    MTTH 60 个月
     条件    religion_group = lixue_group 且没有 lixue_gewuxue
     界面    两项：命人实测（-50 行政点，僵化 -3，格物 +1）/ 仍以经义为先（僵化 +2）
@@ -317,17 +285,17 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【8】G 档 · 面板
 --------------------------------------------------------------------------------
-[15] lixue.41「华夷偏向」          events/zz_lixue_yearly.txt:775
+[15] lixue.41「华夷偏向」          events/zz_lixue_yearly.txt:978
     触发    决议 lixue_state → lixue.63 选项 b；或 lixue.63 直接查看华夷
     界面    六段文本按 yishi 档位择一显示 + 一个「知道了」
             描述里带 [Root.lixue_yishi.GetValue] 实际数值
             五档与对应年数（写在 loc 里，和 lixue_set_fuse_years 一致）：
-              -100 ~ -60  夷夏归一   融合 3 年
-               -60 ~ -20  蛮夷有礼   融合 10 年
-               -20 ~  0   华夷有别   融合 20 年
-                 0 ~  20  华夷有别   融合 20 年
-                20 ~  60  华夷应防   融合 40 年
-                60 ~ 100  华夷大防   融合 200 年
+              -100 至 -61  夷夏归一   合流 3 年
+               -60 至 -21  蛮夷有礼   合流 10 年
+               -20 至  -1  华夷有别   合流 20 年，民心向下
+                 0 至  19  华夷有别   合流 20 年，民心向上
+                20 至  59  华夷应防   合流 40 年
+                60 至 100  华夷大防   合流 200 年
     选项里再用 custom_tooltip 打印：当前所尊之经 + 已相融的各教
     注      这个事件只读，不改任何数值
 
@@ -547,13 +515,9 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 --------------------------------------------------------------------------------
 【9】H 档 · 合流完成
 --------------------------------------------------------------------------------
-lixue.50–55，events/zz_lixue_yearly.txt:833 / 851 / 869 / 887 / 905 / 923
-    以 lixue.50 为例，结构完全一样，只换宗教：
-      50 佛教  51 大乘  52 神道  53 泛灵  54 印度教  55 天方教（逊尼）
-    触发    lixue_tick_fuse 每年 -1，lixue_fuse_left <= 0 时触发对应那一条
-    自动做  clr_country_flag lixue_fusing / lixue_fuse_<教名>，lixue_fuse_left = 0
-    选项    单选项「甚善」→ add_harmonized_religion = <该教>
-    注      六条共用同一套本地化（lixue.50.t / .d / .a），改文案改一处即可
+lixue.50–55、lixue.68–88 分管 27 教。
+    年度结算归零后清除本次合流状态，给予对应修正，标记 lixue_harmonized_<教名>。
+    引擎合流对象使用单教镜像 lixue_he_<教名>，另行同步已归属的省份。大乘在大明开局预置。
     验证    event lixue.50 直接点，宗教面板应出现「已相融：小乘佛教」
 
 
@@ -590,21 +554,14 @@ lixue_sw.3  events/zz_lixue_southwest.txt:98  缅甸诸土司共御大明（lixu
 --------------------------------------------------------------------------------
 【11】决议（不是事件，但入口在这）
 --------------------------------------------------------------------------------
-decisions/zz_lixue_schools_decisions.txt，全部 potential 限 religion_group = lixue_group（2026-11-09 从单教改过来）
-
-  :5   lixue_state「理学状态」      always 可点 → 弹 lixue.63，三个选项：
-                                    查看改革呼声（僵化/意识形态/虔诚/四书 tooltip）
-                                    查看华夷状态（→ 弹 lixue.41）
-                                    查看合流状态（正在合流/已合流 tooltip）
-  :37  lixue_change_jing「重尊经学」10 年冷却（lixue_jing_cd 满 3650 天）→ 弹 lixue.6
-  :59  lixue_gewu_expand「加强向外探索」
-                                  需 lixue_xinxue_active 且无 lixue_gewuxue
-                                  -50 行政点，格物 +5
-  :76  lixue_convert_now「用夏变夷」需虔诚 >= 75（无冷却）
-                                  → 花虔诚 -50，弹 lixue.4
-  :90  lixue_fuse_now「夷夏归一」  需虔诚 < -75（无冷却）
-                                  → 花虔诚 +50，弹 lixue.3
-  :112 lixue_mod_intro「Mod 介绍」  always 可点，弹 lixue.64 → 择一进 lixue.66（历史史料）/ lixue.67（游戏机制）
+decisions/zz_lixue_schools_decisions.txt，七项均限三学。
+    8  lixue_book_reopen  覆议本朝经注。仅已完成本朝做注而未定本、未挂起的大明。
+   25  lixue_state  三学与民心。lixue.63 查询正学、经馆、所尊、华夷和合流。
+   37  lixue_change_jing  重议所尊。十年冷却，lixue.6。
+   60  lixue_gewu_expand  遣儒生履勘。心学已兴，格物未满 20，未成实学，耗 50 行政加 5 格物。
+   79  lixue_convert_now  用夏变夷。民心至少 75 且有合格邻省，扣 50，lixue.4。
+   97  lixue_fuse_now  夷夏归一。民心至多 −75，有候选且未在合流，加 50，lixue.3。
+  117  lixue_mod_intro  三学源流。lixue.64 进入源流或行法。
 
 
 --------------------------------------------------------------------------------
@@ -662,18 +619,16 @@ common/event_modifiers/
 
   每年 on_yearly_pulse_2
     └ lixue.1  僵化 +1，刷新档位，合流倒计时 -1
-        ├ 决议 lixue_fuse_now（虔诚 < -75）→ lixue.3（选目标）→ 每年 -1 → lixue.50–55（合流成功）
+        ├ 决议 lixue_fuse_now（民心 <= -75）→ lixue.3（选目标）→ 每年 -1 → lixue.50–55 或 68–88（合流成功）
         ├ 决议 lixue_convert_now（虔诚 >= 75）→ lixue.4（转 0/2/4/6/10 省）
         └ 格物 >= 20 → lixue.21（实学）
 
   每月 on_monthly_pulse
     └ lixue.2  僵化 >= 100 掷骰（2%），>= 120 必发
         └ lixue.10 心学登场（enable_religion + 立宗教中心 + 全局 flag）
-             ├ 立刻：灾难 potential 满足 → 统一度 < 0.75 时 can_start
-             │    └ lixue.12 四选一（心学 / 经学 / 异端 / 理学正道）
-             │         ├ 每月 lixue.11 士林之争（≈0.8%）
-             │         └ 满足 can_end → lixue.19 学术既定
-             └ MTTH 120 月：lixue.20 经学复起（可改宗经学）
+             ├ 「理在何方」任务召集首讲，未见经学时可提请 lixue.20。自然平均时间 120 月。
+             │    └ 三题齐备 → 四书与五经 → 本朝做注 → 定本与三年覆议，见 [9a]。
+             └ 灾难起动条件另计。lixue.12 在定本前暂断，定本后弭争。lixue.11 月检，lixue.19 结束。
 
 
 --------------------------------------------------------------------------------
@@ -801,18 +756,21 @@ common/event_modifiers/
   lixue_zhihe.1「黄河决堤」  触发：MNG、year≥1489、未完成「南北治河」；失 50 天命、5 稳定，转 .2。
   lixue_zhihe.2「治河方略」  南流：−3000 金、毁「淮河天险」（归德/徐州/凤阳/淮安/扬州 5 段）、淮扬+凤阳+归德+开封 −2 发展度且本地发展成本 +200%；北流：需「再起海运」完成或「还都南京」修正，−5000 金、毁京杭大运河北京—济南段（3 节点）、武定/莱州本地发展成本 +50%。
 
-  lixue_xiaozong.2「封还御批」、.3「圣人复起」、.4「左顺门伏阙」，在中枢动荡期间发生。
-  lixue_xiaozong.5「重塑朝堂」，皇权超过二十点时以 1 天 MTTH 结算。
-  lixue_xiaozong.6「士人胜利」，皇权连续低于二十点满十年时以 1 天 MTTH 结算。
-  lixue_issue_zhongzhi 及 _2 至 _9「颁布中旨」，按次解锁，后续两项代价各递增十点。
-  lixue_xiaozong.7「擢张璁入阁」由大礼议任务的中旨路线触发，任用张璁并给予十年辅政修正。
+  lixue_xiaozong.2「封还御批」、.3「圣人复起」、.4「左顺门伏阙」，中枢动荡期间各可发生一次。
+  lixue_xiaozong.5「重塑朝堂」，皇权超过二十点且稳定度至少为 +1 时以 1 天 MTTH 结算。
+  lixue_xiaozong.6「士人胜利」，皇权连续低于二十点满十年时以 1 天 MTTH 结算。奖励六点稳定度，溢出每点换五十行政点。
+  两种结局均认定继承礼法已定，供未领取「大礼议」任务的国家完成任务。
+  lixue_issue_zhongzhi 及 _2 至 _9「颁布中旨」，按次解锁，贤能与天命代价各递增十点，另损失 1 至 6 点稳定度。
+  lixue_xiaozong.7「擢张璁入阁」由大礼议任务中旨路线次日调取。已完成任务且符合条件的存档以 1 天 MTTH 补发。
   lixue_xiaozong.8 静默迁移尚在生效的旧版君主结局修正。
-  lixue_enact_succession_law「定继统之礼」在 1500 年起定礼，可走大礼议任务的另一条路线。
+  lixue_xiaozong.9「礼部重拟称号」满一年后 9 个月 MTTH，第三道中旨可提前召议。
+  lixue_xiaozong.10「议祔太庙」已议称号且满三年后 12 个月 MTTH，第四道中旨可提前召议。
+  lixue_enact_succession_law「定继统之礼」自 1500 年起可用，开启大礼议即封闭此决议路线。
   lixue_court.3「司礼监批红」，大明专用，替代该国的原版 flavor_mng.57，授予披红权。
   lixue_court.2「朱笔所归」，完成「钳制宦官」后裁定披红去留。
   lixue_ming_flavor.1「绮罗成风」、.2「四方之馔」、.3「饮馔成书」，独立的风味 MTTH 事件。
 
-#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.5, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_heir.2, lixue_heir.3, lixue_heir.4, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1, lixue_youzhu.1, lixue_youzhu.2, lixue_dynasty_color.1, lixue_dynasty_color.2, lixue_ming_dachen.1, lixue_ming_dachen.2, lixue_ming_dachen.3, lixue_court.1, lixue_zhihe.1, lixue_zhihe.2, lixue_xiaozong.2, lixue_xiaozong.3, lixue_xiaozong.4, lixue_xiaozong.5, lixue_xiaozong.6, lixue_xiaozong.7, lixue_xiaozong.8, lixue_ming_flavor.1, lixue_ming_flavor.2, lixue_ming_flavor.3, lixue_ming_flavor.4, lixue_ming_flavor.5, lixue_ming_flavor.6, lixue_ming_flavor.7, lixue_court.2, lixue_court.3, flavor_mng.57
-#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao, lixue_summon_zhuxiang, lixue_dynasty_virtue, lixue_heir_education, lixue_toggle_heir_test, lixue_adopt_heir, lixue_issue_zhongzhi, lixue_issue_zhongzhi_2, lixue_issue_zhongzhi_3, lixue_issue_zhongzhi_4, lixue_issue_zhongzhi_5, lixue_issue_zhongzhi_6, lixue_issue_zhongzhi_7, lixue_issue_zhongzhi_8, lixue_issue_zhongzhi_9, lixue_enact_succession_law
+#@ EVENTS: lixue.1, lixue.2, lixue.3, lixue.4, lixue.5, lixue.6, lixue.10, lixue.11, lixue.12, lixue.19, lixue.20, lixue.21, lixue.30, lixue.41, lixue.50, lixue.51, lixue.52, lixue.53, lixue.54, lixue.55, lixue.62, lixue.63, lixue.64, lixue.65, lixue.66, lixue.67, lixue_oir.1, lixue_oir.2, lixue_oir.5, lixue_oir.8, lixue_oir.9, lixue_oir.10, lixue_oir.11, lixue_oir.12, lixue_oir.13, lixue_oir.14, lixue_oir.15, lixue_oir.16, lixue_oir.17, lixue_oir.18, lixue_oir.19, lixue_oir.20, lixue_oir.22, lixue_oir.23, lixue_oir.24, lixue_oir.25, lixue_heir.1, lixue_heir.2, lixue_heir.3, lixue_heir.4, lixue_test.1, lixue_test.2, lixue_test.3, lixue_test.4, lixue_test.5, lixue_sw.1, lixue_sw.2, lixue_sw.3, lixue_northeast.1, lixue_northeast.2, lixue_northeast.3, lixue_northeast.4, lixue_northeast.6, forge_branch_1.1, forge_branch_2.1, forge_branch_3.1, forge_branch_4.1, forge_branch_5.1, lixue.68, lixue.69, lixue.70, lixue.71, lixue.72, lixue.73, lixue.74, lixue.75, lixue.76, lixue.77, lixue.78, lixue.79, lixue.80, lixue.81, lixue.82, lixue.83, lixue.84, lixue.85, lixue.86, lixue.87, lixue.88, lixue.89, lixue_xiaozong.1, lixue_youzhu.1, lixue_youzhu.2, lixue_dynasty_color.1, lixue_dynasty_color.2, lixue_ming_dachen.1, lixue_ming_dachen.2, lixue_ming_dachen.3, lixue_court.1, lixue_zhihe.1, lixue_zhihe.2, lixue_xiaozong.2, lixue_xiaozong.3, lixue_xiaozong.4, lixue_xiaozong.5, lixue_xiaozong.6, lixue_xiaozong.7, lixue_xiaozong.8, lixue_xiaozong.9, lixue_xiaozong.10, lixue_ming_flavor.1, lixue_ming_flavor.2, lixue_ming_flavor.3, lixue_ming_flavor.4, lixue_ming_flavor.5, lixue_ming_flavor.6, lixue_ming_flavor.7, lixue_court.2, lixue_court.3, flavor_mng.57, lixue_book.1, lixue_book.2, lixue_book.3, lixue_book.4, lixue_book.5, lixue_book.6, lixue_book.8, lixue_book.9, lixue_book.10, lixue_book.11, lixue_book.12, lixue_book.13
+#@ DECISIONS: lixue_state, lixue_change_jing, lixue_gewu_expand, lixue_convert_now, lixue_fuse_now, lixue_mod_intro, lixue_balance, lixue_balance_40, lixue_hanhua_menggu_wei_yuan, lixue_summon_youmao, lixue_summon_zhuxiang, lixue_dynasty_virtue, lixue_heir_education, lixue_toggle_heir_test, lixue_adopt_heir, lixue_issue_zhongzhi, lixue_issue_zhongzhi_2, lixue_issue_zhongzhi_3, lixue_issue_zhongzhi_4, lixue_issue_zhongzhi_5, lixue_issue_zhongzhi_6, lixue_issue_zhongzhi_7, lixue_issue_zhongzhi_8, lixue_issue_zhongzhi_9, lixue_enact_succession_law, lixue_book_reopen
 #@ RELIGIONS: confucianism:9, xinxue:30, jingxue:31
 #@ CENTERS: xinxue, jingxue

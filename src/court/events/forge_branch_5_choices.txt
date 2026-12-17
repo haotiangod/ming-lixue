@@ -1,30 +1,42 @@
 namespace = forge_branch_5
 
+# [AI 建议][AI 数值] 初议在前，成效见后续任务。
 country_event = {
- id = forge_branch_5.1
- title = forge_branch_5_event_title
- desc = forge_branch_5_event_desc
- picture = COURT_eventPicture
- is_triggered_only = yes
- option = {
-  name = forge_branch_5_option_1
-  clr_country_flag = forge_branch_5_route_2
-  clr_country_flag = forge_branch_5_route_3
-  set_country_flag = forge_branch_5_route_1
-  swap_non_generic_missions = yes
- }
- option = {
-  name = forge_branch_5_option_2
-  clr_country_flag = forge_branch_5_route_1
-  clr_country_flag = forge_branch_5_route_3
-  set_country_flag = forge_branch_5_route_2
-  swap_non_generic_missions = yes
- }
- option = {
-  name = forge_branch_5_option_3
-  clr_country_flag = forge_branch_5_route_1
-  clr_country_flag = forge_branch_5_route_2
-  set_country_flag = forge_branch_5_route_3
-  swap_non_generic_missions = yes
- }
+	id = forge_branch_5.1
+	title = forge_branch_5_event_title
+	desc = forge_branch_5_event_desc
+	picture = LIXUE_LIXUE_eventPicture
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = forge_branch_5_heard } }
+	immediate = { set_country_flag = forge_branch_5_heard }
+	option = {
+		name = forge_branch_5_option_1
+		ai_chance = { factor = 4 }
+		custom_tooltip = lixue_book_open_li_tt
+		hidden_effect = {
+			clr_country_flag = forge_branch_5_route_2
+			clr_country_flag = forge_branch_5_route_3
+			set_country_flag = forge_branch_5_route_1
+		}
+	}
+	option = {
+		name = forge_branch_5_option_2
+		ai_chance = { factor = 2 }
+		custom_tooltip = lixue_book_open_xin_tt
+		hidden_effect = {
+			clr_country_flag = forge_branch_5_route_1
+			clr_country_flag = forge_branch_5_route_3
+			set_country_flag = forge_branch_5_route_2
+		}
+	}
+	option = {
+		name = forge_branch_5_option_3
+		ai_chance = { factor = 2 }
+		custom_tooltip = lixue_book_open_jing_tt
+		hidden_effect = {
+			clr_country_flag = forge_branch_5_route_1
+			clr_country_flag = forge_branch_5_route_2
+			set_country_flag = forge_branch_5_route_3
+		}
+	}
 }

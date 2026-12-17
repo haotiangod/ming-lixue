@@ -6,9 +6,9 @@
 
 
  # ---------- decision 1: reform pressure ----------
- lixue_state_title:0 "理学状态"
- lixue_state_desc:0 "总览本朝理学：僵化之声、华夷之向、合流之教，点开分项查看。"
- lixue_state_value:0 "理学僵化：[Root.lixue_rigidity.GetValue]"
+ lixue_state_title:0 "三学与民心"
+ lixue_state_desc:0 "查本朝正学、所尊之经、格物与僵化之数，并观华夷偏向及诸教合流。"
+ lixue_state_value:0 "理学僵化 §Y[Root.lixue_rigidity.GetValue]§! / 120，格物 §Y[Root.lixue_gewu_count.GetValue]§! / 20。\n华夷偏向 [Root.lixue_yishi.GetValue]，民心 [Root.lixue_qiancheng.GetValue]。"
 
  # ---------- decision 2: Hua-Yi alignment ----------
  lixue_huayi_title:0 "华夷偏向"
@@ -36,79 +36,79 @@
 
  # ---------- event lixue.3: Yi-Xia as one (piety at the low end) ----------
  lixue.3.t:0 "夷夏归一"
- lixue.3.d:0 "民心已至极低，夷夏之界可泯。择一教而相融，天下共由此道。"
+ lixue.3.d:0 "诸教各有所守。今择境内一教议其合流，议定后依华夷偏向计年。若诸说未合，尚可暂缓。"
  lixue.3.a:0 "融上座部佛教"
  lixue.3.b:0 "融大乘佛教"
  lixue.3.c:0 "融神道教"
  lixue.3.dd:0 "融泛灵论"
  lixue.3.e:0 "融印度教"
  lixue.3.f:0 "融逊尼派"
- lixue.3.g:0 "暂缓"
+ lixue.3.g:0 "暂缓，民心照旧。"
 
  # ---------- event lixue.4: civilize the Yi (piety at the high end) ----------
  lixue.4.t:0 "用夏变夷"
- lixue.4.d:0 "民心已至极高，可推夏礼于接壤之地。"
+ lixue.4.d:0 "朝廷欲行本朝之教，宜先从与我相邻的治下异教诸省议起。"
  lixue.4.a:0 "行之于接壤诸省，耗民心五十"
- lixue.4.b:0 "暂缓"
+ lixue.4.b:0 "暂缓，民心照旧。"
 
  # ---------- event lixue.5: choose the classic at start ----------
- lixue.5.t:0 "本朝经学"
- lixue.5.d:0 "经各有其用。本朝取士，当先定所尊，以正学术。"
+ lixue.5.t:0 "本朝所尊"
+ lixue.5.d:0 "经筵请定日讲所先。五经可专尊其一，也可兼取众长。\n\n此议只定所尊之经。日后理学、心学、经学三家并陈，仍须另议取士之法。"
  lixue.5.a:0 "不偏不移"
- lixue.5.b:0 "遵从春秋"
- lixue.5.c:0 "遵从易"
- lixue.5.dd:0 "遵从书"
- lixue.5.e:0 "遵从诗"
- lixue.5.f:0 "遵从礼"
+ lixue.5.b:0 "尊《春秋》"
+ lixue.5.c:0 "尊《易》"
+ lixue.5.dd:0 "尊《尚书》"
+ lixue.5.e:0 "尊《诗经》"
+ lixue.5.f:0 "尊《礼记》"
 
  # ---------- event lixue.6: re-establish the classic ----------
- lixue.6.t:0 "重尊经学"
- lixue.6.d:0 "朝廷重议经学所尊。择一而定，以正学术。"
+ lixue.6.t:0 "重议所尊"
+ lixue.6.d:0 "前议所尊之经，今可更易。诸经既得之进阶，改尊后仍存。此议不更本朝取士之法。"
  lixue.6.a:0 "不偏不移"
- lixue.6.b:0 "遵从春秋"
- lixue.6.c:0 "遵从易"
- lixue.6.dd:0 "遵从书"
- lixue.6.e:0 "遵从诗"
- lixue.6.f:0 "遵从礼"
+ lixue.6.b:0 "尊《春秋》"
+ lixue.6.c:0 "尊《易》"
+ lixue.6.dd:0 "尊《尚书》"
+ lixue.6.e:0 "尊《诗经》"
+ lixue.6.f:0 "尊《礼记》"
 
  # ---------- disaster: li zai he fang ----------
  lixue_li_zai_hefang:0 "理在何方"
  lixue_li_zai_hefang_disaster:0 "理在何方"
  lixue_li_zai_hefang_desc:0 "心学既行，士林惟言心性，不复问外物。或守心即理，或返注疏，或谓理在事物、当实测以求之。朝廷不能无所从，而天下学术将由是而定。"
- lixue.10.t:0 "心学"
- lixue.10.d:0 "本朝理学行之已久，士林惟求诸内，不复措意外物。积久遂有倡「心即宇宙」者，谓天下之理皆备于吾心，不待外求。其说简捷，学者翕然从之。今讲学之所已立，士人争赴其门。"
- lixue.10.a:0 "其说可行"
+ lixue.10.t:0 "本心之辨"
+ lixue.10.d:0 "一生赴试，父病于途。试期已迫，友人劝其先行，他却折回侍药。榜发，同舍有以孝义一篇得中者。诸生相顾，问得中者所写，失期者所行，究竟孰为得学？\n\n有人取陆氏旧书来读，讲舍为之一新。自此郡县相与会讲，论学者多自此心说起。"
+ lixue.10.a:0 "听其讲学，取所论进呈。"
  lixue.10.b:0 "返于注疏"
  lixue.10.c:0 "格物致知"
  lixue.11.t:0 "士林之争"
- lixue.11.d:0 "讲学之士与守经者相攻不已，朝廷不可不察。"
- lixue.11.a:0 "禁其讲学"
- lixue.11.b:0 "听其自论"
- lixue.19.t:0 "学术既定"
- lixue.19.d:0 "本朝学术既定，境内无他学派，士心得一。"
- lixue.19.a:0 "甚善"
- lixue.20.t:0 "经学复起"
- lixue.20.d:0 "心学既行十年，士有返而治经者。其说以训诂为先，谓不读书则理无由明。"
- lixue.20.a:0 "从经学"
- lixue.20.b:0 "仍主心学"
- lixue.21.t:0 "实学"
- lixue.21.d:0 "本朝既命人实测事物，积岁有得。士有专以格物为学者，谓理在事物，可验而知。朝廷既许其说，实学遂立，然仍附于理学，不别为宗。"
- lixue.21.a:0 "甚善"
+ lixue.11.d:0 "诸生各揭同门姓名于学宫，指斥异己。一县两学，童子往来亦须绕道。知县请示，能否封闭讲堂，以止争端？"
+ lixue.11.a:0 "暂闭讲堂，召诸生各陈所学。"
+ lixue.11.b:0 "学官守旧章，任其自论。"
+ lixue.19.t:0 "讲席渐宁"
+ lixue.19.d:0 "郡县来报，诸生复得同堂赴试。旧日相攻的文字仍存书肆，然论难者各举其书，相见尚能行礼。"
+ lixue.19.a:0 "令诸学照常开讲。"
+ lixue.20.t:0 "经生问政"
+ lixue.20.d:0 "郡中大水，仓吏说仓廪足支三月，开门却只见半仓。里老告县，旧册沿用大斗，新粮是小斗量入。讲席争心性已数年，今日竟无人说得清一斗应盛几何。\n\n有士携经传、方志与历年征簿，逐条比勘，言救今日之弊，须把经书读到州县去。书商愿为刻板，翰林也来请开一馆。"
+ lixue.20.a:0 "出帑开馆，先校传注。"
+ lixue.20.b:0 "许其自访郡县，书成再进。"
+ lixue.21.t:0 "实学初成"
+ lixue.21.d:0 "初遣诸生量田，所上尽是图。再遣，则旁书田之高下、水之深浅。如今附有三年收成，旧说之误，执图可见。学官请将诸篇分门藏于学宫，后有新验，许更正之。"
+ lixue.21.a:0 "著为实学，三家皆可习之。"
  lixue.30.t:0 "格物之议"
- lixue.30.d:0 "有言：理在事物，当实测以求之。亦有言：理在心，求诸外者非是。"
- lixue.30.a:0 "命人实测"
- lixue.30.b:0 "仍以经义为先"
+ lixue.30.d:0 "水部请遣儒生会同工匠，往量堤岸。掌教者以岁试在即，恐诸生废业。两边所请，皆是这几名通算的生员。"
+ lixue.30.a:0 "准以量堤代岁课。"
+ lixue.30.b:0 "试期已近，仍令温书。"
 
  # ---------- li zai he fang rewrite ----------
  lixue.2.t:0 "岁计"
  lixue.2.d:0 "岁计。"
  lixue.12.t:0 "理在何方"
- lixue.12.d:0 "心学既行，士林分立。有言心即是理，不必求诸外者；有言当返注疏，以经为断者；亦有言理在事物，当实测以求之者。朝廷将安所从？"
- lixue.12.a:0 "言之有理"
- lixue.12.b:0 "返于注疏"
- lixue.12.c:0 "异端学说"
- lixue_gewu_expand_title:0 "加强向外探索"
- lixue_gewu_expand_desc:0 "命人实测事物，以求其理。耗行政点数五十，得格物之积。心学既起，士始肯从事于此。"
+ lixue.12.d:0 "诸生各守师说，互斥为异端。郡县报来，学宫两月未得开讲，试院门前已有人撕毁榜文。讲官请朝廷明示所守，先息今日之争。"
+ lixue.12.a:0 "许以本心立说，暂从心学。"
+ lixue.12.b:0 "各据传注，暂从经学。"
+ lixue.12.c:0 "守程朱旧学，禁心学讲席。"
+ lixue_gewu_expand_title:0 "遣儒生履勘"
+ lixue_gewu_expand_desc:0 "命儒生与有司亲勘田亩、河渠。费§Y50§!行政点，积格物§G5§!。积至§Y20§!，可成实学。"
 
  # ---------- three religions ----------
  xinxue:0 "心学"
@@ -119,14 +119,14 @@
 
  # ---------- huayi panel ----------
  lixue.41.t:0 "华夷偏向"
- lixue.41.d.yixia:0 "本朝夷夏归一。意识形态 [Root.lixue_yishi.GetValue]（−100 ~ −60）：融合需要 3 年、融合速度 +566.67%、禁传教、传教 −1、异教容忍 +6、外交声望 +2、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.manyi:0 "本朝蛮夷有礼。意识形态 [Root.lixue_yishi.GetValue]（−60 ~ −20）：融合需要 10 年、融合速度 +100%、转教 2 省、异教容忍 +3、顾问费 −10%、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.youbie_fu:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（−20 ~ 0）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 −[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.youbie_zheng:0 "本朝华夷有别。意识形态 [Root.lixue_yishi.GetValue]（0 ~ +20）：融合需要 20 年、转教 4 省、外交声望 +1、顾问费 −5%、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
- lixue.41.d.dafang:0 "本朝华夷大防。意识形态 [Root.lixue_yishi.GetValue]（+60 ~ +100）：融合需要 200 年、融合速度 −90%、转教 10 省、传教 +1、传教强度 +3%、异端容忍 −5、异教容忍 −4、动乱 +1、外交声望 −2、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
+ lixue.41.d.yixia:0 "§Y夷夏归一§!　华夷偏向 [Root.lixue_yishi.GetValue]（-100 至 -61）。\n\n合流需 3 年，停行转教。民心每月 −[Root.lixue_qiancheng_mag.GetValue]。\n传教士 −1，异教容忍 +6，外交声望 +2。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
+ lixue.41.d.manyi:0 "§Y蛮夷有礼§!　华夷偏向 [Root.lixue_yishi.GetValue]（-60 至 -21）。\n\n合流需 10 年，一次可转教 2 省。民心每月 −[Root.lixue_qiancheng_mag.GetValue]。\n异教容忍 +3，顾问费 −10%。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
+ lixue.41.d.youbie_fu:0 "§Y华夷有别§!　华夷偏向 [Root.lixue_yishi.GetValue]（-20 至 -1）。\n\n合流需 20 年，一次可转教 4 省。民心每月 −[Root.lixue_qiancheng_mag.GetValue]。\n外交声望 +1，顾问费 −5%。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
+ lixue.41.d.youbie_zheng:0 "§Y华夷有别§!　华夷偏向 [Root.lixue_yishi.GetValue]（0 至 19）。\n\n合流需 20 年，一次可转教 4 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n外交声望 +1，顾问费 −5%。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
+ lixue.41.d.dafang:0 "§Y华夷大防§!　华夷偏向 [Root.lixue_yishi.GetValue]（60 至 100）。\n\n合流需 200 年，一次可转教 10 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n传教士 +1，传教强度 +3%，异端容忍 −5，异教容忍 −4，全国叛乱 +1，外交声望 −2。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
  lixue.41.a:0 "知道了"
  lixue_convert_now_title:0 "用夏变夷"
- lixue_convert_now_desc:0 "命边地改奉本朝之教。§Y民心至少 +75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之耗民心五十，按意识形态档位转接壤省份。未达门槛时本卡仍显示，只不可点。"
+ lixue_convert_now_desc:0 "民心至少§Y75§!，现为[Root.lixue_qiancheng.GetValue]。境内须有与本国其他省份相邻的异教省。夷夏归一时停行，余四档依次最多转教二、四、六、十省。行之耗民心五十。"
 
  # ---------- ideology layer ----------
  lixue.50.t:0 "合流既成"
@@ -134,7 +134,7 @@
  lixue.50.a:0 "甚善"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 "本朝华夷应防。意识形态 [Root.lixue_yishi.GetValue]（+20 ~ +60）：融合需要 40 年、融合速度 −50%、转教 6 省、异端容忍 −2、异教容忍 −1、外交声望 −1、民心 +[Root.lixue_qiancheng_mag.GetValue]/月。"
+ lixue.41.d.tier4:0 "§Y华夷应防§!　华夷偏向 [Root.lixue_yishi.GetValue]（20 至 59）。\n\n合流需 40 年，一次可转教 6 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n异端容忍 −2，异教容忍 −1，外交声望 −1。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
  lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
 
  # ---------- fuse countdown ----------
@@ -155,45 +155,45 @@
 
  # ---------- event lixue.62（每月·民心摆动，hidden）----------
  lixue.62.t:0 "民心月变"
- lixue.62.d:0 "月已更，朝野向背随经学所尊而移。"
+ lixue.62.d:0 "时月递迁，民心随华夷偏向而移。"
 
  # ---------- event lixue.63（理学状态总览，三个选项）----------
- lixue.63.t:0 "理学状态"
- lixue.63.d:0 "本朝理学，纲目有三：一曰僵化之声，二曰华夷之向，三曰合流之教。择一观之。"
- lixue.63.a:0 "查看改革呼声"
- lixue.63.b:0 "查看华夷状态"
- lixue.63.c:0 "查看合流状态"
+ lixue.63.t:0 "三学与民心"
+ lixue.63.d:0 "§Y僵化§! [Root.lixue_rigidity.GetValue] / 120      §Y格物§! [Root.lixue_gewu_count.GetValue] / 20\n§Y华夷偏向§! [Root.lixue_yishi.GetValue]     §Y民心§! [Root.lixue_qiancheng.GetValue]\n\n移至首项，可查本朝正学与经馆诸议。次项列所尊之经及华夷得失。末项查诸教合流之期。"
+ lixue.63.a:0 "查正学与经馆诸议"
+ lixue.63.b:0 "查所尊之经与华夷偏向"
+ lixue.63.c:0 "查合流之教与余年"
 
  # ---------- 决议：夷夏归一（手动融合）----------
  lixue_fuse_now_title:0 "夷夏归一"
- lixue_fuse_now_desc:0 "以德怀远，择一异教相融之。§Y民心须不高于 -75§!（当前 [Root.lixue_qiancheng.GetValue]）；行之得民心五十，之后逐年倒计时，归零方成。未达门槛时本卡仍显示，只不可点。"
+ lixue_fuse_now_desc:0 "择境内一教合流。民心须不高于§Y−75§!，当前为[Root.lixue_qiancheng.GetValue]。议定后民心回升五十，一次只议一教，年数按起议时的华夷偏向而定。"
 
  # ---------- 决议：mod 介绍（只读，点决议弹 lixue.64）----------
- lixue_mod_intro_title:0 "Mod 介绍"
- lixue_mod_intro_desc:0 "本 mod 以理学重做明朝的宗教与世界观。点开可看历史依据与玩法机制。"
+ lixue_mod_intro_title:0 "三学源流"
+ lixue_mod_intro_desc:0 "论三家所宗，查会讲、取士、民心与合流之法。"
 
  # --- lixue.64（入口，择一进 66 / 67）---
- lixue.64.t:0 "Mod 介绍"
- lixue.64.d:0 "本 mod 以理学重做明朝的宗教与世界观。分两处讲：一曰历史史料，言机制从何而来；二曰游戏机制，言四端如何运行。"
- lixue.64.a:0 "历史史料"
- lixue.64.b:0 "游戏机制"
+ lixue.64.t:0 "三学源流"
+ lixue.64.d:0 "有问于经筵，程朱、陆氏所学各有师承，诸儒又同治一经，何以异其所尚？取士既定，诸教相处又当何如？"
+ lixue.64.a:0 "三家所宗何在？"
+ lixue.64.b:0 "治学与治国，如何相济？"
 
  # --- lixue.66（历史史料）---
- lixue.66.t:0 "历史史料"
+ lixue.66.t:0 "经筵问学"
  lixue.66.a:0 "知道了"
- lixue.66.d:0 "本 mod 的骨架取自明朝科举旧制。永乐《五经大全》（1415 成书）定五经用传：春秋用胡安国《春秋传》（胡氏主「尊王攘夷」，曰「中国而夷狄则狄之，夷狄猾夏则膺之」）、书用蔡沈《书集传》、诗用朱熹《诗集传》、礼记用陈澔《礼记集说》、易用程颐《易传》并朱熹《本义》；四书用朱熹《章句集注》。\n科举「五经取一、四书齐全」，故四书之效并入学理本身，五经择一为专经、各补一块短板。\n程朱「格物穷理」愈走愈内向、注疏愈繁而实学愈疏，此「理学僵化」的史实依据；王阳明心学「向内求心」，正是僵化极处爆发的「心学」。"
+ lixue.66.d:0 "§Y理学§!　《大学》言格物致知。国朝以朱子注解取士，白鹿洞学规亦重笃行。熟读章句，临事能否推求其理？\n\n§Y心学§!　陆氏发明本心，后来讲者尤重事上磨炼。乡约劝善，倘执簿者存私，又当从何处正起？\n\n§Y经学§!　三家皆读经。此处专说舍空谈、求诸经传的一路。学者可访求民瘼，也可入馆校书。馆臣受俸，未必便许诸生凭新注取功名。"
 
  # --- lixue.67（游戏机制）---
- lixue.67.t:0 "游戏机制"
+ lixue.67.t:0 "三学行法"
  lixue.67.a:0 "知道了"
- lixue.67.d:0 "§G理学僵化§!：逐年上涨；过百每月掷骰，满一百二十必发「心学」。心学传播后爆灾难「理在何方」，灾难中四选一。\n\n§G华夷§!：意识形态 −100 ~ +100，分五档（夷夏归一 / 蛮夷有礼 / 华夷有别 / 华夷应防 / 华夷大防）。\n\n§G人心所向§!：宗教面板上那条即是，标题写明「人心所向」；条内装的数值称§Y民心§!（−100 ~ +100），随意识形态逐月涨落。民心 ≥ +75 可发「用夏变夷」，≤ −75 可发「夷夏归一」；两端各挂一个常态修正（向化 / 怀远）。\n\n§G合流§!：夷夏归一端择一异教相融（上座部佛教、大乘佛教、神道教、泛灵论、印度教、逊尼派），逐年倒计时，归零而成；已相融之教不再视为异端。\n\n§G心学与格物§!：心学成后可「加强向外探索」积格物，格物满则格物学立。\n\n§G术语§!：标记为「属国」即默认包含朝贡国；不含朝贡的属国一律称「藩属（不含朝贡）」，其余情形会在该处单独说明。"
+ lixue.67.d:0 "§Y会讲§!　僵化每年增一，至一百每月有机缘兴起心学，一百二十必兴。大明可从「理在何方」听三家之说，完成「四书」「五经」后在「本朝做注」择一定本。灾难另看境内异派与统一度。\n\n§Y取士§!　首讲与定本相同，得二十五行政点。次日议行法，三年后覆议。格物积至二十，实学可成。\n\n§Y民心§!　尊《春秋》使华夷偏向每年加一，尊《礼》减一。民心至七十五可转教，至负七十五可合流。由宽至严，合流各需三、十、二十、四十、二百年。"
 
  # ---------- 变量显示名（让 set_variable 等效果的 tooltip 显示中文而非变量名）----------
  # 官方 wiki Variables 条目：给变量名配 localisation key，即可在 tooltip 显示中文。
 lixue_qiancheng:0 "民心"
-lixue_yishi:0 "意识形态"
-lixue_yishi_max:0 "意识形态上限"
-lixue_yishi_min:0 "意识形态下限"
+lixue_yishi:0 "华夷偏向"
+lixue_yishi_max:0 "华夷偏向上限"
+lixue_yishi_min:0 "华夷偏向下限"
 lixue_rigidity:0 "理学僵化"
  lixue_fuse_left:0 "合流剩余年数"
  lixue_qiancheng_zheng:0 "理学：向化（民心 ≥ +75）"

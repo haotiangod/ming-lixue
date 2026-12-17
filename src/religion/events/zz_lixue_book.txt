@@ -1,0 +1,479 @@
+namespace = lixue_book
+
+# [AI 建议][AI 数值] D-0061。题本先后、经馆取舍、科场正学三者分记。
+
+country_event = {
+	id = lixue_book.1
+	title = lixue_book.1.t
+	desc = lixue_book.1.d
+	picture = LIXUE_LIXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		is_lixue_religion = yes NOT = { has_country_flag = lixue_book_fixed }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_call }
+		enable_religion = xinxue
+		enable_religion = jingxue
+	}
+	option = {
+		name = lixue_book.1.a
+		ai_chance = { factor = 6 }
+		custom_tooltip = lixue_book_choice_lixue_tt
+		if = {
+			limit = { has_country_flag = forge_branch_5_route_1 }
+			custom_tooltip = lixue_book_first_lixue_tt
+			add_adm_power = 25
+		}
+		hidden_effect = {
+			lixue_rule_lixue = yes
+			lixue_publish_book = yes
+			lixue_field_lixue = yes
+			country_event = { id = lixue_book.2 days = 1 }
+		}
+	}
+	option = {
+		name = lixue_book.1.b
+		ai_chance = { factor = 2 }
+		custom_tooltip = lixue_book_choice_xinxue_tt
+		if = {
+			limit = { has_country_flag = forge_branch_5_route_2 }
+			custom_tooltip = lixue_book_first_xinxue_tt
+			add_adm_power = 25
+		}
+		hidden_effect = {
+			lixue_rule_xinxue = yes
+			lixue_publish_book = yes
+			lixue_field_xinxue = yes
+			country_event = { id = lixue_book.3 days = 1 }
+		}
+	}
+	option = {
+		name = lixue_book.1.c
+		ai_chance = { factor = 2 }
+		custom_tooltip = lixue_book_choice_jingxue_tt
+		if = {
+			limit = { has_country_flag = forge_branch_5_route_3 }
+			custom_tooltip = lixue_book_first_jingxue_tt
+			add_adm_power = 25
+		}
+		hidden_effect = {
+			lixue_rule_jingxue = yes
+			lixue_publish_book = yes
+			lixue_field_jingxue = yes
+			country_event = { id = lixue_book.4 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = lixue_book.2
+	title = lixue_book.2.t
+	desc = lixue_book.2.d
+	picture = LIXUE_LIXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = lixue_book_fixed has_country_flag = lixue_path_lixue NOT = { has_country_flag = lixue_book_seen_2 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_2 }
+	}
+	option = {
+		name = lixue_book.2.a
+		trigger = { adm_power = 25 }
+		ai_chance = { factor = 4 }
+		add_adm_power = -25
+		change_variable = { which = lixue_gewu_count value = 5 }
+		hidden_effect = { lixue_test_shixue = yes }
+		capital_scope = { add_province_modifier = { name = lixue_book_measure duration = 3650 } }
+		hidden_effect = { set_country_flag = lixue_book_exam_field }
+		custom_tooltip = lixue_book_review_11_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.11 days = 1095 }
+		}
+	}
+	option = {
+		name = lixue_book.2.b
+		ai_chance = { factor = 1 }
+		change_variable = { which = lixue_gewu_count value = 2 }
+		hidden_effect = { lixue_test_shixue = yes }
+		add_country_modifier = { name = lixue_book_recite duration = 1095 }
+		hidden_effect = { set_country_flag = lixue_book_exam_read }
+		custom_tooltip = lixue_book_review_11_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.11 days = 1095 }
+		}
+	}
+}
+
+country_event = {
+	id = lixue_book.3
+	title = lixue_book.3.t
+	desc = lixue_book.3.d
+	picture = LIXUE_XINXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = lixue_book_fixed has_country_flag = lixue_path_xinxue NOT = { has_country_flag = lixue_book_seen_3 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_3 }
+	}
+	option = {
+		name = lixue_book.3.a
+		ai_chance = { factor = 3 }
+		add_country_modifier = { name = lixue_book_lectures duration = 1095 }
+		capital_scope = { add_province_modifier = { name = lixue_book_local duration = 3650 } }
+		hidden_effect = { set_country_flag = lixue_book_open_meeting }
+		custom_tooltip = lixue_book_review_12_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.12 days = 1095 }
+		}
+	}
+	option = {
+		name = lixue_book.3.b
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = lixue_book_register duration = 1095 }
+		add_mil_power = 25
+		hidden_effect = { set_country_flag = lixue_book_rolls }
+		custom_tooltip = lixue_book_review_12_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.12 days = 1095 }
+		}
+	}
+}
+
+country_event = {
+	id = lixue_book.4
+	title = lixue_book.4.t
+	desc = lixue_book.4.d
+	picture = LIXUE_JINGXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = lixue_book_fixed has_country_flag = lixue_path_jingxue NOT = { has_country_flag = lixue_book_seen_4 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_4 }
+	}
+	option = {
+		name = lixue_book.4.a
+		ai_chance = { factor = 4 }
+		add_country_modifier = { name = lixue_book_survey duration = 1095 }
+		change_variable = { which = lixue_gewu_count value = 3 }
+		hidden_effect = { lixue_test_shixue = yes }
+		hidden_effect = { set_country_flag = lixue_book_field }
+		custom_tooltip = lixue_book_review_13_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.13 days = 1095 }
+		}
+	}
+	option = {
+		name = lixue_book.4.b
+		ai_chance = { factor = 3 }
+		add_country_modifier = { name = lixue_book_compiled duration = 1095 }
+		if = {
+			limit = { NOT = { has_country_flag = lixue_book_seen_5 } }
+			hidden_effect = {
+				country_event = { id = lixue_book.5 days = 5 }
+			}
+		}
+		hidden_effect = { set_country_flag = lixue_book_archive }
+		custom_tooltip = lixue_book_review_13_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.13 days = 1095 }
+		}
+	}
+	option = {
+		name = lixue_book.4.c
+		ai_chance = { factor = 1 }
+		add_country_modifier = { name = lixue_book_exclusion duration = 1095 }
+		change_variable = { which = lixue_yishi value = 10 }
+		hidden_effect = { lixue_refresh_debate = yes }
+		if = {
+			limit = { has_country_flag = lixue_book_temples }
+			add_prestige = 5
+		}
+		hidden_effect = { set_country_flag = lixue_book_exclude }
+		custom_tooltip = lixue_book_review_13_tt
+		hidden_effect = {
+			country_event = { id = lixue_book.13 days = 1095 }
+		}
+	}
+}
+
+country_event = {
+	id = lixue_book.5
+	title = lixue_book.5.t
+	desc = lixue_book.5.d
+	picture = LIXUE_JINGXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		is_lixue_religion = yes NOT = { has_country_flag = lixue_book_seen_5 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_5 }
+	}
+	option = {
+		name = lixue_book.5.a
+		ai_chance = { factor = 1 }
+		hidden_effect = { set_country_flag = lixue_book_notes }
+		add_country_modifier = { name = lixue_book_annotated duration = 3650 }
+		add_dip_power = 15
+	}
+	option = {
+		name = lixue_book.5.b
+		ai_chance = { factor = 2 }
+		hidden_effect = { set_country_flag = lixue_book_abridged }
+		add_country_modifier = { name = lixue_book_redacted duration = 3650 }
+		change_variable = { which = lixue_yishi value = -5 }
+		hidden_effect = { lixue_refresh_debate = yes }
+	}
+}
+
+country_event = {
+	id = lixue_book.6
+	title = lixue_book.6.t
+	desc = lixue_book.6.d
+	picture = LIXUE_JINGXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		is_lixue_religion = yes NOT = { has_country_flag = lixue_book_seen_6 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_6 }
+	}
+	option = {
+		name = lixue_book.6.a
+		ai_chance = { factor = 2 }
+		hidden_effect = { set_country_flag = lixue_book_temples }
+		add_country_modifier = { name = lixue_book_estates duration = 3650 }
+		change_variable = { which = lixue_yishi value = 5 }
+		hidden_effect = { lixue_refresh_debate = yes }
+	}
+	option = {
+		name = lixue_book.6.b
+		ai_chance = { factor = 3 }
+		hidden_effect = { set_country_flag = lixue_book_licenses }
+		add_country_modifier = { name = lixue_book_restraint duration = 3650 }
+		change_variable = { which = lixue_yishi value = -5 }
+		hidden_effect = { lixue_refresh_debate = yes }
+	}
+}
+
+country_event = {
+	id = lixue_book.8
+	title = lixue_book.8.t
+	desc = lixue_book.8.d
+	picture = LIXUE_LIXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		is_lixue_religion = yes NOT = { has_country_flag = lixue_book_seen_8 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_8 }
+	}
+	option = {
+		name = lixue_book.8.a
+		ai_chance = { factor = 1 }
+		change_variable = { which = lixue_yishi value = -10 }
+		hidden_effect = { lixue_refresh_debate = yes }
+		add_dip_power = 20
+	}
+	option = {
+		name = lixue_book.8.b
+		ai_chance = { factor = 1 }
+		change_variable = { which = lixue_gewu_count value = 2 }
+		hidden_effect = { lixue_test_shixue = yes }
+		add_country_modifier = { name = lixue_book_memorial duration = 1825 }
+	}
+	option = {
+		name = lixue_book.8.c
+		ai_chance = { factor = 1 }
+		change_variable = { which = lixue_yishi value = 10 }
+		hidden_effect = { lixue_refresh_debate = yes }
+		add_prestige = 5
+	}
+}
+
+country_event = {
+	id = lixue_book.9
+	title = lixue_book.9.t
+	desc = lixue_book.9.d
+	picture = LIXUE_XINXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		is_lixue_religion = yes NOT = { has_country_flag = lixue_book_seen_9 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_9 }
+	}
+	option = {
+		name = lixue_book.9.a
+		ai_chance = { factor = 1 }
+		add_dip_power = 15
+		hidden_effect = { set_country_flag = lixue_book_ferry }
+	}
+	option = {
+		name = lixue_book.9.b
+		ai_chance = { factor = 1 }
+		change_variable = { which = lixue_gewu_count value = 2 }
+		hidden_effect = { lixue_test_shixue = yes }
+		hidden_effect = { set_country_flag = lixue_book_ferry_witness }
+	}
+}
+
+country_event = {
+	id = lixue_book.10
+	title = lixue_book.10.t
+	desc = lixue_book.10.d
+	picture = LIXUE_LIXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		is_lixue_religion = yes NOT = { has_country_flag = lixue_book_seen_10 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_10 }
+	}
+	option = {
+		name = lixue_book.10.a
+		trigger = { adm_power = 20 }
+		ai_chance = { factor = 3 }
+		change_variable = { which = lixue_gewu_count value = 5 }
+		hidden_effect = { lixue_test_shixue = yes }
+		add_adm_power = -20
+	}
+	option = {
+		name = lixue_book.10.b
+		ai_chance = { factor = 1 }
+		change_variable = { which = lixue_gewu_count value = 2 }
+		hidden_effect = { lixue_test_shixue = yes }
+		add_prestige = 3
+	}
+}
+
+country_event = {
+	id = lixue_book.11
+	title = lixue_book.11.t
+	desc = lixue_book.11.d
+	picture = LIXUE_LIXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = lixue_book_fixed has_country_flag = lixue_path_lixue has_country_flag = lixue_book_review_pending NOT = { has_country_flag = lixue_book_seen_11 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_11 }
+	}
+	option = {
+		name = lixue_book.11.a
+		trigger = { OR = { check_variable = { which = lixue_gewu_count value = 10 } has_country_flag = lixue_gewuxue } }
+		ai_chance = { factor = 4 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_country_modifier = { name = lixue_book_schools duration = 3650 }
+		if = {
+			limit = { has_country_flag = lixue_book_exam_field }
+			add_adm_power = 25
+		}
+	}
+	option = {
+		name = lixue_book.11.b
+		ai_chance = { factor = 1 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		change_variable = { which = lixue_gewu_count value = 3 }
+		hidden_effect = { lixue_test_shixue = yes }
+		add_country_modifier = { name = lixue_book_revise duration = 1825 }
+	}
+}
+
+country_event = {
+	id = lixue_book.12
+	title = lixue_book.12.t
+	desc = lixue_book.12.d
+	picture = LIXUE_XINXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = lixue_book_fixed has_country_flag = lixue_path_xinxue has_country_flag = lixue_book_review_pending NOT = { has_country_flag = lixue_book_seen_12 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_12 }
+	}
+	option = {
+		name = lixue_book.12.a
+		trigger = { stability = 1 NOT = { num_of_rebel_controlled_provinces = 1 } }
+		ai_chance = { factor = 4 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_country_modifier = { name = lixue_book_conduct duration = 3650 }
+		if = {
+			limit = { has_country_flag = lixue_book_open_meeting }
+			add_dip_power = 25
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_ferry }
+			add_prestige = 5
+		}
+	}
+	option = {
+		name = lixue_book.12.b
+		ai_chance = { factor = 1 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_country_modifier = { name = lixue_book_register duration = 1825 }
+		if = {
+			limit = { has_country_flag = lixue_book_rolls }
+			add_mil_power = 25
+		}
+		add_adm_power = 15
+	}
+}
+
+country_event = {
+	id = lixue_book.13
+	title = lixue_book.13.t
+	desc = lixue_book.13.d
+	picture = LIXUE_JINGXUE_eventPicture
+	is_triggered_only = yes
+	trigger = {
+		has_country_flag = lixue_book_fixed has_country_flag = lixue_path_jingxue has_country_flag = lixue_book_review_pending NOT = { has_country_flag = lixue_book_seen_13 }
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_book_seen_13 }
+	}
+	option = {
+		name = lixue_book.13.a
+		trigger = { has_country_flag = lixue_book_field adm_power = 50 }
+		ai_chance = { factor = 5 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_adm_power = -50
+		add_country_modifier = { name = lixue_book_use duration = 3650 }
+		capital_scope = { add_base_production = 1 }
+	}
+	option = {
+		name = lixue_book.13.b
+		trigger = { has_country_flag = lixue_book_archive OR = { has_country_flag = lixue_book_notes has_country_flag = lixue_book_abridged } }
+		ai_chance = { factor = 5 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_country_modifier = { name = lixue_book_office duration = 3650 }
+		if = {
+			limit = { has_country_flag = lixue_book_notes }
+			add_adm_power = 25
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_abridged }
+			add_dip_power = 25
+		}
+	}
+	option = {
+		name = lixue_book.13.c
+		trigger = { has_country_flag = lixue_book_exclude religious_unity = 0.90 }
+		ai_chance = { factor = 5 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_country_modifier = { name = lixue_book_strict duration = 3650 }
+		change_variable = { which = lixue_yishi value = 5 }
+		hidden_effect = { lixue_refresh_debate = yes }
+	}
+	option = {
+		name = lixue_book.13.x
+		ai_chance = { factor = 1 }
+		hidden_effect = { clr_country_flag = lixue_book_review_pending }
+		add_country_modifier = { name = lixue_book_revise duration = 1825 }
+		change_variable = { which = lixue_gewu_count value = 2 }
+		hidden_effect = { lixue_test_shixue = yes }
+	}
+}

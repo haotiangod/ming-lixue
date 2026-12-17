@@ -7,4 +7,16 @@ spriteTypes = {
 		name = "lixue_mission_siam_flag"
 		texturefile = "gfx//interface//missions//lixue_siam.dds"
 	}
+	spriteType = {
+		name = "lixue_mission_lixue"
+		texturefile = "gfx/interface/missions/lixue_lixue.dds"
+	}
+	spriteType = {
+		name = "lixue_mission_xinxue"
+		texturefile = "gfx/interface/missions/lixue_xinxue.dds"
+	}
+	spriteType = {
+		name = "lixue_mission_jingxue"
+		texturefile = "gfx/interface/missions/lixue_jingxue.dds"
+	}
 }

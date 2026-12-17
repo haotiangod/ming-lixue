@@ -7,6 +7,7 @@ country_event = {
 	id = lixue.1
 	title = lixue.1.t
 	desc = lixue.1.d
+	picture = LIXUE_LIXUE_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 
@@ -51,14 +52,14 @@ country_event = {
 			set_country_flag = lixue_gewu_init
 		}
 
-		# --- 理学僵化：0-100 ---
+		# 理学僵化：初值 40，100 起每月掷骰，120 必发 ---
 		# 开局值按历史算法（用户 21:53 给的规则）：
 		#   洪武二十七年 1394 颁《孟子节文》（删节孟子）
 		#   永乐十三年 1415 颁《五经四书性理大全》（注解定于一尊）
 		#   1394-1415 每年 +0.5% -> 10.5
 		#   1415-1444 每年 +1%   -> 29
 		#   1444 开局合计         -> 39.5，取 40
-		# 之后每年 +1%（用户 22:01 给定），上限 100 -> 约 1504 年满。
+		# 之后每年 +1%（用户 22:01 给定），约 1504 年进入机遇区。
 		if = {
 			limit = { NOT = { has_country_flag = lixue_rigidity_init } }
 			set_variable = { which = lixue_rigidity value = 40 }
@@ -76,16 +77,15 @@ country_event = {
 		# --- 意识形态：学说按年推一把，春秋 +1、礼 -1（用户 2026-11-13）---
 		# 放在 lixue_update_huayi 之前，让档位在同年就能读到新值。
 		if = {
-			limit = { has_personal_deity = lixue_jing_chunqiu }
+			limit = { lixue_reveres_chunqiu = yes }
 			change_variable = { which = lixue_yishi value = 1 }
 		}
 		if = {
-			limit = { has_personal_deity = lixue_jing_li }
+			limit = { lixue_reveres_li = yes }
 			change_variable = { which = lixue_yishi value = -1 }
 		}
 
-		lixue_update_huayi = yes
-
+		hidden_effect = { lixue_refresh_debate = yes }
 
 		# 格物之议不在这里掷骰：它是独立的 MTTH 事件（见 lixue.30），开局不乱弹（用户 03:14）。
 
@@ -94,14 +94,7 @@ country_event = {
 
 		# --- 格物学：格物积累到阈值才出现（用户 22:18：必须先向外探索到域值）---
 		# [AI 数值] 阈值 20，待调。
-		if = {
-			limit = {
-				NOT = { has_country_flag = lixue_gewuxue }
-				NOT = { has_country_flag = lixue_li_resolved }
-				check_variable = { which = lixue_gewu_count value = 20 }
-			}
-			country_event = { id = lixue.21 days = 0 }
-		}
+		hidden_effect = { lixue_test_shixue = yes }
 
 		# --- 开局预设：本朝已与大乘佛教相融（2026-11-14 从 history 搬入，D-0042）---
 		# 原先只写在 mod/history/countries/MNG - Ming.txt:6，而 mod/history/ 被 gitignore、
@@ -144,7 +137,7 @@ country_event = {
 	id = lixue.3
 	title = lixue.3.t
 	desc = lixue.3.d
-	picture = asiangfx_RELIGION_eventPicture
+	picture = LIXUE_JINGXUE_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -447,6 +440,7 @@ country_event = {
 	option = {
 		name = lixue.3.g
 		change_variable = { which = lixue_qiancheng value = -50 }
+		hidden_effect = { lixue_update_qiancheng = yes }
 	}
 }
 
@@ -462,11 +456,13 @@ country_event = {
 
 	option = {
 		name = lixue.4.a
+		trigger = { lixue_can_convert_local = yes }
 		lixue_convert_tier = yes
 	}
 	option = {
 		name = lixue.4.b
 		change_variable = { which = lixue_qiancheng value = 50 }
+		hidden_effect = { lixue_update_qiancheng = yes }
 	}
 }
 
@@ -478,7 +474,7 @@ country_event = {
 	id = lixue.5
 	title = lixue.5.t
 	desc = lixue.5.d
-	picture = IMPERIAL_EXAMINATION_eventPicture
+	picture = LIXUE_LIXUE_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -493,6 +489,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.5.b
@@ -506,6 +503,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.5.c
@@ -519,6 +517,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.5.dd
@@ -532,6 +531,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.5.e
@@ -545,6 +545,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.5.f
@@ -558,6 +559,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 }
 
@@ -569,7 +571,7 @@ country_event = {
 	id = lixue.6
 	title = lixue.6.t
 	desc = lixue.6.d
-	picture = NEO_CONFUCIANISM_INCIDENT_eventPicture
+	picture = LIXUE_JINGXUE_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -584,6 +586,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.6.b
@@ -597,6 +600,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.6.c
@@ -610,6 +614,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.6.dd
@@ -623,6 +628,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.6.e
@@ -636,6 +642,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 	option = {
 		name = lixue.6.f
@@ -649,6 +656,7 @@ country_event = {
 		}
 		set_country_flag = lixue_jing_chosen
 		lixue_sync_jing_upgrades = yes
+		hidden_effect = { lixue_set_qiancheng_mag = yes }
 	}
 }
 
@@ -661,30 +669,35 @@ country_event = {
 	id = lixue.10
 	title = lixue.10.t
 	desc = lixue.10.d
-	picture = asiangfx_PRAYING_eventPicture
+	picture = LIXUE_XINXUE_eventPicture
 	is_triggered_only = yes
-
-	# 用户 22:26：心学要做成真宗教，且「心学出现进入第二时代（和新教一样）」。
-	# 新教落地的方式是先在地方出现，所以这里转一个本国省份为 xinxue，
-	# 再置全局 flag —— 时代的 can_start 会读这个 flag（common/ages/00_default.txt）。
+	trigger = {
+		is_lixue_religion = yes
+		NOT = { has_country_flag = lixue_xinxue_active }
+	}
 	immediate = {
-		# 和新教 2001 事件同一个 effect（events/Protestant.txt）：先启用宗教，再落地到省份。
 		enable_religion = xinxue
-		random_owned_province = {
-			limit = { is_lixue_religion = yes }
-			change_religion = xinxue
-			# 照新教 2001 的配套：宗教中心，否则心学不会自己扩散，
-			# 灾难 can_start 里的 religious_unity 也永远降不下来。
-			# [AI 2026-11-09] 光有这一行不够：中心要显示、要传播，还必须有
-			# common/religious_conversions/ 里 xinxue_center_of_reformation 那个块。
-			add_reform_center = xinxue
+		if = {
+			limit = { any_owned_province = { is_lixue_religion = yes NOT = { is_reformation_center = yes } is_capital = no } }
+			random_owned_province = {
+				limit = { is_lixue_religion = yes NOT = { is_reformation_center = yes } is_capital = no }
+				change_religion = xinxue
+				add_reform_center = xinxue
+			}
 		}
+		else = {
+			random_owned_province = {
+				limit = { is_lixue_religion = yes NOT = { is_reformation_center = yes } }
+				change_religion = xinxue
+				add_reform_center = xinxue
+			}
+		}
+		set_country_flag = lixue_xinxue_active
 		set_global_flag = lixue_xinxue_appeared
 	}
-
 	option = {
 		name = lixue.10.a
-		set_country_flag = lixue_xinxue_active
+		custom_tooltip = lixue_book_debate_tt
 	}
 }
 
@@ -695,7 +708,7 @@ country_event = {
 	id = lixue.11
 	title = lixue.11.t
 	desc = lixue.11.d
-	picture = asiangfx_RELIGIOUS_TURMOIL_eventPicture
+	picture = LIXUE_XINXUE_eventPicture
 	is_triggered_only = yes
 
 	# 弹压：压制清议，僵化稍退，但伤稳定
@@ -719,7 +732,7 @@ country_event = {
 	id = lixue.19
 	title = lixue.19.t
 	desc = lixue.19.d
-	picture = asiangfx_UNIVERSITY_eventPicture
+	picture = LIXUE_XINXUE_eventPicture
 	is_triggered_only = yes
 
 	# 照原版 religious_turmoil.2：清进行中 flag，置已发生 flag 防重犯。
@@ -738,53 +751,65 @@ country_event = {
 }
 
 # ===========================================================================
-# 心学十年后：经学登场（用户 22:08：类似原版改革宗）
+# 经学登场。自然机会仍为 MTTH 120 个月，亦可由会讲召入。
 # ===========================================================================
 country_event = {
 	id = lixue.20
 	title = lixue.20.t
 	desc = lixue.20.d
-	picture = asiangfx_UNIVERSITY_eventPicture
-
-	# 用户 22:18/22:26：心学出现后，经学以 MTTH 读条方式出现（类似原版改革宗）。
-	# 出现条件不再要求「还停在理学」，心学国家也可以走经学。
-	# [AI 数值] 平均 120 个月，待调。
+	picture = LIXUE_JINGXUE_eventPicture
 	trigger = {
-		has_country_flag = lixue_xinxue_active
+		is_lixue_religion = yes
+		OR = {
+			has_country_flag = lixue_xinxue_active
+			has_country_flag = lixue_jingxue_queued
+		}
 		NOT = { has_country_flag = lixue_jingxue }
 		NOT = { has_country_flag = lixue_jingxue_offered }
+		NOT = { has_country_flag = lixue_jingxue_appeared }
 	}
-
-	mean_time_to_happen = {
-		months = 120
-	}
-
+	mean_time_to_happen = { months = 120 }
 	immediate = {
-		# 经学先在地方出现，成为一个真宗教
 		enable_religion = jingxue
-		random_owned_province = {
-			limit = { is_lixue_religion = yes }
-			change_religion = jingxue
-			# [AI 2026-11-09] 用户 03:07「心学没有加传教中心」——经学这边原来根本没写。
-			# 中心挂在改宗的那个省上；没有 common/religious_conversions 的同名块，
-			# 中心不显示也不传播，见 common/religious_conversions/zz_lixue_conversions.txt。
-			add_reform_center = jingxue
+		if = {
+			limit = { any_owned_province = { is_lixue_religion = yes NOT = { is_reformation_center = yes } is_capital = no } }
+			random_owned_province = {
+				limit = { is_lixue_religion = yes NOT = { is_reformation_center = yes } is_capital = no }
+				change_religion = jingxue
+				add_reform_center = jingxue
+			}
+		}
+		else = {
+			random_owned_province = {
+				limit = { is_lixue_religion = yes NOT = { is_reformation_center = yes } }
+				change_religion = jingxue
+				add_reform_center = jingxue
+			}
 		}
 		set_country_flag = lixue_jingxue_appeared
+		clr_country_flag = lixue_jingxue_queued
+		set_country_flag = lixue_jingxue_offered
 	}
-
-	# 从经学
 	option = {
 		name = lixue.20.a
-		change_religion = jingxue
-		set_country_flag = lixue_jingxue
-		set_country_flag = lixue_jingxue_offered
+		trigger = { adm_power = 25 }
+		ai_chance = { factor = 3 }
+		add_adm_power = -25
+		add_country_modifier = { name = lixue_book_compiled duration = 1825 }
+		hidden_effect = { set_country_flag = lixue_book_patron }
+		custom_tooltip = lixue_book_patron_tt
+		if = {
+			limit = { NOT = { has_country_flag = lixue_book_seen_5 } }
+			country_event = { id = lixue_book.5 days = 30 }
+		}
 	}
-
-	# 仍主心学
 	option = {
 		name = lixue.20.b
-		set_country_flag = lixue_jingxue_offered
+		ai_chance = { factor = 2 }
+		change_variable = { which = lixue_gewu_count value = 2 }
+		hidden_effect = { lixue_test_shixue = yes }
+		hidden_effect = { set_country_flag = lixue_book_private }
+		custom_tooltip = lixue_book_private_tt
 	}
 }
 
@@ -795,13 +820,14 @@ country_event = {
 	id = lixue.21
 	title = lixue.21.t
 	desc = lixue.21.d
-	picture = BIG_BOOK_eventPicture
+	picture = LIXUE_LIXUE_eventPicture
 	is_triggered_only = yes
 
 	# 用户 22:26：实学只是 buff 面板，仍属理学，不单独成宗教。
 	option = {
 		name = lixue.21.a
 		set_country_flag = lixue_gewuxue
+		clr_country_flag = lixue_shixue_pending
 		add_country_modifier = { name = lixue_shixue duration = -1 }
 	}
 }
@@ -815,7 +841,7 @@ country_event = {
 	id = lixue.30
 	title = lixue.30.t
 	desc = lixue.30.d
-	picture = BIG_BOOK_eventPicture
+	picture = LIXUE_LIXUE_eventPicture
 
 	# 用户 03:14：格物之议走 MTTH，不再由年度结算掷骰。
 	# [AI 数值] 平均 60 个月一次，待调。
@@ -831,9 +857,11 @@ country_event = {
 	# 命人实测（向外）
 	option = {
 		name = lixue.30.a
+		trigger = { adm_power = 50 }
 		add_adm_power = -50
 		change_variable = { which = lixue_rigidity value = -3 }
 		change_variable = { which = lixue_gewu_count value = 1 }
+		hidden_effect = { lixue_test_shixue = yes }
 	}
 
 	# 仍以经义为先（向内）
@@ -852,6 +880,7 @@ country_event = {
 	id = lixue.2
 	title = lixue.2.t
 	desc = lixue.2.d
+	picture = LIXUE_LIXUE_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 
@@ -883,62 +912,55 @@ country_event = {
 }
 
 # ===========================================================================
-# 理在何方（灾难开始时的三选一，用户 22:18）
+# 理在何方。立官学前可暂断，定本颁行后只议平息纷争。
 #   心学广泛传播之后才谈这个；心学出现本身不算灾难。
 # ===========================================================================
 country_event = {
 	id = lixue.12
 	title = lixue.12.t
 	desc = lixue.12.d
-	picture = asiangfx_RELIGION_eventPicture
+	picture = LIXUE_LIXUE_eventPicture
 	is_triggered_only = yes
-
-	# 照原版 religious_turmoil.1：灾难开始时置 flag，can_end 的 9125 天兜底读它。
 	immediate = {
 		hidden_effect = { set_country_flag = lixue_disaster_active }
 	}
-
-	# 用户 22:26：按实学值分支。
-	#   实学太低 -> 只有「言之有理」，变成心学
-	#   经学已出现 -> 可选经学
-	#   实学中等 -> 可选「异端学说」
-	#   实学很高 -> 可选「理学正道」
-	# [AI 数值] 中等 10、很高 20，待调。
-
-	# 言之有理：实学不足，只能承认心学
 	option = {
 		name = lixue.12.a
-		change_religion = xinxue
-		set_country_flag = lixue_path_xinxue
-		set_country_flag = lixue_li_resolved
+		trigger = { NOT = { has_country_flag = lixue_book_fixed } }
+		custom_tooltip = lixue_temp_xinxue_tt
+		hidden_effect = { lixue_rule_xinxue = yes }
 	}
-
-	# 返于注疏：经学已出现
 	option = {
 		name = lixue.12.b
-		trigger = { has_country_flag = lixue_jingxue_appeared }
-		change_religion = jingxue
-		set_country_flag = lixue_path_jingxue
-		set_country_flag = lixue_li_resolved
+		trigger = { NOT = { has_country_flag = lixue_book_fixed } has_country_flag = lixue_jingxue_appeared }
+		custom_tooltip = lixue_temp_jingxue_tt
+		hidden_effect = { lixue_rule_jingxue = yes }
 	}
-
-	# 异端学说：实学中等，朝廷把心学定为异端，理学仍为正统
 	option = {
 		name = lixue.12.c
-		trigger = { check_variable = { which = lixue_gewu_count value = 10 } }
+		trigger = { NOT = { has_country_flag = lixue_book_fixed } check_variable = { which = lixue_gewu_count value = 10 } }
+		custom_tooltip = lixue_temp_lixue_tt
+		hidden_effect = { lixue_rule_yiduan = yes }
 		add_country_modifier = { name = lixue_path_yiduan duration = -1 }
-		set_country_flag = lixue_path_yiduan
-		set_country_flag = lixue_li_resolved
 	}
-
-	# 理学正道：实学很高，以实学充实理学
 	option = {
-		name = lixue.12.d
-		trigger = { check_variable = { which = lixue_gewu_count value = 20 } }
+		name = lixue.12.dd
+		trigger = { NOT = { has_country_flag = lixue_book_fixed } check_variable = { which = lixue_gewu_count value = 20 } }
+		custom_tooltip = lixue_temp_lixue_tt
+		hidden_effect = { lixue_rule_lixue = yes }
 		add_country_modifier = { name = lixue_path_lixue duration = -1 }
-		add_country_modifier = { name = lixue_shixue duration = -1 }
-		set_country_flag = lixue_path_lixue
-		set_country_flag = lixue_li_resolved
+		hidden_effect = { lixue_test_shixue = yes }
+	}
+	option = {
+		name = lixue.12.e
+		trigger = { has_country_flag = lixue_book_fixed }
+		add_prestige = -5
+		add_country_modifier = { name = lixue_book_restraint duration = 1825 }
+	}
+	option = {
+		name = lixue.12.f
+		trigger = { has_country_flag = lixue_book_fixed }
+		add_country_modifier = { name = lixue_path_yiduan duration = 1825 }
 	}
 }
 
@@ -955,34 +977,47 @@ country_event = {
 country_event = {
 	id = lixue.41
 	title = lixue.41.t
-	picture = GIFTS_TO_EMPEROR_eventPicture
+	picture = LIXUE_JINGXUE_eventPicture
 	is_triggered_only = yes
 
 	desc = {
-		trigger = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
+		trigger = {
+			NOT = { check_variable = { which = lixue_yishi value = -60 } }
+		}
 		desc = lixue.41.d.yixia
 	}
 	desc = {
-		trigger = { NOT = { check_variable = { which = lixue_yishi value = -20 } } }
+		trigger = {
+			check_variable = { which = lixue_yishi value = -60 }
+			NOT = { check_variable = { which = lixue_yishi value = -20 } }
+		}
 		desc = lixue.41.d.manyi
 	}
 	desc = {
 		trigger = {
-			NOT = { check_variable = { which = lixue_yishi value = 20 } }
+			check_variable = { which = lixue_yishi value = -20 }
+			NOT = { check_variable = { which = lixue_yishi value = 0 } }
+		}
+		desc = lixue.41.d.youbie_fu
+	}
+	desc = {
+		trigger = {
 			check_variable = { which = lixue_yishi value = 0 }
+			NOT = { check_variable = { which = lixue_yishi value = 20 } }
 		}
 		desc = lixue.41.d.youbie_zheng
 	}
 	desc = {
-		trigger = { NOT = { check_variable = { which = lixue_yishi value = 20 } } }
-		desc = lixue.41.d.youbie_fu
-	}
-	desc = {
-		trigger = { NOT = { check_variable = { which = lixue_yishi value = 60 } } }
+		trigger = {
+			check_variable = { which = lixue_yishi value = 20 }
+			NOT = { check_variable = { which = lixue_yishi value = 60 } }
+		}
 		desc = lixue.41.d.tier4
 	}
 	desc = {
-		trigger = { always = yes }
+		trigger = {
+			check_variable = { which = lixue_yishi value = 60 }
+		}
 		desc = lixue.41.d.dafang
 	}
 
@@ -990,14 +1025,17 @@ country_event = {
 		name = lixue.41.a
 
 		# 所尊之经
-		if = { limit = { has_personal_deity = lixue_jing_bupian } custom_tooltip = lixue_current_school_bupian }
-		if = { limit = { has_personal_deity = lixue_jing_yi } custom_tooltip = lixue_current_school_yi }
-		if = { limit = { has_personal_deity = lixue_jing_shu } custom_tooltip = lixue_current_school_shu }
-		if = { limit = { has_personal_deity = lixue_jing_shi } custom_tooltip = lixue_current_school_shi }
-		if = { limit = { has_personal_deity = lixue_jing_li } custom_tooltip = lixue_current_school_li }
-		if = { limit = { has_personal_deity = lixue_jing_chunqiu } custom_tooltip = lixue_current_school_chunqiu }
+		if = { limit = { lixue_reveres_bupian = yes } custom_tooltip = lixue_current_school_bupian }
+		if = { limit = { lixue_reveres_yi = yes } custom_tooltip = lixue_current_school_yi }
+		if = { limit = { lixue_reveres_shu = yes } custom_tooltip = lixue_current_school_shu }
+		if = { limit = { lixue_reveres_shi = yes } custom_tooltip = lixue_current_school_shi }
+		if = { limit = { lixue_reveres_li = yes } custom_tooltip = lixue_current_school_li }
+		if = { limit = { lixue_reveres_chunqiu = yes } custom_tooltip = lixue_current_school_chunqiu }
 
-		# 已合流之教
+		if = {
+			limit = { OR = { has_personal_deity = lixue_jing_bupian_up has_personal_deity = lixue_jing_chunqiu_up has_personal_deity = lixue_jing_yi_up has_personal_deity = lixue_jing_shu_up has_personal_deity = lixue_jing_shi_up has_personal_deity = lixue_jing_li_up } }
+			custom_tooltip = lixue_book_state_up_tt
+		}
 	}
 }
 # ===========================================================================
@@ -1775,13 +1813,81 @@ country_event = {
 	id = lixue.63
 	title = lixue.63.t
 	desc = lixue.63.d
-	picture = asiangfx_UNIVERSITY_eventPicture
+	picture = LIXUE_LIXUE_eventPicture
 	is_triggered_only = yes
 
 	option = {
 		name = lixue.63.a
 		# 查看改革呼声：只留理学僵化数值（意识形态、虔诚归「查看华夷状态」；介绍性内容归 mod 介绍）
 		custom_tooltip = lixue_state_value
+		if = {
+			limit = { religion = confucianism }
+			custom_tooltip = lixue_book_state_confucianism_tt
+		}
+		if = {
+			limit = { religion = xinxue }
+			custom_tooltip = lixue_book_state_xinxue_tt
+		}
+		if = {
+			limit = { religion = jingxue }
+			custom_tooltip = lixue_book_state_jingxue_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_fixed }
+			custom_tooltip = lixue_book_state_book_fixed_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_patron }
+			custom_tooltip = lixue_book_state_book_patron_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_private }
+			custom_tooltip = lixue_book_state_book_private_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_notes }
+			custom_tooltip = lixue_book_state_book_notes_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_abridged }
+			custom_tooltip = lixue_book_state_book_abridged_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_field }
+			custom_tooltip = lixue_book_state_book_field_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_archive }
+			custom_tooltip = lixue_book_state_book_archive_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_exclude }
+			custom_tooltip = lixue_book_state_book_exclude_tt
+		}
+		if = {
+			limit = { has_country_flag = lixue_book_review_pending }
+			custom_tooltip = lixue_book_state_book_review_pending_tt
+		}
+		if = {
+			limit = { NOT = { has_country_flag = lixue_book_fixed } }
+			custom_tooltip = lixue_book_state_unsettled_tt
+		}
+		if = {
+			limit = { has_country_flag = forge_branch_5_route_1 }
+			custom_tooltip = lixue_book_first_state_1_tt
+		}
+		if = {
+			limit = { has_country_flag = forge_branch_5_route_2 }
+			custom_tooltip = lixue_book_first_state_2_tt
+		}
+		if = {
+			limit = { has_country_flag = forge_branch_5_route_3 }
+			custom_tooltip = lixue_book_first_state_3_tt
+		}
+		if = {
+			limit = { OR = { has_personal_deity = lixue_jing_bupian_up has_personal_deity = lixue_jing_chunqiu_up has_personal_deity = lixue_jing_yi_up has_personal_deity = lixue_jing_shu_up has_personal_deity = lixue_jing_shi_up has_personal_deity = lixue_jing_li_up } }
+			custom_tooltip = lixue_book_state_up_tt
+		}
 	}
 
 	option = {
@@ -1834,7 +1940,7 @@ country_event = {
 	id = lixue.64
 	title = lixue.64.t
 	desc = lixue.64.d
-	picture = BIG_BOOK_eventPicture
+	picture = LIXUE_LIXUE_eventPicture
 	is_triggered_only = yes
 
 	# 用户 2026-11-13：介绍分「历史史料 / 游戏机制」两处，点了各弹一个事件正文讲清楚，
@@ -1855,7 +1961,7 @@ country_event = {
 	id = lixue.66
 	title = lixue.66.t
 	desc = lixue.66.d
-	picture = BIG_BOOK_eventPicture
+	picture = LIXUE_JINGXUE_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1868,7 +1974,7 @@ country_event = {
 	id = lixue.67
 	title = lixue.67.t
 	desc = lixue.67.d
-	picture = asiangfx_UNIVERSITY_eventPicture
+	picture = LIXUE_XINXUE_eventPicture
 	is_triggered_only = yes
 
 	option = {
@@ -1940,6 +2046,7 @@ country_event = {
 	id = lixue.89
 	title = lixue.1.t
 	desc = lixue.1.d
+	picture = LIXUE_LIXUE_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 

@@ -1,21 +1,30 @@
 namespace = forge_branch_1
 
+# [AI 建议][AI 数值] 初议在前，成效见后续任务。
 country_event = {
- id = forge_branch_1.1
- title = forge_branch_1_event_title
- desc = forge_branch_1_event_desc
- picture = COURT_eventPicture
- is_triggered_only = yes
- option = {
-  name = forge_branch_1_option_1
-  clr_country_flag = forge_branch_1_route_2
-  set_country_flag = forge_branch_1_route_1
-  swap_non_generic_missions = yes
- }
- option = {
-  name = forge_branch_1_option_2
-  clr_country_flag = forge_branch_1_route_1
-  set_country_flag = forge_branch_1_route_2
-  swap_non_generic_missions = yes
- }
+	id = forge_branch_1.1
+	title = forge_branch_1_event_title
+	desc = forge_branch_1_event_desc
+	picture = LIXUE_JINGXUE_eventPicture
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = forge_branch_1_heard } }
+	immediate = { set_country_flag = forge_branch_1_heard }
+	option = {
+		name = forge_branch_1_option_1
+		ai_chance = { factor = 2 }
+		add_adm_power = 15
+		hidden_effect = {
+			clr_country_flag = forge_branch_1_route_2
+			set_country_flag = forge_branch_1_route_1
+		}
+	}
+	option = {
+		name = forge_branch_1_option_2
+		ai_chance = { factor = 1 }
+		add_navy_tradition = 3
+		hidden_effect = {
+			clr_country_flag = forge_branch_1_route_1
+			set_country_flag = forge_branch_1_route_2
+		}
+	}
 }

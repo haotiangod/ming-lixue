@@ -540,7 +540,7 @@ lixue_clamp_yishi = {
 # 真正的加减在 lixue_drift_qiancheng（它才 change_variable lixue_qiancheng）。
 lixue_set_qiancheng_mag = {
 	if = {
-		limit = { has_personal_deity = lixue_jing_bupian }
+		limit = { lixue_reveres_bupian = yes }
 		if = {
 			limit = { NOT = { check_variable = { which = lixue_yishi value = -60 } } }
 			set_variable = { which = lixue_qiancheng_mag value = 6 }

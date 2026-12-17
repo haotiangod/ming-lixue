@@ -62,6 +62,7 @@ TRASH = os.path.join(HERE, "_local", "trash_stale")
 AREA_OVERRIDES = os.path.join(HERE, "data", "area_overrides.json")
 GOODS_OVERRIDES = os.path.join(HERE, "data", "trade_goods_overrides.json")
 CLIMATE_OVERRIDES = os.path.join(HERE, "data", "climate_overrides.json")
+STARTING_FORTS = os.path.join(HERE, "data", "starting_forts.json")
 STARTING_TRADE_CENTERS = os.path.join(HERE, "data", "starting_trade_centers.json")
 PINS = os.path.join(HERE, "data", "pinned_ids.json")
 
@@ -995,10 +996,13 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
     K = len(units)
     goods_override = load_unit_overrides(GOODS_OVERRIDES)
     climate_override = load_unit_overrides(CLIMATE_OVERRIDES)
+    starting_forts = load_unit_overrides(STARTING_FORTS)
     starting_trade_centers = load_unit_overrides(STARTING_TRADE_CENTERS)
-    unknown_sites = starting_trade_centers.keys() - {pin_key(unit) for unit in units}
+    unknown_sites = (starting_forts.keys() | starting_trade_centers.keys()) - {
+        pin_key(unit) for unit in units
+    }
     if unknown_sites:
-        raise ValueError("开局贸易中心未匹配地图单元：" + ", ".join(sorted(unknown_sites)))
+        raise ValueError("开局设施未匹配地图单元：" + ", ".join(sorted(unknown_sites)))
     for site, level in starting_trade_centers.items():
         if type(level) is not int or level not in (1, 2, 3):
             raise ValueError(f"开局贸易中心等级无效：{site} = {level!r}")
@@ -1251,16 +1255,21 @@ def write_all(lab, units, id_of, rgb_of, dev, dom, tops, arr, ids, han, by_id,
         text = re.sub(r"(?m)^center_of_trade\s*=.*\n", "", text)
         text = re.sub(r"(?m)^add_fort\s*=.*\n", "", text)
         text = re.sub(r"(?m)^fort_\w+\s*=.*\n", "", text)
-        # 原版模板可能由多个新省共用，贸易中心按府卫显式落点。
+        # 原版模板可能由多个新省共用，设施按府卫显式落点。
+        buildings = []
+        if gk in starting_forts:
+            buildings.append("fort_15th = yes")
         if gk in starting_trade_centers:
+            buildings.append(f"center_of_trade = {starting_trade_centers[gk]}")
+        if buildings:
             text, city_found = re.subn(
                 r"(?m)^is_city[ \t]*=[ \t]*yes\b[^\n]*$",
-                lambda match: f"{match[0]}\ncenter_of_trade = {starting_trade_centers[gk]}",
+                lambda match: "\n".join([match[0], *buildings]),
                 text,
                 count=1,
             )
             if not city_found:
-                raise ValueError(f"开局贸易中心缺少城市记录：{gk}")
+                raise ValueError(f"开局设施缺少城市记录：{gk}")
         # 首行注释沿用源省的旧名（`#1816 - Beijing`），改成这个省自己的名字
         text = re.sub(r"(?m)^#\s*%d\s*-\s*.*$" % dom[i],
                       "# %d - %s" % (pid, u["en"]), text, count=1)

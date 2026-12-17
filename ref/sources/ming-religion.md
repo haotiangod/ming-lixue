@@ -103,3 +103,34 @@
 - [ ] 天主教：利玛窦 1601 入京、1616 南京教案（**都晚于 1560，只能做后期细节**）
 - [ ] 明代佛道之争的具体案例（如嘉靖崇道抑佛）
 - [ ] 伊斯兰「以儒诠经」（王岱舆等）的确切起始年代——若在明末，同样只能做后期
+
+## 8 三学会讲与取士定本（2026-12-17）
+
+[AI 建议] 供 0.1.8-local 试玩。故事中的人名以外，州县案卷、经筵对话、三席并议、次日行法、三年覆议和数值均属拟作。引用的是问题的来历。年代由 1444 年开局后的游戏进程决定，清代材料只作反事实走向的参考。
+
+### 8.1 区分读经、官修与取士
+
+- 经学在这里有广狭之别。明代学校、科举本就考经义，程朱注解与读经并行。游戏把「据传注、字义与制度驳旧注」单列为经学一路。把乾嘉考据学派径称历代经学，会遮住这一差别。参见 [《明史》卷六十九](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2/%E5%8D%B769)、[卷七十](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B770)、[《清史稿》卷四八〇](https://zh.wikisource.org/zh/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7480)与[卷四八一](https://zh.wikisource.org/zh-hant/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7481)。史志也有编纂立场，不能直接拿来度量三学强弱。
+- 顾炎武追问治学如何关乎民生，音韵、考订与用世并见。经生先查仓斛，入馆后仍可取决河图治水。由明末清初经世议论转到清中期考据风气，跨越数代。参考 [《顾亭林文集》](https://zh.wikisource.org/zh/%E9%A1%A7%E4%BA%AD%E6%9E%97%E6%96%87%E9%9B%86)、[四川大学古籍整理研究所《顾炎武“明道救世”的经史之学》](https://gj.scu.edu.cn/info/1040/2000.htm)。
+- 清廷修书、礼遇学者、经解取舍与科举程式是不同问题。朝廷可以保留程朱取士，同时资助考据。重考据还涉及文献、学术、制度多重因素。参见 [王献松《论清中期官方对“重考据”学风的营造及其实质》](https://huixue.ahu.edu.cn/_upload/article/files/23/ec/09b290f14578a3954a153cdc59b9/d4c6a578-1b19-4e18-b40a-f72ca3df2600.pdf#page=1)、[中国人民大学清史研究所所载理学与汉学讨论](https://iqh.ruc.edu.cn/old/jssxwhsyj/jygnydzwh/1b9838a7350e4604b1f9f434b7b93b0b.htm)。由此分出开馆、刊定和定本。把考据本身立为唯一取士标准是玩家可以争取的架空结局。
+- 宋人胡安国作《春秋传》有南宋身处的政治背景。清代官修《春秋》著述对胡氏夷夏议论有所裁择。参见 [《春秋传》四库提要](https://zh.wikisource.org/zh/%E6%98%A5%E7%A7%8B%E5%82%B3_%28%E8%83%A1%E5%AE%89%E5%9C%8B%2C_%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E6%98%A5%E7%A7%8B%E6%8F%90%E8%A6%81)、[《论政治与经学流向对〈四库全书总目〉评骘标准的影响》讨论胡氏《春秋传》处](https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3716#page=16)。此例足以支持校书冲突，不能从一部书推广成清廷全面压制程朱或考据兴起只有一个动机。游戏给出两种刊本，均留旧卷。
+- [《朱子语类》卷一二六](https://zh.wikisource.org/wiki/%E6%9C%B1%E5%AD%90%E8%AA%9E%E9%A1%9E/126)已有辟释议论。戴震批评以老释之说解经，参见 [北京大学《儒藏》对《孟子字义疏证》的说明](https://ruzang.pku.edu.cn/info/1053/1984.htm)。批评注疏、限制讲席、查私度与核寺田涉及不同权力。严厉的黜异端方案可选，不能替整派定性为排佛最烈。宗教合流的既得记录另计。
+
+### 8.2 将思想分歧写成州县事务
+
+| 学说 | 史料 | 改作 |
+|---|---|---|
+| 理学 | [朱熹《白鹿洞书院揭示》](https://zh.wikisource.org/zh-hant/%E5%BE%A1%E7%BA%82%E6%9C%B1%E5%AD%90%E5%85%A8%E6%9B%B8/%E5%8D%B705/%E7%99%BD%E9%B9%BF%E6%B4%9E%E6%9B%B8%E9%99%A2%E6%8E%B2%E7%A4%BA)所列为学次第 | 两县各自读尺皆实，闸上闸下却不共一准。立准和会校两簿都积格物。三年后用渠尾能否灌田复验。 |
+| 心学 | [《象山集》卷十三](https://zh.wikisource.org/wiki/%E8%B1%A1%E5%B1%B1%E9%9B%86_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B713)、[《传习录》卷上](https://zh.wikisource.org/wiki/%E5%82%B3%E7%BF%92%E9%8C%84/%E5%8D%B7%E4%B8%8A)、[王守仁《南赣乡约》所在卷](https://zh.wikisource.org/wiki/%E7%8E%8B%E6%96%87%E6%88%90%E5%85%AC%E5%85%A8%E6%9B%B8_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%8D%81%E4%B8%83) | 陆学先有渊源，阳明学提供知行与乡约材料。以渡子失粮、约簿记过两案区分良知、见证与里甲约束。故事不把晚明人物安在 1444 年。 |
+| 经学 | 顾氏、戴氏与官修《春秋》材料分见上节 | 先由仓斛、寺田议论进入经学。朝廷出资与否不决定国教。玩家立为官学后再择经世、校勘、专经，择一项受覆核。 |
+
+### 8.3 任务文字所用材料
+
+以下按题材列出可复查的取材处。任务中的日期、地域、数量、奖励、结局由游戏设计决定。远征、兼并和国号相关任务尤属架空。
+
+- 学校、继统与朝议参看 [《明史》卷七十二](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B772)、[卷七十八](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B778)、[卷一九七](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7197)、[卷八十二宗禄](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B782)与[张居正考成疏](https://zh.wikisource.org/zh/%E8%AB%8B%E7%A8%BD%E6%9F%A5%E7%AB%A0%E5%A5%8F%E9%9A%A8%E4%BA%8B%E8%80%83%E6%88%90%E4%BB%A5%E4%BF%AE%E5%AF%A6%E6%94%BF%E7%96%8F)。祀典与王道的争论另读 [《荀子·礼论》](https://zh.wikisource.org/zh-hans/%E8%8D%80%E5%AD%90/%E7%A6%AE%E8%AB%96%E7%AF%87)、[《孟子集注》卷二](https://zh.wikisource.org/zh-hant/%E5%9B%9B%E6%9B%B8%E7%AB%A0%E5%8F%A5%E9%9B%86%E8%A8%BB/%E5%AD%9F%E5%AD%90%E9%9B%86%E6%B3%A8%E5%8D%B7%E4%BA%8C)、[明太祖即位诏](https://zh.wikisource.org/zh-hans/%E5%8D%B3%E4%BD%8D%E8%A9%94_%28%E6%98%8E%E5%A4%AA%E7%A5%96%E6%9C%B1%E5%85%83%E7%92%8B%29)。
+- 河工、漂没与茶马参看 [《明史》卷八十五](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B785)、[卷一五三](https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7153)、[卷七十九](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2/%E5%8D%B779)、[卷八十](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7080)、[卷八十一](https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B781)。官茶、商茶及贮边互市支持写作「再起茶马」。游戏中的四处生产和六处市场由现有地图与条件决定。
+- 练军、武科与海防参看 [《明史》卷七十](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2/%E5%8D%B770)、[卷八十九](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B789)、[卷九十一](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B791)、[卷二一二戚继光传](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7212)和[《练兵实纪》杂纪卷六](https://zh.wikisource.org/wiki/%E7%B7%B4%E5%85%B5%E5%AF%A6%E7%B4%80_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E9%9B%9C%E7%B4%80%E5%8D%B76)。
+- 西南参看 [《明史纪事本末》卷三十](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2%E7%B4%80%E4%BA%8B%E6%9C%AC%E6%9C%AB/%E5%8D%B730)、[《明史》卷三一四](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7314)、[卷三一五](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC%29/%E5%8D%B7315)及[《明史·麓川》誓词](https://www.shidianguji.com/zh/book/LS0024/chapter/LS0024_2280)。誓词来自史载，渡江前后的细节经过文学改写。
+- 北疆和西域参看 [《明史》卷三二七](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2/%E5%8D%B7327)、[卷三二八](https://zh.wikisource.org/zh-hans/%E6%98%8E%E5%8F%B2/%E5%8D%B7328)、[卷三三二](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2/%E5%8D%B7332)。藏地及西路另参 [卷三二五](https://zh.wikisource.org/zh-hant/%E6%98%8E%E5%8F%B2/%E5%8D%B7325)、[卷三三一](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7331)。
+- 东海与朝贡参看 [《明史》卷三二〇](https://wk.100ke.info/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7320)、[卷三二二](https://wk.100ke.info/zh/%E6%98%8E%E5%8F%B2/%E5%8D%B7322)、[卷三二三](https://zh.wikisource.org/zh/%E6%98%8E%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7323)。勘合、使节与海商用作线索，任务目标沿用游戏设定。

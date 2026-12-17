@@ -149,3 +149,14 @@ mod/common/great_projects/
 mod/decisions/zz_lixue_daliyi.txt
 mod/common/estates/09_eunuchs.txt
 mod/common/estate_privileges/zz_lixue_pihong.txt
+mod/events/zz_lixue_book.txt
+mod/common/scripted_effects/zz_lixue_book_effects.txt
+mod/common/event_modifiers/zz_lixue_book_modifiers.txt
+mod/gfx/event_pictures/lixue/lixue.dds
+mod/gfx/event_pictures/lixue/xinxue.dds
+mod/gfx/event_pictures/lixue/jingxue.dds
+mod/gfx/interface/lixue_center_xinxue.dds
+mod/gfx/interface/lixue_center_jingxue.dds
+mod/gfx/interface/missions/lixue_lixue.dds
+mod/gfx/interface/missions/lixue_xinxue.dds
+mod/gfx/interface/missions/lixue_jingxue.dds

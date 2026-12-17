@@ -71,12 +71,30 @@ country_event = {
 	option = {
 		name = lixue_xiaozong.2.a
 		lixue_change_huangquan = { AMOUNT = -5 TOOLTIP = lixue_huangquan_minus5_tt }
-		add_meritocracy = 10
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_influence_modifier = {
+				estate = estate_church
+				desc = lixue_fenghuan_yupi
+				influence = 10
+				duration = 3650
+			}
+			add_estate_loyalty = { estate = estate_church loyalty = 10 }
+		}
 	}
 	option = {
 		name = lixue_xiaozong.2.b
 		lixue_change_huangquan = { AMOUNT = 5 TOOLTIP = lixue_huangquan_plus5_tt }
-		add_meritocracy = -10
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_influence_modifier = {
+				estate = estate_church
+				desc = lixue_fenghuan_yupi
+				influence = -10
+				duration = 3650
+			}
+			add_estate_loyalty = { estate = estate_church loyalty = -10 }
+		}
 	}
 }
 
@@ -150,6 +168,8 @@ country_event = {
 	trigger = {
 		lixue_daliyi_active = yes
 		check_variable = { which = lixue_huangquan value = 21 }
+		stability = 1
+		lixue_daliyi_edict_debates_delivered = yes
 	}
 	mean_time_to_happen = { days = 1 }
 	immediate = {
@@ -170,6 +190,7 @@ country_event = {
 	fire_only_once = yes
 	trigger = {
 		lixue_daliyi_active = yes
+		lixue_daliyi_edict_debates_delivered = yes
 		NOT = { check_variable = { which = lixue_huangquan value = 20 } }
 		OR = {
 			had_country_flag = { flag = lixue_daliyi_low_since days = 3650 }
@@ -186,7 +207,15 @@ country_event = {
 	option = {
 		name = lixue_xiaozong.6.a
 		lixue_end_daliyi = { RESULT = lixue_shiren_shengli }
-		add_stability_or_adm_power = yes
+		custom_tooltip = lixue_shiren_shengli_stability_tt
+		hidden_effect = {
+			add_stability_or_adm_power = yes
+			add_stability_or_adm_power = yes
+			add_stability_or_adm_power = yes
+			add_stability_or_adm_power = yes
+			add_stability_or_adm_power = yes
+			add_stability_or_adm_power = yes
+		}
 	}
 }
 
@@ -196,12 +225,30 @@ country_event = {
 	title = lixue_xiaozong.7.t
 	desc = lixue_xiaozong.7.d
 	picture = ADVISOR_eventPicture
-	is_triggered_only = yes
 	fire_only_once = yes
-	trigger = { tag = MNG }
+	trigger = {
+		tag = MNG
+		mission_completed = forge_task_1y9fjog
+		NOT = {
+			OR = {
+				has_country_flag = lixue_zhang_cong_rewarded
+				has_country_modifier = lixue_zhang_cong_temporary
+				has_country_modifier = lixue_stable_dynastic_succession
+			}
+		}
+		OR = {
+			has_country_flag = lixue_zhang_cong_mission_queued
+			has_country_flag = lixue_zhongzhi_issued
+		}
+	}
+	# 补发给已走中旨路线完成任务而未收到任命的存档。
+	mean_time_to_happen = { days = 1 }
 	option = {
 		name = lixue_xiaozong.7.a
-		lixue_back_zhang_cong = yes
+		if = {
+			limit = { NOT = { has_country_flag = lixue_zhang_cong_rewarded } }
+			lixue_back_zhang_cong = yes
+		}
 	}
 }
 
@@ -231,4 +278,84 @@ country_event = {
 		}
 	}
 	option = { }
+}
+
+# [AI 数值] 正常廷议可自然发生，第三次中旨可提前召议。
+country_event = {
+	id = lixue_xiaozong.9
+	title = lixue_xiaozong.9.t
+	desc = lixue_xiaozong.9.d
+	picture = COURT_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+		NOT = { has_country_flag = lixue_daliyi_titles_seen }
+		OR = {
+			had_country_flag = { flag = lixue_daliyi_bucong days = 365 }
+			has_country_flag = lixue_zhongzhi_issued_3
+		}
+	}
+	mean_time_to_happen = {
+		months = 9
+		modifier = {
+			factor = 0.01
+			has_country_flag = lixue_zhongzhi_issued_3
+		}
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_daliyi_titles_seen }
+	}
+	option = {
+		name = lixue_xiaozong.9.a
+		lixue_change_huangquan = { AMOUNT = 5 TOOLTIP = lixue_huangquan_plus5_tt }
+		add_meritocracy = 5
+	}
+	option = {
+		name = lixue_xiaozong.9.b
+		lixue_change_huangquan = { AMOUNT = -5 TOOLTIP = lixue_huangquan_minus5_tt }
+		if = {
+			limit = { has_estate = estate_church }
+			add_estate_loyalty = { estate = estate_church loyalty = 10 }
+		}
+	}
+}
+
+# [AI 数值] 自然进程先议称号再议祔庙，第四次中旨可提前召议。
+country_event = {
+	id = lixue_xiaozong.10
+	title = lixue_xiaozong.10.t
+	desc = lixue_xiaozong.10.d
+	picture = IMPORTANT_STATUE_eventPicture
+	fire_only_once = yes
+	trigger = {
+		lixue_daliyi_active = yes
+		NOT = { has_country_flag = lixue_daliyi_temple_seen }
+		OR = {
+			AND = {
+				has_country_flag = lixue_daliyi_titles_seen
+				had_country_flag = { flag = lixue_daliyi_bucong days = 1095 }
+			}
+			has_country_flag = lixue_zhongzhi_issued_4
+		}
+	}
+	mean_time_to_happen = {
+		months = 12
+		modifier = {
+			factor = 0.01
+			has_country_flag = lixue_zhongzhi_issued_4
+		}
+	}
+	immediate = {
+		hidden_effect = { set_country_flag = lixue_daliyi_temple_seen }
+	}
+	option = {
+		name = lixue_xiaozong.10.a
+		lixue_change_huangquan = { AMOUNT = 5 TOOLTIP = lixue_huangquan_plus5_tt }
+		add_prestige = 10
+	}
+	option = {
+		name = lixue_xiaozong.10.b
+		lixue_change_huangquan = { AMOUNT = -5 TOOLTIP = lixue_huangquan_minus5_tt }
+		add_stability_or_adm_power = yes
+	}
 }

@@ -1,25 +1,37 @@
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_adm
-		trigger = { tag = MNG adm = 3 }
+		trigger = {
+			tag = MNG
+			adm = 3
+			NOT = { adm = 4 }
+		}
 		influence = -5
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_adm
-		trigger = { tag = MNG adm = 4 }
-		influence = -2
+		trigger = {
+			tag = MNG
+			adm = 4
+			NOT = { adm = 5 }
+		}
+		influence = -7
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_adm
-		trigger = { tag = MNG adm = 5 }
-		influence = -3
+		trigger = {
+			tag = MNG
+			adm = 5
+			NOT = { adm = 6 }
+		}
+		influence = -10
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_adm
 		trigger = { tag = MNG adm = 6 }
-		influence = -5
+		influence = -15
 	}
 
 	loyalty_modifier = {
@@ -30,26 +42,38 @@
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_dip
-		trigger = { tag = MNG dip = 3 }
+		trigger = {
+			tag = MNG
+			dip = 3
+			NOT = { dip = 4 }
+		}
 		influence = -5
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_dip
-		trigger = { tag = MNG dip = 4 }
-		influence = -2
+		trigger = {
+			tag = MNG
+			dip = 4
+			NOT = { dip = 5 }
+		}
+		influence = -7
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_dip
-		trigger = { tag = MNG dip = 5 }
-		influence = -3
+		trigger = {
+			tag = MNG
+			dip = 5
+			NOT = { dip = 6 }
+		}
+		influence = -10
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_dip
 		trigger = { tag = MNG dip = 6 }
-		influence = -5
+		influence = -15
 	}
 
 	loyalty_modifier = {
@@ -60,26 +84,38 @@
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_mil
-		trigger = { tag = MNG mil = 3 }
+		trigger = {
+			tag = MNG
+			mil = 3
+			NOT = { mil = 4 }
+		}
 		influence = -5
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_mil
-		trigger = { tag = MNG mil = 4 }
-		influence = -2
+		trigger = {
+			tag = MNG
+			mil = 4
+			NOT = { mil = 5 }
+		}
+		influence = -7
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_mil
-		trigger = { tag = MNG mil = 5 }
-		influence = -3
+		trigger = {
+			tag = MNG
+			mil = 5
+			NOT = { mil = 6 }
+		}
+		influence = -10
 	}
 
 	influence_modifier = {
 		desc = lixue_eunuchs_capable_mil
 		trigger = { tag = MNG mil = 6 }
-		influence = -5
+		influence = -15
 	}
 
 	loyalty_modifier = {

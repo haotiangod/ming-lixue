@@ -34,6 +34,23 @@ python tools/lint.py                 # 静态检查：花括号、BOM、重复�
 测试按 `docs/TEST-01.md`；查事件与控制台命令看 `docs/EVENTS-INDEX.txt` §0。
 **静态检查通过 ≠ 能跑**，每轮都要进游戏看一眼，并读 `logs/error.log`。
 
+## 打包与工坊更新
+
+先按需运行 `bash tools/build.sh` 重建地图，再运行 `python tools/build_loc.py` 生成本地化。发布前更新 `mod/descriptor.mod` 的版本。打包命令会核对源码和生成文件，验证「再起茶马」的高亮以及 1444 年开局堡垒和贸易中心。
+
+```powershell
+# 生成内测 ZIP，并复核 ZIP 的文件清单与 SHA-256
+.\tools\package_release.ps1
+
+# 从完整 mod/ 生成工坊上传目录，沿用现有条目的名称、编号和封面
+.\tools\package_release.ps1 -WorkshopTemplate '上一版的工坊目录'
+
+# 更新原有条目后，对照上传目录核验订阅端的文件
+python tools/package_release.py verify 'Steam 订阅目录' --reference '已验证的上传目录'
+```
+
+工坊目录生成在 `release/ming_lixue_<version>_workshop/`，可用 `-OutputDirectory` 指定输出位置。上传时选用这个目录。它无需注册到启动器的模组目录。下载校验通过后开一局 1444 年大明，悬停「再起茶马」并查看北京、南京的堡垒，完成游戏内验证。
+
 ## 文档
 
 | 文件 | 内容 |

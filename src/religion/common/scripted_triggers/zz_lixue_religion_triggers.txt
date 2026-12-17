@@ -16,3 +16,90 @@ is_lixue_religion = {
 		religion = jingxue
 	}
 }
+
+# 基础、进阶同属一经。
+
+lixue_reveres_bupian = {
+	OR = {
+		has_personal_deity = lixue_jing_bupian
+		has_personal_deity = lixue_jing_bupian_up
+	}
+}
+
+lixue_reveres_chunqiu = {
+	OR = {
+		has_personal_deity = lixue_jing_chunqiu
+		has_personal_deity = lixue_jing_chunqiu_up
+	}
+}
+
+lixue_reveres_yi = {
+	OR = {
+		has_personal_deity = lixue_jing_yi
+		has_personal_deity = lixue_jing_yi_up
+	}
+}
+
+lixue_reveres_shu = {
+	OR = {
+		has_personal_deity = lixue_jing_shu
+		has_personal_deity = lixue_jing_shu_up
+	}
+}
+
+lixue_reveres_shi = {
+	OR = {
+		has_personal_deity = lixue_jing_shi
+		has_personal_deity = lixue_jing_shi_up
+	}
+}
+
+lixue_reveres_li = {
+	OR = {
+		has_personal_deity = lixue_jing_li
+		has_personal_deity = lixue_jing_li_up
+	}
+}
+
+lixue_can_convert_local = {
+	check_variable = { which = lixue_yishi value = -60 }
+	any_owned_province = {
+		NOT = { has_owner_religion = yes }
+		any_neighbor_province = { owned_by = ROOT }
+	}
+}
+
+lixue_has_fuse_target = {
+	custom_trigger_tooltip = {
+		tooltip = lixue_has_fuse_target_tt
+		OR = {
+			AND = { NOT = { has_country_flag = lixue_harmonized_buddhism } any_owned_province = { religion = buddhism } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_mahayana } any_owned_province = { religion = mahayana } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_shinto } any_owned_province = { religion = shinto } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_animism } any_owned_province = { religion = animism } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_hinduism } any_owned_province = { religion = hinduism } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_sunni } any_owned_province = { religion = sunni } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_vajrayana } any_owned_province = { religion = vajrayana } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_catholic } any_owned_province = { religion = catholic } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_anglican } any_owned_province = { religion = anglican } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_hussite } any_owned_province = { religion = hussite } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_protestant } any_owned_province = { religion = protestant } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_reformed } any_owned_province = { religion = reformed } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_orthodox } any_owned_province = { religion = orthodox } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_coptic } any_owned_province = { religion = coptic } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_shiite } any_owned_province = { religion = shiite } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_ibadi } any_owned_province = { religion = ibadi } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_sikhism } any_owned_province = { religion = sikhism } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_shamanism } any_owned_province = { religion = shamanism } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_totemism } any_owned_province = { religion = totemism } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_inti } any_owned_province = { religion = inti } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_nahuatl } any_owned_province = { religion = nahuatl } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_mesoamerican_religion } any_owned_province = { religion = mesoamerican_religion } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_norse_pagan_reformed } any_owned_province = { religion = norse_pagan_reformed } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_tengri_pagan_reformed } any_owned_province = { religion = tengri_pagan_reformed } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_dreamtime } any_owned_province = { religion = dreamtime } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_jewish } any_owned_province = { religion = jewish } }
+			AND = { NOT = { has_country_flag = lixue_harmonized_zoroastrian } any_owned_province = { religion = zoroastrian } }
+		}
+	}
+}

@@ -4,6 +4,24 @@ country_decisions = {
 	# 用户 2026-11-11：把原来的「改革呼声」（lixue_state）与「华夷偏向」（lixue_huayi）
 	# 两个决议收成一个「理学状态」入口，点进去再看三个选项，类似女仆之国的做法。
 	# 未来若要调 UI，也只动这一个入口。
+	# 老存档已完成「本朝做注」时的唯一补入口。新档在任务当日先挂 call。
+	lixue_book_reopen = {
+		major = yes
+		potential = {
+			tag = MNG
+			is_lixue_religion = yes
+			mission_completed = forge_task_10p2aww
+			NOT = { has_country_flag = lixue_book_fixed }
+			NOT = { has_country_flag = lixue_book_call }
+		}
+		allow = { always = yes }
+		effect = {
+			set_country_flag = lixue_book_call
+			country_event = { id = lixue_book.1 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	lixue_state = {
 		major = yes
 		potential = { is_lixue_religion = yes }
@@ -14,7 +32,7 @@ country_decisions = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 2. 重尊经学：重新从六项（五经中的春秋/礼/书/诗/易 + 无所偏私）择一所尊 =====
+	# ===== 2. 重议所尊：重新从六项（五经中的春秋/礼/书/诗/易 + 无所偏私）择一所尊 =====
 	# 用户 21:24：像帝国风云那样可以转换学派。点开弹 lixue.6，十年冷却。
 	lixue_change_jing = {
 		potential = { is_lixue_religion = yes }
@@ -29,12 +47,13 @@ country_decisions = {
 		}
 		effect = {
 			country_event = { id = lixue.6 days = 0 }
+			clr_country_flag = lixue_jing_cd
 			set_country_flag = lixue_jing_cd
 		}
 		ai_will_do = { factor = 0 }
 	}
 
-	# ===== 3. 加强向外探索 =====
+	# ===== 3. 遣儒生履勘 =====
 	# 用户 22:18：心学出现正因为「不向外」，所以此时才做得了这个决议，
 	# 也是格物学（先向外探索到域值才出现）的唯一稳定来源。
 	# [AI 数值] 每次 +5 格物、耗 50 行政点，待调。
@@ -44,10 +63,14 @@ country_decisions = {
 			has_country_flag = lixue_xinxue_active
 			NOT = { has_country_flag = lixue_gewuxue }
 		}
-		allow = { always = yes }
+		allow = {
+			adm_power = 50
+			NOT = { check_variable = { which = lixue_gewu_count value = 20 } }
+		}
 		effect = {
 			add_adm_power = -50
 			change_variable = { which = lixue_gewu_count value = 5 }
+			lixue_test_shixue = yes
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -60,9 +83,11 @@ country_decisions = {
 		allow = {
 			# 虔诚门槛写在 allow，卡始终可见；当前值与阈值见 desc。
 			check_variable = { which = lixue_qiancheng value = 75 }
+			lixue_can_convert_local = yes
 		}
 		effect = {
 			change_variable = { which = lixue_qiancheng value = -50 }
+			hidden_effect = { lixue_update_qiancheng = yes }
 			country_event = { id = lixue.4 days = 0 }
 		}
 		ai_will_do = { factor = 0 }
@@ -74,10 +99,13 @@ country_decisions = {
 			is_lixue_religion = yes
 		}
 		allow = {
+			NOT = { has_country_flag = lixue_fusing }
+			lixue_has_fuse_target = yes
 			NOT = { check_variable = { which = lixue_qiancheng value = -74 } }
 		}
 		effect = {
 			change_variable = { which = lixue_qiancheng value = 50 }
+			hidden_effect = { lixue_update_qiancheng = yes }
 			country_event = { id = lixue.3 days = 0 }
 		}
 		ai_will_do = { factor = 0 }

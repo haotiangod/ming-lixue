@@ -27,6 +27,7 @@ country_event = {
 	id = lixue.62
 	title = lixue.62.t
 	desc = lixue.62.d
+	picture = LIXUE_LIXUE_eventPicture
 	hidden = yes
 	is_triggered_only = yes
 
@@ -57,7 +58,7 @@ country_event = {
 		# --- 虔诚：按意识形态档位涨落；中庸翻倍 ---
 		lixue_drift_qiancheng = yes
 		if = {
-			limit = { has_personal_deity = lixue_jing_bupian }
+			limit = { lixue_reveres_bupian = yes }
 			lixue_drift_qiancheng = yes
 		}
 
