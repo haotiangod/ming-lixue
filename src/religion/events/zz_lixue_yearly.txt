@@ -919,7 +919,7 @@ country_event = {
 	id = lixue.12
 	title = lixue.12.t
 	desc = lixue.12.d
-	picture = LIXUE_LIXUE_eventPicture
+	picture = LIXUE_LI_ZAI_HEFANG_eventPicture
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = { set_country_flag = lixue_disaster_active }

@@ -146,6 +146,10 @@ mod/common/event_modifiers/zz_lixue_court.txt
 mod/common/event_modifiers/zz_lixue_zhihe.txt
 mod/interface/zz_lixue_advisors.gfx
 mod/common/great_projects/
+mod/interface/zz_lixue_great_projects.gfx
+mod/gfx/interface/great_projects/lixue_huai_*.dds
+mod/gfx/interface/great_projects/lixue_yunhe_*.dds
+mod/gfx/interface/disasters/lixue_li_zai_hefang.dds
 mod/decisions/zz_lixue_daliyi.txt
 mod/common/estates/09_eunuchs.txt
 mod/common/estate_privileges/zz_lixue_pihong.txt
@@ -155,6 +159,7 @@ mod/common/event_modifiers/zz_lixue_book_modifiers.txt
 mod/gfx/event_pictures/lixue/lixue.dds
 mod/gfx/event_pictures/lixue/xinxue.dds
 mod/gfx/event_pictures/lixue/jingxue.dds
+mod/gfx/event_pictures/lixue/li_zai_hefang.dds
 mod/gfx/interface/lixue_center_xinxue.dds
 mod/gfx/interface/lixue_center_jingxue.dds
 mod/gfx/interface/missions/lixue_lixue.dds

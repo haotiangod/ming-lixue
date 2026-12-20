@@ -397,10 +397,6 @@ forge_mng_1_forge_2_1 = {
 			war_with = MMA
 		}
 		effect = {
-			burma_region = {
-				limit = { lixue_can_claim_southern_province = yes }
-				add_permanent_claim = ROOT
-			}
 			add_treasury = -100
 			add_manpower = 5
 		}
@@ -1083,7 +1079,8 @@ forge_mng_1_forge_4_2 = {
 			OR = {
 				AND = {
 					ROOT = { exists = OIR }
-					OR = { province_id = 2190 AND = { OR = { owned_by = OIR owned_by = KHA } is_capital = yes } }
+					# [用户 2026-12-20] 哈拉和林是 4678（原版 Qaraqorum）；2190 实为巴彦洪戈尔（首都 Sain Noyon），此前误写。
+					OR = { province_id = 4678 AND = { OR = { owned_by = OIR owned_by = KHA } is_capital = yes } }
 					NOT = { controlled_by = ROOT }
 				}
 				AND = {
@@ -1091,9 +1088,20 @@ forge_mng_1_forge_4_2 = {
 					region = mongolia_region
 					NOT = { country_or_non_sovereign_subject_holds = ROOT }
 				}
+				# [用户 2026-12-20] 新增目标：斡难河（1058，原版 Onan Gol），未受 ROOT 控制时点亮。
+				AND = {
+					province_id = 1058
+					NOT = { controlled_by = ROOT }
+				}
 			}
 		}
 		trigger = {
+			# [用户 2026-12-20] 河源任务追加要求：控制省分 1058（斡难河，原版 Onan Gol / Nerchinsky）。
+			# 置于 OR 之外，A1、A2 两条达成路径都要满足；用 custom_trigger_tooltip 让面板可读。
+			custom_trigger_tooltip = {
+				tooltip = lixue_oir_tt_onan_gol
+				1058 = { controlled_by = ROOT }
+			}
 			OR = {
 				# A1 三地俱下
 				AND = {
@@ -1101,7 +1109,7 @@ forge_mng_1_forge_4_2 = {
 
 					custom_trigger_tooltip = {
 						tooltip = lixue_oir_tt_karakorum
-						2190 = { controlled_by = ROOT }
+						4678 = { controlled_by = ROOT }
 					}
 
 					custom_trigger_tooltip = {
@@ -1140,7 +1148,7 @@ forge_mng_1_forge_4_2 = {
 			if = {
 				limit = {
 					war_with = OIR
-					2190 = { controlled_by = ROOT }
+					4678 = { controlled_by = ROOT }
 					OIR = { capital_scope = { controlled_by = ROOT } }
 					KHA = {
 						exists = yes

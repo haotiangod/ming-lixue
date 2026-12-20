@@ -330,6 +330,38 @@ def c7_event_ids_unique_and_indexed(rep):
         rep.ok("C7b", "全部事件已登记 EVENTS-INDEX", f"{len(seen)} 个")
 
 
+def c8_southwest_claims(rep):
+    """D-0062：西南线只有「经营云南」第三项给缅甸宣称。"""
+    from mission_stats import parse, tokens
+
+    def claims(block, source, region=None):
+        for key, value in block:
+            if key in ("add_claim", "add_permanent_claim"):
+                yield source, region, key, value
+            elif isinstance(value, list):
+                if key == "option":
+                    yield from claims(value, dict(value).get("name"))
+                elif key == "every_province":
+                    limit = dict(value).get("limit", [])
+                    yield from claims(value, source, dict(limit).get("region"))
+                else:
+                    yield from claims(value, source, key if key.endswith("_region") else region)
+
+    tree, _ = parse(tokens(strip_comments(read("src/missions/missions/zz_lixue_missions_forge.txt"))))
+    tasks = {key: body for _, series in tree if isinstance(series, list)
+             for key, body in series if isinstance(body, list)}
+    southwest = ("forge_task_1phtnty", "forge_task_12m1g9l", "forge_task_1xunsxb", "forge_task_1hrxowo")
+    grants = [grant for key in southwest for grant in claims(tasks[key], key)]
+    events = dict(event_blocks(strip_comments(read("src/court/events/zz_lixue_southwest.txt"))))
+    yunnan, _ = parse(tokens(events["lixue_sw.2"]), 1)
+    grants.extend(claims(yunnan, "lixue_sw.2"))
+    title = "西南线仅「经营云南」第三项授予缅甸宣称"
+    if grants == [("lixue_sw_yunnan_3", "burma_region", "add_claim", "ROOT")]:
+        rep.ok("C8", title, str(grants))
+    else:
+        rep.fail("C8", title, str(grants))
+
+
 CHECKS = [
     ("C1  理学组只含本门三派", c1_lixue_group_only_schools),
     ("C2  原版 7 组完整且未被挪动", c2_vanilla_groups_intact),
@@ -337,6 +369,7 @@ CHECKS = [
     ("C5  融合年数五档", c5_fuse_years),
     ("C6  合流诸端动态文本三向对账", c6_custom_loc_three_way),
     ("C7  事件 id 唯一与登记", c7_event_ids_unique_and_indexed),
+    ("C8  西南线宣称", c8_southwest_claims),
 ]
 
 

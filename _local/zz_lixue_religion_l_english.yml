@@ -123,7 +123,7 @@
  lixue.41.d.manyi:0 "§Y蛮夷有礼§!　华夷偏向 [Root.lixue_yishi.GetValue]（-60 至 -21）。\n\n合流需 10 年，一次可转教 2 省。民心每月 −[Root.lixue_qiancheng_mag.GetValue]。\n异教容忍 +3，顾问费 −10%。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
  lixue.41.d.youbie_fu:0 "§Y华夷有别§!　华夷偏向 [Root.lixue_yishi.GetValue]（-20 至 -1）。\n\n合流需 20 年，一次可转教 4 省。民心每月 −[Root.lixue_qiancheng_mag.GetValue]。\n外交声望 +1，顾问费 −5%。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
  lixue.41.d.youbie_zheng:0 "§Y华夷有别§!　华夷偏向 [Root.lixue_yishi.GetValue]（0 至 19）。\n\n合流需 20 年，一次可转教 4 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n外交声望 +1，顾问费 −5%。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
- lixue.41.d.dafang:0 "§Y华夷大防§!　华夷偏向 [Root.lixue_yishi.GetValue]（60 至 100）。\n\n合流需 200 年，一次可转教 10 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n传教士 +1，传教强度 +3%，异端容忍 −5，异教容忍 −4，全国叛乱 +1，外交声望 −2。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
+ lixue.41.d.dafang:0 "§Y华夷大防§!　华夷偏向 [Root.lixue_yishi.GetValue]（60 至 100）。\n\n合流需 200 年，一次可转教 10 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n传教士 +1，传教强度 +3%，异教容忍 −4，全国叛乱 +1，外交声望 −2。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
  lixue.41.a:0 "知道了"
  lixue_convert_now_title:0 "用夏变夷"
  lixue_convert_now_desc:0 "民心至少§Y75§!，现为[Root.lixue_qiancheng.GetValue]。境内须有与本国其他省份相邻的异教省。夷夏归一时停行，余四档依次最多转教二、四、六、十省。行之耗民心五十。"
@@ -134,7 +134,7 @@
  lixue.50.a:0 "甚善"
 
  # ---------- 5 tiers ----------
- lixue.41.d.tier4:0 "§Y华夷应防§!　华夷偏向 [Root.lixue_yishi.GetValue]（20 至 59）。\n\n合流需 40 年，一次可转教 6 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n异端容忍 −2，异教容忍 −1，外交声望 −1。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
+ lixue.41.d.tier4:0 "§Y华夷应防§!　华夷偏向 [Root.lixue_yishi.GetValue]（20 至 59）。\n\n合流需 40 年，一次可转教 6 省。民心每月 +[Root.lixue_qiancheng_mag.GetValue]。\n异教容忍 −1，外交声望 −1。\n\n本朝可至 [Root.lixue_yishi_min.GetValue] 至 [Root.lixue_yishi_max.GetValue]。悬停下方可查所尊之经。"
  lixue_huayi_yingfang:0 "华夷意识形态：华夷应防"
 
  # ---------- fuse countdown ----------

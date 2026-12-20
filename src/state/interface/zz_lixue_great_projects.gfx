@@ -1,0 +1,50 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_great_project_lixue_huai_guide"
+		texturefile = "gfx/interface/great_projects/lixue_huai_guide.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_huai_xuzhou"
+		texturefile = "gfx/interface/great_projects/lixue_huai_xuzhou.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_huai_fengyang"
+		texturefile = "gfx/interface/great_projects/lixue_huai_fengyang.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_huai_huaian"
+		texturefile = "gfx/interface/great_projects/lixue_huai_huaian.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_huai_yangzhou"
+		texturefile = "gfx/interface/great_projects/lixue_huai_yangzhou.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_beijing"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_beijing.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_hejian"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_hejian.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_jinan"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_jinan.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_yanzhou"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_yanzhou.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_xuzhou"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_xuzhou.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_huaian"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_huaian.dds"
+	}
+	spriteType = {
+		name = "GFX_great_project_lixue_yunhe_yangzhou"
+		texturefile = "gfx/interface/great_projects/lixue_yunhe_yangzhou.dds"
+	}
+}

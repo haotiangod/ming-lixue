@@ -46,7 +46,8 @@ lixue_huayi_youbie = {
 # 键名 2026-11-12 由 lixue_huayi_tier4 改为 yingfang：用户定名「应防」，
 # 其余四档都是 lixue_huayi_ + 拼音，只有这档此前是占位名。
 lixue_huayi_yingfang = {
-	tolerance_heretic = -2
+	# [用户 2026-12-20] 理学、心学、经学同属 lixue_group，互视为异端；华夷四档不得再动异端容忍，
+	# 故删去原 tolerance_heretic = -2。异教（heathen）惩罚保留。
 	tolerance_heathen = -1
 	harmonization_speed = -0.5			# T=40 年
 	diplomatic_reputation = -1
@@ -75,7 +76,7 @@ lixue_qiancheng_fu = {
 ### 四、华夷大防（最排他）--------------------------------------------------------
 # 原 m1 与 m2 合并：数值取 m2，避免这一档比原来弱。
 lixue_huayi_dafang = {
-	tolerance_heretic = -5			# 2 - 5 = -3
+	# [用户 2026-12-20] 同「应防」：删去原 tolerance_heretic = -5（三学之间不算异端）。
 	tolerance_heathen = -4			# -3 - 4 = -7
 	missionaries = 1
 	global_missionary_strength = 0.03

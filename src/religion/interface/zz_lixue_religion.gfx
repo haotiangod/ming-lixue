@@ -36,4 +36,15 @@ spriteTypes = {
 		noOfFrames = 2
 		loadType = "INGAME"
 	}
+	spriteType = {
+		name = "GFX_disaster_lixue_li_zai_hefang"
+		texturefile = "gfx/interface/disasters/lixue_li_zai_hefang.dds"
+		noOfFrames = 3
+		loadType = "INGAME"
+	}
+	spriteType = {
+		name = "LIXUE_LI_ZAI_HEFANG_eventPicture"
+		texturefile = "gfx/event_pictures/lixue/li_zai_hefang.dds"
+		alwaystransparent = yes
+	}
 }
