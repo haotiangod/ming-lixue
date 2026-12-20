@@ -2662,3 +2662,24 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 3. 不改补充包，不改原版文件。
 
 **后果**：`mod/descriptor.mod` 与发布描述符更新。旧 1546 存档不追溯。实机核验（新开局任务面板只余本模 106 项、开局不挂 `mng_starting_malus_5_modifier`）待做，见 [TEST-01 §7](TEST-01.md#7-2026-12-20-离线验证)。
+
+
+---
+
+## D-0066 天朝七项政府改革与合法性辩论三选一（2026-12-21）
+
+**状态**：提议，2026-12-21，供本地测试　**决定人**：用户
+
+**起因**：用户原话：「2.第二层做个改革，藩王优待 3.第三层做个改革内阁制度 4.第四层做个改革，礼部宗教（或者类似文言文机构） 5.第五层做自己的专属改革，右文抑武，文案可以是五代之霍乱…… 6.行政官僚做，六科监察 7.经济事务，设置改革，三币并行 8.合法性辩论，做更符合儒教的天命论，德性论，道统论等等类似的」。原话见 [AUTHORITY §O](AUTHORITY.md#o-2026-12-21本地测试版未更新与天朝七项政府改革)。
+
+**决定**：在天朝政府 `lixue_celestial` 的既有层级追加九个改革块，全部以 `potential = { has_reform = celestial_empire }` 限定为天朝可用；名称与层级按用户点名，数值均为 [AI 数值]，待本地试玩调整。
+
+1. 第二层 `hereditary_vs_nobility`：`lixue_prince_favor_reform`「藩王优待」——贵族忠诚 +15%、贵族影响力 +10%、人力 +10%、税收 −5%。
+2. 第三层 `bureaucracy`：`lixue_grand_secretariat_reform`「内阁制度」——顾问池 +2、顾问花费 −10%、行政容量 +5%、专制度上限 −5。
+3. 第四层 `state_and_religion`：`lixue_rites_ministry_reform`「礼部典祀」——本国容忍 +1、合流速度 +20%、教会影响力 +10%、教会忠诚 +10%。
+4. 第五层 `military_doctrines`：`lixue_civil_over_military_reform`「右文抑武」——科技花费 −5%、理念花费 −5%、稳定花费 −10%、行政容量 +10%、人力 −10%、陆军士气 −5%；说明文案取五代武夫跋扈与宋祖收兵权崇文之鉴。
+5. 行政官僚层 `growth_of_administration`：`lixue_six_offices_reform`「六科监察」——每年腐败 −0.10、行政容量 +5%、全国叛乱度 −1、改革进度增长 +10%。
+6. 经济事务层 `economical_matters`：`lixue_three_currencies_reform`「三币并行」——贸易效率 +10%、生产效率 +5%、通胀削减 +5%、全球贸易力量 +5%。
+7. 合法性辩论层 `legitimation_of_power` 同一层三选一：`lixue_mandate_of_heaven_reform`「天命论」——天命 +0.10、正统性 +0.5、威望 +0.5、稳定花费 −5%；`lixue_virtue_legitimacy_reform`「德性论」——天命 +0.05、正统性 +0.5、全国叛乱度 −1、本国容忍 +1、稳定花费 −5%；`lixue_daotong_legitimacy_reform`「道统论」——天命 +0.05、正统性 +0.5、顾问花费 −10%、科技花费 −5%、合流速度 +10%。
+
+**后果**：`src/state/common/government_reforms/zz_lixue_celestial.txt`、`src/state/common/governments/zz_lixue_governments.txt`、`_local/zz_lixue_reforms_l_english.yml` 及构建产物更新。合法性层三项按原版同层规则互斥。静态构建与 lint 通过，实机界面与切换待测；本轮不更新创意工坊。

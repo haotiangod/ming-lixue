@@ -184,6 +184,7 @@ lixue_celestial = {
 				#1.37 Trebizond
 				crusader_nobility_reform
 				TIM_plunder_economy
+				lixue_prince_favor_reform
 			}
 		}
 		bureaucracy = {
@@ -218,6 +219,7 @@ lixue_celestial = {
 				#1.37 Hungary
 				continue_the_renaissance_reform
 				timurid_diwan_reform
+				lixue_grand_secretariat_reform
 			}
 		}
 		state_and_religion = {
@@ -260,6 +262,7 @@ lixue_celestial = {
 				#1.36
 				legacy_of_the_safavid_reform
 				state_madrasas_reform
+				lixue_rites_ministry_reform
 			}
 		}
 		military_doctrines = {
@@ -333,6 +336,7 @@ lixue_celestial = {
 				#1.37 Bohemia
 				vozove_hradby_reform
 				russian_mercenary_guard_reform 
+				lixue_civil_over_military_reform
 			}
 		}
 		deliberative_assembly = {
@@ -385,6 +389,7 @@ lixue_celestial = {
 				legacy_of_eranshahr_reform
 				superiority_of_the_state_reform
 				divided_aristocracy_reform
+				lixue_six_offices_reform
 			}
 		}
 		economical_matters = {
@@ -414,6 +419,7 @@ lixue_celestial = {
 				modern_economics_reform
 				chinampa_farms_reform
 				bergordnung_reforms_reform
+				lixue_three_currencies_reform
 			}
 		}
 		legitimation_of_power = {
@@ -423,6 +429,9 @@ lixue_celestial = {
 				two_treatises_reform
 				the_leviathan_reform
 				the_social_contract_reform
+				lixue_mandate_of_heaven_reform
+				lixue_virtue_legitimacy_reform
+				lixue_daotong_legitimacy_reform
 			}
 		}
 		absolute_rule_vs_constitutional = {
