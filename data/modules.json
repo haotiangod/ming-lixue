@@ -71,6 +71,7 @@
     "common/government_reforms/01_government_reforms_monarchies.txt",
     "common/government_reforms/zz_lixue_dusi.txt",
     "common/government_reforms/zz_lixue_celestial.txt",
+    "common/triggered_modifiers/zz_lixue_ruler_mandate.txt",
     "common/governments/zz_lixue_governments.txt",
     "common/ages/00_default.txt",
     "common/tradenodes/00_tradenodes.txt",

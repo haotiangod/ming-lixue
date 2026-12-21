@@ -42,10 +42,10 @@ lixue_prince_favor_reform = {
 		has_reform = celestial_empire
 	}
 	modifiers = {
-		nobles_loyalty_modifier = 0.15
+		nobles_loyalty_modifier = 0.10
 		nobles_influence_modifier = 0.10
-		global_manpower_modifier = 0.10
-		global_tax_modifier = -0.05
+		global_manpower_modifier = 0.15
+		global_tax_modifier = -0.25
 	}
 	ai = {
 		factor = 1
@@ -60,10 +60,10 @@ lixue_grand_secretariat_reform = {
 		has_reform = celestial_empire
 	}
 	modifiers = {
-		advisor_pool = 2
-		advisor_cost = -0.10
 		governing_capacity_modifier = 0.05
-		max_absolutism = -5
+		administrative_efficiency = 0.05
+		core_creation = -0.05
+		max_absolutism = -15
 	}
 	ai = {
 		factor = 1

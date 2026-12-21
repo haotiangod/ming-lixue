@@ -2683,3 +2683,19 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 7. 合法性辩论层 `legitimation_of_power` 同一层三选一：`lixue_mandate_of_heaven_reform`「天命论」——天命 +0.10、正统性 +0.5、威望 +0.5、稳定花费 −5%；`lixue_virtue_legitimacy_reform`「德性论」——天命 +0.05、正统性 +0.5、全国叛乱度 −1、本国容忍 +1、稳定花费 −5%；`lixue_daotong_legitimacy_reform`「道统论」——天命 +0.05、正统性 +0.5、顾问花费 −10%、科技花费 −5%、合流速度 +10%。
 
 **后果**：`src/state/common/government_reforms/zz_lixue_celestial.txt`、`src/state/common/governments/zz_lixue_governments.txt`、`_local/zz_lixue_reforms_l_english.yml` 及构建产物更新。合法性层三项按原版同层规则互斥。静态构建与 lint 通过，实机界面与切换待测；本轮不更新创意工坊。
+
+---
+
+## D-0067 初版数值回归与「君才配天」统治者三才天命修正（2026-12-21）
+
+**状态**：提议，2026-12-21，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §P](AUTHORITY.md#p-2026-12-21初版数值与君才配天)。要点：「藩王优待」初拟效果为国家人力 +15%、贵族影响 +10%、贵族忠诚 +10%、国家税收 −25%；「内阁制度」初拟效果为行政容量 +5%、行政效率 +5%、核心化 −5%、专制度上限 −15；「其余的占用初版」；并拟「统治者能力和天命也挂钩，每一点少于3点的能力很天命增加-0.05，每一点多于3的能力，天命会加0.05……行政军事外交」。
+
+**决定**：
+1. 改写 D-0066 第 1、2 条：`lixue_prince_favor_reform`「藩王优待」取 `global_manpower_modifier = 0.15`、`nobles_influence_modifier = 0.10`、`nobles_loyalty_modifier = 0.10`、`global_tax_modifier = -0.25`；`lixue_grand_secretariat_reform`「内阁制度」取 `governing_capacity_modifier = 0.05`、`administrative_efficiency = 0.05`、`core_creation = -0.05`、`max_absolutism = -15`；原 D-0066 中这两项的顾问池 +2、顾问花费 −10%、专制度上限 −5 等 AI 数值撤下。其余七项改革沿用 D-0066。
+2. buff 定名「君才配天」。行政、外交、军事三项各以 3 为基准，每低于 3 一点每年天命 −0.05，每高于 3 一点每年天命 +0.05；等价于 `(行政 + 外交 + 军事 − 9) × 0.05`，理论区间 −0.45～+0.45，3/3/3 时为零。
+3. 新增 `src/state/common/triggered_modifiers/zz_lixue_ruler_mandate.txt`，按合计值写 18 个 triggered modifier（0～8、10～18）。每档以原版脚本触发器 `ruler_total_stats = { amount = N }` 判定「合计 ≥ N」，低档再以 `NOT = { ruler_total_stats = { amount = N + 1 } }` 截断，保证同一时刻只触发一档；合计 9 不设档位。`potential` 限定 `has_reform = celestial_empire` 与 `has_dlc = "Mandate of Heaven"`，与原版 `lost_control_of_beijing` 等天命修正一致。
+4. `_local/zz_lixue_reforms_l_english.yml` 为 18 档写同一展示名「君才配天」与逐档说明；`data/modules.json` 登记新源码文件，`.gitignore` 登记 `mod/common/triggered_modifiers/` 产物目录。
+
+**后果**：`src/state/common/government_reforms/zz_lixue_celestial.txt`、新增 `src/state/common/triggered_modifiers/zz_lixue_ruler_mandate.txt`、`data/modules.json`、`.gitignore`、`_local/zz_lixue_reforms_l_english.yml` 及构建产物更新，本地测试目录同步上述产物。静态构建与 lint 通过；政府改革界面、天命年增长数值与月度刷新待实机确认。本轮不更新创意工坊。

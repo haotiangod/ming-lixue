@@ -1,0 +1,231 @@
+# =====================================================================
+# [用户 2026-12-21]「君才配天」：统治者三才与天命年增长挂钩
+#
+# 规则：行政、外交、军事三项各以 3 点为基准。
+#   每低于 3 一点，每年天命 -0.05；每高于 3 一点，每年天命 +0.05。
+#   等价于 每年天命变化 = (行政 + 外交 + 军事 - 9) * 0.05，
+#   三才合计 0~18 对应 -0.45 ~ +0.45；3/3/3（合计 9）不增不减。
+#
+# 判定：用原版脚本触发器 ruler_total_stats（00_scripted_triggers.txt），
+#   内部以 variable_arithmetic_trigger 把 ROOT 的 ADM/DIP/MIL 相加，
+#   check_variable 的语义为「合计 >= amount」。
+#   每个合计档写一个 triggered modifier；低档以 NOT 截断下一档，
+#   使同一时刻只触发一档。合计 9 的零值档不设，其余 18 档覆盖 0~8、10~18。
+#   potential 与原版天命修正 lost_control_of_beijing 等一致：
+#   celestial_empire 改革 + Mandate of Heaven DLC。
+# =====================================================================
+
+lixue_ruler_mandate_0 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		NOT = { ruler_total_stats = { amount = 1 } }
+	}
+	imperial_mandate = -0.45
+}
+
+lixue_ruler_mandate_1 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 1 }
+		NOT = { ruler_total_stats = { amount = 2 } }
+	}
+	imperial_mandate = -0.40
+}
+
+lixue_ruler_mandate_2 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 2 }
+		NOT = { ruler_total_stats = { amount = 3 } }
+	}
+	imperial_mandate = -0.35
+}
+
+lixue_ruler_mandate_3 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 3 }
+		NOT = { ruler_total_stats = { amount = 4 } }
+	}
+	imperial_mandate = -0.30
+}
+
+lixue_ruler_mandate_4 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 4 }
+		NOT = { ruler_total_stats = { amount = 5 } }
+	}
+	imperial_mandate = -0.25
+}
+
+lixue_ruler_mandate_5 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 5 }
+		NOT = { ruler_total_stats = { amount = 6 } }
+	}
+	imperial_mandate = -0.20
+}
+
+lixue_ruler_mandate_6 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 6 }
+		NOT = { ruler_total_stats = { amount = 7 } }
+	}
+	imperial_mandate = -0.15
+}
+
+lixue_ruler_mandate_7 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 7 }
+		NOT = { ruler_total_stats = { amount = 8 } }
+	}
+	imperial_mandate = -0.10
+}
+
+lixue_ruler_mandate_8 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 8 }
+		NOT = { ruler_total_stats = { amount = 9 } }
+	}
+	imperial_mandate = -0.05
+}
+
+lixue_ruler_mandate_10 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 10 }
+		NOT = { ruler_total_stats = { amount = 11 } }
+	}
+	imperial_mandate = 0.05
+}
+
+lixue_ruler_mandate_11 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 11 }
+		NOT = { ruler_total_stats = { amount = 12 } }
+	}
+	imperial_mandate = 0.10
+}
+
+lixue_ruler_mandate_12 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 12 }
+		NOT = { ruler_total_stats = { amount = 13 } }
+	}
+	imperial_mandate = 0.15
+}
+
+lixue_ruler_mandate_13 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 13 }
+		NOT = { ruler_total_stats = { amount = 14 } }
+	}
+	imperial_mandate = 0.20
+}
+
+lixue_ruler_mandate_14 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 14 }
+		NOT = { ruler_total_stats = { amount = 15 } }
+	}
+	imperial_mandate = 0.25
+}
+
+lixue_ruler_mandate_15 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 15 }
+		NOT = { ruler_total_stats = { amount = 16 } }
+	}
+	imperial_mandate = 0.30
+}
+
+lixue_ruler_mandate_16 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 16 }
+		NOT = { ruler_total_stats = { amount = 17 } }
+	}
+	imperial_mandate = 0.35
+}
+
+lixue_ruler_mandate_17 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 17 }
+		NOT = { ruler_total_stats = { amount = 18 } }
+	}
+	imperial_mandate = 0.40
+}
+
+lixue_ruler_mandate_18 = {
+	potential = {
+		has_reform = celestial_empire
+		has_dlc = "Mandate of Heaven"
+	}
+	trigger = {
+		ruler_total_stats = { amount = 18 }
+	}
+	imperial_mandate = 0.45
+}
+
