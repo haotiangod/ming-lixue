@@ -1188,8 +1188,20 @@ forge_mng_1_forge_4_2 = {
 			}
 		}
 		trigger = {
-			NOT = { OIR = { exists = yes } }
-			NOT = { KHA = { exists = yes } }
+			OR = {
+				NOT = { OIR = { exists = yes } }
+				OIR = {
+					is_subject_of = ROOT
+					NOT = { is_subject_of_type = tributary_state }
+				}
+			}
+			OR = {
+				NOT = { KHA = { exists = yes } }
+				KHA = {
+					is_subject_of = ROOT
+					NOT = { is_subject_of_type = tributary_state }
+				}
+			}
 			custom_trigger_tooltip = {
 				tooltip = lixue_oir_tt_mongolia_held
 				mongolia_region = {
@@ -4449,6 +4461,7 @@ forge_mng_1_forge_9_8 = {
 		position = 12
 		required_missions = {  }
 		trigger = {
+			has_reform = lixue_grand_secretariat_reform
 			adm_tech = 5
 			stability = 1
 		}
@@ -5113,6 +5126,7 @@ forge_mng_1_forge_10_9 = {
 		position = 8
 		required_missions = {  }
 		trigger = {
+			has_reform = lixue_prince_favor_reform
 			if = {
 				limit = {
 					is_emperor_of_china = yes

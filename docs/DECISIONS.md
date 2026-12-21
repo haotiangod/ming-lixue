@@ -2699,3 +2699,18 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 4. `_local/zz_lixue_reforms_l_english.yml` 为 18 档写同一展示名「君才配天」与逐档说明；`data/modules.json` 登记新源码文件，`.gitignore` 登记 `mod/common/triggered_modifiers/` 产物目录。
 
 **后果**：`src/state/common/government_reforms/zz_lixue_celestial.txt`、新增 `src/state/common/triggered_modifiers/zz_lixue_ruler_mandate.txt`、`data/modules.json`、`.gitignore`、`_local/zz_lixue_reforms_l_english.yml` 及构建产物更新，本地测试目录同步上述产物。静态构建与 lint 通过；政府改革界面、天命年增长数值与月度刷新待实机确认。本轮不更新创意工坊。
+
+---
+
+## D-0068 特殊改革锁定、亲亲之忧与内阁辅政前置及蒙古条件放宽（2026-12-21）
+
+**状态**：提议，2026-12-21，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §Q](AUTHORITY.md#q-2026-12-21改革锁定任务前置与蒙古条件)。要点：「藩王优待」与「内阁制度」均为特殊改革，采用后禁止切换同级；「藩王优待」人力由 +15% 提至 +20%；「亲亲之忧」须已采用藩王优待；「内阁辅助（辅政）」须已采用内阁制度；「罢黜伪元」的瓦剌、蒙古条件放宽为各自已亡或为明非朝贡属国。
+
+**决定**：
+1. `src/state/common/government_reforms/zz_lixue_celestial.txt`：`lixue_prince_favor_reform` 与 `lixue_grand_secretariat_reform` 均加入 `lock_level_when_selected = yes`；前者 `global_manpower_modifier` 由 `0.15` 改为 `0.20`，其余修正保持不变。
+2. `src/missions/missions/zz_lixue_missions_forge.txt`：`forge_task_1qp21iv`「亲亲之忧」触发器加入 `has_reform = lixue_prince_favor_reform`；`forge_task_8lqlwn`「内阁辅政」触发器加入 `has_reform = lixue_grand_secretariat_reform`。
+3. `forge_task_pdrwn4`「罢黜伪元」分别对 OIR、KHA 使用独立 `OR`：其一为 `NOT = { ... = { exists = yes } }`，其二为 `is_subject_of = ROOT` 且 `NOT = { is_subject_of_type = tributary_state }`；保留原有 `mongolia_region` 全境归属条件。
+
+**后果**：`src/state/common/government_reforms/zz_lixue_celestial.txt`、`src/missions/missions/zz_lixue_missions_forge.txt` 与对应 `mod/` 构建产物更新；不改其他改革数值、任务奖励与说明文案，不更新创意工坊。静态构建与工程检查通过；游戏内特殊改革锁定表现、任务前置显示及任务触发待实机确认。
