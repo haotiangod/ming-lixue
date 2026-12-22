@@ -130,6 +130,7 @@ AI 犯过的错看 `AI-ERRORS.md`；用户说过什么看 `AUTHORITY.md`。
 | **写任务 / 改任务面板** | `../src/missions/README.md`（结构映射、已验证的坑、三步验证） |
 | **多会话怎么分线、同一 slot 的两支怎么写** | `PARALLEL-WORK.md`（文件/slot/符号三层所有权、甲类乙类、worktree、实测复盘） |
 | **push 前、合并前怎么审** | `REVIEW-CHECKLIST.md`（九项判据 + 可直接粘贴的审阅 prompt） |
+| **玩家报 Bug 后的排查、热修复、推送与工坊同步流程** | `WORKFLOW-HOTFIX.md`（2026-12-23 四轮热修复实际操作记录） |
 | 查原版数值/公式 | `../ref/notes/eu4-numbers.md` |
 | 查能改哪些原版文件 | `../ref/notes/eu4-interfaces.md` |
 | 查某条设计的史实依据 | `../ref/notes/history.md` |

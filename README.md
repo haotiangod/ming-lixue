@@ -62,6 +62,7 @@ python tools/package_release.py verify 'Steam 订阅目录' --reference '已验�
 | `docs/EVENTS-INDEX.txt` | 事件/决议/灾难总表（分档、文件行号、控制台命令） |
 | `docs/AI-ERRORS.md` | AI 错误台账：E01–E11 + 踩坑 + 自查清单 |
 | `docs/DECISIONS.md` | 决策记录：一条决定一节，带状态与出处，只追加 |
+| `docs/WORKFLOW-HOTFIX.md` | 热修复流程记录：查最新存档与 error.log、构建与静态检查、推送、工坊包同步与上传 |
 | `docs/archive/` | 旧设计稿，**只读，不当依据** |
 | `ref/` | 参考资料：原版索引、其他 mod 笔记、史料（`ref/notes/` 放引擎事实、数值、接口、史料底稿；`ref/mods/notes/mission-trees.md` §11 是**任务树工作流**——工坊画图→仓库写条件→落地，做任务树先读它） |
 | `experiments/` | 试过但没采用的路，先看 `log.md` |
