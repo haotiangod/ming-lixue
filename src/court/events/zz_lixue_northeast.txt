@@ -188,7 +188,10 @@ country_event = {
 					}
 				}
 				if = {
-					limit = { NOT = { is_subject_of_type = lixue_vassal } }
+					limit = {
+						NOT = { is_subject_of_type = lixue_vassal }
+						OR = { is_subject_of = MNG NOT = { is_subject = yes } }
+					}
 					MNG = {
 						create_subject = { subject_type = lixue_vassal subject = NUR }
 					}
