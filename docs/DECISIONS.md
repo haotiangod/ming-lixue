@@ -2761,3 +2761,15 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 7. 只测到静态层：构建、本地化、lint、canon、接口、实体、Forge 拓扑与范围对账通过；实机未跑，`every_country` 内 `NOT = { exists = UTD/NUR }` 是否只让首国建国、朝贡转 lixue_vassal、事件链 `.12→.15→.16` 与四国 CB 待实机确认。
 
 **后果**：修改 `src/court/events/zz_lixue_oir.txt`、`src/court/events/zz_lixue_northeast.txt`、`src/missions/missions/zz_lixue_missions_forge.txt` 及对应 `mod/` 产物（构建生成）；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/EVENTS-INDEX.txt`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。
+
+## D-0072 嫡长诞辰测试修正放行与西讨不庭文案补遣使（2026-12-23）
+
+**状态**：提议，2026-12-23，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §U](AUTHORITY.md#u-2026-12-23-0122嫡长诞辰测试修正与西讨不庭文案)。要点：嫡长诞辰 trigger 的 `NOT = { has_country_modifier = lixue_heir_chance_test }` 疑似写反；要求把条件翻译成游戏语言并说明 MTTH 月数；把「西讨不庭」文案补上最新遣使；查嫡长 MTTH 有无按联姻数量缩短的代码；先不推送，改完嫡长与文件更新后一起推。
+
+**决定**：
+1. `src/court/events/zz_lixue_heir.txt`：`lixue_heir.3` trigger 删除 `NOT = { has_country_modifier = lixue_heir_chance_test }`，测试决议的 `heir_chance = 20.0` 可触发并由 `≥4.00` 档折算 ×0.2（120 × 0.2 = 24 月）；保留 `NOT = { has_country_flag = lixue_adoption_pending }`；`lixue_heir.1`（1447 年朱见深，固定 1 月）保留原守卫。
+2. `_local/zz_lixue_oir_l_english.yml:164`：`lixue_oir_tt_xizheng_claims` 追加「遣使责问马穆鲁克；马穆鲁克若抗命，则获得『大圣战』宣战理由，并取得开罗、麦加、麦地那的核心。」
+3. 只读查证：`zz_lixue_heir.txt` 不含 `num_of_royal_marriages`，MTTH 为 `has_global_modifier_value = { which = heir_chance … }` 的 29 档映射；旧 `docs/TRACE/2026-12-12.md` 所记「120/(1+0.05×联姻数)」未落成代码。
+4. 静态构建、本地化、lint、canon、Forge 与范围对账通过；未实跑。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。

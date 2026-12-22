@@ -529,3 +529,11 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 7.允许开子代里，快速热修复这几个Bug 查工坊与仓库，最后推送仓库更改，并热修复仓库」
 
 裁决：① 天下之大（lixue_oir.12）选项一「西讨不庭」在马穆鲁克存在时触发 lixue_oir.15；.15 选项一改为由 MNG 收 lixue_oir.16（取得 enabled_great_holy_war_cb 与三地核心），选项二改为 MNG 纳 MAM 为朝贡；② 元统之论（forge_task_1botbzc）完成效果追加对 GLH（金帐）、GOL（大帐）、KAZ（喀山）、NOG（诺盖）的 cb_force_tributary_mission，各 months = 600（50 年）；③ 继承人 MTTH 只读查证：工坊 0.1.8 版有 lixue_heir.1（朱见深，MTTH 1 月）与 lixue_heir.3（嫡长诞辰，基础 120 月、29 档 heir_chance 修正），完整条件见回复与 TRACE；④ 乌斯藏都司（UTD）与奴儿干都司（NUR）建国时转为 lixue_vassal（不占外交关系附庸），非朝贡；⑤ 「雪耻渭桥」「奴儿干都司」的并入建国与逐国问去就改为按首都所在区域遍历 every_country（tibet_region / manchuria_region），不再写死国家名单；⑥ 朝日鲜明（forge_task_u0gphp）的 trust 与 has_opinion_modifier 改到 KOR 作用域（who = ROOT）。落地见 `DECISIONS.md` D-0071 与 `docs/TRACE/2026-12-23.md`。
+
+## U 2026-12-23 01:22（嫡长诞辰测试修正与西讨不庭文案）
+
+`[用户 2026-12-23 01:22]`「1.NOT = { has_country_modifier = lixue_heir_chance_test }、NOT = { has_country_flag = lixue_adoption_pending }，这里是不是写反了，应该是由继承测试buff，这个可以加速，翻译成自然游戏语言，这是多少月的mtth,记得修改
+2.把文件按现在更新，同时西讨不庭任务文案等甲我们的最新遣使
+3.嫡长的mtth有没有根据联姻数量缩进mtth的代码，翻出来我看看（即获取继承人概率再映射），这样先不推送，改完嫡长子诞辰，再把文件按现在更新这些一起推送（上一轮和这轮无关），速速调出」
+
+裁决：① `lixue_heir.3`（嫡长诞辰）的 trigger 删除 `NOT = { has_country_modifier = lixue_heir_chance_test }`，使测试决议「自然继承人几率测试」（`heir_chance = 20.0`）能触发生育事件并经 ≥4.00 档折算为 ×0.2（120 × 0.2 = 24 月）；`NOT = { has_country_flag = lixue_adoption_pending }` 保留（立嗣待定期间不掷自然诞辰，未反）；`lixue_heir.1`（1447 朱见深，MTTH 1 月）保留暂停守卫；② `lixue_oir_tt_xizheng_claims` 文案追加遣使马穆鲁克、抗命则获「大圣战」宣战理由与开罗/麦加/麦地那核心；③ 只读回报：`zz_lixue_heir.txt` 无 `num_of_royal_marriages`，MTTH 按 `has_global_modifier_value = heir_chance` 29 档映射；旧 TRACE 2026-12-12 的「120/(1+0.05×联姻数)」未落成代码。落地见 `DECISIONS.md` D-0072 与 `docs/TRACE/2026-12-23.md`。

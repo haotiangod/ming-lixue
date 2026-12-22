@@ -120,6 +120,8 @@ country_event = {
 
 # 嫡长诞辰。全国出生几率按 120/(1+heir_chance) 月折算，常见区间每 5 点一档。
 # 联姻已计入全国修正。极端负值及高值分别在 -75% 和 +400% 封顶。
+# 测试决议「自然继承人几率测试」的修正 lixue_heir_chance_test（heir_chance +20.0）
+#   允许本事件触发，经下方 ≥4.00 档折算为 ×0.2（120 × 0.2 = 24 月）。
 country_event = {
 	id = lixue_heir.3
 	title = lixue_heir.3.t
@@ -132,7 +134,6 @@ country_event = {
 		ruler_age = 15
 		has_regency = no
 		has_heir = no
-		NOT = { has_country_modifier = lixue_heir_chance_test }
 		NOT = { has_country_flag = lixue_adoption_pending }
 	}
 
