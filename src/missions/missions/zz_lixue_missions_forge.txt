@@ -4557,15 +4557,14 @@ forge_mng_1_forge_8_3 = {
 				limit = { 1015 = { country_or_non_sovereign_subject_holds = ROOT } }
 				add_treasury = 100
 			}
-			# B 路：琉球转「明附庸、不占外交关系」。已是属国（多半朝贡）→ 换类型；
-			#   非属国 → 新建。两动作先例见本线事件 lixue_northeast.3 选项
-			#   （src/court/events/zz_lixue_northeast.txt:215-235）。
+			# B 路：琉球转「明附庸、不占外交关系」。照西南线直接 create_subject 改/立
+			#   lixue_vassal，不判是否已是朝贡；change_subject_type 缺 DLC 守卫会被
+			#   引擎整条拒绝（error.log 第 281 行同类报错）。
 			if = {
 				limit = { RYU = { is_subject_of = ROOT } }
-				RYU = {
-					change_subject_type = {
-						subject_type = lixue_vassal
-					}
+				create_subject = {
+					subject_type = lixue_vassal
+					subject = RYU
 				}
 			}
 			else_if = {

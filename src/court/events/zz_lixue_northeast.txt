@@ -267,18 +267,11 @@ country_event = {
 		add_mandate = -50
 
 		# 朝鲜为明附庸，不占外交关系槽。
-		# 已是明属国（多半是朝贡）→ 只换属国类型；非属国 → 新建附庸。
-		# change_subject_type 先例：原版 events/ColonialNation.txt:4679；
-		#   朝贡能否转 lixue_vassal 未实跑，与 lixue_oir.20 同一待测点。
+		# 照西南线：直接 create_subject 改/立 lixue_vassal，不判是否已是朝贡。
+		# （change_subject_type 是受 DLC 检查的效果，缺 has_dlc 守卫时整条被引擎拒绝，
+		#   logs/error.log:285 Context "lixue_northeast.3.a" 实测；故不用它。）
 		if = {
-			limit = { KOR = { is_subject_of = MNG } }
-			KOR = {
-				change_subject_type = {
-					subject_type = lixue_vassal
-				}
-			}
-		}
-		else = {
+			limit = { exists = KOR }
 			create_subject = {
 				subject_type = lixue_vassal
 				subject = KOR
@@ -311,8 +304,8 @@ country_event = {
 # 受明册封（lixue_northeast.4）——「朝日鲜明」A2 路，朝鲜侧
 #
 # 用户文档：「朝鲜的主流文化也变为朝鲜中华」。
-# 国名改为「朝鲜（中华）」：override_country_name 先例 zz_lixue_oir.txt:1034；
-#   键的形容词由引擎取 <国名键>_ADJ，缺键会原样显示键名（_local/zz_lixue_oir_l_english.yml:231）。
+# 2026-12-23 用户指令：「不要给朝鲜改国名，继续叫朝鲜」——不再调用
+#   override_country_name（lixue_northeast_korea_name 键保留未用），国名仍为「朝鲜」。
 # ===========================================================================
 country_event = {
 	id = lixue_northeast.4
@@ -325,8 +318,6 @@ country_event = {
 
 	option = {
 		name = lixue_northeast.4.a
-
-		override_country_name = lixue_northeast_korea_name
 
 		# 主流文化转「朝鲜（中华）」＝原版 korean_new（出处同 .3 的 change_culture）。
 		change_primary_culture = korean_new

@@ -543,3 +543,11 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 `[用户 2026-12-23 01:31]`「bug，为什么完成不成任务，查最新存档。并且热修复成功，提交推送更新」
 
 裁决：① 查最新存档 `明1481_01_26.eu4`：朝鲜对明 `cached_sum=186`（加联姻等显示 +200，满足 ≥200）、`trust_value=100`（满足 ≥100）、`historical_friends` 含 `MNG`、朝鲜为明属国 `overlord=MNG`、明 `meritocracy=66.655`（天命低于门槛 80）；但「拥有好感度修正历史友邦」条件写的是 `has_opinion_modifier = { who = ROOT modifier = historical_friend }`，而模组开局用的是 `add_historical_friend`（存档里落入 `historical_friends` 名单，不产生名为 `historical_friend` 的 opinion modifier），故该条件恒假 → 任务无法完成；② 热修复：`forge_task_u0gphp`（朝日鲜明）三处改判 `KOR = { … historical_friend_with = ROOT }`（原版触发器，先例 `events/flavorDAN.txt:2786`、`events/flavorMNG.txt:2233-2235`）；③ 天命 66.655 < 80 是未达门槛，不是脚本错误，修完后仍需把天命提到 80 才能完成。落地见 `DECISIONS.md` D-0073 与 `docs/TRACE/2026-12-23.md`。
+
+## W 2026-12-23 01:45（册封朝鲜与保护琉球转附庸失败、不改朝鲜国名）
+
+`[用户 2026-12-23 01:45]`「1.BUG,触发册封朝鲜，为什么朝鲜不是附庸2.保护琉球为什么不是附庸
+西南任务的全部转换为附庸就是可以的为什么这里不行，修Bug,开子代理立刻修复
+3.不要给朝鲜改国名，继续叫朝鲜」
+
+裁决：① 两处失败同因：`lixue_northeast.3` 与 `保护琉球`（`forge_task_1ni03h8`）对已为朝贡国的朝鲜/琉球用的是 `change_subject_type`，而该效果缺 `has_dlc` 守卫时被引擎整条拒绝（`logs/error.log:285` Context `lixue_northeast.3.a` 实测）；西南线可行是因为直接 `create_subject = { subject_type = lixue_vassal subject = … }`。② 热修复：两处都改成与西南线一致的直接 `create_subject`（不再走 `change_subject_type`）。③ `lixue_northeast.4` 删除 `override_country_name = lixue_northeast_korea_name`，不再给朝鲜改国名，仍叫「朝鲜」（主流文化转 korean_new 保留）。落地见 `DECISIONS.md` D-0074 与 `docs/TRACE/2026-12-23.md`。

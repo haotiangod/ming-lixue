@@ -2787,3 +2787,17 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 4. 天命 66.655 < 80 为未达设计门槛，不改门槛；修完后仍需提升天命至 80 方可完成任务。
 
 **后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt` 三行与对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。静态构建、本地化、lint、canon、Forge 与范围对账通过；未实跑。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。
+
+## D-0074 朝鲜与琉球转附庸改走 create_subject，朝鲜不改国名（2026-12-23）
+
+**状态**：提议，2026-12-23，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §W](AUTHORITY.md#w-2026-12-23-0145册封朝鲜与保护琉球转附庸失败不改朝鲜国名)。用户报触发册封朝鲜、完成保护琉球后两国都不是附庸，要求照西南任务线的可行做法修 Bug，且不要给朝鲜改国名。
+
+**决定**：
+1. 根因：`src/court/events/zz_lixue_northeast.txt` 的 `lixue_northeast.3` 与 `src/missions/missions/zz_lixue_missions_forge.txt` 的 `forge_task_1ni03h8`（保护琉球）在对方已是明属国时调用 `change_subject_type = { subject_type = lixue_vassal }`；该效果受 DLC 检查，缺 `has_dlc` 守卫时整条不执行（`logs/error.log:281/285`，Context `lixue_northeast.3.a`），所以其他效果生效而属国类型仍是朝贡。西南线可行是因其直接 `create_subject = { subject_type = lixue_vassal subject = … }`。
+2. `lixue_northeast.3` 选项改为 `if = { limit = { exists = KOR } create_subject = { subject_type = lixue_vassal subject = KOR } }`（事件作用域是明）。
+3. `forge_task_1ni03h8` 的 B 路：`RYU = { is_subject_of = ROOT }` 分支与 `else_if`（联姻且发展度 <10）分支都改用直接 `create_subject = { subject_type = lixue_vassal subject = RYU }`。
+4. `lixue_northeast.4` 删除 `override_country_name = lixue_northeast_korea_name`，国名维持「朝鲜」；`change_primary_culture = korean_new` 保留。
+
+**后果**：修改 `src/court/events/zz_lixue_northeast.txt`、`src/missions/missions/zz_lixue_missions_forge.txt` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。静态构建、本地化、lint、canon、接口、Forge 与范围对账通过；未实跑（旧存档里已触发过的事件不会重跑，需新档验证）。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。
