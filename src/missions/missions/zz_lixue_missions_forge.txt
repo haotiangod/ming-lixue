@@ -3963,7 +3963,7 @@ forge_mng_1_forge_9_8 = {
 			ROOT = {
 				NOT = {
 					AND = {
-						KOR = { has_opinion = { who = ROOT value = 200 } trust = { who = ROOT value = 100 } has_opinion_modifier = { who = ROOT modifier = historical_friend } } imperial_mandate = 80
+						KOR = { has_opinion = { who = ROOT value = 200 } trust = { who = ROOT value = 100 } historical_friend_with = ROOT } imperial_mandate = 80
 					}
 				}
 			}
@@ -3978,7 +3978,7 @@ forge_mng_1_forge_9_8 = {
 					KOR = {
 						has_opinion = { who = ROOT value = 200 }
 						trust = { who = ROOT value = 100 }
-						has_opinion_modifier = { who = ROOT modifier = historical_friend }
+						historical_friend_with = ROOT
 					}
 					imperial_mandate = 80
 				}
@@ -4013,7 +4013,7 @@ forge_mng_1_forge_9_8 = {
 					KOR = {
 						has_opinion = { who = ROOT value = 200 }
 						trust = { who = ROOT value = 100 }
-						has_opinion_modifier = { who = ROOT modifier = historical_friend }
+						historical_friend_with = ROOT
 					}
 					imperial_mandate = 80
 				}

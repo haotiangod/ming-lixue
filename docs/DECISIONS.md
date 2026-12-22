@@ -2773,3 +2773,17 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 2. `_local/zz_lixue_oir_l_english.yml:164`：`lixue_oir_tt_xizheng_claims` 追加「遣使责问马穆鲁克；马穆鲁克若抗命，则获得『大圣战』宣战理由，并取得开罗、麦加、麦地那的核心。」
 3. 只读查证：`zz_lixue_heir.txt` 不含 `num_of_royal_marriages`，MTTH 为 `has_global_modifier_value = { which = heir_chance … }` 的 29 档映射；旧 `docs/TRACE/2026-12-12.md` 所记「120/(1+0.05×联姻数)」未落成代码。
 4. 静态构建、本地化、lint、canon、Forge 与范围对账通过；未实跑。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。
+
+## D-0073 册封朝鲜「历史友邦」改判 historical_friend_with（2026-12-23）
+
+**状态**：提议，2026-12-23，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §V](AUTHORITY.md#v-2026-12-23-0131册封朝鲜任务无法完成的存档核查与热修复)。用户报告任务完成不了，要求查最新存档并热修复。
+
+**决定**：
+1. 存档 `明1481_01_26.eu4` 实测：明 `meritocracy = 66.655`；朝鲜 `overlord = MNG`；朝鲜→明 `cached_sum = 186`（加联姻等界面显示 +200）、`trust_value = 100`；朝鲜 `historical_friends = ["MNG"]`、明 `historical_friends = ["KOR","PBS"]`；朝鲜→明的 opinion modifier 仅 `improved_relation`、`tributary_harbored_criminals`、`great_power_influence`，没有名为 `historical_friend` 的 opinion modifier。
+2. `add_historical_friend` 写入的是 `historical_friends` 名单，不生成 `has_opinion_modifier = { modifier = historical_friend }` 所查的好感修正；原版对应触发器为 `historical_friend_with = <tag>`（`events/flavorDAN.txt:2786`、`events/flavorMNG.txt:2233-2235`、`missions/SCA_Livonian_Missions.txt:353`）。
+3. `src/missions/missions/zz_lixue_missions_forge.txt` 的 `forge_task_u0gphp`（朝日鲜明）三处（`provinces_to_highlight`、`trigger`、`effect`）把 `has_opinion_modifier = { who = ROOT modifier = historical_friend }` 改为 `historical_friend_with = ROOT`。
+4. 天命 66.655 < 80 为未达设计门槛，不改门槛；修完后仍需提升天命至 80 方可完成任务。
+
+**后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt` 三行与对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。静态构建、本地化、lint、canon、Forge 与范围对账通过；未实跑。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。

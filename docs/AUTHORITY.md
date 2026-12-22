@@ -537,3 +537,9 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 3.嫡长的mtth有没有根据联姻数量缩进mtth的代码，翻出来我看看（即获取继承人概率再映射），这样先不推送，改完嫡长子诞辰，再把文件按现在更新这些一起推送（上一轮和这轮无关），速速调出」
 
 裁决：① `lixue_heir.3`（嫡长诞辰）的 trigger 删除 `NOT = { has_country_modifier = lixue_heir_chance_test }`，使测试决议「自然继承人几率测试」（`heir_chance = 20.0`）能触发生育事件并经 ≥4.00 档折算为 ×0.2（120 × 0.2 = 24 月）；`NOT = { has_country_flag = lixue_adoption_pending }` 保留（立嗣待定期间不掷自然诞辰，未反）；`lixue_heir.1`（1447 朱见深，MTTH 1 月）保留暂停守卫；② `lixue_oir_tt_xizheng_claims` 文案追加遣使马穆鲁克、抗命则获「大圣战」宣战理由与开罗/麦加/麦地那核心；③ 只读回报：`zz_lixue_heir.txt` 无 `num_of_royal_marriages`，MTTH 按 `has_global_modifier_value = heir_chance` 29 档映射；旧 TRACE 2026-12-12 的「120/(1+0.05×联姻数)」未落成代码。落地见 `DECISIONS.md` D-0072 与 `docs/TRACE/2026-12-23.md`。
+
+## V 2026-12-23 01:31（册封朝鲜任务无法完成的存档核查与热修复）
+
+`[用户 2026-12-23 01:31]`「bug，为什么完成不成任务，查最新存档。并且热修复成功，提交推送更新」
+
+裁决：① 查最新存档 `明1481_01_26.eu4`：朝鲜对明 `cached_sum=186`（加联姻等显示 +200，满足 ≥200）、`trust_value=100`（满足 ≥100）、`historical_friends` 含 `MNG`、朝鲜为明属国 `overlord=MNG`、明 `meritocracy=66.655`（天命低于门槛 80）；但「拥有好感度修正历史友邦」条件写的是 `has_opinion_modifier = { who = ROOT modifier = historical_friend }`，而模组开局用的是 `add_historical_friend`（存档里落入 `historical_friends` 名单，不产生名为 `historical_friend` 的 opinion modifier），故该条件恒假 → 任务无法完成；② 热修复：`forge_task_u0gphp`（朝日鲜明）三处改判 `KOR = { … historical_friend_with = ROOT }`（原版触发器，先例 `events/flavorDAN.txt:2786`、`events/flavorMNG.txt:2233-2235`）；③ 天命 66.655 < 80 是未达门槛，不是脚本错误，修完后仍需把天命提到 80 才能完成。落地见 `DECISIONS.md` D-0073 与 `docs/TRACE/2026-12-23.md`。
