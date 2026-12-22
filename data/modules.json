@@ -159,6 +159,7 @@
    "files": [
     "events/zz_lixue_heir.txt",
     "common/scripted_triggers/zz_lixue_succession.txt",
+    "common/scripted_triggers/zz_lixue_advisors.txt",
     "decisions/zz_lixue_heir_education.txt",
     "events/zz_lixue_test.txt",
     "events/zz_lixue_southwest.txt",
@@ -195,6 +196,7 @@
     "events/zz_lixue_court.txt",
     "common/event_modifiers/zz_lixue_court.txt",
     "events/zz_lixue_zhihe.txt",
+    "events/zz_lixue_krc.txt",
     "common/event_modifiers/zz_lixue_zhihe.txt"
    ]
   }

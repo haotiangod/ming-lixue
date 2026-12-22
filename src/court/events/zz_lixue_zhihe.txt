@@ -31,7 +31,6 @@ country_event = {
 		add_stability = -5
 		country_event = {
 			id = lixue_zhihe.2
-			days = 0
 		}
 	}
 }

@@ -1,0 +1,27 @@
+namespace = lixue_krc
+
+country_event = {
+	id = lixue_krc.1
+	title = lixue_krc.1.t
+	desc = lixue_krc.1.d
+	picture = COURT_eventPicture
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = lixue_krc.1.a
+		ai_chance = { factor = 100 }
+		if = {
+			limit = {
+				MNG = { exists = yes }
+				NOT = { is_subject_of_type = lixue_vassal }
+			}
+			MNG = {
+				create_subject = {
+					subject_type = lixue_vassal
+					subject = ROOT
+				}
+			}
+		}
+	}
+}

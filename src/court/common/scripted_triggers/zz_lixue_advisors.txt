@@ -1,0 +1,90 @@
+# 行政顾问判定：把本模三种行政顾问纳入原版 has_adm_advisor 系列（D-0070）。
+#
+# 起因 [用户 2026-12-22]「聘请了行政顾问识别失败」：任务「严查漂没」条件 has_adm_advisor = yes
+# 恒红叉。原版 common/scripted_triggers/00_scripted_triggers.txt:67-122 的
+# has_adm_advisor / _2 / _3 / _of_level 只列 7 种原版行政顾问类型（advisor = treasurer 等），
+# 不含本模 src/state/common/advisortypes/zz_lixue_advisortypes.txt 定义的
+# lixue_shoufu（【首辅】张居正）、lixue_qingguan（海瑞）、lixue_zhang_cong（张璁）——
+# 三者 monarch_power 均为 ADM，却不在白名单内。
+#
+# 做法：同名脚本触发器后加载者覆盖先加载者。原版 00_scripted_triggers.txt 按文件名字典序
+# 先于本文件加载，因此在 zz_lixue_advisors.txt 里重写同名定义、在 OR 末尾追加三种类型，
+# 原版任务、事件与本模任务里的 has_adm_advisor* 一并生效；原版 7 种类型逐条保留，行为不变。
+# 先例：工坊条目 2152606065 的 common/scripted_triggers/has_x_advisor_x.txt:2-116、
+# 2796854877 的 common/scripted_triggers/new_scripted_triggers.txt:99-137 均以独立文件同名覆盖，
+# 并用 advisor = <自定义类型> 与 <自定义类型> = 2/3 两种写法。
+# 提示沿用原版 has_adm_advisor*_tooltip 本地化键，不新增文案。
+# 本模没有自定义外交、军事顾问，has_dip_advisor* / has_mil_advisor* 保持原版。
+
+has_adm_advisor = {
+	custom_trigger_tooltip = {
+		tooltip = has_adm_advisor_tooltip
+		OR = {
+			advisor = treasurer
+			advisor = philosopher
+			advisor = artist
+			advisor = theologian
+			advisor = master_of_mint
+			advisor = inquisitor
+			advisor = natural_scientist
+			# 本模行政顾问（D-0070）
+			advisor = lixue_shoufu
+			advisor = lixue_qingguan
+			advisor = lixue_zhang_cong
+		}
+	}
+}
+
+has_adm_advisor_2 = {
+	custom_trigger_tooltip = {
+		tooltip = has_adm_advisor_2_tooltip
+		OR = {
+			treasurer = 2
+			philosopher = 2
+			artist = 2
+			theologian = 2
+			master_of_mint = 2
+			inquisitor = 2
+			natural_scientist = 2
+			# 本模行政顾问（D-0070）
+			lixue_shoufu = 2
+			lixue_qingguan = 2
+			lixue_zhang_cong = 2
+		}
+	}
+}
+
+has_adm_advisor_3 = {
+	custom_trigger_tooltip = {
+		tooltip = has_adm_advisor_3_tooltip
+		OR = {
+			treasurer = 3
+			philosopher = 3
+			artist = 3
+			theologian = 3
+			master_of_mint = 3
+			inquisitor = 3
+			natural_scientist = 3
+			# 本模行政顾问（D-0070）
+			lixue_shoufu = 3
+			lixue_qingguan = 3
+			lixue_zhang_cong = 3
+		}
+	}
+}
+
+has_adm_advisor_of_level = {
+	OR = {
+		treasurer = $level$
+		philosopher = $level$
+		artist = $level$
+		theologian = $level$
+		master_of_mint = $level$
+		inquisitor = $level$
+		natural_scientist = $level$
+		# 本模行政顾问（D-0070）
+		lixue_shoufu = $level$
+		lixue_qingguan = $level$
+		lixue_zhang_cong = $level$
+	}
+}

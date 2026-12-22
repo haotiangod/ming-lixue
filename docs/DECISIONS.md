@@ -2714,3 +2714,33 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 3. `forge_task_pdrwn4`「罢黜伪元」分别对 OIR、KHA 使用独立 `OR`：其一为 `NOT = { ... = { exists = yes } }`，其二为 `is_subject_of = ROOT` 且 `NOT = { is_subject_of_type = tributary_state }`；保留原有 `mongolia_region` 全境归属条件。
 
 **后果**：`src/state/common/government_reforms/zz_lixue_celestial.txt`、`src/missions/missions/zz_lixue_missions_forge.txt` 与对应 `mod/` 构建产物更新；不改其他改革数值、任务奖励与说明文案，不更新创意工坊。静态构建与工程检查通过；游戏内特殊改革锁定表现、任务前置显示及任务触发待实机确认。
+
+---
+
+## D-0069 科尔沁归附事件化与南北治河即时触发（2026-12-22）
+
+**状态**：提议，2026-12-22，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §R](AUTHORITY.md#r-2026-12-22科尔沁事件化与南北治河即时触发)。要点：「申明旧敕」完成后应立刻让科尔沁成为附庸而非朝贡国，任务奖励面板要明确提示；同时「南北治河」完成后要唤起治河事件。用户建议科尔沁任务仿照哈密写成事件，并让科尔沁 100% 选择成为附庸。
+
+**决定**：
+1. `src/missions/missions/zz_lixue_missions_forge.txt` 与 `src/court/events/zz_lixue_zhihe.txt` 删除 `lixue_zhihe.2` 调用处的 `days = 0`，保留直接 `country_event = { id = lixue_zhihe.2 }`，任务完成和「黄河决堤」选项均在当次结算中触发「治河方略」。
+2. 「申明旧敕」的附庸转换改为向科尔沁调用新增事件 `lixue_krc.1`：事件唯一选项 `ai_chance = 100`，以 `MNG = { create_subject = { subject_type = lixue_vassal subject = ROOT } }` 将科尔沁立刻转为不占外交关系的明附庸；进入事件前以 `lixue_vassal` 类型判断防止重复执行。
+3. 任务奖励效果中增加 `custom_tooltip = lixue_forge_tt_krc_vassal`，并在 `_local/zz_forge_l_english.yml` 写出「立刻转为不占外交关系的明附庸」提示。
+4. 新增 `src/court/events/zz_lixue_krc.txt`、`_local/zz_lixue_krc_l_english.yml`，并在 `data/modules.json` 的 `court.files` 登记事件文件；同步 `docs/EVENTS-INDEX.txt` 的事件清单与说明。
+
+**后果**：`src/missions/missions/zz_lixue_missions_forge.txt`、`src/court/events/zz_lixue_zhihe.txt`、`src/court/events/zz_lixue_krc.txt`、`data/modules.json`、`_local/zz_lixue_krc_l_english.yml`、`_local/zz_forge_l_english.yml`、`docs/EVENTS-INDEX.txt`、`docs/AUTHORITY.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-22.md` 更新，`mod/` 产物由构建工具重新生成。静态构建与工程检查通过；实机事件弹窗、任务奖励面板与科尔沁属国类型待测。未 commit、未 push；0.1.8 工坊包已重新打包并上传（条目 3855011197，Steam result=1，无需额外协议确认）。
+
+---
+
+## D-0070 行政顾问识别与治河后停用原版泛滥事件（2026-12-22）
+
+**状态**：提议，2026-12-22，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §S](AUTHORITY.md#s-2026-12-22行政顾问识别与治河后停用原版泛滥事件)。要点：任务「严查漂没」提示「聘请了一位行政顾问」却判红叉，内阁已雇【首辅】张居正仍不被识别；完成「南北治河」（黄河）、「治理长江」（长江）后，原版黄河、长江泛滥负面事件应不再触发。
+
+**决定**：
+1. 原版 `common/scripted_triggers/00_scripted_triggers.txt` 的 `has_adm_advisor` 系列只列 7 种原版行政顾问类型；本模 `src/state/common/advisortypes/zz_lixue_advisortypes.txt` 的三种 `monarch_power = ADM` 顾问 `lixue_shoufu`（【首辅】张居正）、`lixue_qingguan`（海瑞）、`lixue_zhang_cong`（张璁）不在其中。新增 `src/court/common/scripted_triggers/zz_lixue_advisors.txt`，以同名脚本触发器覆盖 `has_adm_advisor`、`has_adm_advisor_2`、`has_adm_advisor_3`、`has_adm_advisor_of_level`：原版 7 种逐条保留并追加三种本模顾问（`advisor =`、`= 2`、`= 3`、`= $level$` 四种写法），提示沿用原版 `has_adm_advisor*_tooltip` 键；在 `data/modules.json` 的 `court.files` 与 `.gitignore` 登记。
+2. `tools/build_court_overlays.py` 在 `events/flavorMNG.txt` overlay 构建中新增 `gate_flood_events()`，在 `flavor_mng.46`（黄河，trigger 的 `owns = 4196` 行后）与 `flavor_mng.48`（长江，`owns = 2145` 行后）各注入 `NOT = { mission_completed = forge_task_19xavyp }` / `NOT = { mission_completed = forge_task_8hz7ev }`，完成任务后主事件不再成立，其发往邻国的 `flavor_mng.47` / `flavor_mng.49` 链条一并阻断。以 `mission_completed` 判定，已完成任务的旧存档同样生效，不新增 flag。
+
+**后果**：新增 `src/court/common/scripted_triggers/zz_lixue_advisors.txt`；修改 `tools/build_court_overlays.py`、`data/modules.json`、`.gitignore`、`docs/AUTHORITY.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-22.md`；`mod/` 产物由构建工具重新生成，新增 `mod/common/scripted_triggers/zz_lixue_advisors.txt`、更新 `mod/events/flavorMNG.txt`。静态构建与工程检查通过；任务界面顾问识别与治河后原版事件表现待实机确认。本地测试目录已同步。未 commit、未 push；0.1.8 工坊包已重新打包并上传（条目 3855011197，Steam result=1，无需额外协议确认；相对上一版仅新增 `common/scripted_triggers/zz_lixue_advisors.txt` 并修改 `events/flavorMNG.txt`，460 个文件）。

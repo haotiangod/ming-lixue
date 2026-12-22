@@ -124,7 +124,6 @@ forge_mng_1 = {
 					}
 					country_event = {
 						id = lixue_zhihe.2
-						days = 0
 					}
 				}
 			}
@@ -1833,16 +1832,14 @@ forge_mng_1_forge_6_5 = {
 				}
 			}
 			# A2：科尔沁割大宁卫(703)给明（若其拥有），转直隶/理学、明获核心，
-			#   科尔沁成明附庸（不占外交关系）。
+			#   随后通过 lixue_krc.1 归附事件转为不占外交关系的明附庸。
 			# 省份 id 实证：definition.csv `703;…;Chengde`（703 为大宁卫 keep 源省）；
 			#   开平卫不在 CHGIS 1820 图内，5011 已是东川府，不得再引用。
 			#   条件割地先例：原版 flavorMNG.txt:1855-1860。
-			# 附庸类型：A2 的 trigger 已要求科尔沁是 tributary_state，所以旧写法
-			#   `NOT = { is_subject_of = ROOT }` 恒假、create_subject 永不执行
-			#   —— 这就是「任务完成但科尔沁仍是朝贡国」的根因。改为改类型：
-			#   lixue_vassal = 附庸 + takes_diplo_slot = no
-			#   （定义 src/missions/common/subject_types/zz_lixue_subject_types.txt:18；
-			#    change_subject_type 的 scope 是属国自身，同 zz_lixue_oir.txt:837-845）。
+			# 归附事件以 create_subject 落地，先例见
+			#   src/court/events/zz_lixue_southwest.txt:80-95 与原版
+			#   events/flavorMNG.txt:1928-1946；lixue_vassal 定义见
+			#   src/missions/common/subject_types/zz_lixue_subject_types.txt:18-23。
 			if = {
 				limit = {
 					exists = KRC
@@ -1862,9 +1859,10 @@ forge_mng_1_forge_6_5 = {
 					KRC = { is_subject_of = ROOT }
 					NOT = { KRC = { is_subject_of_type = lixue_vassal } }
 				}
+				custom_tooltip = lixue_forge_tt_krc_vassal
 				KRC = {
-					change_subject_type = {
-						subject_type = lixue_vassal
+					country_event = {
+						id = lixue_krc.1
 					}
 				}
 			}

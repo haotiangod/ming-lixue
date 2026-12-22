@@ -83,6 +83,7 @@ mod/decisions/zz_lixue_balance_decisions.txt
 mod/decisions/zz_lixue_schools_decisions.txt
 mod/events/zz_lixue_heir.txt
 mod/common/scripted_triggers/zz_lixue_succession.txt
+mod/common/scripted_triggers/zz_lixue_advisors.txt
 mod/decisions/zz_lixue_heir_education.txt
 mod/events/zz_lixue_oir.txt
 mod/events/zz_lixue_qiancheng.txt
