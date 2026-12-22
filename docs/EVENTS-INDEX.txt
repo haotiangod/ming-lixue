@@ -439,7 +439,8 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 [48] lixue_oir.12「天下之大」        events/zz_lixue_oir.txt（.11 之后）
     触发    仅由任务 lixue_queli_wanghua（确立王化，col2 slot 7 p5）完成触发；
             is_triggered_only；fire_only_once
-    选项    西讨不庭：置 flag lixue_oir_xizheng；六区逐省 add_permanent_claim
+    选项    西讨不庭：置 flag lixue_oir_xizheng；马穆鲁克存在时触发 lixue_oir.15（明使责问）；
+            六区逐省 add_permanent_claim
             （kashmir / sind_sagar / lahore / sirhind / upper_doab / jangladesh 共 24 省，
             跳过已属己有的省），面板用 custom_tooltip 合成一句
             经营华夏：只置 flag lixue_oir_jingying_huaxia，无效果（用户原话「选项2还没做」）
@@ -486,7 +487,7 @@ MING LIXUE · 事件总表（人类查阅 / 逐条验证用）
 [51] lixue_northeast.2「并入都司？」  events/zz_lixue_northeast.txt
     触发    仅由任务 forge_task_12ijacf（奴儿干都司）A 路，对满洲地区国家逐国触发；
             is_triggered_only；fire_only_once
-    选项    并入／绝不。并入：every_province owned_by = ROOT 割让给 NUR（奴儿干都司）。
+    选项    并入／绝不。并入：首个接受者原地 change_tag 为 NUR（奴儿干都司）并转为明之 lixue_vassal，其余 every_province owned_by = ROOT 割让给 NUR。
             AI 倾向——并入：朝贡国+好感>150+独立<30+信任>=80，或附庸+好感>100+独立<50；
             绝不：两条件皆不满足。
     注      用户 2026-11-24 文档；NUR tag 由主程序 2026-11-24 落
@@ -740,7 +741,7 @@ common/event_modifiers/
 
 【15.3】北疆第二组（用户 2026-11-21 文档，文本据史料生成）
 
-  lixue_oir.15「明使责问」  触发：任务完成后马穆鲁克(MAM)收到；选项一备战(50年士气+10%)→触发.16，选项二屈从(正统−100/稳定−6/士气−10%/训练度−5/成明朝贡)。
+  lixue_oir.15「明使责问」  触发：天下之大（lixue_oir.12）选项一西讨不庭发给马穆鲁克(MAM)；选项一备战(50年士气+10%)→回书明触发.16，选项二屈从(正统−100/稳定−6/士气−10%/训练度−5/成明朝贡)。
   lixue_oir.16「马穆鲁克的回应」  触发：.15 选项一；给 enabled_great_holy_war_cb flag(大圣战CB 20年) + 开罗361/麦加385/麦地那384 核心。
   lixue_oir.17「麦加的命运」  触发：任务 lixue_qishi_zhichou；选项一摧毁麦加(报七世之仇永久+华夷观容量+10)，选项二保护(宽容+华夷观容量−10+理念花费−10%)。
   lixue_oir.18「元统之论」  触发：任务 lixue_yuantong_zhi_lun；选项一天命真人(华夷观−10+解锁汉化决议)，选项二夷狄有君(华夷观+10+蒙古文化组叛乱+5+转化文化花费−25%/时间−10%)。
@@ -749,7 +750,7 @@ common/event_modifiers/
   决议 lixue_hanhua_menggu_wei_yuan「汉化蒙古，转为元」  由 .18 选项一 flag 解锁；蒙古文化组省份改 zhili。
   lixue_oir.22「宋亡之辩」  触发：任务「前宋之亡」（贤能值≥100、稳定度≥3、元统之论已完成）；选项一宋不修兵（陆军移动+10%、军事战术+0.2），选项二宋德之衰（每年贤能+1.5、顾问−10%、发展−10%）。
   lixue_oir.23「元之儒臣」  触发：任务「元之儒臣」完成；选项一向化之道（华夷观−10、异教容忍+1），选项二不识华夷（华夷观+10、正统容忍+2）。
-  lixue_oir.24「并入都司」  触发：任务「雪耻渭桥」完成 → 按乌斯藏→康→帕竹→古格→萨里吉→锡金顺序发给藏区诸国；选项一并入（首个接受者原地 change_tag 为乌斯藏都司 UTD，其余割让全部省份），选项二绝不（明得 cb_core 宣战理由）。
+  lixue_oir.24「并入都司」  触发：任务「雪耻渭桥」完成 → 对首都位于西藏地区的国家逐国触发（乌斯藏都司 UTD 除外）；选项一并入（首个满足并入条件者原地 change_tag 为 UTD 并转为明之 lixue_vassal，其余割让全部省份），选项二绝不（明得 cb_core 宣战理由）。
   lixue_oir.25「终议蒙古」  触发：任务「远征金帐」完成；选项一礼记翻倍，选项二春秋翻倍。
   lixue_xiaozong.1「小宗入嗣」  触发：驾崩后延时复核绝嗣，正式储君即位时跳过；选项「不为人后」（继统不继嗣）。
   lixue_court.1「两都之争」  触发：任务「两都悬滞」完成；三选项：维持北京（顺天置农场，已有则 +2 生产，直属州维护 −10%）、还都南京（应天置纺织厂，已有则 +2 生产，陆军维护 +10%）、建立两都（应天、苏州省份治理 −20%，南京 −50%，直属州维护 +10%）。

@@ -517,3 +517,15 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 `[用户 2026-12-22]`「修复：1.聘请了行政顾问识别失败 2.我希望完成任务治理黄河常见后，原版的黄河长江泛滥负面事件不再触发」
 
 裁决：① 把本模三种自定义行政顾问（`lixue_shoufu`【首辅】张居正、`lixue_qingguan` 海瑞、`lixue_zhang_cong` 张璁）纳入原版 `has_adm_advisor`、`has_adm_advisor_2`、`has_adm_advisor_3`、`has_adm_advisor_of_level` 判定，任务「严查漂没」等顾问条件按已雇类型正常判定；② 完成「南北治河」（`forge_task_19xavyp`，黄河）与「治理长江」（`forge_task_8hz7ev`，长江）后，原版 `flavor_mng.46`、`flavor_mng.48` 主事件不再满足触发条件，其向下游发送的 `flavor_mng.47`、`flavor_mng.49` 泛滥事件链一并停用；③ 静态构建与检查通过，实机待测；未提交、未推送；0.1.8 工坊包已重新打包并上传（条目 3855011197，Steam result=1，无需额外协议确认）。落地见 `DECISIONS.md` D-0070 与 `docs/TRACE/2026-12-22.md`。
+
+## T 2026-12-23（西讨遣使与元统四汗 CB、都司附庸化与按首都区域识别、册封朝鲜条件）
+
+`[用户 2026-12-23]`「1.目前有bug，选择事件西讨（确立王化事件）后应该有给马穆鲁克信，然后获得借口，目前没有。
+2.元统之论后，应该获得对金帐、大帐、喀山、诺盖的宣战理由目前没有（强迫朝贡持续50年）
+3.查目前有没有继承人mtth（工坊版本的）我记得我们是写了的。（把条件完整让我看看）
+4.这两个都司应该作为我们的特殊附庸（不占外交关系）而不是朝贡
+5.目前写法有问题，假设有吐蕃或者不再名单国家无法识别。因此应该写成首都在满洲国家xxx，另一个就说西藏xxxx。
+6.册封朝鲜条件疑似有误，信任好感度和历史友邦修正都是要求朝鲜方面的
+7.允许开子代里，快速热修复这几个Bug 查工坊与仓库，最后推送仓库更改，并热修复仓库」
+
+裁决：① 天下之大（lixue_oir.12）选项一「西讨不庭」在马穆鲁克存在时触发 lixue_oir.15；.15 选项一改为由 MNG 收 lixue_oir.16（取得 enabled_great_holy_war_cb 与三地核心），选项二改为 MNG 纳 MAM 为朝贡；② 元统之论（forge_task_1botbzc）完成效果追加对 GLH（金帐）、GOL（大帐）、KAZ（喀山）、NOG（诺盖）的 cb_force_tributary_mission，各 months = 600（50 年）；③ 继承人 MTTH 只读查证：工坊 0.1.8 版有 lixue_heir.1（朱见深，MTTH 1 月）与 lixue_heir.3（嫡长诞辰，基础 120 月、29 档 heir_chance 修正），完整条件见回复与 TRACE；④ 乌斯藏都司（UTD）与奴儿干都司（NUR）建国时转为 lixue_vassal（不占外交关系附庸），非朝贡；⑤ 「雪耻渭桥」「奴儿干都司」的并入建国与逐国问去就改为按首都所在区域遍历 every_country（tibet_region / manchuria_region），不再写死国家名单；⑥ 朝日鲜明（forge_task_u0gphp）的 trust 与 has_opinion_modifier 改到 KOR 作用域（who = ROOT）。落地见 `DECISIONS.md` D-0071 与 `docs/TRACE/2026-12-23.md`。

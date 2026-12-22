@@ -2433,101 +2433,43 @@ forge_mng_1_forge_3_4 = {
 		effect = {
 			# 任务面板预览：并入条件（对明好感/信任/独立倾向），与 lixue_oir.24 的 ai_chance 同值。
 			custom_tooltip = lixue_oir_tt_annex_terms
-			# 一、并入即建国：按顺序检索，首个满足条件者直接 change_tag 为 UTD。
-			#   [用户 2026-11-25 拍板]「按我们的顺序检索，如果满足直接 change」：
-			#   乌斯藏（UTS，首都拉萨 677，8 省）→ 康（KAM，7 省）→ 帕竹（PHA，3 省）
-			#   → 古格（GUG，3 省）→ 萨里吉（SYG，2 省）→ 锡金（LWA，1 省）。
-			#   条件与 lixue_oir.24 的 ai_chance 同值：朝贡国好感>=150/独立<30/信任>=80；
-			#   附庸好感>=100/独立<50。UTS 满足则首都必为拉萨。
+			# 一、并入即建国：首都位于西藏地区、满足并入条件者，首个原地 change_tag 为 UTD。
+			#   2026-12-23 用户指令：不写死国家名单（否则吐蕃等名单外藏区国家无法识别），
+			#   改为按「首都位于西藏地区的国家」识别；条件与 lixue_oir.24 的 ai_chance 同值：
+			#   朝贡国好感>=150/独立<30/信任>=80；附庸好感>=100/独立<50。
 			#   照原版尼德兰统一（events/FlavorBUR.txt:592-600）：原地 change_tag，保留领土与君主。
-			if = {
+			every_country = {
 				limit = {
-					exists = UTS
-					UTS = {
-						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
-						}
+					NOT = { tag = ROOT }
+					NOT = { tag = UTD }
+					NOT = { exists = UTD }
+					capital_scope = { region = tibet_region }
+					OR = {
+						AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
+						AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
 					}
 				}
-				UTS = {
-					change_tag = UTD
-					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
-				}
-			}
-			else_if = {
-				limit = {
-					exists = KAM
-					KAM = {
-						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
+				change_tag = UTD
+				UTD = {
+					change_government = republic
+					add_government_reform = lixue_dusi_reform
+					change_religion = confucianism
+					change_primary_culture = tibetan
+					# 都司为明之特殊附庸（不占外交关系），不是朝贡国。
+					# change_subject_type 须有 has_dlc 守卫才执行（AI-ERRORS P35）。
+					if = {
+						limit = { is_subject_of = MNG }
+						if = {
+							limit = { has_dlc = "Leviathan" }
+							change_subject_type = { subject_type = lixue_vassal }
 						}
 					}
-				}
-				KAM = {
-					change_tag = UTD
-					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
-				}
-			}
-			else_if = {
-				limit = {
-					exists = PHA
-					PHA = {
-						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
+					if = {
+						limit = { NOT = { is_subject_of_type = lixue_vassal } }
+						MNG = {
+							create_subject = { subject_type = lixue_vassal subject = UTD }
 						}
 					}
-				}
-				PHA = {
-					change_tag = UTD
-					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
-				}
-			}
-			else_if = {
-				limit = {
-					exists = GUG
-					GUG = {
-						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
-						}
-					}
-				}
-				GUG = {
-					change_tag = UTD
-					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
-				}
-			}
-			else_if = {
-				limit = {
-					exists = SYG
-					SYG = {
-						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
-						}
-					}
-				}
-				SYG = {
-					change_tag = UTD
-					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
-				}
-			}
-			else_if = {
-				limit = {
-					exists = LWA
-					LWA = {
-						OR = {
-							AND = { is_subject_of_type = tributary_state has_opinion = { who = ROOT value = 150 } NOT = { liberty_desire = 30 } trust = { who = ROOT value = 80 } }
-							AND = { NOT = { is_subject_of_type = tributary_state } has_opinion = { who = ROOT value = 100 } NOT = { liberty_desire = 50 } }
-						}
-					}
-				}
-				LWA = {
-					change_tag = UTD
-					UTD = { change_government = republic add_government_reform = lixue_dusi_reform change_religion = confucianism change_primary_culture = tibetan }
 				}
 			}
 			# 二、全藏核心归都司（建国瞬间另在事件里补一次）
@@ -2538,13 +2480,15 @@ forge_mng_1_forge_3_4 = {
 					add_core = UTD
 				}
 			}
-			# 三、其余藏区国家问其去就（已建国者 tag 已变，if exists 自动跳过）
-			if = { limit = { exists = UTS } UTS = { country_event = { id = lixue_oir.24 days = 1 } } }
-			if = { limit = { exists = KAM } KAM = { country_event = { id = lixue_oir.24 days = 2 } } }
-			if = { limit = { exists = PHA } PHA = { country_event = { id = lixue_oir.24 days = 3 } } }
-			if = { limit = { exists = GUG } GUG = { country_event = { id = lixue_oir.24 days = 4 } } }
-			if = { limit = { exists = SYG } SYG = { country_event = { id = lixue_oir.24 days = 5 } } }
-			if = { limit = { exists = LWA } LWA = { country_event = { id = lixue_oir.24 days = 6 } } }
+			# 三、其余首都位于西藏地区的国家问其去就（UTD 自己除外）
+			every_country = {
+				limit = {
+					NOT = { tag = ROOT }
+					NOT = { tag = UTD }
+					capital_scope = { region = tibet_region }
+				}
+				country_event = { id = lixue_oir.24 days = 1 }
+			}
 		}
 
 		ai_weight = { factor = 100 }
@@ -3360,6 +3304,24 @@ forge_mng_1_forge_5_7 = {
 		}
 		effect = {
 			hidden_effect = { set_country_flag = lixue_yuantong_done }
+			# 元统之论既成：对金帐(GLH)、大帐(GOL)、喀山(KAZ)、诺盖(NOG)得「强迫朝贡」宣战理由，各五十年。
+			#   原版先例 missions/99_Hansa_Missions.txt:1872；cb_force_tributary_mission 见 common/cb_types/00_cb_types.txt:1498。
+			if = {
+				limit = { exists = GOL }
+				add_casus_belli = { type = cb_force_tributary_mission target = GOL months = 600 }
+			}
+			if = {
+				limit = { exists = GLH }
+				add_casus_belli = { type = cb_force_tributary_mission target = GLH months = 600 }
+			}
+			if = {
+				limit = { exists = KAZ }
+				add_casus_belli = { type = cb_force_tributary_mission target = KAZ months = 600 }
+			}
+			if = {
+				limit = { exists = NOG }
+				add_casus_belli = { type = cb_force_tributary_mission target = NOG months = 600 }
+			}
 			country_event = { id = lixue_oir.18 }
 		}
 
@@ -3874,298 +3836,61 @@ forge_mng_1_forge_9_8 = {
 					mission_completed = forge_task_pdrwn4
 					empire_of_china_reform_passed = military_governors_decision
 				}
-				# ---- 一、按序检索，首个满足并入条件者原地 change_tag 为 NUR ----
-				if = {
+				# ---- 一、首都位于满洲地区、满足并入条件者，首个原地 change_tag 为 NUR ----
+				#   2026-12-23 用户指令：不写死国家名单，改为按「首都位于满洲地区的国家」识别。
+				every_country = {
 					limit = {
-						exists = MHX
-						MHX = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
+						NOT = { tag = ROOT }
+						NOT = { tag = NUR }
+						NOT = { exists = NUR }
+						capital_scope = { region = manchuria_region }
+						OR = {
+							AND = {
+								is_subject_of_type = tributary_state
+								has_opinion = { who = ROOT value = 151 }
+								NOT = { liberty_desire = 30 }
+								trust = { who = ROOT value = 80 }
+							}
+							AND = {
+								NOT = { is_subject_of_type = tributary_state }
+								has_opinion = { who = ROOT value = 101 }
+								NOT = { liberty_desire = 50 }
 							}
 						}
 					}
-					MHX = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
-						}
+					# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
+					#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
+					#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
+					define_ruler = {
+						name = "«康王»"
+						adm = 3
+						dip = 3
+						mil = 4
 					}
-				}
-				else_if = {
-					limit = {
-						exists = MJZ
-						MJZ = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
+					change_tag = NUR
+					NUR = {
+						# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
+						#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
+						change_government = republic
+						add_government_reform = lixue_dusi_reform
+						# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
+						change_primary_culture = manchu_new
+						change_religion = confucianism
+						hidden_effect = { set_country_flag = lixue_nur_court_appointed }
+						# 都司为明之特殊附庸（不占外交关系），不是朝贡国。
+						# change_subject_type 须有 has_dlc 守卫才执行（AI-ERRORS P35）。
+						if = {
+							limit = { is_subject_of = MNG }
+							if = {
+								limit = { has_dlc = "Leviathan" }
+								change_subject_type = { subject_type = lixue_vassal }
 							}
 						}
-					}
-					MJZ = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						exists = NHX
-						NHX = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
+						if = {
+							limit = { NOT = { is_subject_of_type = lixue_vassal } }
+							MNG = {
+								create_subject = { subject_type = lixue_vassal subject = NUR }
 							}
-						}
-					}
-					NHX = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						exists = EJZ
-						EJZ = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
-							}
-						}
-					}
-					EJZ = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						exists = SOL
-						SOL = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
-							}
-						}
-					}
-					SOL = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						exists = MYR
-						MYR = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
-							}
-						}
-					}
-					MYR = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
-						}
-					}
-				}
-				else_if = {
-					limit = {
-						exists = NVK
-						NVK = {
-							OR = {
-								AND = {
-									is_subject_of_type = tributary_state
-									has_opinion = { who = ROOT value = 151 }
-									NOT = { liberty_desire = 30 }
-									trust = { who = ROOT value = 80 }
-								}
-								AND = {
-									NOT = { is_subject_of_type = tributary_state }
-									has_opinion = { who = ROOT value = 101 }
-									NOT = { liberty_desire = 50 }
-								}
-							}
-						}
-					}
-					NVK = {
-						# 首任都司由朝廷简任（无 dynasty＝无王朝、无继承人）。
-						#   define_ruler 必须写在 change_tag 之前（zz_lixue_oir.txt:981-983；
-						#   原版 DOM_Chinese_Missions.txt:4319-4331 吴三桂例同序）。
-						define_ruler = {
-							name = "«康王»"
-							adm = 3
-							dip = 3
-							mil = 4
-						}
-						change_tag = NUR
-						NUR = {
-							# 官僚制共和（用户 2026-11-24 拍板）：都司改革带 lottery_election /
-							#   election_on_death / enables_nepotism，死后走 elections.800「立至亲」。
-							change_government = republic
-							add_government_reform = lixue_dusi_reform
-							# 文化取沈阳中卫（节点1 已转 manchu_new）；宗教理学（confucianism，lixue_group）。
-							change_primary_culture = manchu_new
-							change_religion = confucianism
-							hidden_effect = { set_country_flag = lixue_nur_court_appointed }
 						}
 					}
 				}
@@ -4176,14 +3901,15 @@ forge_mng_1_forge_9_8 = {
 						add_core = NUR
 					}
 				}
-				# ---- 三、其余诸国逐个问去就；已 change_tag 者 tag 已不存在，自动跳过 ----
-				if = { limit = { exists = MHX } MHX = { country_event = { id = lixue_northeast.2 days = 1 } } }
-				if = { limit = { exists = MJZ } MJZ = { country_event = { id = lixue_northeast.2 days = 2 } } }
-				if = { limit = { exists = NHX } NHX = { country_event = { id = lixue_northeast.2 days = 3 } } }
-				if = { limit = { exists = EJZ } EJZ = { country_event = { id = lixue_northeast.2 days = 4 } } }
-				if = { limit = { exists = SOL } SOL = { country_event = { id = lixue_northeast.2 days = 5 } } }
-				if = { limit = { exists = MYR } MYR = { country_event = { id = lixue_northeast.2 days = 6 } } }
-				if = { limit = { exists = NVK } NVK = { country_event = { id = lixue_northeast.2 days = 7 } } }
+				# ---- 三、其余首都位于满洲地区的国家逐个问去就（NUR 自己除外） ----
+				every_country = {
+					limit = {
+						NOT = { tag = ROOT }
+						NOT = { tag = NUR }
+						capital_scope = { region = manchuria_region }
+					}
+					country_event = { id = lixue_northeast.2 days = 1 }
+				}
 			}
 			# B 路：满洲文化变满洲、宗教变理学（理学沿用 confucianism 键，
 			#   见 src/religion/common/religions/00_religion.txt:2633）。
@@ -4224,7 +3950,7 @@ forge_mng_1_forge_9_8 = {
 			ROOT = {
 				NOT = {
 					AND = {
-						KOR = { has_opinion = { who = ROOT value = 200 } } trust = { who = KOR value = 100 } has_opinion_modifier = { who = KOR modifier = historical_friend } imperial_mandate = 80
+						KOR = { has_opinion = { who = ROOT value = 200 } trust = { who = ROOT value = 100 } has_opinion_modifier = { who = ROOT modifier = historical_friend } } imperial_mandate = 80
 					}
 				}
 			}
@@ -4236,9 +3962,11 @@ forge_mng_1_forge_9_8 = {
 					owned_by = ROOT
 				}
 				AND = {
-					KOR = { has_opinion = { who = ROOT value = 200 } }
-					trust = { who = KOR value = 100 }
-					has_opinion_modifier = { who = KOR modifier = historical_friend }
+					KOR = {
+						has_opinion = { who = ROOT value = 200 }
+						trust = { who = ROOT value = 100 }
+						has_opinion_modifier = { who = ROOT modifier = historical_friend }
+					}
 					imperial_mandate = 80
 				}
 			}
@@ -4269,9 +3997,11 @@ forge_mng_1_forge_9_8 = {
 			#   （copy_from = vassal + takes_diplo_slot = no）。
 			if = {
 				limit = {
-					KOR = { has_opinion = { who = ROOT value = 200 } }
-					trust = { who = KOR value = 100 }
-					has_opinion_modifier = { who = KOR modifier = historical_friend }
+					KOR = {
+						has_opinion = { who = ROOT value = 200 }
+						trust = { who = ROOT value = 100 }
+						has_opinion_modifier = { who = ROOT modifier = historical_friend }
+					}
 					imperial_mandate = 80
 				}
 				country_event = { id = lixue_northeast.3 days = 1 }

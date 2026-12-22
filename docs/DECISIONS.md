@@ -2744,3 +2744,20 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 2. `tools/build_court_overlays.py` 在 `events/flavorMNG.txt` overlay 构建中新增 `gate_flood_events()`，在 `flavor_mng.46`（黄河，trigger 的 `owns = 4196` 行后）与 `flavor_mng.48`（长江，`owns = 2145` 行后）各注入 `NOT = { mission_completed = forge_task_19xavyp }` / `NOT = { mission_completed = forge_task_8hz7ev }`，完成任务后主事件不再成立，其发往邻国的 `flavor_mng.47` / `flavor_mng.49` 链条一并阻断。以 `mission_completed` 判定，已完成任务的旧存档同样生效，不新增 flag。
 
 **后果**：新增 `src/court/common/scripted_triggers/zz_lixue_advisors.txt`；修改 `tools/build_court_overlays.py`、`data/modules.json`、`.gitignore`、`docs/AUTHORITY.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-22.md`；`mod/` 产物由构建工具重新生成，新增 `mod/common/scripted_triggers/zz_lixue_advisors.txt`、更新 `mod/events/flavorMNG.txt`。静态构建与工程检查通过；任务界面顾问识别与治河后原版事件表现待实机确认。本地测试目录已同步。未 commit、未 push；0.1.8 工坊包已重新打包并上传（条目 3855011197，Steam result=1，无需额外协议确认；相对上一版仅新增 `common/scripted_triggers/zz_lixue_advisors.txt` 并修改 `events/flavorMNG.txt`，460 个文件）。
+
+## D-0071 西讨遣使与元统四汗国 CB、都司附庸化按首都识别、册封朝鲜条件归朝方（2026-12-23）
+
+**状态**：提议，2026-12-23，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §T](AUTHORITY.md#t-2026-12-23西讨遣使与元统四汗-cb都司附庸化与按首都区域识别册封朝鲜条件)。要点：西讨后未给马穆鲁克信与借口；元统之论后无四汗国强迫朝贡 CB；核查工坊版继承人 MTTH；两都司应为不占外交关系的特殊附庸而非朝贡；都司写入按首都在满洲／西藏的国家识别，不写死名单；册封朝鲜的信任、好感、历史友邦应判朝鲜侧。
+
+**决定**：
+1. `lixue_oir.12` 选项一在 `exists = MAM` 时发 `MAM = { country_event = { id = lixue_oir.15 days = 1 } }`；`lixue_oir.15` 选项一的 `.16` 改由 `MNG` 接收（原 `ROOT` 会把 .16 发给 MAM 自身），选项二的 `create_subject` 改由 `MNG` 对 `subject = ROOT`（MAM）执行。
+2. `forge_task_1botbzc`（元统之论）effect 在 `exists` 守卫下追加 `add_casus_belli = { type = cb_force_tributary_mission target = GOL / GLH / KAZ / NOG months = 600 }` 四条；`lixue_oir.18` 事件本身不动。
+3. 继承人 MTTH 只读回报：工坊 0.1.8 版 `events/zz_lixue_heir.txt` 有 `lixue_heir.1` 与 `lixue_heir.3` 两个 MTTH 事件，条件与档位全文抄入 TRACE。
+4. `lixue_oir.24` 与 `lixue_northeast.2` 以及两任务 effect 中，`change_tag = UTD / NUR` 后统一转 `lixue_vassal`：先在属国作用域内 `if = { limit = { has_dlc = "Leviathan" } change_subject_type = { subject_type = lixue_vassal } }`，未成则 `MNG = { create_subject = { subject_type = lixue_vassal subject = UTD / NUR } }`（照 `lixue_oir.20` 写法与 AI-ERRORS P35 的 DLC 守卫）。
+5. 「雪耻渭桥」与「奴儿干都司」的并入建国、逐国问去就：删去 UTS/KAM/PHA/GUG/SYG/LWA 与 MHX/MJZ/NHX/EJZ/SOL/MYR/NVK 硬编码名单，改 `every_country = { limit = { NOT = { tag = ROOT } NOT = { tag = UTD/NUR } NOT = { exists = UTD/NUR } capital_scope = { region = tibet_region / manchuria_region } OR = { 并入条件 } } ... }`；首个满足条件者原地 change_tag，其后同区域其余国家逐个收「并入都司」事件（days = 1）。
+6. `forge_task_u0gphp`（朝日鲜明）的 `trust`、`has_opinion_modifier` 由 MNG 作用域移入 `KOR = { ... }` 并以 `who = ROOT` 指向明；`provinces_to_highlight`、`trigger`、`effect` 三处同改；`imperial_mandate = 80` 仍判明侧。
+7. 只测到静态层：构建、本地化、lint、canon、接口、实体、Forge 拓扑与范围对账通过；实机未跑，`every_country` 内 `NOT = { exists = UTD/NUR }` 是否只让首国建国、朝贡转 lixue_vassal、事件链 `.12→.15→.16` 与四国 CB 待实机确认。
+
+**后果**：修改 `src/court/events/zz_lixue_oir.txt`、`src/court/events/zz_lixue_northeast.txt`、`src/missions/missions/zz_lixue_missions_forge.txt` 及对应 `mod/` 产物（构建生成）；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/EVENTS-INDEX.txt`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。

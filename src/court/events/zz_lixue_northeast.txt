@@ -178,6 +178,21 @@ country_event = {
 				change_primary_culture = manchu_new
 				change_religion = confucianism
 				set_country_flag = lixue_nur_court_appointed
+				# 都司为明之特殊附庸（不占外交关系），不是朝贡国。
+				# change_subject_type 须有 has_dlc 守卫才执行（AI-ERRORS P35）。
+				if = {
+					limit = { is_subject_of = MNG }
+					if = {
+						limit = { has_dlc = "Leviathan" }
+						change_subject_type = { subject_type = lixue_vassal }
+					}
+				}
+				if = {
+					limit = { NOT = { is_subject_of_type = lixue_vassal } }
+					MNG = {
+						create_subject = { subject_type = lixue_vassal subject = NUR }
+					}
+				}
 			}
 			manchuria_region = {
 				add_core = NUR

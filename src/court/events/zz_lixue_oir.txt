@@ -657,6 +657,13 @@ country_event = {
 
 		set_country_flag = lixue_oir_xizheng
 
+		# 西讨不庭：遣使责问马穆鲁克（lixue_oir.15），对方抗命则由 .16 回以
+		# 「七世之仇」大圣战宣战理由。马穆鲁克已亡则不遣使。
+		if = {
+			limit = { exists = MAM }
+			MAM = { country_event = { id = lixue_oir.15 days = 1 } }
+		}
+
 		# 让西征任务列（lixue_oir_col3，potential 判 lixue_oir_xizheng）立刻出现。
 		# 依据：置 flag 本身不会刷新任务树，必须在同一选项里显式调用。
 		# 原版两处同构先例——
@@ -963,7 +970,8 @@ country_event = {
 			name = lixue_oir_defend_caliphate
 			duration = 18250	# 50 年
 		}
-		ROOT = {
+		# 回书大明（.16 的作用域是明：置大圣战旗标、取开罗/麦加/麦地那核心）。
+		MNG = {
 			country_event = { id = lixue_oir.16 days = 1 }
 		}
 	}
@@ -972,8 +980,8 @@ country_event = {
 		ai_chance = { factor = 0 }
 		add_legitimacy = -100
 		add_stability = -6
-		ROOT = {
-			create_subject = { subject_type = tributary_state subject = MAM }
+		MNG = {
+			create_subject = { subject_type = tributary_state subject = ROOT }
 		}
 		add_country_modifier = {
 			name = lixue_oir_mam_vassal_penalty
@@ -1300,6 +1308,21 @@ country_event = {
 				add_government_reform = lixue_dusi_reform
 				change_religion = confucianism
 				change_primary_culture = tibetan
+				# 都司为明之特殊附庸（不占外交关系），不是朝贡国。
+				# change_subject_type 须有 has_dlc 守卫才执行（AI-ERRORS P35）。
+				if = {
+					limit = { is_subject_of = MNG }
+					if = {
+						limit = { has_dlc = "Leviathan" }
+						change_subject_type = { subject_type = lixue_vassal }
+					}
+				}
+				if = {
+					limit = { NOT = { is_subject_of_type = lixue_vassal } }
+					MNG = {
+						create_subject = { subject_type = lixue_vassal subject = UTD }
+					}
+				}
 			}
 			tibet_region = {
 				add_core = UTD
