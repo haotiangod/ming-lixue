@@ -18,6 +18,9 @@
  lixue_virtue_legitimacy_reform_desc:0 "治道本于修身。君心正则百官正，敬德保民，省刑薄敛，则上下相亲而国本固。"
  lixue_daotong_legitimacy_reform:0 "道统论"
  lixue_daotong_legitimacy_reform_desc:0 "尧舜禹汤文武周公孔子之道，代有传人。以经学明道统，以道统正治统，使政不违圣贤之教。"
+ # [用户 2026-12-23] 第六层「合议团体」：廷推法
+ lixue_tingtui_reform:0 "廷推法"
+ lixue_tingtui_reform_desc:0 "凡尚书、侍郎、都御史等要职有缺，由六部九卿、科道会推数人，具名上请，天子裁决。众议既参，公论得伸；然党同伐异之弊，亦伏于此。"
  # [用户 2026-12-21] 「君才配天」：统治者三才合计每偏离 3/3/3 一点，每年天命 ±0.05
  lixue_ruler_mandate_0:0 "君才配天"
  desc_lixue_ruler_mandate_0:0 "君主三才合计§Y0§!点，较三才皆平（合计九点）少§R9§!点，每年天命§R-0.45§!。"

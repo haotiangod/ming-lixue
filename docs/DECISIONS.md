@@ -2847,3 +2847,20 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 5. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
 
 **后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt`、`_local/zz_forge_l_english.yml` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。
+
+## D-0078 新增合议团体层改革「廷推法」，水德改黑（2026-12-23）
+
+**状态**：提议，2026-12-23，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §AA](AUTHORITY.md#aa-2026-12-23-2329廷推法改革水德改黑天命改革读取一条鞭法查证改革与任务建议)。用户要求议会制度所在层加改革「廷推法」（启用议会、所有阶级影响力 +10%、所有阶级忠诚点 +10%、允许各直属州设原版三司），并把水德蓝色改为黑色；另要求只读查证一条鞭法天命改革与给改革/结构建议。
+
+**决定**：
+1. `src/state/common/government_reforms/zz_lixue_celestial.txt:209-238` 新增 `lixue_tingtui_reform`：`icon = "parliament_hall"`，`potential = { has_reform = celestial_empire }`；`modifiers` 为 `all_estate_influence_modifier = 0.10`、`all_estate_loyalty_equilibrium = 0.10`（原版可用全阶级忠诚字段只有均衡点，无 `all_estate_loyalty_modifier`）；`conditional`（allow Common Sense 或 Domination）内 `has_parliament = yes`；`effect` 置 `mng_enable_3_grand_coordinators_offices_flag` 并显示 `mng_has_enabled_grand_coordinator_offices_tt`，`removed_effect` 清该旗标（对应原版 `common/holy_orders/00_holy_orders.txt:801-895` 的 `buzhengshi`/`anchasi`/`du_si`）。
+2. `src/state/common/governments/zz_lixue_governments.txt:366` 将 `lixue_tingtui_reform` 加入 `deliberative_assembly.reforms`（同层有 `parliamentary_reform` 等）。
+3. `_local/zz_lixue_reforms_l_english.yml:22-23` 新增 `lixue_tingtui_reform`「廷推法」与 `_desc`。
+4. `src/court/events/zz_lixue_dynasty_color.txt:10,19,64` 与 `_local/zz_lixue_dynasty_color_l_english.yml:20`：水德 `change_country_color` 由 `{ 60 100 180 }` 改为 `{ 0 0 0 }`，文案「尚水德，色用蓝」改为「尚水德，色用黑」，注释同步。
+5. 只读查证（未改）：原版 `common/imperial_reforms/01_china.txt:96-110` 的 `codify_single_whip_law_decision` trigger 的 OR 为 `mission_completed = mng_single_whip_law` / `full_idea_group = economic_ideas` / `reform_level = 7`；模组 `src/`、`data/modules.json`、`mod/common/imperial_reforms` 均无覆盖（0 命中），本模任务 ID 为 `forge_task_byff9c`（`zz_lixue_missions_forge.txt:1594`），故当前读不到；若授权，可整份覆盖 `01_china.txt` 在 OR 加 `mission_completed = forge_task_byff9c`。
+6. 政府改革/结构/任务建议只作答复，不进代码。
+7. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
+
+**后果**：修改 `src/state/common/government_reforms/zz_lixue_celestial.txt`、`src/state/common/governments/zz_lixue_governments.txt`、`_local/zz_lixue_reforms_l_english.yml`、`src/court/events/zz_lixue_dynasty_color.txt`、`_local/zz_lixue_dynasty_color_l_english.yml` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。

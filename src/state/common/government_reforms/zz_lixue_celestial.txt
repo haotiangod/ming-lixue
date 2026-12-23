@@ -199,3 +199,40 @@ lixue_daotong_legitimacy_reform = {
 		factor = 1
 	}
 }
+
+# [用户 2026-12-23] 第六层「合议团体」（deliberative_assembly）：廷推法
+#   启用议会（conditional 受原版议会 DLC 守卫 Common Sense / Domination）；
+#   所有阶级影响力 +10%、所有阶级忠诚均衡点 +10%
+#   （原版可用字段为 all_estate_loyalty_equilibrium，无 all_estate_loyalty_modifier）；
+#   允许在各直属州设置原版三司：置原版 holy_orders 解锁旗标
+#   mng_enable_3_grand_coordinators_offices_flag，卸下时清除。
+lixue_tingtui_reform = {
+	icon = "parliament_hall"
+	allow_normal_conversion = yes
+	potential = {
+		has_reform = celestial_empire
+	}
+	modifiers = {
+		all_estate_influence_modifier = 0.10
+		all_estate_loyalty_equilibrium = 0.10
+	}
+	conditional = {
+		allow = {
+			OR = {
+				has_dlc = "Common Sense"
+				has_dlc = "Domination"
+			}
+		}
+		has_parliament = yes
+	}
+	effect = {
+		custom_tooltip = mng_has_enabled_grand_coordinator_offices_tt
+		set_country_flag = mng_enable_3_grand_coordinators_offices_flag
+	}
+	removed_effect = {
+		clr_country_flag = mng_enable_3_grand_coordinators_offices_flag
+	}
+	ai = {
+		factor = 1
+	}
+}

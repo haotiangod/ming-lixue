@@ -578,3 +578,14 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 `[用户 2026-12-23 20:31 选项答复]`「武昌 + 整个荆州地区」
 
 裁决：① 「洞庭粮仓」（`forge_task_qv94xj`）的筛选范围由 `changsha_area`（长沙府、常德府、岳州府）＋`hengyong_area`（宝庆府、衡州府、永州府、郴州、靖州）扩大为再加 `wuchang_area`（武昌府、汉阳府、黄州府、承天府、德安府、武昌卫）与 `jingzhou_area`（荆州府、夷陵州、襄阳府、郧阳府）；`provinces_to_highlight`、`ROOT` 的 `num_of_owned_provinces_with` 计数、`trigger` 计数、`every_owned_province` 加成范围四处同步，仍要求 5 省有生产建筑且基础生产 ≥5。② 任务描述与奖励提示同步改写为「长沙、衡永、武昌、荆州」。落地见 `DECISIONS.md` D-0077 与 `docs/TRACE/2026-12-23.md`。
+
+## AA 2026-12-23 23:29（廷推法改革、水德改黑、天命改革读取一条鞭法查证、改革与任务建议）
+
+`[用户 2026-12-23 23:29]`「1.我觉得第六个，合议团体加一个：廷推法，效果，启用议会，所有阶级影响力+10%，所有阶级忠诚点加10%，允许在各直属州设置三司（原版）
+2.查目前的天命改革，能不能读取我们任务里的一条鞭法
+3.查目前我们的政府改革等，看我们项目结构，任务等，有没有新的建议，虽然确实还有大量内容等细化」
+
+`[用户 2026-12-23 23:31]`「4.目前水德，蓝色有问题，选水德，改为黑色」
+`[用户 2026-12-23 23:34]`「就是议会制度那一层的加改革廷推法」
+
+裁决：① 第六层「合议团体」（`deliberative_assembly`，议会制度 `parliamentary_reform` 所在层）新增改革 `lixue_tingtui_reform`「廷推法」：`has_parliament = yes`（按原版议会 DLC 守卫 `conditional` 放 Common Sense / Domination）、`all_estate_influence_modifier = 0.10`、`all_estate_loyalty_equilibrium = 0.10`（原版无 `all_estate_loyalty_modifier`，此处为所有阶级忠诚均衡点 +10）；`effect` 置原版旗标 `mng_enable_3_grand_coordinators_offices_flag` 以允许在各直属州设原版三司（布政司/按察司/都司），`removed_effect` 清除。写入 `zz_lixue_celestial.txt`、`zz_lixue_governments.txt:366` 与本地化。② 水德配色由蓝 `{60 100 180}` 改黑 `{0 0 0}`，选项文案「色用蓝」改「色用黑」。③ 一条鞭法天命改革只读查证：原版 `common/imperial_reforms/01_china.txt:96-110` 的 `codify_single_whip_law_decision` 只认原版任务 `mng_single_whip_law`、经济理念组或 7 项改革，不认本模 `forge_task_byff9c`；模组未覆盖 `common/imperial_reforms`，但可在覆盖文件中加 `mission_completed = forge_task_byff9c`。④ 改革、结构与任务建议只列 `[AI 建议]`，未落代码。落地见 `DECISIONS.md` D-0078 与 `docs/TRACE/2026-12-23.md`。
