@@ -2864,3 +2864,17 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 7. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
 
 **后果**：修改 `src/state/common/government_reforms/zz_lixue_celestial.txt`、`src/state/common/governments/zz_lixue_governments.txt`、`_local/zz_lixue_reforms_l_english.yml`、`src/court/events/zz_lixue_dynasty_color.txt`、`_local/zz_lixue_dynasty_color_l_english.yml` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。
+
+## D-0079 覆盖天命改革文件使一条鞭法读取 forge_task_byff9c（2026-12-23）
+
+**状态**：已定（2026-12-23，用户指令）。**决定人**：用户。
+
+**起因**：用户原话见 [AUTHORITY §AB](AUTHORITY.md#ab-2026-12-23-2338天命改革覆盖读取一条鞭法任务提交推送并更新工坊)。上一轮只读查明天命改革 `codify_single_whip_law_decision` 只认原版任务 `mng_single_whip_law`，不认本模 `forge_task_byff9c`；用户要求覆盖并读取我们的任务。
+
+**决定**：
+1. 新建 `src/state/common/imperial_reforms/01_china.txt`：从原版 `common/imperial_reforms/01_china.txt` 整份逐字节复制（365 行、无 BOM、LF），仅在第 102 行（原版第 101 行 `mission_completed = mng_single_whip_law` 之后）插入 `mission_completed = forge_task_byff9c`，其余原版条件（`empire_of_china_reform_passed = reform_land_tax_decision`、`full_idea_group = economic_ideas`、`reform_level = 7`）与文件内其余改革原样保留；同文件 `:240-241` 的 `mng_improve_haijin_policy` / `mng_repeal_haijin_policy` 未动。
+2. `data/modules.json:77` state 模块登记 `common/imperial_reforms/01_china.txt`；`.gitignore:44` 加 `mod/common/imperial_reforms/01_china.txt` 产物忽略项（仓库约定：新增模块产物路径须登记）。
+3. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。
+4. 按用户指令提交并推送（含 D-0078），并同步发布包/工坊本地目录/本地测试目录、上传工坊。
+
+**后果**：新增 `src/state/common/imperial_reforms/01_china.txt`，修改 `data/modules.json`、`.gitignore` 及生成 `mod/common/imperial_reforms/01_china.txt`；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。

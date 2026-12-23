@@ -74,6 +74,7 @@
     "common/triggered_modifiers/zz_lixue_ruler_mandate.txt",
     "common/governments/zz_lixue_governments.txt",
     "common/government_names/00_a_lixue_government_names.txt",
+    "common/imperial_reforms/01_china.txt",
     "common/ages/00_default.txt",
     "common/tradenodes/00_tradenodes.txt",
     "common/defines/zz_lixue_defines.lua",

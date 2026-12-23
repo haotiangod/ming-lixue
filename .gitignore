@@ -41,6 +41,7 @@ mod/events/
 # _local/*.yml，产物是 mod/map、mod/history、mod/localisation。
 # ===========================================================================
 mod/common/ages/00_default.txt
+mod/common/imperial_reforms/01_china.txt
 mod/common/cultures/zz_lixue_cultures.txt
 mod/common/defines/zz_lixue_defines.lua
 mod/common/disasters/zz_lixue_disasters.txt
