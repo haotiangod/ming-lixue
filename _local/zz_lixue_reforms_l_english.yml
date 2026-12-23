@@ -55,3 +55,8 @@
  desc_lixue_ruler_mandate_17:0 "君主三才合计§Y17§!点，较三才皆平（合计九点）多§G8§!点，每年天命§G+0.40§!。"
  lixue_ruler_mandate_18:0 "君才配天"
  desc_lixue_ruler_mandate_18:0 "君主三才合计§Y18§!点，较三才皆平（合计九点）多§G9§!点，每年天命§G+0.45§!。"
+ # [用户 2026-12-23] 天朝称谓（common/government_names/00_a_lixue_government_names.txt）
+ LIXUE_TIANZI:0 "天子"
+ LIXUE_TAIZI:0 "太子"
+ LIXUE_HUANGHOU:0 "皇后"
+ LIXUE_QINWANG:0 "亲王"

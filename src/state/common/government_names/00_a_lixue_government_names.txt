@@ -1,0 +1,56 @@
+# 天朝称谓（用户 2026-12-23）
+#
+# 政府名（government_names）按文件名顺序取第一个 trigger 匹配的块；
+# 本文件命名 00_a_ 排在原版 00_government_names.txt（00_g）与 01_ 之前，
+# 只对持有 celestial_empire 改革的天朝生效：
+#   - 统治者无论男女均称「天子」
+#   - 储君无论男女均称「太子」
+#   - 配偶女性称「皇后」，男性称「亲王」
+# 本地化键见 _local/zz_lixue_reforms_l_english.yml。
+lixue_celestial_names = {
+	rank = {
+		1 = DUCHY
+		2 = KINGDOM
+		3 = EMPIRE
+	}
+
+	ruler_male = {
+		1 = LIXUE_TIANZI
+		2 = LIXUE_TIANZI
+		3 = LIXUE_TIANZI
+	}
+
+	ruler_female = {
+		1 = LIXUE_TIANZI
+		2 = LIXUE_TIANZI
+		3 = LIXUE_TIANZI
+	}
+
+	consort_male = {
+		1 = LIXUE_QINWANG
+		2 = LIXUE_QINWANG
+		3 = LIXUE_QINWANG
+	}
+
+	consort_female = {
+		1 = LIXUE_HUANGHOU
+		2 = LIXUE_HUANGHOU
+		3 = LIXUE_HUANGHOU
+	}
+
+	heir_male = {
+		1 = LIXUE_TAIZI
+		2 = LIXUE_TAIZI
+		3 = LIXUE_TAIZI
+	}
+
+	heir_female = {
+		1 = LIXUE_TAIZI
+		2 = LIXUE_TAIZI
+		3 = LIXUE_TAIZI
+	}
+
+	trigger = {
+		has_reform = celestial_empire
+	}
+}

@@ -72,6 +72,24 @@ country_decisions = {
 			add_ruler_personality = charismatic_negotiator_personality
 			add_ruler_personality = free_thinker_personality
 			add_ruler_personality = patron_of_arts_personality
+			# [用户 2026-12-23] 幼猫的固定女性配偶：猫猫一族，15 岁，三才 5/5/5，
+			#   名与「【幼猫】梦蝶」对仗（称号「恋蝶」、名「寻梦」）。
+			#   原版 define_consort 只在事件选项出现（如 events/FlavorRUS.txt:3443），
+			#   此处照 define_heir / kill_ruler 写法直接放决议 effect；未实跑。
+			if = {
+				limit = { has_consort = yes }
+				remove_consort = yes
+			}
+			define_consort = {
+				name = "«【恋蝶】寻梦»"
+				dynasty = "«猫猫»"
+				age = 15
+				adm = 5
+				dip = 5
+				mil = 5
+				female = yes
+				country_of_origin = ROOT
+			}
 			# [用户 2026-11-27 12:01] 幼猫不再显式触发幼主临朝：
 			# 幼猫 6 岁<15，kill_ruler 后 on_new_monarch 钩子会自然触发一次；
 			# 原来决议再显式调用一次导致弹两遍。删掉显式调用即可去重，

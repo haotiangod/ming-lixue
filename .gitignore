@@ -52,6 +52,7 @@ mod/common/event_modifiers/zz_lixue_oir.txt
 mod/common/event_modifiers/zz_lixue_paths.txt
 mod/common/event_modifiers/zz_lixue_southwest.txt
 mod/common/government_reforms/01_government_reforms_monarchies.txt
+mod/common/government_names/00_a_lixue_government_names.txt
 mod/common/subject_types/zz_lixue_subject_types.txt
 mod/common/opinion_modifiers/zz_lixue_opinion.txt
 mod/common/on_actions/zz_lixue_on_actions.txt

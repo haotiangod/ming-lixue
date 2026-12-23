@@ -2817,3 +2817,18 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 6. 静态构建/检查通过；未实跑。`create_colony` 在台湾未殖民省份上的实际表现（是否受殖民距离等限制）与关内面板连线/图标显示待实机确认。
 
 **后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt`、`_local/zz_forge_l_english.yml`、`_local/zz_lixue_northeast_l_english.yml`、`tools/check_forge.py` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。
+
+## D-0076 天朝称谓统一为天子/太子/皇后/亲王，幼猫决议固定配偶（2026-12-23）
+
+**状态**：提议（2026-12-23，供本地测试）。**决定人**：用户。
+
+**起因**：用户原话见 [AUTHORITY §Y](AUTHORITY.md#y-2026-12-23-1635天朝称谓统一幼猫固定配偶嫡长诞辰性别查证)。用户要求：无论男女，天朝统治者前缀都是「天子」；储君都是「太子」；配偶按性别女性称「皇后」、男性称「亲王」；猫猫[梦蝶]（幼猫决议召唤的君主）固定女性配偶，15 岁、三才 555，名字风格与幼猫梦蝶匹配（「百合」指关系，不指名字）；并只读查证嫡长诞辰是否没要求性别。
+
+**决定**：
+1. 新增 `src/state/common/government_names/00_a_lixue_government_names.txt`（登记进 `data/modules.json`），块名 `lixue_celestial_names`，trigger 为 `has_reform = celestial_empire`；`ruler_male`/`ruler_female` 各 rank 均为 `LIXUE_TIANZI`，`heir_male`/`heir_female` 均为 `LIXUE_TAIZI`，`consort_female` 为 `LIXUE_HUANGHOU`，`consort_male` 为 `LIXUE_QINWANG`；`rank` 保留原版 DUCHY/KINGDOM/EMPIRE。文件名取 `00_a_` 以排在原版 `00_government_names.txt` 与 `01_government_names.txt` 的通用块之前（政府名按首个匹配块生效）。
+2. `_local/zz_lixue_reforms_l_english.yml:58-62` 新增 `LIXUE_TIANZI`「天子」/`LIXUE_TAIZI`「太子」/`LIXUE_HUANGHOU`「皇后」/`LIXUE_QINWANG`「亲王」。
+3. `src/court/decisions/zz_lixue_summon_cat.txt:75-92`：`lixue_summon_youmao` 的 effect 在 `kill_ruler` 后先按 `has_consort = yes` 执行 `remove_consort`，再 `define_consort = { name = "«【恋蝶】寻梦»" dynasty = "«猫猫»" age = 15 adm = 5 dip = 5 mil = 5 female = yes country_of_origin = ROOT }`。固定生成，不另写事件；若进游戏验证决议 effect 不认 `define_consort`，再改为事件选项生成（用户已授权备选）。
+4. 只读核查：`src/court/events/zz_lixue_heir.txt:126-139` 的 `lixue_heir.3` trigger 无君主性别限制，但 `:289-295` 的 `define_heir` 写 `male = yes`（固定男性继承人）；未改动。
+5. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
+
+**后果**：修改 `src/state/common/government_names/00_a_lixue_government_names.txt`（新）、`data/modules.json`、`_local/zz_lixue_reforms_l_english.yml`、`src/court/decisions/zz_lixue_summon_cat.txt` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。

@@ -559,3 +559,14 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 3.保护琉球追加奖励，如果台湾未被殖民，三省各获得500移民者，如果已经被殖民且被我国持有基础税收，人力，生产各获得1点，没有被我国持有的，我国会获得宣称。」
 
 裁决：① 摧毁神风（`forge_task_127997u`）前置由 `{ forge_task_u0gphp forge_task_1ni03h8 }` 改为 `{ forge_task_1mqm2id forge_task_1ni03h8 }`（朝日鲜明→整饬倭寇→与保护琉球合流→摧毁神风；整饬倭寇原本 required 朝日鲜明）；② 琉球同列（slot 8）下一行（position 6）新增 `forge_task_penghu`「澎湖巡检司」，前置 `forge_task_1ni03h8`，trigger `taiwan_area = { type = all is_empty = no }`，effect 转国教（`change_religion = ROOT`）、文化转闽（`chimin`）、基础税收/人力/生产各 +1；③ 保护琉球（`forge_task_1ni03h8`）effect 追加台湾三省奖励：未殖民 `create_colony = 500`；已殖民且属明基础税收/人力/生产各 +1；已殖民非明所有 `add_permanent_claim = ROOT`；④ `tools/check_forge.py` 加 `TOPOLOGY_OVERRIDES` / `EXTRA_MISSIONS` 记录用户授权的拓扑偏离（其余仍按 `forge_topology.json` 守卫，107 任务）。落地见 `DECISIONS.md` D-0075 与 `docs/TRACE/2026-12-23.md`。
+
+## Y 2026-12-23 16:35（天朝称谓统一、幼猫固定配偶、嫡长诞辰性别查证）
+
+`[用户 2026-12-23 16:35]`「1.我们修改一下称呼，无论男女天朝统治者前缀都是天子。储君都是太子，配偶根据性别选皇后或者亲王
+2.猫猫[梦蝶]的配偶，固定女性配偶，15岁，555，名字类百合
+3.查我们的嫡长诞辰没要求性别吧」
+
+`[用户 2026-12-23 16:40]`「幼猫的配偶是决议召唤的，不过可以固定生成吗，不行就写事件获得配偶。」
+`[用户 2026-12-23 16:40 前答复]`「幼猫是我们召唤出来的，百合是指关系，你应该是理解我的意思的，应该要和幼猫梦蝶匹配上」
+
+裁决：① 天朝称谓：新增 `src/state/common/government_names/00_a_lixue_government_names.txt`，对 `has_reform = celestial_empire` 的国家声明统治者男女均为「天子」、储君男女均为「太子」、配偶女为「皇后」、男为「亲王」；本地化键加在 `_local/zz_lixue_reforms_l_english.yml`。② 幼猫的固定配偶：在「召唤幼猫」决议 `lixue_summon_youmao` 的 effect 内直接固定生成（`define_consort`，不走事件）：猫猫一族、女性、15 岁、三才 5/5/5，名与「【幼猫】梦蝶」对仗，取「«【恋蝶】寻梦»」、dynasty «猫猫»；生成前若已有配偶先 `remove_consort`。③ 嫡长诞辰只读查证：`lixue_heir.3` 的 trigger 不要求君主性别（女帝可触发），但 immediate 的 `define_heir` 写了 `male = yes`，故生成的是男性继承人；未改代码。落地见 `DECISIONS.md` D-0076 与 `docs/TRACE/2026-12-23.md`。
