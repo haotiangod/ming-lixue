@@ -570,3 +570,11 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 `[用户 2026-12-23 16:40 前答复]`「幼猫是我们召唤出来的，百合是指关系，你应该是理解我的意思的，应该要和幼猫梦蝶匹配上」
 
 裁决：① 天朝称谓：新增 `src/state/common/government_names/00_a_lixue_government_names.txt`，对 `has_reform = celestial_empire` 的国家声明统治者男女均为「天子」、储君男女均为「太子」、配偶女为「皇后」、男为「亲王」；本地化键加在 `_local/zz_lixue_reforms_l_english.yml`。② 幼猫的固定配偶：在「召唤幼猫」决议 `lixue_summon_youmao` 的 effect 内直接固定生成（`define_consort`，不走事件）：猫猫一族、女性、15 岁、三才 5/5/5，名与「【幼猫】梦蝶」对仗，取「«【恋蝶】寻梦»」、dynasty «猫猫»；生成前若已有配偶先 `remove_consort`。③ 嫡长诞辰只读查证：`lixue_heir.3` 的 trigger 不要求君主性别（女帝可触发），但 immediate 的 `define_heir` 写了 `male = yes`，故生成的是男性继承人；未改代码。落地见 `DECISIONS.md` D-0076 与 `docs/TRACE/2026-12-23.md`。
+
+## Z 2026-12-23 20:31（扩大「洞庭粮仓」范围至武昌、荆州地区）
+
+`[用户 2026-12-23 20:31]`「洞庭粮仓任务现在定位的洞庭湖范围太小了，湖北的武昌等都不在里面，可以加进去。扩大一些范围，变成真的洞庭湖流域」
+
+`[用户 2026-12-23 20:31 选项答复]`「武昌 + 整个荆州地区」
+
+裁决：① 「洞庭粮仓」（`forge_task_qv94xj`）的筛选范围由 `changsha_area`（长沙府、常德府、岳州府）＋`hengyong_area`（宝庆府、衡州府、永州府、郴州、靖州）扩大为再加 `wuchang_area`（武昌府、汉阳府、黄州府、承天府、德安府、武昌卫）与 `jingzhou_area`（荆州府、夷陵州、襄阳府、郧阳府）；`provinces_to_highlight`、`ROOT` 的 `num_of_owned_provinces_with` 计数、`trigger` 计数、`every_owned_province` 加成范围四处同步，仍要求 5 省有生产建筑且基础生产 ≥5。② 任务描述与奖励提示同步改写为「长沙、衡永、武昌、荆州」。落地见 `DECISIONS.md` D-0077 与 `docs/TRACE/2026-12-23.md`。

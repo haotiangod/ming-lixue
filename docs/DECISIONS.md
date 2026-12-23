@@ -2832,3 +2832,18 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 5. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
 
 **后果**：修改 `src/state/common/government_names/00_a_lixue_government_names.txt`（新）、`data/modules.json`、`_local/zz_lixue_reforms_l_english.yml`、`src/court/decisions/zz_lixue_summon_cat.txt` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。
+
+## D-0077 扩大「洞庭粮仓」任务范围至武昌、荆州地区（2026-12-23）
+
+**状态**：提议（2026-12-23，供本地测试）。**决定人**：用户。
+
+**起因**：用户原话见 [AUTHORITY §Z](AUTHORITY.md#z-2026-12-23-2031扩大洞庭粮仓范围至武昌荆州地区)。用户指出任务定位的洞庭湖范围太小、湖北的武昌等不在其中，要求扩大为真的洞庭湖流域，并在选项中选择「武昌 + 整个荆州地区」。
+
+**决定**：
+1. `src/missions/missions/zz_lixue_missions_forge.txt` 的 `forge_task_qv94xj` 四处地区条件由 `OR = { changsha_area, hengyong_area }` 扩为 `OR = { changsha_area, hengyong_area, wuchang_area, jingzhou_area }`：`provinces_to_highlight:682`、`ROOT.num_of_owned_provinces_with:687`、`trigger:694-701`、`hidden_effect.every_owned_province:714-722`。
+2. 新增范围：`wuchang_area`（武昌府 4990、汉阳府 682、黄州府 4197、承天府 4991、德安府 687、武昌卫 5057）与 `jingzhou_area`（荆州府 2172、夷陵州 681、襄阳府 2171、郧阳府 4992）。原有 `changsha_area`（长沙府 671、常德府 4993、岳州府 672）与 `hengyong_area`（宝庆府 4994、衡州府 2174、永州府 4995、郴州 4996、靖州 4997）保留。
+3. `forge_task_qv94xj` 完成门槛不变（5 个有生产建筑且基础生产 ≥5 的省份），奖励条件与 +1 基础生产同步覆盖四地区。
+4. `_local/zz_forge_l_english.yml:111` 的 `forge_task_qv94xj_desc` 与 `:340` 的 `lixue_forge_region_qv94xj_tt` 把「长沙、衡永」扩写为「长沙、衡永、武昌、荆州」（`:340` 写作「长沙、衡永、武昌、荆州四地区」）。
+5. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
+
+**后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt`、`_local/zz_forge_l_english.yml` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。

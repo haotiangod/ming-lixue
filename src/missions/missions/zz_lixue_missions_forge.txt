@@ -679,12 +679,12 @@ forge_mng_1_forge_2_1 = {
 		required_missions = { forge_task_8hz7ev }
 		provinces_to_highlight = {
 			owned_by = ROOT
-			OR = { area = changsha_area area = hengyong_area }
+			OR = { area = changsha_area area = hengyong_area area = wuchang_area area = jingzhou_area }
 			NOT = { AND = { has_production_building_trigger = yes base_production = 5 } }
 			ROOT = {
 				NOT = {
 					num_of_owned_provinces_with = {
-						OR = { area = changsha_area area = hengyong_area } has_production_building_trigger = yes base_production = 5 value = 5
+						OR = { area = changsha_area area = hengyong_area area = wuchang_area area = jingzhou_area } has_production_building_trigger = yes base_production = 5 value = 5
 					}
 				}
 			}
@@ -694,6 +694,8 @@ forge_mng_1_forge_2_1 = {
 				OR = {
 					area = changsha_area
 					area = hengyong_area
+					area = wuchang_area
+					area = jingzhou_area
 				}
 				has_production_building_trigger = yes
 				base_production = 5
@@ -714,6 +716,8 @@ forge_mng_1_forge_2_1 = {
 						OR = {
 							area = changsha_area
 							area = hengyong_area
+							area = wuchang_area
+							area = jingzhou_area
 						}
 						has_production_building_trigger = yes
 						base_production = 5
