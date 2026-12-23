@@ -551,3 +551,11 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 3.不要给朝鲜改国名，继续叫朝鲜」
 
 裁决：① 两处失败同因：`lixue_northeast.3` 与 `保护琉球`（`forge_task_1ni03h8`）对已为朝贡国的朝鲜/琉球用的是 `change_subject_type`，而该效果缺 `has_dlc` 守卫时被引擎整条拒绝（`logs/error.log:285` Context `lixue_northeast.3.a` 实测）；西南线可行是因为直接 `create_subject = { subject_type = lixue_vassal subject = … }`。② 热修复：两处都改成与西南线一致的直接 `create_subject`（不再走 `change_subject_type`）。③ `lixue_northeast.4` 删除 `override_country_name = lixue_northeast_korea_name`，不再给朝鲜改国名，仍叫「朝鲜」（主流文化转 korean_new 保留）。落地见 `DECISIONS.md` D-0074 与 `docs/TRACE/2026-12-23.md`。
+
+## X 2026-12-23 15:55（摧毁神风前置修正、新增澎湖巡检司、保护琉球追加台湾奖励）
+
+`[用户 2026-12-23 15:55]`「@image#1:Clipboard_Screenshot.png but，目前这个条件有点问题 @image#2:Clipboard_Screenshot-1.png 摧毁神风的前置是倭寇任务，不是册封朝鲜，因为条件写错了图标都很奇怪，朝鲜下一个倭寇然后琉球和倭寇合龙在神风
+2.在琉球同列下面一行加澎湖巡检司任务。要求：台湾三省已经被殖民，效果，宗教转为国家宗教，文化转为闵，获得基础税收，人力，生产各获得1点。
+3.保护琉球追加奖励，如果台湾未被殖民，三省各获得500移民者，如果已经被殖民且被我国持有基础税收，人力，生产各获得1点，没有被我国持有的，我国会获得宣称。」
+
+裁决：① 摧毁神风（`forge_task_127997u`）前置由 `{ forge_task_u0gphp forge_task_1ni03h8 }` 改为 `{ forge_task_1mqm2id forge_task_1ni03h8 }`（朝日鲜明→整饬倭寇→与保护琉球合流→摧毁神风；整饬倭寇原本 required 朝日鲜明）；② 琉球同列（slot 8）下一行（position 6）新增 `forge_task_penghu`「澎湖巡检司」，前置 `forge_task_1ni03h8`，trigger `taiwan_area = { type = all is_empty = no }`，effect 转国教（`change_religion = ROOT`）、文化转闽（`chimin`）、基础税收/人力/生产各 +1；③ 保护琉球（`forge_task_1ni03h8`）effect 追加台湾三省奖励：未殖民 `create_colony = 500`；已殖民且属明基础税收/人力/生产各 +1；已殖民非明所有 `add_permanent_claim = ROOT`；④ `tools/check_forge.py` 加 `TOPOLOGY_OVERRIDES` / `EXTRA_MISSIONS` 记录用户授权的拓扑偏离（其余仍按 `forge_topology.json` 守卫，107 任务）。落地见 `DECISIONS.md` D-0075 与 `docs/TRACE/2026-12-23.md`。

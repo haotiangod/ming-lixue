@@ -2801,3 +2801,19 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 4. `lixue_northeast.4` 删除 `override_country_name = lixue_northeast_korea_name`，国名维持「朝鲜」；`change_primary_culture = korean_new` 保留。
 
 **后果**：修改 `src/court/events/zz_lixue_northeast.txt`、`src/missions/missions/zz_lixue_missions_forge.txt` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。静态构建、本地化、lint、canon、接口、Forge 与范围对账通过；未实跑（旧存档里已触发过的事件不会重跑，需新档验证）。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。
+
+## D-0075 摧毁神风前置修正、新增澎湖巡检司与保护琉球台湾奖励（2026-12-23）
+
+**状态**：提议，2026-12-23，供本地测试　**决定人**：用户
+
+**起因**：用户原话见 [AUTHORITY §X](AUTHORITY.md#x-2026-12-23-1555摧毁神风前置修正新增澎湖巡检司保护琉球追加台湾奖励)。用户指出截图里摧毁神风前置接错（应是倭寇任务不是册封朝鲜）、要求琉球同列下一行新增澎湖巡检司、并给保护琉球增加台湾三省奖励。
+
+**决定**：
+1. `src/missions/missions/zz_lixue_missions_forge.txt`：`forge_task_127997u`（摧毁神风）`required_missions` 由 `{ forge_task_u0gphp forge_task_1ni03h8 }` 改为 `{ forge_task_1mqm2id forge_task_1ni03h8 }`；`forge_task_1mqm2id`（整饬倭寇）原本 `required_missions = { forge_task_u0gphp }`，不改。拓扑为 朝日鲜明 → 整饬倭寇 → 与保护琉球合流 → 摧毁神风。
+2. 新增 `forge_task_penghu`「澎湖巡检司」：series `forge_mng_1_forge_8_3`（slot 8）内，`position = 6`（保护琉球 position 5 下一行），`required_missions = { forge_task_1ni03h8 }`，`icon = mission_junk_boat`；trigger `taiwan_area = { type = all is_empty = no }`（台湾三省已被殖民）；effect `custom_tooltip = lixue_northeast_tt_reward_penghu` + `hidden_effect = { taiwan_area = { change_religion = ROOT change_culture = chimin add_base_tax = 1 add_base_manpower = 1 add_base_production = 1 } }`；文件尾加对应 `# @forge_meta`。
+3. `forge_task_1ni03h8`（保护琉球）effect 追加奖励，逐省写 738 / 2154 / 2155：`is_empty = yes` → `create_colony = 500`；`owned_by = ROOT` → 基础税收/人力/生产各 +1；否则 → `add_permanent_claim = ROOT`（任务奖励惯例）。
+4. 本地化：`_local/zz_forge_l_english.yml` 加 `forge_task_penghu_title/desc`；`_local/zz_lixue_northeast_l_english.yml` 改 `lixue_northeast_tt_reward_ryukyu` 并加 `lixue_northeast_tt_reward_penghu`。
+5. `tools/check_forge.py`：因拓扑偏离参考快照，新增用户授权白名单 `TOPOLOGY_OVERRIDES`（127997u 的 requires）与 `EXTRA_MISSIONS`（forge_task_penghu），其余节点仍按参考快照守卫；`--check` 输出 107 个任务。
+6. 静态构建/检查通过；未实跑。`create_colony` 在台湾未殖民省份上的实际表现（是否受殖民距离等限制）与关内面板连线/图标显示待实机确认。
+
+**后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt`、`_local/zz_forge_l_english.yml`、`_local/zz_lixue_northeast_l_english.yml`、`tools/check_forge.py` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。0.1.8 工坊包重新打包上传（条目 3855011197），本地测试目录同步。

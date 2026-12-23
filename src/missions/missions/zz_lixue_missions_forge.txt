@@ -4110,9 +4110,11 @@ forge_mng_1_forge_9_8 = {
 	forge_task_127997u = {
 		icon = mng_heavens_will
 		position = 6
-		required_missions = { forge_task_u0gphp forge_task_1ni03h8 }
+		required_missions = { forge_task_1mqm2id forge_task_1ni03h8 }
 		# 判词：九州南部（kyushu_area）、九州北部（northern_kyushu）全部属于明或
 		#   非朝贡属国。地区键出处 map/area.txt:2575、:2579。
+		# 前置（用户 2026-12-23）：朝日鲜明 → 整饬倭寇 → 与保护琉球合流 → 摧毁神风
+		#   （原写 forge_task_u0gphp，错把册封朝鲜当倭寇线前置）。
 		provinces_to_highlight = {
 			OR = { area = kyushu_area area = northern_kyushu }
 			NOT = { country_or_non_sovereign_subject_holds = ROOT }
@@ -4577,7 +4579,86 @@ forge_mng_1_forge_8_3 = {
 					subject = RYU
 				}
 			}
+			# 台湾三省追加奖励（用户 2026-12-23）：
+			#   未殖民（is_empty）→ 该省 create_colony = 500（500 移民者的殖民地，宗主为 ROOT＝明）；
+			#   已殖民且属明（owned_by = ROOT）→ 基础税收/人力/生产各 +1；
+			#   已殖民但非明所有 → 明获永久宣称（任务奖励惯例用 add_permanent_claim）。
+			#   三处逐省写（原版任务 create_colony 的写法：648 = { create_colony = 200 }，
+			#   missions/Bali_Missions.txt:35、events/flavorTER.txt:108）。
+			#   台湾三省 = taiwan_area：738 Taiwan / 2154 Kelang / 2155 Middag。
+			738 = {
+				if = {
+					limit = { is_empty = yes }
+					create_colony = 500
+				}
+				else_if = {
+					limit = { owned_by = ROOT }
+					add_base_tax = 1
+					add_base_manpower = 1
+					add_base_production = 1
+				}
+				else = { add_permanent_claim = ROOT }
+			}
+			2154 = {
+				if = {
+					limit = { is_empty = yes }
+					create_colony = 500
+				}
+				else_if = {
+					limit = { owned_by = ROOT }
+					add_base_tax = 1
+					add_base_manpower = 1
+					add_base_production = 1
+				}
+				else = { add_permanent_claim = ROOT }
+			}
+			2155 = {
+				if = {
+					limit = { is_empty = yes }
+					create_colony = 500
+				}
+				else_if = {
+					limit = { owned_by = ROOT }
+					add_base_tax = 1
+					add_base_manpower = 1
+					add_base_production = 1
+				}
+				else = { add_permanent_claim = ROOT }
+			}
 		}
+	}
+
+	forge_task_penghu = {
+		icon = mission_junk_boat
+		position = 6
+		required_missions = { forge_task_1ni03h8 }
+		# 判词（用户 2026-12-23）：琉球同列（slot 8）下一行，新增「澎湖巡检司」。
+		#   条件：台湾三省（taiwan_area）已经被殖民（is_empty = no）。
+		#   效果：宗教转为国教（change_religion = ROOT）、文化转为闽（chimin）、
+		#   基础税收/人力/生产各 +1。
+		provinces_to_highlight = {
+			area = taiwan_area
+			is_empty = yes
+		}
+		trigger = {
+			taiwan_area = {
+				type = all
+				is_empty = no
+			}
+		}
+		effect = {
+			custom_tooltip = lixue_northeast_tt_reward_penghu
+			hidden_effect = {
+				taiwan_area = {
+					change_religion = ROOT
+					change_culture = chimin
+					add_base_tax = 1
+					add_base_manpower = 1
+					add_base_production = 1
+				}
+			}
+		}
+		ai_weight = { factor = 100 }
 	}
 
 	forge_task_edtga2 = {
@@ -5200,5 +5281,7 @@ forge_mng_1_forge_10_9 = {
 # @forge_meta {"id":"forge_task_1lzgmyt","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
 
 # @forge_meta {"id":"forge_task_pzfepj","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
+
+# @forge_meta {"id":"forge_task_penghu","groupId":"forge_mng_1","visibility":"inherit","displayCondition":"","refreshOnComplete":false}
 
 # @forge_project_meta {"viewProfile":{"tag":"MNG","showHidden":true,"flags":{},"dlcs":{},"facts":{},"preferredGroups":[]},"branchSets":[{"id":"forge_branch_1","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_1_0_1","forge_branch_1_0_2","forge_branch_1_0_3","forge_branch_1_0_4","forge_branch_1_0_5","forge_branch_1_0_6","forge_branch_1_0_7","forge_branch_1_0_8","forge_branch_1_0_9","forge_branch_1_0_10"]},{"name":"路线 A","flag":"forge_branch_1_route_1","groups":["forge_branch_1_1_1","forge_branch_1_1_2","forge_branch_1_1_3","forge_branch_1_1_4","forge_branch_1_1_5","forge_branch_1_1_6","forge_branch_1_1_7","forge_branch_1_1_8","forge_branch_1_1_9","forge_branch_1_1_10"]},{"name":"路线 B","flag":"forge_branch_1_route_2","groups":["forge_branch_1_2_1","forge_branch_1_2_2","forge_branch_1_2_3","forge_branch_1_2_4","forge_branch_1_2_5","forge_branch_1_2_6","forge_branch_1_2_7","forge_branch_1_2_8","forge_branch_1_2_9","forge_branch_1_2_10"]}],"eventId":"forge_branch_1.1"},{"id":"forge_branch_2","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_2_0_1","forge_branch_2_0_2","forge_branch_2_0_3","forge_branch_2_0_4","forge_branch_2_0_5","forge_branch_2_0_6","forge_branch_2_0_7","forge_branch_2_0_8","forge_branch_2_0_9","forge_branch_2_0_10"]},{"name":"路线 A","flag":"forge_branch_2_route_1","groups":["forge_branch_2_1_1","forge_branch_2_1_2","forge_branch_2_1_3","forge_branch_2_1_4","forge_branch_2_1_5","forge_branch_2_1_6","forge_branch_2_1_7","forge_branch_2_1_8","forge_branch_2_1_9","forge_branch_2_1_10"]},{"name":"路线 B","flag":"forge_branch_2_route_2","groups":["forge_branch_2_2_1","forge_branch_2_2_2","forge_branch_2_2_3","forge_branch_2_2_4","forge_branch_2_2_5","forge_branch_2_2_6","forge_branch_2_2_7","forge_branch_2_2_8","forge_branch_2_2_9","forge_branch_2_2_10"]}],"eventId":"forge_branch_2.1"},{"id":"forge_branch_3","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_3_0_1","forge_branch_3_0_2","forge_branch_3_0_3","forge_branch_3_0_4","forge_branch_3_0_5","forge_branch_3_0_6","forge_branch_3_0_7","forge_branch_3_0_8","forge_branch_3_0_9","forge_branch_3_0_10"]},{"name":"路线 A","flag":"forge_branch_3_route_1","groups":["forge_branch_3_1_1","forge_branch_3_1_2","forge_branch_3_1_3","forge_branch_3_1_4","forge_branch_3_1_5","forge_branch_3_1_6","forge_branch_3_1_7","forge_branch_3_1_8","forge_branch_3_1_9","forge_branch_3_1_10"]},{"name":"路线 B","flag":"forge_branch_3_route_2","groups":["forge_branch_3_2_1","forge_branch_3_2_2","forge_branch_3_2_3","forge_branch_3_2_4","forge_branch_3_2_5","forge_branch_3_2_6","forge_branch_3_2_7","forge_branch_3_2_8","forge_branch_3_2_9","forge_branch_3_2_10"]}],"eventId":"forge_branch_3.1"},{"id":"forge_branch_4","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_4_0_1","forge_branch_4_0_2","forge_branch_4_0_3","forge_branch_4_0_4","forge_branch_4_0_5","forge_branch_4_0_6","forge_branch_4_0_7","forge_branch_4_0_8","forge_branch_4_0_9","forge_branch_4_0_10"]},{"name":"路线 A","flag":"forge_branch_4_route_1","groups":["forge_branch_4_1_1","forge_branch_4_1_2","forge_branch_4_1_3","forge_branch_4_1_4","forge_branch_4_1_5","forge_branch_4_1_6","forge_branch_4_1_7","forge_branch_4_1_8","forge_branch_4_1_9","forge_branch_4_1_10"]},{"name":"路线 B","flag":"forge_branch_4_route_2","groups":["forge_branch_4_2_1","forge_branch_4_2_2","forge_branch_4_2_3","forge_branch_4_2_4","forge_branch_4_2_5","forge_branch_4_2_6","forge_branch_4_2_7","forge_branch_4_2_8","forge_branch_4_2_9","forge_branch_4_2_10"]}],"eventId":"forge_branch_4.1"},{"id":"forge_branch_5","name":"新的分支","routes":[{"name":"初始路线","flag":"","groups":["forge_branch_5_0_1","forge_branch_5_0_2","forge_branch_5_0_3","forge_branch_5_0_4","forge_branch_5_0_5","forge_branch_5_0_6","forge_branch_5_0_7","forge_branch_5_0_8","forge_branch_5_0_9","forge_branch_5_0_10"]},{"name":"路线 A","flag":"forge_branch_5_route_1","groups":["forge_branch_5_1_1","forge_branch_5_1_2","forge_branch_5_1_3","forge_branch_5_1_4","forge_branch_5_1_5","forge_branch_5_1_6","forge_branch_5_1_7","forge_branch_5_1_8","forge_branch_5_1_9","forge_branch_5_1_10"]},{"name":"路线 B","flag":"forge_branch_5_route_2","groups":["forge_branch_5_2_1","forge_branch_5_2_2","forge_branch_5_2_3","forge_branch_5_2_4","forge_branch_5_2_5","forge_branch_5_2_6","forge_branch_5_2_7","forge_branch_5_2_8","forge_branch_5_2_9","forge_branch_5_2_10"]},{"name":"路线 C","flag":"forge_branch_5_route_3","groups":["forge_branch_5_3_1","forge_branch_5_3_2","forge_branch_5_3_3","forge_branch_5_3_4","forge_branch_5_3_5","forge_branch_5_3_6","forge_branch_5_3_7","forge_branch_5_3_8","forge_branch_5_3_9","forge_branch_5_3_10"]}],"eventId":"forge_branch_5.1"}],"scriptFiles":{"events/forge_branch_1_choices.txt":"namespace = forge_branch_1\n\ncountry_event = {\n id = forge_branch_1.1\n title = forge_branch_1_event_title\n desc = forge_branch_1_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_1_option_1\n  clr_country_flag = forge_branch_1_route_2\n  set_country_flag = forge_branch_1_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_1_option_2\n  clr_country_flag = forge_branch_1_route_1\n  set_country_flag = forge_branch_1_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_2_choices.txt":"namespace = forge_branch_2\n\ncountry_event = {\n id = forge_branch_2.1\n title = forge_branch_2_event_title\n desc = forge_branch_2_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_2_option_1\n  clr_country_flag = forge_branch_2_route_2\n  set_country_flag = forge_branch_2_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_2_option_2\n  clr_country_flag = forge_branch_2_route_1\n  set_country_flag = forge_branch_2_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_3_choices.txt":"namespace = forge_branch_3\n\ncountry_event = {\n id = forge_branch_3.1\n title = forge_branch_3_event_title\n desc = forge_branch_3_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_3_option_1\n  clr_country_flag = forge_branch_3_route_2\n  set_country_flag = forge_branch_3_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_3_option_2\n  clr_country_flag = forge_branch_3_route_1\n  set_country_flag = forge_branch_3_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_4_choices.txt":"namespace = forge_branch_4\n\ncountry_event = {\n id = forge_branch_4.1\n title = forge_branch_4_event_title\n desc = forge_branch_4_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_4_option_1\n  clr_country_flag = forge_branch_4_route_2\n  set_country_flag = forge_branch_4_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_4_option_2\n  clr_country_flag = forge_branch_4_route_1\n  set_country_flag = forge_branch_4_route_2\n  swap_non_generic_missions = yes\n }\n}\n","events/forge_branch_5_choices.txt":"namespace = forge_branch_5\n\ncountry_event = {\n id = forge_branch_5.1\n title = forge_branch_5_event_title\n desc = forge_branch_5_event_desc\n is_triggered_only = yes\n option = {\n  name = forge_branch_5_option_1\n  clr_country_flag = forge_branch_5_route_2\n  clr_country_flag = forge_branch_5_route_3\n  set_country_flag = forge_branch_5_route_1\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_5_option_2\n  clr_country_flag = forge_branch_5_route_1\n  clr_country_flag = forge_branch_5_route_3\n  set_country_flag = forge_branch_5_route_2\n  swap_non_generic_missions = yes\n }\n option = {\n  name = forge_branch_5_option_3\n  clr_country_flag = forge_branch_5_route_1\n  clr_country_flag = forge_branch_5_route_2\n  set_country_flag = forge_branch_5_route_3\n  swap_non_generic_missions = yes\n }\n}\n"}}

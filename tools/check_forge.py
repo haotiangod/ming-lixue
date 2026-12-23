@@ -39,6 +39,18 @@ RENAMES = {
     "forge_task_1rw21kb_2": "forge_task_1rw21kb",   # 确立王化
 }
 
+# 用户 2026-12-23 指令的拓扑修订（参考快照仍是旧拓扑，仅这几项覆盖；其余节点照常按快照守卫）。
+#   ① 摧毁神风前置由 { 朝日鲜明, 保护琉球 } 改为 { 整饬倭寇, 保护琉球 }
+#      （朝日鲜明 → 整饬倭寇 本来已有；整饬倭寇与保护琉球合流入摧毁神风）。
+#   ② 琉球同列（slot 8）下一行新增「澎湖巡检司」。
+TOPOLOGY_OVERRIDES = {
+    "forge_task_127997u": {"requires": ["forge_task_1mqm2id", "forge_task_1ni03h8"]},
+}
+
+EXTRA_MISSIONS = {
+    "forge_task_penghu": {"slot": 8, "position": 6, "requires": ["forge_task_1ni03h8"]},
+}
+
 
 def read_ref_text(path):
     """--ref 接受 zip / 目录 / 编译后的 forge_mng_missions.txt。"""
@@ -152,6 +164,15 @@ def check(ref_path=None):
         expected = snap["missions"]
         source = SNAPSHOT
 
+    # 用户授权覆盖（2026-12-23）：参考快照仍是 106 节点旧拓扑，先套用覆盖与新增再逐节点比对。
+    expected = dict(expected)
+    for mid, fields in TOPOLOGY_OVERRIDES.items():
+        if mid in expected:
+            expected[mid] = {**expected[mid], **fields}
+        else:
+            expected[mid] = dict(fields)
+    expected.update(EXTRA_MISSIONS)
+
     text = open(MOD, encoding="utf-8-sig").read()
     actual = parse_tree(text)
     errors = check_layout(text)
@@ -178,7 +199,8 @@ def check(ref_path=None):
             print("  ! " + e)
         print("对照源：%s" % source)
         return 1
-    print("任务树拓扑：通过（%d 个任务，与 %s 一致）" % (len(expected), os.path.basename(source)))
+    print("任务树拓扑：通过（%d 个任务，与 %s 一致；含用户覆盖 %d 项、新增 %d 个）"
+          % (len(expected), os.path.basename(source), len(TOPOLOGY_OVERRIDES), len(EXTRA_MISSIONS)))
     return 0
 
 
