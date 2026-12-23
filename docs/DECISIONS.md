@@ -2878,3 +2878,17 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 4. 按用户指令提交并推送（含 D-0078），并同步发布包/工坊本地目录/本地测试目录、上传工坊。
 
 **后果**：新增 `src/state/common/imperial_reforms/01_china.txt`，修改 `data/modules.json`、`.gitignore` 及生成 `mod/common/imperial_reforms/01_china.txt`；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-23.md`。
+
+## D-0080 本朝德运金德改白并删去素德（2026-12-24）
+
+**状态**：已定（2026-12-24，用户指令）。**决定人**：用户。
+
+**起因**：用户原话见 [AUTHORITY §AC](AUTHORITY.md#ac-2026-12-24-0001金德改白删去素德)。
+
+**决定**：
+1. `src/court/events/zz_lixue_dynasty_color.txt:56`：`lixue_dynasty_color.2.gold` 的 `change_country_color` 由 `{ 210 175 55 }` 改为 `{ 235 235 225 }`（原素德白色）。
+2. `src/court/events/zz_lixue_dynasty_color.txt:73-76`：删除 `lixue_dynasty_color.2.white` 选项；事件二由六色改五色（金白/土黄/黑/红/绿）；文件头与 `src/court/decisions/zz_lixue_dynasty_color.txt:5` 注释同步。
+3. `_local/zz_lixue_dynasty_color_l_english.yml:18`：`lixue_dynasty_color.2.gold`「尚金德，色用金」→「尚金德，色用白」；删除 `:22` 的 `lixue_dynasty_color.2.white`「尚素德，色用白」；注释改五色。
+4. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
+
+**后果**：修改 `src/court/events/zz_lixue_dynasty_color.txt`、`src/court/decisions/zz_lixue_dynasty_color.txt`、`_local/zz_lixue_dynasty_color_l_english.yml` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-24.md`。

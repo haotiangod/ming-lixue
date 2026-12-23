@@ -7,7 +7,7 @@
 # 结构：
 #   决议 lixue_dynasty_virtue（仅玩家，potential 带 ai = no）
 #     → 事件 lixue_dynasty_color.1「本朝德运」三选项（理学/心学/经学，皆驳五德终始）
-#       → 事件 lixue_dynasty_color.2「定本朝服色」六色任择（金/土/黑/红/绿/白）
+#       → 事件 lixue_dynasty_color.2「定本朝服色」五色任择（金白/土/黑/红/绿）
 #
 # 三选项史料出处：
 #   理学：《尚书·蔡仲之命》「皇天无亲，惟德是辅」——天命随德，不随五色推演。
@@ -15,9 +15,9 @@
 #   经学：欧阳修《正统论》斥五德终始「出于方士之说」，不足为凭。
 #
 # 改色 effect 先例：原版 decisions/ScandinavianNation.txt:330
-# 六色 RGB（沿用用户 2026-11-28 拍板提案）：
-#   金 {210 175 55}、土 {179 128 104}、黑 {0 0 0}、
-#   红 {250 50 50}、绿 {70 150 70}、白 {235 235 225}
+# 五色 RGB（沿用用户 2026-11-28 拍板提案；[用户 2026-12-24] 金德改白、删去素德）：
+#   金（白） {235 235 225}、土 {179 128 104}、黑 {0 0 0}、
+#   红 {250 50 50}、绿 {70 150 70}
 
 namespace = lixue_dynasty_color
 
@@ -53,7 +53,7 @@ country_event = {
 
 	option = {
 		name = lixue_dynasty_color.2.gold
-		change_country_color = { color = { 210 175 55 } }
+		change_country_color = { color = { 235 235 225 } }
 	}
 	option = {
 		name = lixue_dynasty_color.2.earth
@@ -70,9 +70,5 @@ country_event = {
 	option = {
 		name = lixue_dynasty_color.2.wood
 		change_country_color = { color = { 70 150 70 } }
-	}
-	option = {
-		name = lixue_dynasty_color.2.white
-		change_country_color = { color = { 235 235 225 } }
 	}
 }

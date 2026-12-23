@@ -2,7 +2,7 @@
 #
 # [用户 2026-11-28]「决议[本朝德运]-触发事件[本朝德运]三个选项...再触发自由选择颜色。
 # 这个决议只能玩家点，ai不点。」
-# 事件与六色见 src/court/events/zz_lixue_dynasty_color.txt。
+# 事件与五色见 src/court/events/zz_lixue_dynasty_color.txt。
 
 country_decisions = {
 

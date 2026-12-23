@@ -596,3 +596,9 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 2.提前并推送我们的改动（包括更新工坊）」
 
 裁决：① 天命改革 `codify_single_whip_law_decision` 读取本模任务：整份覆盖原版 `common/imperial_reforms/01_china.txt` 到 `src/state/common/imperial_reforms/01_china.txt`（登记 `data/modules.json:77`、忽略产物 `.gitignore:44`），仅在 `:102` 的 OR 内加 `mission_completed = forge_task_byff9c`（保留原版 `mng_single_whip_law`、经济理念组、`reform_level = 7`）；同文件海禁两处原版任务引用未改。② 提交本轮与上一轮（D-0078）改动、推送 `origin/local/schools-018`，并同步/上传工坊 0.1.8 包。落地见 `DECISIONS.md` D-0079 与 `docs/TRACE/2026-12-23.md`。
+
+## AC 2026-12-24 00:01（金德改白、删去素德）
+
+`[用户 2026-12-24 00:01]`「1.改金德为白色，删去素德。」
+
+裁决：「本朝德运」事件二「定本朝服色」由六色缩为五色：金德颜色改用原素德的白 `{235 235 225}`、选项文案改「尚金德，色用白」；删除 `lixue_dynasty_color.2.white`「尚素德，色用白」选项及其本地化。落地见 `DECISIONS.md` D-0080 与 `docs/TRACE/2026-12-24.md`。
