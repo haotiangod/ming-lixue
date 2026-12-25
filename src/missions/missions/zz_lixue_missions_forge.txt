@@ -117,9 +117,12 @@ forge_mng_1 = {
 			hidden_effect = {
 				if = {
 					limit = {
-						NOR = {
-							has_country_flag = lixue_zhihe_nanliu
-							has_country_flag = lixue_zhihe_beiliu
+						# 不能用 NOR：EU4 里 NOR 是挪威国家标签，不是逻辑或非（D-0082）。
+						NOT = {
+							OR = {
+								has_country_flag = lixue_zhihe_nanliu
+								has_country_flag = lixue_zhihe_beiliu
+							}
 						}
 					}
 					country_event = {

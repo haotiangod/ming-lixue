@@ -41,10 +41,13 @@ country_event = {
 	desc = lixue_zhihe.2.d
 	picture = COURT_eventPicture
 	is_triggered_only = yes
+	# 不能用 NOR：EU4 里 NOR 是挪威国家标签，不是逻辑或非（D-0082）。
 	trigger = {
-		NOR = {
-			has_country_flag = lixue_zhihe_nanliu
-			has_country_flag = lixue_zhihe_beiliu
+		NOT = {
+			OR = {
+				has_country_flag = lixue_zhihe_nanliu
+				has_country_flag = lixue_zhihe_beiliu
+			}
 		}
 	}
 

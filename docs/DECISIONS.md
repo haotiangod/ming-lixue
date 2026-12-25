@@ -2907,3 +2907,19 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 5. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。按用户指令提交并推送，同步发布包/工坊本地目录/本地测试目录并上传工坊 0.1.8。
 
 **后果**：新增 `src/court/common/estate_privileges/zz_lixue_church.txt`、两个 overlay 源文件；修改 `tools/build_court_overlays.py`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`src/religion/events/zz_lixue_qiancheng.txt`、`_local/zz_lixue_court_l_english.yml`、`data/modules.json`、`.gitignore`；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-25.md`。
+
+## D-0082 修复 NOR 误用导致治河任务与事件无法唤起（2026-12-25）
+
+**状态**：已定（2026-12-25，用户指令）。**决定人**：用户。
+
+**起因**：用户原话见 [AUTHORITY §AE](AUTHORITY.md#ae-2026-12-25-1658修复-nor-误用治河任务与事件两处)：「修复，同时其余地方有没有这个bug也要修」。上一轮查明：`南北治河`完成并发奖励，但 `lixue_zhihe.2` 未唤起；两处 `NOR = { … }` 被引擎解析为挪威国家作用域而非逻辑或非。
+
+**决定**：
+1. `src/missions/missions/zz_lixue_missions_forge.txt:117-133`：奖励 `hidden_effect` 的 `if limit` 中 `NOR = { has_country_flag = lixue_zhihe_nanliu, has_country_flag = lixue_zhihe_beiliu }` 改为 `NOT = { OR = { … } }`。
+2. `src/court/events/zz_lixue_zhihe.txt:44-54`：`lixue_zhihe.2` 的 `trigger` 同样改为 `NOT = { OR = { … } }`；两处各留一行注释，避免再误用 `NOR`。
+3. 全仓排查（`src`、`tools`、`_local`、`data` 及工作树）：逻辑 `NOR` 仅这两处；`src/religion/common/on_actions/zz_lixue_on_actions.txt:46` 为注释引用原版挪威作用域先例，不改。
+4. 静态构建与检查通过；未实跑。本轮未获提交/推送/工坊指令，未 commit、未 push、未同步发布包。
+
+**后果**：修改 `src/missions/missions/zz_lixue_missions_forge.txt`、`src/court/events/zz_lixue_zhihe.txt` 及 `mod/` 对应产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-25.md`。
+
+**补充（2026-12-25 17:02）**：用户原话「提交推送和工坊修复」（见 [AUTHORITY §AF](AUTHORITY.md#af-2026-12-25-1702提交推送并同步更新工坊)）。按本条决定与修复提交、推送 `origin/local/schools-018`，同步并上传工坊 0.1.8 包。

@@ -608,3 +608,15 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 `[用户 2026-12-25]`「检测我们工坊的大明理学mod，现在做以下任务：1.移除原版的加和谐度特权（教士/士人）2.增加两个特权，加强典籍（或者其它名字）每月民心+1，调和矛盾（或者其它名字）每月民心-1.3.提交并推送和更新工坊」
 
 裁决：① 教士（士人）阶层 `estate_church` 整份覆盖原版 `common/estates/01_church.txt` 与 `common/estate_privileges/01_church_privileges.txt`（`tools/build_court_overlays.py` 从本机原版现算）：删除原版 `estate_church_clerical_ministers`（神职大臣，对儒教 `yearly_harmony = 0.25`）整块、其阶层特权名单行，以及「解释自由」授予时顶掉它的分支；② 新增两项教士特权 `estate_church_lixue_qiangjiadianji`「加强典籍」（每月民心 +1）与 `estate_church_lixue_tiaohemaodun`「调和矛盾」（每月民心 −1），`is_valid = { tag = MNG }`；效果写入 `lixue_privilege_qiancheng`，由 `lixue.62` 月度结算在档位漂移后调用一次并夹回 ±100；③ 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑；按用户指令提交并推送 `origin/local/schools-018`，同步并上传工坊 0.1.8 包。落地见 `DECISIONS.md` D-0081 与 `docs/TRACE/2026-12-25.md`。
+
+## AE 2026-12-25 16:58（修复 NOR 误用：治河任务与事件两处）
+
+`[用户 2026-12-25 16:58]`「修复，同时其余地方有没有这个bug也要修」
+
+裁决：① 根因：EU4 的 `NOR = { ... }` 是挪威（`common/country_tags/00_countries.txt:11`）国家作用域，不是逻辑或非；`南北治河` 任务奖励 `hidden_effect` 的 `if limit` 与事件 `lixue_zhihe.2` 的 `trigger` 都把 `NOR` 当逻辑否用，实际检查挪威的 flag，条件恒假，任务奖励发了事件却不会调用/弹出。② 两处均改为 `NOT = { OR = { has_country_flag = lixue_zhihe_nanliu has_country_flag = lixue_zhihe_beiliu } }`，并在原处加一行注释说明。③ 全仓排查 `src`、`tools`、`_local`、`data` 及工作树：逻辑 `NOR` 仅此两处；`src/religion/common/on_actions/zz_lixue_on_actions.txt:46` 是引用原版挪威作用域先例的注释，不改。④ 静态检查通过；未实跑；本轮未获提交/推送/工坊指令，未 commit、未 push、未同步发布包。
+
+## AF 2026-12-25 17:02（提交推送并同步更新工坊）
+
+`[用户 2026-12-25 17:02]`「提交推送和工坊修复」
+
+裁决：按 D-0082 修复提交并推送 `origin/local/schools-018`，同步 0.1.8 发布包、Steam 订阅目录、本地测试目录并上传创意工坊条目 3855011197。落地见 `docs/TRACE/2026-12-25.md`。
