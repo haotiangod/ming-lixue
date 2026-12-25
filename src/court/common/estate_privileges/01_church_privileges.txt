@@ -1,0 +1,4 @@
+# Overlay 说明：本文件不是最终产物。
+# tools/build_court_overlays.py 从已安装的原版 common/estate_privileges/01_church_privileges.txt
+# 整份生成 mod 同名文件，并删除 estate_church_clerical_ministers 特权块（D-0081）。
+# 片段内容不参与生成。

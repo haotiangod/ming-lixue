@@ -1,0 +1,19 @@
+# 教士（士人）特权（D-0081，2026-12-25，用户指令）：
+#   加强典籍：每月民心 +1；调和矛盾：每月民心 -1。
+# 民心是自定义变量 lixue_qiancheng（不是原版 country modifier），效果写在
+# src/religion/common/scripted_effects/zz_lixue_effects.txt 的 lixue_privilege_qiancheng，
+# 由 lixue.62 每月结算调用一次。
+
+estate_church_lixue_qiangjiadianji = {
+	icon = privilege_commission_jain_scripture
+	is_valid = { tag = MNG }
+	can_select = { }
+	can_revoke = { }
+}
+
+estate_church_lixue_tiaohemaodun = {
+	icon = privilege_unifying
+	is_valid = { tag = MNG }
+	can_select = { }
+	can_revoke = { }
+}

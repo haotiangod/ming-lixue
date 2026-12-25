@@ -2892,3 +2892,18 @@ C5 [3,10,20,40,200] / C6 29 定义·57 键 / C7 69 个定义全部登记）；
 4. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。未提交、未推送、未更新工坊包。
 
 **后果**：修改 `src/court/events/zz_lixue_dynasty_color.txt`、`src/court/decisions/zz_lixue_dynasty_color.txt`、`_local/zz_lixue_dynasty_color_l_english.yml` 及对应 `mod/` 产物；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-24.md`。
+
+## D-0081 教士阶层移除加和谐度特权并新增两项民心特权（2026-12-25）
+
+**状态**：已定（2026-12-25，用户指令）。**决定人**：用户。
+
+**起因**：用户原话见 [AUTHORITY §AD](AUTHORITY.md#ad-2026-12-25移除教士加和谐度特权新增两项民心特权提交推送并更新工坊)：「移除原版的加和谐度特权（教士/士人）」「增加两个特权，加强典籍……每月民心+1，调和矛盾……每月民心-1」。
+
+**决定**：
+1. `tools/build_court_overlays.py`：`OVERLAYS` 增加 `common/estates/01_church.txt` 与 `common/estate_privileges/01_church_privileges.txt`，`build_church_overlay` 从本机原版现算：删去 `estate_church_clerical_ministers`（神职大臣；原版唯一对儒教给 `yearly_harmony = 0.25` 的教士特权）整块、其阶层 `privileges` 名单行，以及 `estate_church_freedom_of_interpretation` 的 `on_granted` 里顶掉它的分支；在名单追加两项新特权。`src/court/common/estates/01_church.txt` 与 `src/court/common/estate_privileges/01_church_privileges.txt` 仅存 overlay 说明。
+2. 新建 `src/court/common/estate_privileges/zz_lixue_church.txt`：`estate_church_lixue_qiangjiadianji`「加强典籍」、`estate_church_lixue_tiaohemaodun`「调和矛盾」，`is_valid = { tag = MNG }`。
+3. 新效果 `lixue_privilege_qiancheng`（`src/religion/common/scripted_effects/zz_lixue_effects.txt`）：持「加强典籍」民心 +1、持「调和矛盾」民心 −1，随后夹回 ±100；由 `lixue.62`（`src/religion/events/zz_lixue_qiancheng.txt`）在月度档位漂移之后、更新界面幅度之前调用一次（不并入 `lixue_drift_qiancheng`，避免中庸主神同月两次调用导致翻倍）。
+4. `_local/zz_lixue_court_l_english.yml` 加特权名与描述（写明每月民心 ±1）；`data/modules.json` 与 `.gitignore` 登记三个 court 产物路径。
+5. 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑。按用户指令提交并推送，同步发布包/工坊本地目录/本地测试目录并上传工坊 0.1.8。
+
+**后果**：新增 `src/court/common/estate_privileges/zz_lixue_church.txt`、两个 overlay 源文件；修改 `tools/build_court_overlays.py`、`src/religion/common/scripted_effects/zz_lixue_effects.txt`、`src/religion/events/zz_lixue_qiancheng.txt`、`_local/zz_lixue_court_l_english.yml`、`data/modules.json`、`.gitignore`；文档更新 `docs/AUTHORITY.md`、`docs/DECISIONS.md`、`docs/PROGRESS.md`、`docs/TRACE/2026-12-25.md`。

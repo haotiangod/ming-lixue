@@ -39,6 +39,11 @@ l_english:
  lixue_pihong_revoke_tt:0 "披红权须由「钳制宦官」任务裁定。"
  lixue_siling_dingzhi_tt:0 "披红权追加君主寿命§G+20%§!、每年腐败§R+0.05§!。"
 
+ estate_church_lixue_qiangjiadianji:0 "加强典籍"
+ estate_church_lixue_qiangjiadianji_desc:0 "诏颁定本经义，课士以之，士林诵习有所归。\n\n每月民心 §G+1§!。"
+ estate_church_lixue_tiaohemaodun:0 "调和矛盾"
+ estate_church_lixue_tiaohemaodun_desc:0 "众论异同，命有司调停其间，使各相安。\n\n每月民心 §R-1§!。"
+
  lixue_court.2.t:0 "朱笔所归"
  lixue_court.2.d:0 "宫中所进章疏，阁臣票拟而后请旨，内臣奉旨而后批红。今有言官请收朱笔，令御前亲裁。亦有阁臣言，章奏堆积，宜定司礼监掌印、秉笔之职，使件件可稽。两疏并陈，惟上裁之。"
  lixue_court.2.a:0 "朱笔归朕，庶务亲裁。"

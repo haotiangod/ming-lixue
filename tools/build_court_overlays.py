@@ -7,7 +7,14 @@ from mirror_ref import DEFAULT_GAME
 
 
 EVENT_OVERLAYS = {"events/flavorMNG.txt": {"flavor_mng.57"}}
-OVERLAYS = {*EVENT_OVERLAYS, "common/estates/09_eunuchs.txt"}
+CHURCH_ESTATE = "common/estates/01_church.txt"
+CHURCH_PRIVILEGES = "common/estate_privileges/01_church_privileges.txt"
+CHURCH_NEW_PRIVILEGES = (
+    b"estate_church_lixue_qiangjiadianji",
+    b"estate_church_lixue_tiaohemaodun",
+)
+OVERLAYS = {*EVENT_OVERLAYS, "common/estates/09_eunuchs.txt",
+            CHURCH_ESTATE, CHURCH_PRIVILEGES}
 
 # D-0070：完成治河任务后停掉原版黄河 / 长江泛滥事件链。
 # 原版 flavor_mng.46（黄河，trigger 里 owns = 4196）与 flavor_mng.48（长江，owns = 2145）
@@ -37,11 +44,41 @@ def gate_flood_events(data):
     return data
 
 
+def build_church_overlay(relative_path, vanilla):
+    # D-0081：教士（士人）阶层移除原版「神职大臣」（对儒教提供 yearly_harmony），
+    # 并挂上本模两项每月民心情特权。整份文件由原版现算，不手改产物。
+    if relative_path == CHURCH_PRIVILEGES:
+        vanilla = replace_once(
+            vanilla,
+            rb"^estate_church_clerical_ministers = \{\n[\s\S]*?^\}\n\n?",
+            b"", "remove estate_church_clerical_ministers block",
+        )
+        # 原版「解释自由」授予时会把神职大臣顶掉；该特权已删，这条分支一并去掉，
+        # 否则 has_estate_privilege / remove_estate_privilege 仍引用已不存在的键。
+        return replace_once(
+            vanilla,
+            rb"^\ton_granted = \{\n\t\tif = \{\n\t\t\tlimit = \{ has_estate_privilege = estate_church_clerical_ministers \}\n\t\t\tremove_estate_privilege = estate_church_clerical_ministers\n\t\t\}\n\t\telse_if = \{",
+            b"\ton_granted = {\n\t\tif = {",
+            "remove clerical ministers reference in freedom_of_interpretation",
+        )
+    vanilla = replace_once(
+        vanilla, rb"^\t\testate_church_clerical_ministers\n", b"",
+        "remove clerical ministers from estate privilege list",
+    )
+    added = b"".join(b"\t\t" + name + b"\n" for name in CHURCH_NEW_PRIVILEGES)
+    return replace_once(
+        vanilla, rb"^\tprivileges = \{\n",
+        lambda match: match[0] + added, "church privileges",
+    )
+
+
 def build_overlay(relative_path, fragment):
     game_file = Path(DEFAULT_GAME) / relative_path
     if not game_file.is_file():
         raise ValueError(f"Set EU4_DIR to the installed game to build {relative_path}")
     vanilla = game_file.read_bytes().replace(b"\r\n", b"\n")
+    if relative_path in (CHURCH_ESTATE, CHURCH_PRIVILEGES):
+        return build_church_overlay(relative_path, vanilla)
     if relative_path in EVENT_OVERLAYS:
         data = replace_once(
             vanilla,

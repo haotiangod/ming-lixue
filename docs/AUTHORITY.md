@@ -602,3 +602,9 @@ grep -rn "\[用户 2026-11-1[0-3]" --include=*.md --include=*.txt --include=*.ym
 `[用户 2026-12-24 00:01]`「1.改金德为白色，删去素德。」
 
 裁决：「本朝德运」事件二「定本朝服色」由六色缩为五色：金德颜色改用原素德的白 `{235 235 225}`、选项文案改「尚金德，色用白」；删除 `lixue_dynasty_color.2.white`「尚素德，色用白」选项及其本地化。落地见 `DECISIONS.md` D-0080 与 `docs/TRACE/2026-12-24.md`。
+
+## AD 2026-12-25（移除教士加和谐度特权、新增两项民心特权；提交推送并更新工坊）
+
+`[用户 2026-12-25]`「检测我们工坊的大明理学mod，现在做以下任务：1.移除原版的加和谐度特权（教士/士人）2.增加两个特权，加强典籍（或者其它名字）每月民心+1，调和矛盾（或者其它名字）每月民心-1.3.提交并推送和更新工坊」
+
+裁决：① 教士（士人）阶层 `estate_church` 整份覆盖原版 `common/estates/01_church.txt` 与 `common/estate_privileges/01_church_privileges.txt`（`tools/build_court_overlays.py` 从本机原版现算）：删除原版 `estate_church_clerical_ministers`（神职大臣，对儒教 `yearly_harmony = 0.25`）整块、其阶层特权名单行，以及「解释自由」授予时顶掉它的分支；② 新增两项教士特权 `estate_church_lixue_qiangjiadianji`「加强典籍」（每月民心 +1）与 `estate_church_lixue_tiaohemaodun`「调和矛盾」（每月民心 −1），`is_valid = { tag = MNG }`；效果写入 `lixue_privilege_qiancheng`，由 `lixue.62` 月度结算在档位漂移后调用一次并夹回 ±100；③ 静态构建/本地化/lint/canon/实体/接口/Forge/范围对账通过；未实跑；按用户指令提交并推送 `origin/local/schools-018`，同步并上传工坊 0.1.8 包。落地见 `DECISIONS.md` D-0081 与 `docs/TRACE/2026-12-25.md`。

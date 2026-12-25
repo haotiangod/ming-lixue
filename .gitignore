@@ -156,7 +156,10 @@ mod/gfx/interface/great_projects/lixue_yunhe_*.dds
 mod/gfx/interface/disasters/lixue_li_zai_hefang.dds
 mod/decisions/zz_lixue_daliyi.txt
 mod/common/estates/09_eunuchs.txt
+mod/common/estates/01_church.txt
+mod/common/estate_privileges/01_church_privileges.txt
 mod/common/estate_privileges/zz_lixue_pihong.txt
+mod/common/estate_privileges/zz_lixue_church.txt
 mod/events/zz_lixue_book.txt
 mod/common/scripted_effects/zz_lixue_book_effects.txt
 mod/common/event_modifiers/zz_lixue_book_modifiers.txt

@@ -626,6 +626,27 @@ lixue_drift_qiancheng = {
 	}
 }
 
+# 教士（士人）两项特权的月度民心修正（D-0081）。由 lixue.62 在档位漂移之后调用一次。
+# 不并入 lixue_drift_qiancheng：中庸主神会让那一支同月跑两次，特权效果会翻倍。
+lixue_privilege_qiancheng = {
+	if = {
+		limit = { has_estate_privilege = estate_church_lixue_qiangjiadianji }
+		change_variable = { which = lixue_qiancheng value = 1 }
+	}
+	if = {
+		limit = { has_estate_privilege = estate_church_lixue_tiaohemaodun }
+		change_variable = { which = lixue_qiancheng value = -1 }
+	}
+	if = {
+		limit = { check_variable = { which = lixue_qiancheng value = 100 } }
+		set_variable = { which = lixue_qiancheng value = 100 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { which = lixue_qiancheng value = -100 } } }
+		set_variable = { which = lixue_qiancheng value = -100 }
+	}
+}
+
 # ===========================================================================
 # 2026-11-11 02:23 新增：学说升级（任务奖励层）
 #
